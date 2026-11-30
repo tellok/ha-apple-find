@@ -177,7 +177,7 @@ async def play_sound(provider, http, target):
     })
 
 
-async def run(interval, *, provider=None, on_snapshot_changed=None):
+async def run(interval, *, provider=None, on_snapshot_changed=None, on_outcome=None):
     owns_provider = provider is None
     provider = provider or EmulatedMacAnisette.from_json()
     http = VerifiedHttpSession(PROXY, persist_cookies=False)
@@ -216,10 +216,14 @@ async def run(interval, *, provider=None, on_snapshot_changed=None):
                     log_diagnostic(json.dumps({"stage": "device_poll", "result": "recovered",
                                                "previous_failures": failures}), level=logging.INFO)
                     failures = 0
+                if on_outcome is not None and generation == account_generation():
+                    on_outcome(False)
                 delay = interval
             except (AppleRequestError, ClientError, OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
                 if interval is None:
                     raise
+                if on_outcome is not None and generation == account_generation():
+                    on_outcome(True)
                 failures += 1
                 status = getattr(error, "status", None)
                 if status == 401:

@@ -49,7 +49,8 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud 通讯录姓名匹配已完成。"
+      "contacts_matching_saved": "iCloud 通讯录姓名匹配已完成。",
+      "items_saved": "「查找」物品已配置。Home Assistant 正在创建定位实体并获取最新位置。"
     },
     "step": {
       "init": {
@@ -57,7 +58,9 @@
         "menu_options": {
           "icloud_contacts": "从 iCloud 通讯录填充联系人姓名",
           "friend_locations": "注册以查看好友位置",
-          "friend_locations_completed": "注册以查看好友位置（已完成）"
+          "friend_locations_completed": "注册以查看好友位置（已完成）",
+          "items": "添加 AirTag 和「查找」兼容配件",
+          "items_configured": "AirTag 和「查找」兼容配件（已配置）"
         }
       },
       "icloud_contacts": {
@@ -69,16 +72,78 @@
       },
       "friend_locations": {
         "title": "注册以查看好友位置",
-        "description": "目前只能定位你自己的设备和家庭共享组内的设备，暂时无法查看好友共享的位置。\n\n具体原因和最新进展请见 [GitHub #14]({issue_url})。"
+        "description": "目前只能定位你自己的设备和家庭共享组内的设备，暂时无法查看好友共享的位置。\n\n具体原因和最新进展请见 [GitHub #14]({issue_url})。",
+        "menu_options": {
+          "retry_friend_locations": "重试注册"
+        }
       },
       "friend_locations_completed": {
         "title": "注册以查看好友位置（已完成）",
-        "description": "好友位置注册已生效。\n\n具体原因和最新进展请见 [GitHub #14]({issue_url})。"
+        "description": "好友位置注册已生效。\n\n具体原因和最新进展请见 [GitHub #14]({issue_url})。",
+        "menu_options": {
+          "retry_friend_locations": "重试注册"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "注册失败",
+        "description": "目前只能定位你自己的设备和家庭共享组内的设备，暂时无法查看好友共享的位置。\n\n具体原因和最新进展请见 [GitHub #14]({issue_url})。",
+        "menu_options": {
+          "retry_friend_locations": "重试注册"
+        }
+      },
+      "items": {
+        "title": "添加 AirTag 和「查找」兼容配件",
+        "description": "需要一台已登录此 Apple 账户并开启 iCloud 钥匙串的 iPhone。Apple 用 iPhone 锁屏密码保护配件密钥。继续后选择你的 iPhone，并在 Home Assistant 对话框中输入该手机的锁屏密码。无需 Mac 或导出密钥。"
+      },
+      "items_configured": {
+        "title": "AirTag 和「查找」兼容配件（已配置）",
+        "description": "已配置「查找」物品，位置会自动更新。可通过下面的入口重新读取物品列表。",
+        "menu_options": {
+          "items": "添加 AirTag 和「查找」兼容配件"
+        }
+      },
+      "items_verify": {
+        "title": "确认 Apple 双重认证",
+        "description": "请输入受信任的 Apple 设备上显示的六位验证码。",
+        "data": {
+          "code": "Apple 验证码"
+        }
+      },
+      "items_unlock": {
+        "title": "添加 AirTag 和「查找」兼容配件",
+        "description": "请选择此 Apple 账户下的一台设备，在下方输入这台 iPhone 的锁屏密码或这台 Mac 的登录密码。Apple Find 只用它解锁配件密钥，设置后会清除该密码。",
+        "data": {
+          "device": "Apple 设备",
+          "passcode": "所选设备的锁屏密码"
+        }
+      },
+      "items_confirm": {
+        "title": "确认 Apple 账户密码",
+        "description": "Apple 要求重新确认账户，才能解锁 iCloud 钥匙串。请在这里重新输入 Apple 账户密码。如果 Apple 要求双重认证，Home Assistant 会单独提示输入验证码。",
+        "data": {
+          "password": "Apple 账户密码"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple 拒绝了这次通讯录授权，请检查 App 专用密码。",
-      "contacts_unavailable": "无法读取 iCloud 通讯录，请稍后重试。"
+      "contacts_unavailable": "无法读取 iCloud 通讯录，请稍后重试。",
+      "items_login_required": "请先登录 Apple Find。",
+      "items_invalid_auth": "Apple 未接受账户确认。",
+      "items_invalid_code": "请输入 Apple 显示的六位验证码。",
+      "items_no_recovery_device": "此账户没有可用于解锁 iCloud 钥匙串的设备。请检查 iPhone 上的 iCloud 钥匙串。",
+      "items_expired": "授权已过期，请重新开始物品设置。",
+      "items_try_another_device": "如果某台设备授权失败，可以试试列表里的其他设备，并输入所选设备的密码。",
+      "items_invalid_device": "请从列表中选择设备。",
+      "items_unlock_failed": "Apple 无法解锁所选设备的 iCloud 钥匙串。请选择正确的设备并输入它的锁屏密码。",
+      "items_no_accessories": "此账户没有返回可用的配件密钥。请确认该账户是物品所有者。",
+      "items_unavailable": "Apple Find 无法读取物品信息，请重试。",
+      "items_recovery_failed": "Apple Find 无法完成所选设备的 iCloud 钥匙串恢复。",
+      "items_no_keychain_keys": "设备恢复已完成，但 iCloud 钥匙串没有提供可读取的「查找」密钥。",
+      "items_records_failed": "Apple Find 已取得钥匙串密钥，但无法从 iCloud 读取配件记录。"
+    },
+    "progress": {
+      "friend_registration": "正在注册好友位置…"
     }
   },
   "common": {
@@ -87,7 +152,16 @@
     "reauth_notification_title": "Apple Find 需要重新验证",
     "reauth_notification_message": "Apple 要求重新验证「查找」账号。请在 [修复面板](/config/repairs) 打开重新验证流程。",
     "friends_registration": "目前只能定位你自己的设备和家庭共享组内的设备，暂时无法查看好友共享的位置。\n\n具体原因和最新进展请见 [GitHub #14]({issue_url})。",
-    "registration_completed": "新实体注册完成"
+    "friends_registration_success": "好友位置注册已生效。",
+    "registration_completed": "新实体注册完成",
+    "discovery_result": "后台同步结果",
+    "discovery_completed": "后台同步已完成。",
+    "discovery_failed_devices": "未能同步你的 Apple 设备或家人共享设备。",
+    "discovery_failed_contacts": "未能启用好友定位，可在 Apple Find 的「配置」中重试。",
+    "discovery_failed_items": "未能同步部分「查找」配件的位置。",
+    "items": "物品",
+    "item_setup_title": "添加 AirTag 和「查找」兼容配件",
+    "item_setup_message": "Apple 账户已登录。要定位 AirTag 或兼容配件，请打开 [Apple Find](/config/integrations/integration/apple_find)，点击「配置」，然后选择「添加 AirTag 和『查找』兼容配件」。请准备同一 Apple 账户下的一台 iPhone，以便完成首次锁屏密码授权。"
   },
   "device": {
     "me": {

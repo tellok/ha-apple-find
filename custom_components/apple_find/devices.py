@@ -1,6 +1,6 @@
 """Shared Home Assistant discovery for native devices."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 import logging
 
@@ -22,15 +22,18 @@ class NativeDevice:
     position: Position | None
     play_sound: bool
     discovery_key: str | None = None
+    attributes: dict = field(default_factory=dict)
 
     def device_info(self, target):
         return DeviceInfo(identifiers={(DOMAIN, target)}, name=self.name, manufacturer="Apple")
 
 
 class DevicesCoordinator(SnapshotCoordinator):
-    def __init__(self, hass, entry):
-        self.path = workspace_path(hass) / "state" / "native-devices.json"
-        super().__init__(hass, LOGGER, config_entry=entry, name="Apple Find Devices",
+    def __init__(self, hass, entry, *, items=False):
+        self.items = items
+        self.path = workspace_path(hass) / "state" / ("native-items.json" if items else "native-devices.json")
+        self.max_age = 7 * 24 * 60 * 60 if items else 900
+        super().__init__(hass, LOGGER, config_entry=entry, name="Apple Find Items" if items else "Apple Find Devices",
                          accepts_snapshot=lambda path: path == self.path)
 
     def read_snapshot(self):
@@ -42,6 +45,11 @@ class DevicesCoordinator(SnapshotCoordinator):
             raise
         if snapshot.get("schema_version") != 1:
             raise ValueError("Unsupported device snapshot")
+        if self.items:
+            from .backend.native_authorization import account_dsid
+
+            if str(snapshot["dsid"]) != account_dsid(self.path.parent):
+                return {}
         now = dt_util.utcnow()
         devices = {}
         rejected = 0
@@ -50,11 +58,11 @@ class DevicesCoordinator(SnapshotCoordinator):
             position = None
             if isinstance(report := row.get("position"), dict):
                 try:
-                    position = Position.from_snapshot(report, target_id=target, now=now, max_age=900)
+                    position = Position.from_snapshot(report, target_id=target, now=now, max_age=self.max_age)
                 except (TypeError, ValueError, KeyError):
                     rejected += 1
             devices[target] = NativeDevice(row["name"], position, row.get("play_sound") is True,
-                                           row.get("discovery_key"))
+                                           row.get("discovery_key"), row.get("attributes", {}) if self.items else {})
         LOGGER.debug("Apple Find device snapshot read (devices: %d, with usable location: %d, "
                      "rejected locations: %d)", len(devices),
                      sum(device.position is not None for device in devices.values()), rejected)
@@ -63,7 +71,7 @@ class DevicesCoordinator(SnapshotCoordinator):
     async def _async_update_data(self):
         try:
             devices = await self.hass.async_add_executor_job(self.read_snapshot)
-            self.async_schedule_position_expiry((device.position for device in devices.values()), 900)
+            self.async_schedule_position_expiry((device.position for device in devices.values()), self.max_age)
             return devices
         except (OSError, ValueError, KeyError, TypeError) as error:
             LOGGER.debug("Apple Find device snapshot could not be read (%s)", type(error).__name__)

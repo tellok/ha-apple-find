@@ -49,7 +49,8 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Matchning af kontaktnavne er fuldført."
+      "contacts_matching_saved": "Matchning af kontaktnavne er fuldført.",
+      "items_saved": "Find My items were configured. Home Assistant is creating the trackers and looking for their latest locations."
     },
     "step": {
       "init": {
@@ -57,7 +58,9 @@
         "menu_options": {
           "icloud_contacts": "Vis navne fra iCloud-kontakter",
           "friend_locations": "Registrer dig for at se venners placeringer",
-          "friend_locations_completed": "Registrer dig for at se venners placeringer (Fuldført)"
+          "friend_locations_completed": "Registrer dig for at se venners placeringer (Fuldført)",
+          "items": "Add AirTag and Find My accessories",
+          "items_configured": "AirTag and Find My accessories (Configured)"
         }
       },
       "icloud_contacts": {
@@ -69,16 +72,78 @@
       },
       "friend_locations": {
         "title": "Registrer dig for at se venners placeringer",
-        "description": "Du kan finde dine egne enheder og enheder i din familiegruppe. Venners delte lokaliteter er midlertidigt utilgængelige.\n\nSe årsagen og seneste nyt i [GitHub #14]({issue_url})."
+        "description": "Du kan finde dine egne enheder og enheder i din familiegruppe. Venners delte lokaliteter er midlertidigt utilgængelige.\n\nSe årsagen og seneste nyt i [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Prøv igen"
+        }
       },
       "friend_locations_completed": {
         "title": "Registrer dig for at se venners placeringer (Fuldført)",
-        "description": "Venners placeringer er aktiveret.\n\nSe årsagen og seneste nyt i [GitHub #14]({issue_url})."
+        "description": "Venners placeringer er aktiveret.\n\nSe årsagen og seneste nyt i [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Prøv igen"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registreringen mislykkedes",
+        "description": "Du kan finde dine egne enheder og enheder i din familiegruppe. Venners delte lokaliteter er midlertidigt utilgængelige.\n\nSe årsagen og seneste nyt i [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Prøv igen"
+        }
+      },
+      "items": {
+        "title": "Add AirTag and Find My accessories",
+        "description": "Use an iPhone signed in to this Apple Account with iCloud Keychain enabled. Apple uses the iPhone screen-lock passcode to protect the accessory keys. Continue, select your iPhone and enter its screen-lock passcode in the Home Assistant dialog. No Mac or key export is needed."
+      },
+      "items_configured": {
+        "title": "AirTag and Find My accessories (Configured)",
+        "description": "Find My items are configured and update automatically. Select the action below to read your item list again.",
+        "menu_options": {
+          "items": "Add AirTag and Find My accessories"
+        }
+      },
+      "items_verify": {
+        "title": "Confirm Apple two-factor authentication",
+        "description": "Enter the six-digit verification code shown on a trusted Apple device.",
+        "data": {
+          "code": "Apple verification code"
+        }
+      },
+      "items_unlock": {
+        "title": "Add AirTag and Find My accessories",
+        "description": "Select an Apple device from this account. Enter its iPhone screen-lock passcode or Mac login password below. Apple Find uses it to unlock the keys for your accessories and discards it after setup.",
+        "data": {
+          "device": "Apple device",
+          "passcode": "Selected device’s screen-lock passcode"
+        }
+      },
+      "items_confirm": {
+        "title": "Confirm Apple Account password",
+        "description": "Apple requires a fresh credential to unlock iCloud Keychain. Re-enter your Apple Account password here. If Apple asks for two-factor authentication, Home Assistant will show a separate verification dialog.",
+        "data": {
+          "password": "Apple Account password"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple afviste adgang til kontakter. Tjek den app-specifikke adgangskode.",
-      "contacts_unavailable": "Kunne ikke læse iCloud-kontakter. Prøv igen."
+      "contacts_unavailable": "Kunne ikke læse iCloud-kontakter. Prøv igen.",
+      "items_login_required": "Sign in to Apple Find first.",
+      "items_invalid_auth": "Apple did not accept your account confirmation.",
+      "items_invalid_code": "Enter the six-digit verification code shown by Apple.",
+      "items_no_recovery_device": "No device can unlock iCloud Keychain for this account. Check iCloud Keychain on your iPhone.",
+      "items_expired": "Start item setup again. The authorization session expired.",
+      "items_try_another_device": "If authorization fails on one device, try another device in the list and enter that device’s password.",
+      "items_invalid_device": "Choose a device from the list.",
+      "items_unlock_failed": "Apple could not unlock the selected device’s iCloud Keychain. Select the correct device and enter its screen-lock passcode.",
+      "items_no_accessories": "This account returned no usable accessory keys. Check that it owns the items.",
+      "items_unavailable": "Apple Find could not read the item information. Try again.",
+      "items_recovery_failed": "Apple Find could not complete iCloud Keychain recovery for the selected device.",
+      "items_no_keychain_keys": "Device recovery completed, but iCloud Keychain returned no readable Find My keys for this device.",
+      "items_records_failed": "Apple Find recovered keys but could not read the accessory records from iCloud."
+    },
+    "progress": {
+      "friend_registration": "Registrerer…"
     }
   },
   "common": {
@@ -87,7 +152,16 @@
     "reauth_notification_title": "Log ind på Apple Find igen",
     "reauth_notification_message": "Apple kræver, at du logger ind igen. Følg login-prompterne i Home Assistant.\n\n[Reparationer](/config/repairs)",
     "friends_registration": "Du kan finde dine egne enheder og enheder i din familiegruppe. Venners delte lokaliteter er midlertidigt utilgængelige.\n\nSe årsagen og seneste nyt i [GitHub #14]({issue_url}).",
-    "registration_completed": "Nye enheder er registreret"
+    "friends_registration_success": "Venners placeringer er aktiveret.",
+    "registration_completed": "Nye enheder er registreret",
+    "discovery_result": "Background setup results",
+    "discovery_completed": "Background sync completed.",
+    "discovery_failed_devices": "Could not sync your Apple devices or Family Sharing devices.",
+    "discovery_failed_contacts": "Could not set up friends’ locations. Open Apple Find → Configure to retry.",
+    "discovery_failed_items": "Could not sync locations for one or more Find My accessories.",
+    "items": "Items",
+    "item_setup_title": "Add AirTag and Find My accessories",
+    "item_setup_message": "Your Apple Account is connected. To track your AirTags or compatible accessories, open [Apple Find](/config/integrations/integration/apple_find), choose Configure, then select Add AirTag and Find My accessories. Have an iPhone signed in to this Apple Account ready for the one-time device passcode step."
   },
   "device": {
     "me": {

@@ -10,6 +10,7 @@ from . import DOMAIN
 
 CONTACTS = "contacts"
 DEVICES = "devices"
+ITEMS = "items"
 
 
 def group_id(entry, group):
@@ -19,11 +20,11 @@ def group_id(entry, group):
 
 
 async def async_setup_groups(hass, entry):
-    """Create the two groups and move existing hardware into the Devices group."""
+    """Create the account groups and move existing hardware into the Devices group."""
     existing = {subentry.unique_id for subentry in entry.subentries.values()}
-    if not {CONTACTS, DEVICES}.issubset(existing):
+    if not {CONTACTS, DEVICES, ITEMS}.issubset(existing):
         translations = await async_get_translations(hass, hass.config.language, "common", [DOMAIN])
-        for group, fallback in ((CONTACTS, "Contacts"), (DEVICES, "Devices")):
+        for group, fallback in ((CONTACTS, "Contacts"), (DEVICES, "Devices"), (ITEMS, "Items")):
             if group not in existing:
                 hass.config_entries.async_add_subentry(
                     entry,

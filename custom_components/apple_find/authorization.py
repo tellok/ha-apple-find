@@ -11,18 +11,40 @@ from homeassistant.helpers.singleton import singleton
 from homeassistant.helpers.translation import async_get_translations
 
 from . import DOMAIN, workspace_path
-from .registration_notifications import async_setup_registration_notifications
+from .registration_notifications import async_setup_registration_notifications, record_discovery_result
 from .runtime import async_get_runtime
 
 start_registration_notifications = singleton((DOMAIN, "registration_notifications"))(async_setup_registration_notifications)
 
 NOTIFICATION = "apple_findmy_native_reauth"
+ITEM_SETUP_NOTIFICATION = "apple_find_item_setup"
+SIGN_IN_AFTER_REMOVAL = "sign-in-after-removal"
 FRIEND_REGISTRATION_ISSUE = "https://github.com/tellok/ha-apple-find/issues/14"
 SECRET = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 
 def state_path(hass):
     return workspace_path(hass) / "state"
+
+
+def require_sign_in_after_removal(directory):
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    (directory / SIGN_IN_AFTER_REMOVAL).touch(mode=0o600)
+
+
+async def notify_item_setup(hass):
+    from .backend.item_state import read_items
+
+    translations = await async_get_translations(hass, hass.config.language, "common", [DOMAIN])
+    if await hass.async_add_executor_job(read_items, state_path(hass)):
+        return
+    prefix = f"component.{DOMAIN}.common"
+    persistent_notification.async_create(
+        hass,
+        translations[f"{prefix}.item_setup_message"],
+        title=translations[f"{prefix}.item_setup_title"],
+        notification_id=ITEM_SETUP_NOTIFICATION,
+    )
 
 
 async def authorization_request(hass, action, **fields):
@@ -38,7 +60,7 @@ def authorization_required(directory):
         generation = (directory / "account.json").stat().st_mtime_ns
     except OSError:
         generation = None
-    for source in ("people", "devices", "contacts"):
+    for source in ("people", "devices", "contacts", "items"):
         try:
             marker = json.loads((directory / f"reauth-{source}.json").read_text())
             if marker["generation"] == generation:
@@ -48,20 +70,10 @@ def authorization_required(directory):
     return False
 
 
-async def enroll_optional_people(hass, entry, runtime, *, retry=False):
-    status = await runtime.async_enroll_people(retry=retry)
-    notification_id = f"apple_find_friends_{entry.entry_id}"
-    if status in ("ready", "registered"):
-        persistent_notification.async_dismiss(hass, notification_id)
-        if status == "registered":
-            await runtime.async_entry_changed(entry.entry_id, dict(entry.data), entry.options)
-    elif status == "enrollment_failed":
-        translations = await async_get_translations(hass, hass.config.language, "common", [DOMAIN])
-        message = translations[f"component.{DOMAIN}.common.friends_registration"].format(issue_url=FRIEND_REGISTRATION_ISSUE)
-        persistent_notification.async_create(
-            hass, message, title="Apple Find", notification_id=notification_id,
-        )
-    return status
+async def enroll_optional_people(hass, runtime):
+    status = await runtime.async_enroll_people()
+    if status != "superseded":
+        record_discovery_result(hass, "contacts", status not in ("ready", "registered"))
 
 
 async def setup_authorization_monitor(hass, entry):
@@ -160,4 +172,4 @@ class AppleAuthorizationFlow:
             return self.async_update_reload_and_abort(self._get_reauth_entry())
         if self.source == "reconfigure":
             return self.async_update_reload_and_abort(self._get_reconfigure_entry())
-        return await self._authorized_setup()
+        return await self._authorized_setup(fresh_login=True)

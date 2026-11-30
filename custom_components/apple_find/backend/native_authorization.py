@@ -222,14 +222,26 @@ class AuthorizationBridge:
         if not account.is_file():
             return "login_required"
         generation = account.stat().st_mtime_ns
-        if people_registered(self.state):
-            return "ready"
         marker = self.state / "people-enrollment-attempt.json"
         try:
-            if not retry and json.loads(marker.read_text()).get("generation") == generation:
-                return "enrollment_failed"
+            previous = json.loads(marker.read_text())
         except (FileNotFoundError, ValueError):
-            pass
+            previous = None
+        if not isinstance(previous, dict) or previous.get("generation") != generation:
+            previous = {}
+        if not retry and previous.get("status") == "failed":
+            return "previous_failure"
+        registered = people_registered(self.state)
+        if registered:
+            if not retry and previous.get("status") == "ready":
+                return "ready"
+            ready = await self._verify_saved_push()
+            if account.stat().st_mtime_ns != generation:
+                return "superseded"
+            if ready:
+                save_private(marker, {"generation": generation, "status": "ready"})
+                return "ready"
+
         with tempfile.TemporaryDirectory(dir=self.state, prefix="pending-people-") as directory:
             stage = Path(directory)
             async with self.provider._lock:
@@ -239,30 +251,42 @@ class AuthorizationBridge:
                         shutil.copy2(self.state / name, stage / name)
             if account.stat().st_mtime_ns != generation:
                 return "superseded"
-            # An installation may have a usable push identity but need new IDS registration.
-            previous_push = saved_push(self.state)
+            # A complete registration that failed verification needs a fresh receiver.
+            previous_push = None if registered else saved_push(self.state)
             identity = json.loads((stage / "client-identity.json").read_text())
             if previous_push and previous_push["device_id"] == identity["devid"]:
                 save_private(stage / "apns-identity.json", previous_push)
             status = await self._register_people(stage)
             if account.stat().st_mtime_ns != generation:
                 return "superseded"
-            if status != "ready" or not people_registered(stage):
+            if (status != "ready" or not people_registered(stage)
+                    or not all((stage / name).is_file() for name in REGISTRATION_FILES)):
                 push = saved_push(stage)
-                if push and push["device_id"] == identity["devid"]:
+                if not registered and push and push["device_id"] == identity["devid"]:
                     save_private(self.state / "apns-identity.json", push)
-                save_private(marker, {"generation": generation})
+                save_private(marker, {"generation": generation, "status": "failed"})
                 return "enrollment_failed"
-            # Validate the whole stage before replacing any registration files.
-            for name in REGISTRATION_FILES:
-                if not (stage / name).is_file():
-                    save_private(marker, {"generation": generation})
-                    return "enrollment_failed"
             (self.state / "findmy-settings.json").unlink(missing_ok=True)
             for name in REGISTRATION_FILES:
                 (stage / name).replace(self.state / name)
-            marker.unlink(missing_ok=True)
+            save_private(marker, {"generation": generation, "status": "ready"})
             return "registered"
+
+    async def _verify_saved_push(self):
+        from .apns_probe import connect
+        from .apple_probe import PROXY, VerifiedHttpSession
+        from .environment import failure_origin
+
+        http = VerifiedHttpSession(PROXY, persist_cookies=False)
+        try:
+            async with asyncio.timeout(65):
+                await connect(http, saved_push(self.state), signed=True)
+        except Exception as error:
+            LOGGER.warning("Saved Apple Find APNs receiver failed (%s)", failure_origin(error))
+            return False
+        finally:
+            await http.close()
+        return True
 
     async def _register_people(self, stage):
         LOGGER.debug("Enrolling Apple Find push and location services")
@@ -302,7 +326,7 @@ class AuthorizationBridge:
             if name != "account.json" and (stage / name).is_file():
                 (stage / name).replace(self.state / name)
         (stage / "account.json").replace(self.state / "account.json")
-        for source in ("people", "devices", "contacts"):
+        for source in ("people", "devices", "contacts", "items"):
             (self.state / f"reauth-{source}.json").unlink(missing_ok=True)
 
     async def handle(self, request):
