@@ -127,10 +127,19 @@ async def async_setup_contacts(hass, entry, async_add_entities):
 async def async_setup_entry(hass, entry, async_add_entities):
     config = entry.data
     if config.get("kind") == "devices":
+        from .devices import DevicesCoordinator
+        from .groups import ITEMS
+
         coordinator = entry.runtime_data
         coordinator.async_discover(
             entry, async_add_entities, lambda target, device: NativeDeviceTracker(coordinator, target, device),
             subentry_id=group_id(entry, DEVICES),
+        )
+        items = DevicesCoordinator(hass, entry, items=True)
+        await items.async_refresh()
+        items.async_discover(
+            entry, async_add_entities, lambda target, item: NativeDeviceTracker(items, target, item),
+            subentry_id=group_id(entry, ITEMS),
         )
         await async_setup_contacts(hass, entry, async_add_entities)
         return
@@ -266,6 +275,20 @@ class NativeDeviceTracker(SelectedTracker):
         self._attr_device_info = device.device_info(target)
 
     @property
+    def available(self):
+        if self.coordinator.items:
+            return self.coordinator.last_update_success and self.target in (self.coordinator.data or {})
+        return super().available
+
+    @property
     def _position(self):
         device = (self.coordinator.data or {}).get(self.target)
         return device.position if device else None
+
+    @property
+    def extra_state_attributes(self):
+        device = (self.coordinator.data or {}).get(self.target)
+        attrs = super().extra_state_attributes
+        if device is None or not self.coordinator.items:
+            return attrs
+        return {**device.attributes, **attrs, "supports_play_sound": device.play_sound}

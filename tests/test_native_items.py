@@ -1,0 +1,202 @@
+import asyncio
+import json
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
+
+from custom_components.apple_find.backend import native_items as items
+from custom_components.apple_find.backend.item_state import read_items
+
+
+def test_item_authorization_keeps_only_account_bound_accessory_data(tmp_path, monkeypatch):
+    async def run():
+        state = {"login": {"data": {"dsid": "123"}}}
+        (tmp_path / "account.json").write_text(json.dumps(state))
+        monkeypatch.setattr(items, "account_generation", lambda: 1)
+        authorization = items.ItemAuthorization(tmp_path)
+        authorization.session = "example"
+        authorization.generation = 1
+        selected_record = object()
+        authorization.records = (selected_record,)
+        authorization.account = SimpleNamespace(dsid="123", forget_password=lambda: None, close=AsyncMock())
+        client = SimpleNamespace(unlock=AsyncMock(return_value=[object()]), close=AsyncMock())
+        catalog = AsyncMock(return_value=([{"identifier": "example-tag"}], {"example-tag": {"battery_level": 1}}))
+        monkeypatch.setattr(items, "read_accessory_catalog", catalog)
+        authorization.client = client
+
+        invalid = await authorization.request(None, "unlock", "example", device="7", passcode="012345")
+        assert invalid["status"] == "items_invalid_device"
+        client.unlock.assert_not_awaited()
+
+        configured = await authorization.request(None, "unlock", "example", device="0", passcode="012345")
+        assert configured == {"status": "configured"}
+        client.unlock.assert_awaited_once_with(selected_record, "012345")
+        assert read_items(tmp_path) == {
+            "dsid": "123", "items": [{"identifier": "example-tag"}],
+            "metadata": {"example-tag": {"battery_level": 1}},
+        }
+        assert (tmp_path / "item-keys.json").stat().st_mode & 0o777 == 0o600
+        assert authorization.session is None
+
+        state["login"]["data"]["dsid"] = "456"
+        (tmp_path / "account.json").write_text(json.dumps(state))
+        assert read_items(tmp_path) is None
+
+    asyncio.run(run())
+
+
+def test_cloudkit_uuid_leaves_the_saved_adi_identity_intact():
+    from uuid import UUID
+
+    legacy_id = "A" * 25
+    first = SimpleNamespace(_devid=legacy_id)
+    second = SimpleNamespace(_devid="B" * 25)
+    convert = items.ItemAccount.device_uuid.fget
+
+    derived = convert(first)
+    assert str(UUID(derived)).upper() == derived
+    assert convert(first) == derived
+    assert convert(second) != derived
+    assert first._devid == legacy_id
+    assert convert(SimpleNamespace(_devid=derived)) == derived
+
+
+def test_item_authorization_reports_no_keys_after_successful_recovery(tmp_path, monkeypatch):
+    async def run():
+        monkeypatch.setattr(items, "account_generation", lambda: 1)
+        authorization = items.ItemAuthorization(tmp_path)
+        authorization.session = "example"
+        authorization.generation = 1
+        authorization.records = (object(),)
+        authorization.account = SimpleNamespace(forget_password=lambda: None, close=AsyncMock())
+        client = SimpleNamespace(unlock=AsyncMock(return_value=[]), close=AsyncMock())
+        catalog = AsyncMock()
+        monkeypatch.setattr(items, "read_accessory_catalog", catalog)
+        authorization.client = client
+
+        result = await authorization.request(None, "unlock", "example", device="0", passcode="012345")
+
+        assert result == {"status": "items_no_keychain_keys"}
+        catalog.assert_not_awaited()
+        assert not (tmp_path / "item-keys.json").exists()
+        assert authorization.session is None
+
+    asyncio.run(run())
+
+
+def test_item_poll_publishes_a_location_before_the_next_search(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+
+    from pytest import raises
+
+    async def run():
+        account_state = {"login": {"data": {"dsid": "123"}}}
+        (tmp_path / "account.json").write_text(json.dumps(account_state))
+        monkeypatch.setattr(items, "account_generation", lambda: 1)
+        monkeypatch.setattr(items, "mark_reauth", lambda *args, **kwargs: None)
+        mappings = [{"identifier": "older"}, {"identifier": "recent"}]
+        items.save_private(tmp_path / "item-keys.json", {"dsid": "123", "items": mappings})
+
+        def accessory(mapping):
+            identifier = mapping["identifier"]
+            return SimpleNamespace(
+                identifier=identifier, name=identifier, model=None, to_json=lambda: mapping,
+                get_min_index=lambda timestamp: 0,
+                get_max_index=lambda timestamp: 20 if identifier == "older" else 2,
+            )
+
+        async def reports(account, accessories):
+            tag, row = accessories[1]
+            yield tag, row, SimpleNamespace(latitude=10, longitude=20, horizontal_accuracy=5,
+                                            timestamp=datetime.now(timezone.utc), confidence=2, status=31)
+            snapshot = json.loads((tmp_path / "native-items.json").read_text())
+            assert [row["position"] is not None for row in snapshot["devices"]] == [False, True]
+            assert snapshot["devices"][1]["attributes"]["report_status"] == 31
+            raise asyncio.CancelledError
+
+        monkeypatch.setattr(items, "FindMyAccessory", SimpleNamespace(from_json=accessory))
+        monkeypatch.setattr(items, "latest_item_reports", reports)
+        account = SimpleNamespace(close=AsyncMock())
+        monkeypatch.setattr(items, "ItemAccount", lambda *args: account)
+        changes = []
+        with raises(asyncio.CancelledError):
+            await items.collect(tmp_path, None, changes.append)
+        assert changes == [tmp_path / "native-items.json"] * 2
+        account.close.assert_awaited_once()
+
+    asyncio.run(run())
+
+
+def test_queries_multiple_accessories_per_request_and_continues_after_timeout():
+    from datetime import datetime, timedelta, timezone
+
+    from custom_components.apple_find.backend.item_reports import KeyPairType, latest_item_reports
+
+    async def run():
+        now = datetime(2026, 11, 30, tzinfo=timezone.utc)
+        accessories = []
+        for target in ("a", "b", "c", "d", "e"):
+            def keys(index, target=target):
+                return [SimpleNamespace(hashed_adv_key_b64=f"{target}:{index}", key_type=KeyPairType.PRIMARY)]
+
+            tag = SimpleNamespace(
+                get_max_index=lambda _: 2, get_min_index=lambda _: 1, keys_at=keys,
+                update_alignment=lambda *args: None,
+            )
+            accessories.append((tag, {"target_id": target}))
+
+        def report(target, minutes):
+            return SimpleNamespace(
+                hashed_adv_key_b64=f"{target}:2", timestamp=now - timedelta(minutes=minutes),
+                latitude=10, longitude=20, decrypt=lambda key: None,
+            )
+
+        fetch = AsyncMock(side_effect=[TimeoutError(), [report("d", 2), report("d", 1), report("e", 3)]])
+        account = SimpleNamespace(fetch_raw_reports=fetch)
+        found = []
+        try:
+            async for _, row, location in latest_item_reports(account, accessories, now=now):
+                found.append((row["target_id"], location.timestamp))
+        except TimeoutError:
+            pass
+        else:
+            raise AssertionError("Expected the failed batch to be reported")
+
+        assert [len(call.args[0]) for call in fetch.await_args_list] == [3, 2]
+        assert found == [("d", now - timedelta(minutes=1)), ("e", now - timedelta(minutes=3))]
+
+    asyncio.run(run())
+
+
+def test_item_catalog_keeps_metadata_but_excludes_key_material(monkeypatch):
+    from custom_components.apple_find.backend import item_attributes as attrs
+
+    async def run():
+        client = SimpleNamespace(
+            zone_keys=AsyncMock(return_value="zone-keys"),
+            records=AsyncMock(return_value="records"),
+            store=SimpleNamespace(zone_record_defaults=AsyncMock(return_value="defaults")),
+        )
+        group = SimpleNamespace(
+            beacon=SimpleNamespace(
+                name="tag",
+                values={"batteryLevel": 1, "productId": 4, "systemVersion": "2.0",
+                        "stableIdentifier": "device-serial", "privateKey": b"private"},
+            ),
+            naming=SimpleNamespace(values={"emoji": "🎒", "roleId": 1, "sharedSecret": "secret"}),
+        )
+        mapping = {"identifier": "tag", "name": "Bag", "alignment_index": 0, "master_key": "secret"}
+        decrypt = lambda records, keys, default_master_keys: (records, keys, default_master_keys)
+        monkeypatch.setattr(attrs, "decrypt_records", decrypt)
+        monkeypatch.setattr(attrs, "group_records", lambda _: [group])
+        monkeypatch.setattr(attrs, "accessories_from_records", lambda _: [SimpleNamespace(
+            identifier="tag", to_json=lambda: mapping,
+        )])
+        catalog, metadata = await attrs.read_accessory_catalog(client)
+        client.store.zone_record_defaults.assert_awaited_once_with("zone-keys")
+        assert attrs.item_attributes(catalog[0], metadata["tag"], {"report_confidence": 3}) == {
+            "identifier": "tag", "name": "Bag", "alignment_index": 0, "battery_level": 1,
+            "product_id": 4, "software_version": "2.0", "stable_identifier": "device-serial",
+            "emoji": "🎒", "role_id": 1, "report_confidence": 3,
+        }
+
+    asyncio.run(run())

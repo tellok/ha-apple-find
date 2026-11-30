@@ -86,6 +86,7 @@ class NativeRuntime:
         ).is_file() else None
         self.provision_lock = asyncio.Lock()
         self.authorization = AuthorizationBridge(workspace=backend_environment.environment, provider=self.provider)
+        self.item_authorization = None
         LOGGER.info("Apple Find runtime started (Apple identity ready: %s)", self.provider is not None)
         self.hass.loop.call_soon_threadsafe(self.ready.set_result, None)
         await self.stop.wait()
@@ -95,6 +96,8 @@ class NativeRuntime:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
         await self.authorization.discard()
+        if self.item_authorization is not None:
+            await self.item_authorization.close()
         if self.provider is not None:
             await self.provider.close()
         LOGGER.info("Apple Find runtime shut down")
@@ -121,7 +124,6 @@ class NativeRuntime:
 
     async def _entry_changed(self, entry_id, data, options):
         from .backend.icloud_contacts import CONF_CONTACT_NAMES
-
         async with self.entry_lock:
             previous = self.entries.get(entry_id)
             names = (options or {}).get(CONF_CONTACT_NAMES)
@@ -142,10 +144,12 @@ class NativeRuntime:
 
             devices = any(entry.get("kind") == "devices" for entry in self.entries.values())
             await self._sync_friend_collectors(devices)
+            await self._set_collector("items", devices and (self.state / "item-keys.json").is_file(), self._collect_items)
             await self._set_collector(
                 "devices", devices,
                 lambda: self.native_devices.run(
                     DEVICE_POLL_SECONDS, provider=self.provider, on_snapshot_changed=self._snapshot_changed,
+                    on_outcome=lambda failed: self._discovery_outcome("devices", failed),
                 ),
             )
 
@@ -161,6 +165,52 @@ class NativeRuntime:
             await self._sync_people()
         else:
             await self._set_collector("people", None, None)
+
+    async def async_item_authorization(self, action, fields):
+        return await self._call(self._authorize_items, action, fields)
+
+    async def _authorize_items(self, action, fields):
+        from .backend import native_items
+
+        task = asyncio.current_task()
+        self.authorization_tasks.add(task)
+        try:
+            if not any(entry.get("kind") == "devices" for entry in self.entries.values()):
+                return {"status": "items_login_required"}
+            if self.item_authorization is None:
+                self.item_authorization = native_items.ItemAuthorization(self.state)
+            result = await self.item_authorization.request(self.provider, action, **fields)
+            if result["status"] == "configured":
+                async with self.entry_lock:
+                    await self._set_collector("items", None, None)
+                    if any(entry.get("kind") == "devices" for entry in self.entries.values()):
+                        await self._set_collector("items", True, self._collect_items)
+            return result
+        finally:
+            self.authorization_tasks.discard(task)
+
+    async def async_forget_items(self):
+        await self._call(self._forget_items)
+
+    async def _forget_items(self):
+        if self.item_authorization is not None:
+            async with self.item_authorization.lock:
+                await self.item_authorization.close()
+        for name in ("item-keys.json", "native-items.json", "reauth-items.json"):
+            (self.state / name).unlink(missing_ok=True)
+
+    def _discovery_outcome(self, source, failed):
+        from .registration_notifications import record_discovery_result
+
+        self.hass.loop.call_soon_threadsafe(record_discovery_result, self.hass, source, failed)
+
+    async def _collect_items(self):
+        from .backend.native_items import collect
+
+        await collect(
+            self.state, self.provider, self._snapshot_changed,
+            on_outcome=lambda failed: self._discovery_outcome("items", failed),
+        )
 
     async def async_enroll_people(self, *, retry=False):
         return await self._call(self._enroll_people, retry)
@@ -313,6 +363,8 @@ class NativeRuntime:
                     logging.WARNING if failure != last_failure else logging.DEBUG,
                     "Find My contact discovery failed (%s), retry in %ss", failure, delay,
                 )
+            if generation == account_generation():
+                self._discovery_outcome("contacts", failure is not None)
             last_failure = failure
             for remaining in range(0, delay, 15):
                 await asyncio.sleep(min(15, delay - remaining))

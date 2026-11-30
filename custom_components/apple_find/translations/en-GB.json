@@ -49,7 +49,8 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Contacts name matching is complete."
+      "contacts_matching_saved": "iCloud Contacts name matching is complete.",
+      "items_saved": "Find My items were configured. Home Assistant is creating the trackers and looking for their latest locations."
     },
     "step": {
       "init": {
@@ -58,6 +59,8 @@
           "icloud_contacts": "Fill in names from iCloud Contacts",
           "friend_locations": "Register to see friends’ locations",
           "friend_locations_completed": "Register to see friends’ locations (Completed)",
+          "items": "Add AirTag and Find My accessories",
+          "items_configured": "AirTag and Find My accessories (Configured)",
           "location_history": "Independent location archive"
         }
       },
@@ -89,6 +92,39 @@
           "retry_friend_locations": "Retry registration"
         }
       },
+      "items": {
+        "title": "Add AirTag and Find My accessories",
+        "description": "Use an iPhone signed in to this Apple Account with iCloud Keychain enabled. Apple uses the iPhone screen-lock passcode to protect the accessory keys. Continue, select your iPhone and enter its screen-lock passcode in the Home Assistant dialog. No Mac or key export is needed."
+      },
+      "items_configured": {
+        "title": "AirTag and Find My accessories (Configured)",
+        "description": "Find My items are configured and update automatically. Select the action below to read your item list again.",
+        "menu_options": {
+          "items": "Add AirTag and Find My accessories"
+        }
+      },
+      "items_verify": {
+        "title": "Confirm Apple two-factor authentication",
+        "description": "Enter the six-digit verification code shown on a trusted Apple device.",
+        "data": {
+          "code": "Apple verification code"
+        }
+      },
+      "items_unlock": {
+        "title": "Add AirTag and Find My accessories",
+        "description": "Select an Apple device from this account. Enter its iPhone screen-lock passcode or Mac login password below. Apple Find uses it to unlock the keys for your accessories and discards it after setup.",
+        "data": {
+          "device": "Apple device",
+          "passcode": "Selected device’s screen-lock passcode"
+        }
+      },
+      "items_confirm": {
+        "title": "Confirm Apple Account password",
+        "description": "Apple requires a fresh credential to unlock iCloud Keychain. Re-enter your Apple Account password here. If Apple asks for two-factor authentication, Home Assistant will show a separate verification dialog.",
+        "data": {
+          "password": "Apple Account password"
+        }
+      },
       "location_history": {
         "title": "Independent location archive",
         "description": "Home Assistant Recorder uses a global retention period, so Apple Find cannot have its own retention setting there. Enable this archive to keep Apple Find tracks for months or years on a separate schedule.\n\nCompatible versions of [ha-location-history-card]({location_history_card_url}) automatically use the archive to show tracks older than the history available in Recorder.\n\nThe local archive is off by default. Home Assistant Recorder still records tracker updates. When enabling the archive, set the number of days to keep. Shortening retention deletes older archived locations. Longer retention can accumulate enough location data to exhaust available storage.",
@@ -101,6 +137,19 @@
     "error": {
       "contacts_invalid_auth": "Apple rejected access to Contacts. Check the app-specific password.",
       "contacts_unavailable": "Could not read iCloud Contacts. Try again.",
+      "items_login_required": "Sign in to Apple Find first.",
+      "items_invalid_auth": "Apple did not accept your account confirmation.",
+      "items_invalid_code": "Enter the six-digit verification code shown by Apple.",
+      "items_no_recovery_device": "No device can unlock iCloud Keychain for this account. Check iCloud Keychain on your iPhone.",
+      "items_expired": "Start item setup again. The authorization session expired.",
+      "items_try_another_device": "If authorization fails on one device, try another device in the list and enter that device’s password.",
+      "items_invalid_device": "Choose a device from the list.",
+      "items_unlock_failed": "Apple could not unlock the selected device’s iCloud Keychain. Select the correct device and enter its screen-lock passcode.",
+      "items_no_accessories": "This account returned no usable accessory keys. Check that it owns the items.",
+      "items_unavailable": "Apple Find could not read the item information. Try again.",
+      "items_recovery_failed": "Apple Find could not complete iCloud Keychain recovery for the selected device.",
+      "items_no_keychain_keys": "Device recovery completed, but iCloud Keychain returned no readable Find My keys for this device.",
+      "items_records_failed": "Apple Find recovered keys but could not read the accessory records from iCloud.",
       "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
@@ -113,8 +162,16 @@
     "reauth_notification_title": "Apple Find needs you to sign in again",
     "reauth_notification_message": "Apple requires you to sign in again to Find My. Open [Repairs](/config/repairs) and follow the sign-in prompts.",
     "friends_registration": "You can track your own devices and devices in your Family Sharing group. Shared locations from friends are temporarily unavailable.\n\nFor details and the latest updates, see [GitHub #14]({issue_url}).",
+    "friends_registration_success": "Friend location registration is active.",
     "registration_completed": "New entities registered",
-    "friends_registration_success": "Friend location registration is active."
+    "discovery_result": "Background setup results",
+    "discovery_completed": "Background sync completed.",
+    "discovery_failed_devices": "Could not sync your Apple devices or Family Sharing devices.",
+    "discovery_failed_contacts": "Could not set up friends’ locations. Open Apple Find → Configure to retry.",
+    "discovery_failed_items": "Could not sync locations for one or more Find My accessories.",
+    "items": "Items",
+    "item_setup_title": "Add AirTag and Find My accessories",
+    "item_setup_message": "Your Apple Account is connected. To track your AirTags or compatible accessories, open [Apple Find](/config/integrations/integration/apple_find), choose Configure, then select Add AirTag and Find My accessories. Have an iPhone signed in to this Apple Account ready for the one-time device passcode step."
   },
   "device": {
     "me": {
