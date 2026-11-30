@@ -4,6 +4,8 @@
 
 Apple Find is a custom integration for Home Assistant Core. Its People and Devices clients share one Apple session and provisioned CoreADI state on the HA host. The People client receives contact share keys via Apple push. A SearchParty notification prompts it to check for new location reports from existing shares. The Devices client polls Apple's native device service and discovers trackers for personal and Family Sharing devices.
 
+[![Open Apple Find in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=tellok&repository=ha-apple-find&category=integration)
+
 > [!WARNING]
 > **Apple currently blocks new Find My People registrations.** A change on Apple's servers prevents installations that need a new registration from receiving shared locations for friends and other contacts, including family members. These installations can still track your own devices and devices visible through Family Sharing.
 >
@@ -18,8 +20,6 @@ Apple Find is a custom integration for Home Assistant Core. Its People and Devic
 - **Replay driving routes with more detail.** Apple Find checks for new locations every 15 seconds under normal conditions, substantially more often than routine polling in Home Assistant’s [built-in Apple iCloud integration](https://www.home-assistant.io/integrations/icloud/). When Apple provides fresh reports, Home Assistant can record points closer together in time, so [Location History Card](https://github.com/tellok/ha-location-history-card) can show a driving route that follows road bends more closely. Scrub the timeline to compare tracks or select a time range to replay on the map.
 
   [View an example driving route](docs/images/apple-find-driving-route.png). Place and tracker labels were changed for privacy.
-
-[![Open Apple Find in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=tellok&repository=ha-apple-find&category=integration)
 
 ## Screenshots
 
