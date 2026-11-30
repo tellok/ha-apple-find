@@ -14,11 +14,14 @@ Apple Find is a custom integration for Home Assistant Core. Its People and Devic
 - **Find a misplaced device by sound.** Press **Play Sound** in Home Assistant to make a supported Apple device ring and help you locate it nearby.
 - **Check where you left a device.** See the last reported location of your iPhone, iPad, or Mac on the Home Assistant map.
 - **See where family and friends are.** View the latest locations of people who already share their location with you through Apple Find My.
+- **Keep a record of daily outings and trips.** Let Home Assistant record your daily routes and those of family members who share their location with you. Use [Location History Card](https://github.com/tellok/ha-location-history-card) to replay those routes on a map. When you travel, retrace your route and stops to put together a travel route guide.
+- **Replay driving routes with more detail.** Apple Find checks for new locations every 15 seconds under normal conditions, substantially more often than routine polling in Home Assistant’s [built-in Apple iCloud integration](https://www.home-assistant.io/integrations/icloud/). When Apple provides fresh reports, Home Assistant can record points closer together in time, so [Location History Card](https://github.com/tellok/ha-location-history-card) can show a driving route that follows road bends more closely. Scrub the timeline to compare tracks or select a time range to replay on the map.
+
+  ![Location History Card showing a driving route recorded with Apple Find](docs/images/apple-find-driving-route.png)
+
+  *Place and tracker labels were changed for privacy.*
 
 [![Open Apple Find in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=tellok&repository=ha-apple-find&category=integration)
-
-> [!TIP]
-> See where your Apple Find contacts and devices have been with [Location History Card](https://github.com/tellok/ha-location-history-card). Scrub a shared timeline to compare their tracks, or select a time range to replay on the map.
 
 ## Screenshots
 
