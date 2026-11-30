@@ -34,7 +34,12 @@ class DevicesCoordinator(SnapshotCoordinator):
                          accepts_snapshot=lambda path: path == self.path)
 
     def read_snapshot(self):
-        snapshot = json.loads(self.path.read_text())
+        try:
+            snapshot = json.loads(self.path.read_text())
+        except FileNotFoundError:
+            if self.data is None:
+                return {}  # First discovery is still pending.
+            raise
         if snapshot.get("schema_version") != 1:
             raise ValueError("Unsupported device snapshot")
         now = dt_util.utcnow()

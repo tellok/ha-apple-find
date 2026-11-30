@@ -1,16 +1,19 @@
 """HA's private Unix-socket bridge for native Apple sign-in."""
 import asyncio
+from datetime import datetime, timezone
 from contextlib import suppress
 import json
 import logging
 import os
 from pathlib import Path
 import secrets
+import signal
 import shutil
 import sys
 import tempfile
 
 from .environment import Environment, environment, module_command
+from .prepare_people import APNS_FAILURES, STEP_EXIT_CODES
 
 STATE = environment.state
 LOGGER = logging.getLogger(__name__)
@@ -18,8 +21,8 @@ SOCKET = STATE / "authorization.sock"
 SESSION_FILES = ("account.json", "ids-bootstrap.json", "gsa-session.plist",
                  "gsa-header-tokens.json", "auth-cookies.json", "anisette-state.json",
                  "client-identity.json")
-REGISTRATION_FILES = ("findmy-settings.json", "apns-identity.json", "ids-registration.json",
-                      "ids-message-keys.json", "ids-auth.json", "ids-auth-key.pem", "ids-handles.json")
+REGISTRATION_FILES = ("apns-identity.json", "ids-registration.json", "ids-message-keys.json",
+                      "ids-auth.json", "ids-auth-key.pem", "ids-handles.json", "findmy-settings.json")
 
 
 def account_dsid(directory):
@@ -27,6 +30,46 @@ def account_dsid(directory):
         return str(json.loads((directory / "account.json").read_text())["login"]["data"]["dsid"])
     except (FileNotFoundError, KeyError, TypeError, ValueError):
         return None
+
+
+def usable_identity(record):
+    from cryptography import x509
+    from cryptography.hazmat.primitives import serialization
+
+    cert = x509.load_pem_x509_certificate(record["cert"].encode())
+    key = serialization.load_pem_private_key(record["key"].encode(), password=None)
+    now = datetime.now(timezone.utc)
+    return (cert.not_valid_before_utc <= now < cert.not_valid_after_utc
+            and cert.public_key().public_numbers() == key.public_key().public_numbers())
+
+
+def saved_push(directory):
+    try:
+        record = json.loads((directory / "apns-identity.json").read_text())
+        if record["device_id"] and usable_identity(record):
+            return record
+    except (OSError, KeyError, TypeError, ValueError, AttributeError):
+        pass
+    return None
+
+
+def people_registered(directory):
+    """Check the files used by collectors, including pre-upgrade registrations."""
+    try:
+        def read(name):
+            return json.loads((directory / name).read_text())
+
+        settings = read("findmy-settings.json")
+        if account_dsid(directory) != str(settings["dsid"]) or not settings["config"]:
+            return False
+        push = saved_push(directory)
+        registration = read("ids-registration.json")
+        keys = read("ids-message-keys.json")
+        return (bool(push and push.get("token") and registration["uris"])
+                and all(keys.get(k) for k in ("device", "prekey", "legacy_sign", "legacy_encrypt"))
+                and usable_identity(registration))
+    except (OSError, KeyError, TypeError, ValueError, AttributeError):
+        return False
 
 
 async def worker():
@@ -80,10 +123,6 @@ async def worker():
         save_private(PRIVATE / "account.json", data)
         save_private(PRIVATE / "ids-bootstrap.json", account.ids_bootstrap)
         save_private(PRIVATE / "anisette-state.json", provider.to_json())
-        tokens = data["login"]["data"]["mobileme_data"]["tokens"]
-        if not all(tokens.get(name) for name in ("mmeFMIPAppToken", "mmeFMFAppToken", "searchPartyToken")):
-            reply("authorization_failed")
-            return
         reply("authenticated")
     except Exception as error:
         reply("invalid_auth" if getattr(account._http, "last_response_status", None) in (401, 403)
@@ -166,28 +205,6 @@ class AuthorizationBridge:
         candidate = account_dsid(stage)
         if candidate is None or current and current != candidate:
             return "account_mismatch"
-        existing_registration = current and all((self.state / name).is_file() for name in
-                                                ("apns-identity.json", "ids-registration.json", "ids-message-keys.json"))
-        if not existing_registration:
-            LOGGER.debug("Enrolling Apple Find push and location services")
-            command = await asyncio.create_subprocess_exec(
-                *module_command("prepare_people"),
-                env=self.settings.subprocess_env(staged_state=stage),
-                stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL,
-            )
-            try:
-                exit_code = await asyncio.wait_for(command.wait(), 210)
-                if exit_code != 0:
-                    LOGGER.debug("Apple Find enrollment process failed (exit code: %d)", exit_code)
-                    return "enrollment_failed"
-                LOGGER.debug("Apple Find push and location services enrolled")
-            finally:
-                if command.returncode is None:
-                    with suppress(ProcessLookupError):
-                        command.kill()
-                    await command.wait()
-            for name in REGISTRATION_FILES:
-                (stage / name).replace(self.state / name)
         # Copy a successful ADI resync from the staged area before publishing the session.
         if self.provider is None:
             self.publish(stage)
@@ -196,6 +213,82 @@ class AuthorizationBridge:
                 self.publish(stage)
                 await self.provider.close()
         return "authorized"
+
+    async def enroll_people(self, *, retry=False):
+        """Stage optional registration independently of the published device session."""
+        from .apple_probe import save_private
+
+        account = self.state / "account.json"
+        if not account.is_file():
+            return "login_required"
+        generation = account.stat().st_mtime_ns
+        if people_registered(self.state):
+            return "ready"
+        marker = self.state / "people-enrollment-attempt.json"
+        try:
+            if not retry and json.loads(marker.read_text()).get("generation") == generation:
+                return "enrollment_failed"
+        except (FileNotFoundError, ValueError):
+            pass
+        with tempfile.TemporaryDirectory(dir=self.state, prefix="pending-people-") as directory:
+            stage = Path(directory)
+            async with self.provider._lock:
+                shutil.copytree(self.settings.adi, stage / "adi")
+                for name in SESSION_FILES:
+                    if (self.state / name).is_file():
+                        shutil.copy2(self.state / name, stage / name)
+            if account.stat().st_mtime_ns != generation:
+                return "superseded"
+            # An installation may have a usable push identity but need new IDS registration.
+            previous_push = saved_push(self.state)
+            identity = json.loads((stage / "client-identity.json").read_text())
+            if previous_push and previous_push["device_id"] == identity["devid"]:
+                save_private(stage / "apns-identity.json", previous_push)
+            status = await self._register_people(stage)
+            if account.stat().st_mtime_ns != generation:
+                return "superseded"
+            if status != "ready" or not people_registered(stage):
+                push = saved_push(stage)
+                if push and push["device_id"] == identity["devid"]:
+                    save_private(self.state / "apns-identity.json", push)
+                save_private(marker, {"generation": generation})
+                return "enrollment_failed"
+            # Validate the whole stage before replacing any registration files.
+            for name in REGISTRATION_FILES:
+                if not (stage / name).is_file():
+                    save_private(marker, {"generation": generation})
+                    return "enrollment_failed"
+            (self.state / "findmy-settings.json").unlink(missing_ok=True)
+            for name in REGISTRATION_FILES:
+                (stage / name).replace(self.state / name)
+            marker.unlink(missing_ok=True)
+            return "registered"
+
+    async def _register_people(self, stage):
+        LOGGER.debug("Enrolling Apple Find push and location services")
+        command = await asyncio.create_subprocess_exec(
+            *module_command("prepare_people"),
+            env=self.settings.subprocess_env(staged_state=stage),
+            stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL, start_new_session=True,
+        )
+        try:
+            exit_code = await asyncio.wait_for(command.wait(), 210)
+            if exit_code != 0:
+                step = APNS_FAILURES.get(exit_code) or next(
+                    (name for name, code in STEP_EXIT_CODES.items() if code == exit_code), "unknown"
+                )
+                LOGGER.warning("Apple Find enrollment failed at %s (exit code: %d)", step, exit_code)
+                return "enrollment_failed"
+            LOGGER.debug("Apple Find push and location services enrolled")
+        except TimeoutError:
+            LOGGER.warning("Apple Find friend registration timed out after 210 seconds")
+            return "enrollment_failed"
+        finally:
+            if command.returncode is None:
+                with suppress(ProcessLookupError):
+                    os.killpg(command.pid, signal.SIGKILL)
+                await command.wait()
+        return "ready"
 
     def publish(self, stage):
         adi = self.settings.adi
@@ -221,8 +314,11 @@ class AuthorizationBridge:
                 if not isinstance(request.get("username"), str) or not isinstance(request.get("password"), str):
                     return {"status": "invalid_auth"}
                 await self.start()
-            elif action not in ("verify", "resend") or self.session is None or request.get("session") != self.session:
+            elif action not in ("verify", "resend", "cancel") or self.session is None or request.get("session") != self.session:
                 return {"status": "session_expired"}
+            if action == "cancel":
+                await self.discard()
+                return {"status": "cancelled"}
             try:
                 status = await self.exchange(request)
                 if status in ("verification_required", "invalid_code"):

@@ -53,11 +53,27 @@
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Shfaq emrat nga iCloud Contacts",
+          "friend_locations": "Regjistrohu për të parë vendndodhjet e miqve",
+          "friend_locations_completed": "Regjistrohu për të parë vendndodhjet e miqve (Përfunduar)"
+        }
+      },
+      "icloud_contacts": {
         "title": "Shfaq emrat nga iCloud Contacts",
         "description": "Shfaqni emrat nga Kontaktet tuaja iCloud në listën e kontakteve. Apple Find përputhet me çdo person me adresën e emailit ose numrin e telefonit që përdorin për të ndarë vendndodhjen e tyre. Nëse nuk gjendet asnjë emër, lista tregon adresën e emailit ose numrin e telefonit. Për të aktivizuar përputhjen e emrit, futni një fjalëkalim specifik të aplikacionit të krijuar për të njëjtën llogari Apple. Lëreni këtë fushë bosh për ta fikur.\n\n[Krijo një fjalëkalim specifik për aplikacionin]({password_guide_url})",
         "data": {
           "contacts_password": "Fjalëkalim specifik për aplikacionin"
         }
+      },
+      "friend_locations": {
+        "title": "Regjistrohu për të parë vendndodhjet e miqve",
+        "description": "Mund të gjeni pajisjet tuaja dhe pajisjet e grupit familjar. Vendndodhjet që ndajnë miqtë nuk janë përkohësisht të disponueshme.\n\nPër arsyen dhe zhvillimet e fundit, shihni [GitHub #14]({issue_url})."
+      },
+      "friend_locations_completed": {
+        "title": "Regjistrohu për të parë vendndodhjet e miqve (Përfunduar)",
+        "description": "Regjistrimi për vendndodhjet e miqve është aktiv.\n\nPër arsyen dhe zhvillimet e fundit, shihni [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -69,7 +85,9 @@
     "contacts": "Kontaktet",
     "devices": "Pajisjet",
     "reauth_notification_title": "Hyni përsëri në Apple Find",
-    "reauth_notification_message": "Apple kërkon që ju të identifikoheni përsëri. Ndiqni kërkesat e identifikimit në Home Assistant.\n\n[Riparime](/config/repairs)"
+    "reauth_notification_message": "Apple kërkon që ju të identifikoheni përsëri. Ndiqni kërkesat e identifikimit në Home Assistant.\n\n[Riparime](/config/repairs)",
+    "friends_registration": "Mund të gjeni pajisjet tuaja dhe pajisjet e grupit familjar. Vendndodhjet që ndajnë miqtë nuk janë përkohësisht të disponueshme.\n\nPër arsyen dhe zhvillimet e fundit, shihni [GitHub #14]({issue_url}).",
+    "registration_completed": "U regjistruan entitete të reja"
   },
   "device": {
     "me": {

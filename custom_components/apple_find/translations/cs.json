@@ -53,11 +53,27 @@
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Zobrazit jména z Kontaktů na iCloudu",
+          "friend_locations": "Registrace pro zobrazení polohy přátel",
+          "friend_locations_completed": "Registrace pro zobrazení polohy přátel (Dokončeno)"
+        }
+      },
+      "icloud_contacts": {
         "title": "Zobrazit jména z Kontaktů na iCloudu",
         "description": "Zobrazit jména z vašich kontaktů na iCloudu v seznamu kontaktů. Apple Find porovná každou osobu podle e-mailové adresy nebo telefonního čísla, které používá ke sdílení své polohy. Pokud není nalezeno žádné jméno, zobrazí se v seznamu e-mailová adresa nebo telefonní číslo. Chcete-li zapnout shodu jmen, zadejte heslo pro konkrétní aplikaci vygenerované pro stejný účet Apple. Chcete-li jej vypnout, nechte toto pole prázdné.\n\n[Vytvořte heslo pro konkrétní aplikaci]({password_guide_url})",
         "data": {
           "contacts_password": "Heslo pro konkrétní aplikaci"
         }
+      },
+      "friend_locations": {
+        "title": "Registrace pro zobrazení polohy přátel",
+        "description": "Můžete najít svá zařízení i zařízení ve skupině rodinného sdílení. Polohy sdílené přáteli jsou dočasně nedostupné.\n\nDůvod a aktuální informace najdete v [GitHub #14]({issue_url})."
+      },
+      "friend_locations_completed": {
+        "title": "Registrace pro zobrazení polohy přátel (Dokončeno)",
+        "description": "Poloha přátel je povolena.\n\nDůvod a aktuální informace najdete v [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -69,7 +85,9 @@
     "contacts": "Kontakty",
     "devices": "Zařízení",
     "reauth_notification_title": "Znovu se přihlaste do Apple Find",
-    "reauth_notification_message": "Apple vyžaduje, abyste se znovu přihlásili. Postupujte podle pokynů k přihlášení v Home Assistant.\n\n[Opravy](/config/repairs)"
+    "reauth_notification_message": "Apple vyžaduje, abyste se znovu přihlásili. Postupujte podle pokynů k přihlášení v Home Assistant.\n\n[Opravy](/config/repairs)",
+    "friends_registration": "Můžete najít svá zařízení i zařízení ve skupině rodinného sdílení. Polohy sdílené přáteli jsou dočasně nedostupné.\n\nDůvod a aktuální informace najdete v [GitHub #14]({issue_url}).",
+    "registration_completed": "Nově zaregistrované entity"
   },
   "device": {
     "me": {

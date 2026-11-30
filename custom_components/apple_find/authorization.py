@@ -4,14 +4,20 @@ import json
 
 import voluptuous as vol
 from homeassistant.components import persistent_notification
+from homeassistant.core import callback
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
+from homeassistant.helpers.singleton import singleton
 from homeassistant.helpers.translation import async_get_translations
 
 from . import DOMAIN, workspace_path
+from .registration_notifications import async_setup_registration_notifications
 from .runtime import async_get_runtime
 
+start_registration_notifications = singleton((DOMAIN, "registration_notifications"))(async_setup_registration_notifications)
+
 NOTIFICATION = "apple_findmy_native_reauth"
+FRIEND_REGISTRATION_ISSUE = "https://github.com/tellok/ha-apple-find/issues/14"
 SECRET = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 
@@ -42,6 +48,22 @@ def authorization_required(directory):
     return False
 
 
+async def enroll_optional_people(hass, entry, runtime, *, retry=False):
+    status = await runtime.async_enroll_people(retry=retry)
+    notification_id = f"apple_find_friends_{entry.entry_id}"
+    if status in ("ready", "registered"):
+        persistent_notification.async_dismiss(hass, notification_id)
+        if status == "registered":
+            await runtime.async_entry_changed(entry.entry_id, dict(entry.data), entry.options)
+    elif status == "enrollment_failed":
+        translations = await async_get_translations(hass, hass.config.language, "common", [DOMAIN])
+        message = translations[f"component.{DOMAIN}.common.friends_registration"].format(issue_url=FRIEND_REGISTRATION_ISSUE)
+        persistent_notification.async_create(
+            hass, message, title="Apple Find", notification_id=notification_id,
+        )
+    return status
+
+
 async def setup_authorization_monitor(hass, entry):
     async def check(_now=None):
         entries = sorted(hass.config_entries.async_entries(DOMAIN), key=lambda candidate: candidate.data.get("kind") != "devices")
@@ -69,6 +91,15 @@ class AppleAuthorizationFlow:
 
     authorization_session = None
 
+    @callback
+    def async_remove(self):
+        super().async_remove()
+        if self.authorization_session is not None:
+            self.hass.async_create_task(authorization_request(
+                self.hass, "cancel", session=self.authorization_session,
+            ))
+            self.authorization_session = None
+
     async def async_step_reauth(self, entry_data):
         return await self.async_step_apple_login()
 
@@ -89,6 +120,9 @@ class AppleAuthorizationFlow:
                 self.authorization_session = result["session"]
                 return await self.async_step_apple_verification()
             errors["base"] = status
+        return self._show_login(errors)
+
+    def _show_login(self, errors):
         return self.async_show_form(step_id="apple_login", errors=errors, data_schema=vol.Schema({
             vol.Required("username"): str,
             vol.Required("password"): SECRET,
@@ -109,9 +143,10 @@ class AppleAuthorizationFlow:
                 status = result["status"]
                 if status == "authorized":
                     return await self._authorization_finished()
-                if status == "session_expired":
-                    return self.async_abort(reason="session_expired")
-                if status != "verification_required":
+                if status not in ("verification_required", "invalid_code"):
+                    self.authorization_session = None
+                    return self._show_login({"base": status})
+                if status == "invalid_code":
                     errors["base"] = status
         return self.async_show_form(step_id="apple_verification", errors=errors, data_schema=vol.Schema({
             vol.Optional("code"): SECRET,

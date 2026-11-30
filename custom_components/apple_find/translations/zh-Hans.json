@@ -53,11 +53,27 @@
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "从 iCloud 通讯录填充联系人姓名",
+          "friend_locations": "注册以查看好友位置",
+          "friend_locations_completed": "注册以查看好友位置（已完成）"
+        }
+      },
+      "icloud_contacts": {
         "title": "从 iCloud 通讯录填充联系人姓名",
         "description": "在 Home Assistant 的 Apple Find 联系人列表中显示你保存在 iCloud 通讯录里的姓名。Apple Find 通过共享邮箱或手机号查找对应的联系人，找不到姓名时继续显示邮箱或手机号。要启用此功能，请输入同一 Apple 账户生成的 App 专用密码。留空可关闭。\n\n[如何创建 App 专用密码]({password_guide_url}#中文指南)",
         "data": {
           "contacts_password": "iCloud 通讯录 App 专用密码"
         }
+      },
+      "friend_locations": {
+        "title": "注册以查看好友位置",
+        "description": "目前只能定位你自己的设备和家庭共享组内的设备，暂时无法查看好友共享的位置。\n\n具体原因和最新进展请见 [GitHub #14]({issue_url})。"
+      },
+      "friend_locations_completed": {
+        "title": "注册以查看好友位置（已完成）",
+        "description": "好友位置注册已生效。\n\n具体原因和最新进展请见 [GitHub #14]({issue_url})。"
       }
     },
     "error": {
@@ -69,7 +85,9 @@
     "contacts": "联系人",
     "devices": "设备",
     "reauth_notification_title": "Apple Find 需要重新验证",
-    "reauth_notification_message": "Apple 要求重新验证「查找」账号。请在 [修复面板](/config/repairs) 打开重新验证流程。"
+    "reauth_notification_message": "Apple 要求重新验证「查找」账号。请在 [修复面板](/config/repairs) 打开重新验证流程。",
+    "friends_registration": "目前只能定位你自己的设备和家庭共享组内的设备，暂时无法查看好友共享的位置。\n\n具体原因和最新进展请见 [GitHub #14]({issue_url})。",
+    "registration_completed": "新实体注册完成"
   },
   "device": {
     "me": {

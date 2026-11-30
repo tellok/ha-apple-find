@@ -53,11 +53,27 @@
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "iCloud Kişilerindeki adları göster",
+          "friend_locations": "Arkadaşların konumlarını görmek için kaydol",
+          "friend_locations_completed": "Arkadaşların konumlarını görmek için kaydol (Tamamlandı)"
+        }
+      },
+      "icloud_contacts": {
         "title": "iCloud Kişilerindeki adları göster",
         "description": "Kişi listesinde iCloud Kişilerinizdeki adları gösterin. Apple Find, her kişiyi konumunu paylaşmak için kullandıkları e-posta adresine veya telefon numarasına göre eşleştirir. İsim bulunamazsa listede e-posta adresi veya telefon numarası gösterilir. Ad eşleştirmeyi açmak için aynı Apple Hesabı için oluşturulan uygulamaya özel parolayı girin. Kapatmak için bu alanı boş bırakın.\n\n[Uygulamaya özel bir şifre oluşturun]({password_guide_url})",
         "data": {
           "contacts_password": "Uygulamaya özel şifre"
         }
+      },
+      "friend_locations": {
+        "title": "Arkadaşların konumlarını görmek için kaydol",
+        "description": "Kendi aygıtlarınızı ve aile grubunuzdaki aygıtları bulabilirsiniz. Arkadaşlarınızın paylaştığı konumlar geçici olarak kullanılamıyor.\n\nNedeni ve son gelişmeler için [GitHub #14]({issue_url}) kaydına bakın."
+      },
+      "friend_locations_completed": {
+        "title": "Arkadaşların konumlarını görmek için kaydol (Tamamlandı)",
+        "description": "Arkadaş konumları için kayıt etkin.\n\nNedeni ve son gelişmeler için [GitHub #14]({issue_url}) kaydına bakın."
       }
     },
     "error": {
@@ -69,7 +85,9 @@
     "contacts": "Kişiler",
     "devices": "Cihazlar",
     "reauth_notification_title": "Apple Find'da tekrar oturum açın",
-    "reauth_notification_message": "Apple tekrar oturum açmanızı gerektiriyor. Ev Asistanı'ndaki oturum açma talimatlarını izleyin.\n\n[Onarımlar](/config/repairs)"
+    "reauth_notification_message": "Apple tekrar oturum açmanızı gerektiriyor. Ev Asistanı'ndaki oturum açma talimatlarını izleyin.\n\n[Onarımlar](/config/repairs)",
+    "friends_registration": "Kendi aygıtlarınızı ve aile grubunuzdaki aygıtları bulabilirsiniz. Arkadaşlarınızın paylaştığı konumlar geçici olarak kullanılamıyor.\n\nNedeni ve son gelişmeler için [GitHub #14]({issue_url}) kaydına bakın.",
+    "registration_completed": "Yeni varlıklar kaydedildi"
   },
   "device": {
     "me": {

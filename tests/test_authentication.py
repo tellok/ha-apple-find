@@ -147,3 +147,21 @@ def test_windows_adi_resync_reuses_srp_value_and_retries_only_once(monkeypatch, 
     assert challenges == [b"synthetic-sim"]
     assert account._adi_resync_active is False
     asyncio.run(account.close())
+
+
+def test_rejected_code_on_http_error_can_be_retried(monkeypatch, tmp_path):
+    from unittest.mock import AsyncMock
+
+    monkeypatch.setattr(probe, "PRIVATE", tmp_path)
+    response = SimpleNamespace(ok=False, status_code=401, _content=b"",
+                               plist=lambda: {"Status": {"ec": -21669}})
+    account = probe.ResearchAccount(LocalAnisetteProvider())
+    original_http = account._http
+    account._http = SimpleNamespace(get=AsyncMock(return_value=response))
+    monkeypatch.setattr(account, "twofactor_headers", AsyncMock(return_value={}))
+    try:
+        with pytest.raises(probe.VerificationCodeRejected):
+            asyncio.run(account.td_2fa_submit("123456"))
+    finally:
+        account._http = original_http
+        asyncio.run(account.close())

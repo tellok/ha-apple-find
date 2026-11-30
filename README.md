@@ -2,13 +2,20 @@
 
 <img src="custom_components/apple_find/brand/icon.png" alt="macOS Find My app icon" width="96">
 
-Apple Find is a custom integration for Home Assistant Core. Its People and Devices clients share one Apple session, provisioned CoreADI state and APNs identity on the HA host. The People client receives contact share keys via Apple push. A SearchParty notification prompts it to check for new location reports from existing shares. The Devices client polls Apple's native device service and discovers trackers that provide usable locations.
+Apple Find is a custom integration for Home Assistant Core. Its People and Devices clients share one Apple session and provisioned CoreADI state on the HA host. The People client receives contact share keys via Apple push. A SearchParty notification prompts it to check for new location reports from existing shares. The Devices client polls Apple's native device service and discovers trackers for personal and Family Sharing devices.
+
+> [!WARNING]
+> **Apple currently blocks new Find My People registrations.** A change on Apple's servers prevents installations that need a new registration from receiving shared locations for friends and other contacts, including family members. These installations can still track your own devices and devices visible through Family Sharing.
+>
+> If this installation already has a valid Find My People registration, shared locations continue to update normally. Keep its saved registration when upgrading. [View registration issue details and updates on GitHub](https://github.com/tellok/ha-apple-find/issues/14).
 
 **Common uses**
 
 - **Find a misplaced device by sound.** Press **Play Sound** in Home Assistant to make a supported Apple device ring and help you locate it nearby.
 - **Check where you left a device.** See the last reported location of your iPhone, iPad, or Mac on the Home Assistant map.
 - **See where family and friends are.** View the latest locations of people who already share their location with you through Apple Find My.
+
+[![Open Apple Find in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=tellok&repository=ha-apple-find&category=integration)
 
 > [!TIP]
 > See where your Apple Find contacts and devices have been with [Location History Card](https://github.com/tellok/ha-location-history-card). Scrub a shared timeline to compare their tracks, or select a time range to replay on the map.
@@ -35,7 +42,6 @@ Verified on Linux/aarch64 on the Home Assistant host:
 
 - Provision an emulated macOS ADI identity and generate anisette headers.
 - Obtain Apple validation data for IDS registration.
-- Activate a receiver certificate and establish a TLS-verified APNs connection with a courier token.
 - Authenticate an Apple Account with trusted-device 2FA and receive both `mmeFMFAppToken` and `searchPartyToken`.
 - Register a Linux IDS receiver for Find My and confirm the receiver's courier token and secure location capabilities through Apple's IDS directory.
 - Connect to APNs using a signed connect frame and the existing receiver certificate and token. Verify that the IDS directory returns the public device key and signed prekey corresponding to the Linux receiver's local keys.
@@ -71,19 +77,19 @@ See the [Changesets and release workflow](.changeset/README.md) for versioned ch
 
 On Home Assistant 2026.11 or later, open **Settings → Marketplace → Add from link** and enter `https://github.com/tellok/ha-apple-find`. Install **Apple Find** and restart Home Assistant when prompted.
 
-[![Open Apple Find in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=tellok&repository=ha-apple-find&category=integration)
-
 The installation includes the integration code, brand assets, CoreADI emulator and library, Apple trust roots, and enrollment resources. On first sign-in, HA provisions a new ADI identity and stores it in `.findmy-people-headless/state` under its configuration directory. This directory also holds the Apple session, registration keys, contact share keys, and location snapshots. Preserve it when updating an existing Apple Find installation.
 
 To match Find My sharing emails and phone numbers to names, optionally enter an [Apple app-specific password](docs/icloud-app-specific-password.md) for the same account during setup or in the Apple Find integration options. The password is stored in the integration options so Apple Find can refresh the names. Display names are editable in HA, and existing entity IDs are retained.
 
-Use **Settings → Devices & services → Add integration → Apple Find** to sign in with an Apple Account and the six-digit code shown on a trusted device. Home Assistant automatically discovers devices and contacts who already share their location with this Apple account. Each discovered contact gets a tracker. The Me tracker follows the device selected in Find My to share your location. Apple may supply only a sharing email address or phone number, which becomes the initial entity name. A contact can appear as unavailable while Apple has no usable recent location. Existing manually configured contacts keep their entities. For an expired session, open the reauthentication flow from **Repairs** when HA posts a notification. **Reconfigure** opens the same login form. Login passwords are excluded from saved state.
+Use **Settings → Devices & services → Add integration → Apple Find** to sign in with an Apple Account and the six-digit code shown on a trusted device. Sign-in completes when the account session is saved. After setup, background discovery creates trackers as Apple lists devices, including Family Sharing devices. Home Assistant groups newly registered entities across devices and shared contacts into five-minute notifications. A tracker without a recent location shows as unavailable. Apple Find reuses an existing friend registration when available or checks for a saved APNs receiver identity after account setup. A valid receiver identity can be reused for IDS enrollment. If no usable receiver identity is available, Home Assistant logs a warning and device tracking continues. Manual friend registration is temporarily paused. The failure notification and **Apple Find → Configure → Register to see friends’ locations** both link to the public tracking issue for updates. A “Completed” label indicates that the local friend registration is valid. If the sign-in session has expired, use **Reconfigure** to sign in again. Successful friend registration enables discovery of contacts who share their location with this Apple account. Each discovered contact gets a tracker. The Me tracker follows the device selected in Find My to share your location. Apple may supply only a sharing email address or phone number, which becomes the initial entity name. A contact can appear as unavailable while Apple has no usable recent location. Existing manually configured contacts keep their entities. For an expired session, open the reauthentication flow from **Repairs** when HA posts a notification. **Reconfigure** opens the same login form. Login passwords are excluded from saved state.
 
 Open a tracked device in **Apple Find → Devices** to use its **Play Sound** button. The button appears when Apple advertises the sound capability. Home Assistant checks the device's current Apple identifier and sends the native command when the button is pressed.
 
 ## Troubleshooting and logs
 
 In **Settings → Devices & services → Apple Find**, open the integration's menu and select **Enable debug logging**. Reproduce the problem, then select **Disable debug logging** to download the log. For missing or stale locations, leave it enabled for at least five minutes so the log can include a contact discovery cycle.
+
+For a recording of the menu actions and instructions for sharing a redacted log, see the [illustrated debug logging guide (Chinese)](docx/debug-logging.md).
 
 The following DEBUG messages trace a contact update from the push receiver to the HA tracker.
 

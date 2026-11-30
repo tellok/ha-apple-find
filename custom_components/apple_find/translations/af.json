@@ -53,11 +53,27 @@
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Wys name vanaf iCloud-kontakte",
+          "friend_locations": "Registreer om vriende se liggings te sien",
+          "friend_locations_completed": "Registreer om vriende se liggings te sien (Voltooi)"
+        }
+      },
+      "icloud_contacts": {
         "title": "Wys name vanaf iCloud-kontakte",
         "description": "Wys name van jou iCloud-kontakte in die kontaklys. Apple Find pas by elke persoon deur die e-posadres of telefoonnommer wat hulle gebruik om hul ligging te deel. As geen naam gevind word nie, wys die lys die e-posadres of telefoonnommer. Om naampassing aan te skakel, voer 'n programspesifieke wagwoord in wat vir dieselfde Apple-rekening gegenereer is. Laat hierdie veld leeg om dit af te skakel.\n\n[Skep 'n programspesifieke wagwoord]({password_guide_url})",
         "data": {
           "contacts_password": "Programspesifieke wagwoord"
         }
+      },
+      "friend_locations": {
+        "title": "Registreer om vriende se liggings te sien",
+        "description": "Jy kan jou eie toestelle en dié in jou gesinsgroep opspoor. Gedeelde liggings van vriende is tydelik onbeskikbaar.\n\nSien [GitHub #14]({issue_url}) vir besonderhede en die jongste nuus."
+      },
+      "friend_locations_completed": {
+        "title": "Registreer om vriende se liggings te sien (Voltooi)",
+        "description": "Vriendeliggings is geaktiveer.\n\nSien [GitHub #14]({issue_url}) vir besonderhede en die jongste nuus."
       }
     },
     "error": {
@@ -69,7 +85,9 @@
     "contacts": "Kontakte",
     "devices": "Toestelle",
     "reauth_notification_title": "Meld weer by Apple Find aan",
-    "reauth_notification_message": "Apple vereis dat jy weer aanmeld. Volg die aanmeldaanwysings in Home Assistant.\n\n[Repairs](/config/repairs)"
+    "reauth_notification_message": "Apple vereis dat jy weer aanmeld. Volg die aanmeldaanwysings in Home Assistant.\n\n[Repairs](/config/repairs)",
+    "friends_registration": "Jy kan jou eie toestelle en dié in jou gesinsgroep opspoor. Gedeelde liggings van vriende is tydelik onbeskikbaar.\n\nSien [GitHub #14]({issue_url}) vir besonderhede en die jongste nuus.",
+    "registration_completed": "Nuwe entiteite geregistreer"
   },
   "device": {
     "me": {

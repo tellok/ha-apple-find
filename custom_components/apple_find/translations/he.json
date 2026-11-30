@@ -53,11 +53,27 @@
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "הצג שמות מאנשי קשר של iCloud",
+          "friend_locations": "הרשמה להצגת מיקומי חברים",
+          "friend_locations_completed": "הרשמה להצגת מיקומי חברים (הושלם)"
+        }
+      },
+      "icloud_contacts": {
         "title": "הצג שמות מאנשי קשר של iCloud",
         "description": "הצג שמות מאנשי הקשר שלך ב-iCloud ברשימת אנשי הקשר. Apple Find תואם לכל אדם לפי כתובת הדוא\"ל או מספר הטלפון שבו הם משתמשים כדי לשתף את מיקומו. אם לא נמצא שם, הרשימה מציגה את כתובת הדוא\"ל או מספר הטלפון. כדי להפעיל את התאמת השמות, הזן סיסמה ספציפית לאפליקציה שנוצרה עבור אותו חשבון Apple. השאר שדה זה ריק כדי לכבות אותו.\n\n[צור סיסמה ספציפית לאפליקציה]({password_guide_url})",
         "data": {
           "contacts_password": "סיסמה ספציפית לאפליקציה"
         }
+      },
+      "friend_locations": {
+        "title": "הרשמה להצגת מיקומי חברים",
+        "description": "אפשר לאתר את המכשירים שלך ואת המכשירים בקבוצת השיתוף המשפחתי. מיקומים שחברים משתפים אינם זמינים כרגע.\n\nלפרטים על הסיבה ולעדכונים האחרונים ראו [GitHub #14]({issue_url})."
+      },
+      "friend_locations_completed": {
+        "title": "הרשמה להצגת מיקומי חברים (הושלם)",
+        "description": "רישום מיקומי החברים פעיל.\n\nלפרטים על הסיבה ולעדכונים האחרונים ראו [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -69,7 +85,9 @@
     "contacts": "אנשי קשר",
     "devices": "התקנים",
     "reauth_notification_title": "היכנס שוב ל-Apple Find",
-    "reauth_notification_message": "אפל דורשת ממך להיכנס שוב. עקוב אחר הנחיות הכניסה ב-Home Assistant.\n\n[תיקונים](/config/repairs)"
+    "reauth_notification_message": "אפל דורשת ממך להיכנס שוב. עקוב אחר הנחיות הכניסה ב-Home Assistant.\n\n[תיקונים](/config/repairs)",
+    "friends_registration": "אפשר לאתר את המכשירים שלך ואת המכשירים בקבוצת השיתוף המשפחתי. מיקומים שחברים משתפים אינם זמינים כרגע.\n\nלפרטים על הסיבה ולעדכונים האחרונים ראו [GitHub #14]({issue_url}).",
+    "registration_completed": "ישויות חדשות נרשמו"
   },
   "device": {
     "me": {

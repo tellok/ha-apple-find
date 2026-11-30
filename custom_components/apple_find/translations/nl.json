@@ -53,11 +53,27 @@
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Namen uit iCloud-contacten invullen",
+          "friend_locations": "Registreren om locaties van vrienden te bekijken",
+          "friend_locations_completed": "Registreren om locaties van vrienden te bekijken (Voltooid)"
+        }
+      },
+      "icloud_contacts": {
         "title": "Namen uit iCloud-contacten invullen",
         "description": "Toon de namen uit je iCloud-contacten in de contactenlijst van Apple Find in Home Assistant. Apple Find zoekt elk contact op aan de hand van het e-mailadres of telefoonnummer waarmee diegene een locatie deelt. Als er geen naam wordt gevonden, blijft het e-mailadres of telefoonnummer zichtbaar. Voer een app-specifiek wachtwoord voor dezelfde Apple Account in om deze functie in te schakelen. Laat het veld leeg om de functie uit te schakelen.\n\n[Een app-specifiek wachtwoord aanmaken]({password_guide_url})",
         "data": {
           "contacts_password": "App-specifiek wachtwoord voor iCloud-contacten"
         }
+      },
+      "friend_locations": {
+        "title": "Registreren om locaties van vrienden te bekijken",
+        "description": "Je kunt je eigen apparaten en die van je gezinsgroep vinden. Locaties die vrienden delen zijn tijdelijk niet beschikbaar.\n\nZie [GitHub #14]({issue_url}) voor de oorzaak en de laatste ontwikkelingen."
+      },
+      "friend_locations_completed": {
+        "title": "Registreren om locaties van vrienden te bekijken (Voltooid)",
+        "description": "De registratie voor vriendlocaties is actief.\n\nZie [GitHub #14]({issue_url}) voor de oorzaak en de laatste ontwikkelingen."
       }
     },
     "error": {
@@ -69,7 +85,9 @@
     "contacts": "Contacten",
     "devices": "Apparaten",
     "reauth_notification_title": "Log opnieuw in bij Apple Find",
-    "reauth_notification_message": "Apple vraagt je om opnieuw in te loggen bij Zoek mijn. Open [Reparaties](/config/repairs) en volg de stappen om in te loggen."
+    "reauth_notification_message": "Apple vraagt je om opnieuw in te loggen bij Zoek mijn. Open [Reparaties](/config/repairs) en volg de stappen om in te loggen.",
+    "friends_registration": "Je kunt je eigen apparaten en die van je gezinsgroep vinden. Locaties die vrienden delen zijn tijdelijk niet beschikbaar.\n\nZie [GitHub #14]({issue_url}) voor de oorzaak en de laatste ontwikkelingen.",
+    "registration_completed": "Nieuwe entiteiten geregistreerd"
   },
   "device": {
     "me": {

@@ -24,7 +24,7 @@ def _platforms(entry):
 async def async_setup_entry(hass, entry):
     from homeassistant.exceptions import ConfigEntryNotReady
 
-    from .authorization import setup_authorization_monitor
+    from .authorization import enroll_optional_people, setup_authorization_monitor, start_registration_notifications
     from .runtime import async_get_runtime
 
     started = monotonic()
@@ -42,11 +42,22 @@ async def async_setup_entry(hass, entry):
         await async_setup_groups(hass, entry)
         entry.runtime_data = DevicesCoordinator(hass, entry)
         await entry.runtime_data.async_refresh()
+    await start_registration_notifications(hass)
     await hass.config_entries.async_forward_entry_setups(entry, _platforms(entry))
     await runtime.async_entry_changed(entry.entry_id, dict(entry.data), entry.options)
+    if entry.data.get("kind") == "devices":
+        entry.async_on_unload(entry.add_update_listener(_async_update_settings))
+        entry.async_create_background_task(hass, enroll_optional_people(hass, entry, runtime), "Apple Find Friends registration")
     await setup_authorization_monitor(hass, entry)
     LOGGER.info("Apple Find %s entry ready in %.2fs", kind, monotonic() - started)
     return True
+
+
+async def _async_update_settings(hass, entry):
+    from .runtime import async_get_runtime
+
+    runtime = await async_get_runtime(hass)
+    await runtime.async_entry_changed(entry.entry_id, dict(entry.data), entry.options)
 
 
 async def async_unload_entry(hass, entry):
@@ -59,3 +70,9 @@ async def async_unload_entry(hass, entry):
     await runtime.async_entry_changed(entry.entry_id, None)
     LOGGER.debug("Apple Find entry unloaded")
     return True
+
+
+async def async_remove_entry(hass, entry):
+    from homeassistant.components import persistent_notification
+
+    persistent_notification.async_dismiss(hass, f"apple_find_friends_{entry.entry_id}")

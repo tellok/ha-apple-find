@@ -53,11 +53,27 @@
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Rodyti vardus iš „iCloud Contacts“.",
+          "friend_locations": "Registruotis norint matyti draugų vietą",
+          "friend_locations_completed": "Registruotis norint matyti draugų vietą (Baigta)"
+        }
+      },
+      "icloud_contacts": {
         "title": "Rodyti vardus iš „iCloud Contacts“.",
         "description": "Rodyti vardus iš „iCloud“ kontaktų kontaktų sąraše. „Apple Find“ atitinka kiekvieną asmenį pagal el. pašto adresą arba telefono numerį, kuriuo jie bendrina savo vietą. Jei vardo nerasta, sąraše rodomas el. pašto adresas arba telefono numeris. Norėdami įjungti vardo atitikimą, įveskite konkrečios programos slaptažodį, sugeneruotą tai pačiai Apple paskyrai. Palikite šį lauką tuščią, kad jį išjungtumėte.\n\n[Sukurkite konkrečios programos slaptažodį]({password_guide_url})",
         "data": {
           "contacts_password": "Konkrečios programos slaptažodis"
         }
+      },
+      "friend_locations": {
+        "title": "Registruotis norint matyti draugų vietą",
+        "description": "Galite rasti savo ir šeimos grupės įrenginius. Draugų bendrinamos vietos laikinai nepasiekiamos.\n\nPriežastį ir naujausią informaciją rasite čia: [GitHub #14]({issue_url})."
+      },
+      "friend_locations_completed": {
+        "title": "Registruotis norint matyti draugų vietą (Baigta)",
+        "description": "Draugų vietos registracija aktyvi.\n\nPriežastį ir naujausią informaciją rasite čia: [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -69,7 +85,9 @@
     "contacts": "Kontaktai",
     "devices": "Prietaisai",
     "reauth_notification_title": "Dar kartą prisijunkite prie „Apple Find“.",
-    "reauth_notification_message": "„Apple“ reikalauja vėl prisijungti. Vykdykite „Home Assistant“ prisijungimo raginimus.\n\n[Remontai](/config/repairs)"
+    "reauth_notification_message": "„Apple“ reikalauja vėl prisijungti. Vykdykite „Home Assistant“ prisijungimo raginimus.\n\n[Remontai](/config/repairs)",
+    "friends_registration": "Galite rasti savo ir šeimos grupės įrenginius. Draugų bendrinamos vietos laikinai nepasiekiamos.\n\nPriežastį ir naujausią informaciją rasite čia: [GitHub #14]({issue_url}).",
+    "registration_completed": "Užregistruoti nauji objektai"
   },
   "device": {
     "me": {

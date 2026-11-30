@@ -13,7 +13,7 @@ def test_discovery_is_stable_and_missing_locations_become_unavailable(monkeypatc
     tablet = {"id": "tablet-id", "name": "iPad", "locationEnabled": True, "location": None}
 
     first = device_snapshot([phone, tablet], [], now)["devices"]
-    assert len(first) == 1 and "position" in first[0]
+    assert len(first) == 2 and "position" in first[0] and "position" not in first[1]
 
     second = device_snapshot([phone, phone, tablet | {"location": location}], first, now)["devices"]
     assert len(second) == 2 and second[0]["target_id"] == first[0]["target_id"]
@@ -118,3 +118,49 @@ def test_play_sound_addresses_only_the_currently_supported_device(monkeypatch):
         assert http.post.await_count == 2
 
     asyncio.run(exercise())
+
+
+def test_family_device_query_uses_sign_in_identity_without_push_registration(tmp_path, monkeypatch):
+    import asyncio
+    import json
+    import plistlib
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    from findmy.util.http import HttpResponse
+    from custom_components.apple_find.backend import native_devices as devices
+
+    monkeypatch.setattr(devices, "PRIVATE", tmp_path)
+    state = {"ids": {"uid": "user", "devid": "device-id"}, "login": {"data": {
+        "dsid": "42", "mobileme_data": {"tokens": {"mmeFMIPAppToken": "fmip", "mmeAuthToken": "settings"}}
+    }}}
+    settings = {"com.apple.mobileme": {"com.apple.Dataclass.DeviceLocator": {"appHostname": "example.icloud.com"}}}
+    provider = SimpleNamespace(get_headers=AsyncMock(return_value={}), client="client", _model="Mac", _os="test")
+    http = AsyncMock()
+    http.get.return_value = HttpResponse(200, plistlib.dumps(settings))
+    family_device = {"id": "relative-device", "fmlyShare": True, "location": None}
+    http.post.return_value = HttpResponse(200, json.dumps({"content": [family_device]}).encode())
+
+    async def run():
+        await devices.prepare_device_session(state, provider, http)
+        (tmp_path / "account.json").write_text(json.dumps(state))
+        assert await devices.fetch_devices(provider, http) == [family_device]
+        context = http.post.await_args.kwargs["json"]["clientContext"]
+        assert context["fmly"] and context["deviceUDID"] == "DEVICE-ID"
+        assert "apsToken" not in context
+        assert http.post.await_args.kwargs["auth"] == ("42", "fmip")
+        await devices.prepare_device_session(state, provider, http)
+        http.get.assert_awaited_once()
+
+        # Existing installations may have signed in before the locator was saved.
+        del state["login"]["data"]["mobileme_data"]["com.apple.Dataclass.DeviceLocator"]
+        account = tmp_path / "account.json"
+        account.write_text(json.dumps(state))
+        generation = account.stat().st_mtime_ns
+        http.get.reset_mock()
+        assert await devices.fetch_devices(provider, http) == [family_device]
+        assert await devices.fetch_devices(provider, http) == [family_device]
+        http.get.assert_awaited_once()
+        assert account.stat().st_mtime_ns == generation
+
+    asyncio.run(run())

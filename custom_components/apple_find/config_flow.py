@@ -6,7 +6,7 @@ from homeassistant import config_entries
 from homeassistant.core import callback
 
 from . import DEVICES_ID, DOMAIN
-from .authorization import SECRET, AppleAuthorizationFlow, authorization_request
+from .authorization import FRIEND_REGISTRATION_ISSUE, SECRET, AppleAuthorizationFlow, authorization_request, state_path
 from .backend.icloud_contacts import CONF_CONTACTS_PASSWORD
 from .runtime import async_get_runtime
 
@@ -70,23 +70,39 @@ class FindMyConfigFlow(AppleAuthorizationFlow, ContactsForm, config_entries.Conf
     @staticmethod
     @callback
     def async_get_options_flow(config_entry):
-        return ContactsOptionsFlow()
+        return AppleFindOptionsFlow()
 
 
-class ContactsOptionsFlow(ContactsForm, config_entries.OptionsFlowWithReload):
+class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
+    async def _friend_location_step(self):
+        from .backend.native_authorization import people_registered
+
+        registered = await self.hass.async_add_executor_job(people_registered, state_path(self.hass))
+        return "friend_locations_completed" if registered else "friend_locations"
+
     async def async_step_init(self, user_input=None):
+        return self.async_show_menu(step_id="init", menu_options=["icloud_contacts", await self._friend_location_step()])
+
+    async def async_step_icloud_contacts(self, user_input=None):
         errors = {}
         if user_input is not None:
             options, errors = await self._contacts_form_result(user_input)
             if not errors:
-                current = dict(self.config_entry.options)
+                entry = self.config_entry
+                current = dict(entry.options)
                 current.pop(CONF_CONTACTS_PASSWORD, None)
                 if not options:
                     return self.async_create_entry(title="", data=current)
-                # HA's options success screen has fixed text. Save first, then
-                # finish with a localized message, as in a reconfigure flow.
-                entry = self.config_entry
-                if self.hass.config_entries.async_update_entry(entry, options={**current, **options}):
-                    self.hass.config_entries.async_schedule_reload(entry.entry_id)
+                self.hass.config_entries.async_update_entry(entry, options={**current, **options})
                 return self.async_abort(reason="contacts_matching_saved")
-        return self._show_contacts_form("init", errors)
+        return self._show_contacts_form("icloud_contacts", errors)
+
+    async def async_step_friend_locations(self, user_input=None):
+        return self.async_show_menu(
+            step_id=await self._friend_location_step(),
+            menu_options=[],
+            description_placeholders={"issue_url": FRIEND_REGISTRATION_ISSUE},
+        )
+
+    async def async_step_friend_locations_completed(self, user_input=None):
+        return await self.async_step_friend_locations(user_input)

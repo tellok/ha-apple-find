@@ -71,3 +71,164 @@ def test_challenge_keeps_live_credentials_until_verified(monkeypatch, tmp_path):
         assert not marker.exists()
 
     asyncio.run(run())
+
+
+def test_cancel_only_discards_its_own_challenge():
+    from scripts.native_authorization import AuthorizationBridge
+
+    async def run():
+        bridge = AuthorizationBridge()
+        bridge.session = "current"
+        assert (await bridge.handle({"action": "cancel", "session": "old"}))["status"] == "session_expired"
+        assert bridge.session == "current"
+        assert (await bridge.handle({"action": "cancel", "session": "current"}))["status"] == "cancelled"
+        assert bridge.session is None
+        assert (await bridge.handle({"action": "resend", "session": "current"}))["status"] == "session_expired"
+
+    asyncio.run(run())
+
+
+@pytest.fixture
+def optional_enrollment(tmp_path):
+    from types import SimpleNamespace
+    from custom_components.apple_find.backend.environment import Environment
+    from custom_components.apple_find.backend.native_authorization import AuthorizationBridge
+
+    workspace = Environment.for_core(tmp_path)
+    workspace.adi.mkdir(parents=True)
+    (workspace.state / "account.json").write_text(json.dumps({"login": {"data": {"dsid": "42"}}}))
+    (workspace.state / "client-identity.json").write_text(json.dumps({"devid": "test-device"}))
+    return AuthorizationBridge(workspace=workspace, provider=SimpleNamespace(_lock=asyncio.Lock()))
+
+
+def test_failed_optional_enrollment_is_retryable_without_replacing_device_session(optional_enrollment, monkeypatch):
+    from unittest.mock import AsyncMock
+
+    bridge = optional_enrollment
+    register = AsyncMock(return_value="enrollment_failed")
+    monkeypatch.setattr(bridge, "_register_people", register)
+    account = bridge.state / "account.json"
+    generation = account.stat().st_mtime_ns
+
+    async def run():
+        assert await bridge.enroll_people() == "enrollment_failed"
+        assert await bridge.enroll_people() == "enrollment_failed"
+        assert register.await_count == 1
+        assert await bridge.enroll_people(retry=True) == "enrollment_failed"
+        assert register.await_count == 2
+        assert await bridge.handle({"action": "status"}) == {"status": "authorized"}
+
+    asyncio.run(run())
+    assert account.stat().st_mtime_ns == generation
+    assert not list(bridge.state.glob("pending-people-*"))
+
+
+def test_optional_enrollment_reuses_existing_registration_and_partial_push(optional_enrollment, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    from cryptography.x509.oid import NameOID
+    from custom_components.apple_find.backend.native_authorization import people_registered
+
+    bridge = optional_enrollment
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "local-test")])
+    now = datetime.now(timezone.utc)
+    cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(key.public_key())
+            .serial_number(1).not_valid_before(now - timedelta(days=1)).not_valid_after(now + timedelta(days=1))
+            .sign(key, hashes.SHA256()))
+    identity = {"key": key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                         serialization.NoEncryption()).decode(),
+                "cert": cert.public_bytes(serialization.Encoding.PEM).decode()}
+    push = identity | {"device_id": "test-device", "token": "synthetic"}
+    (bridge.state / "apns-identity.json").write_text(json.dumps(push))
+    calls = []
+
+    async def register(stage):
+        calls.append(stage)
+        assert json.loads((stage / "apns-identity.json").read_text()) == push
+        for filename, record in {
+            "findmy-settings.json": {"dsid": "42", "config": {"test": True}},
+            "ids-registration.json": identity | {"uris": ["synthetic"]},
+            "ids-message-keys.json": dict.fromkeys(("device", "prekey", "legacy_sign", "legacy_encrypt"), "test"),
+            "ids-auth.json": {}, "ids-handles.json": {},
+        }.items():
+            (stage / filename).write_text(json.dumps(record))
+        (stage / "ids-auth-key.pem").write_text("unused")
+        return "ready"
+
+    monkeypatch.setattr(bridge, "_register_people", register)
+    assert asyncio.run(bridge.enroll_people()) == "registered"
+    assert people_registered(bridge.state)
+    assert asyncio.run(bridge.enroll_people(retry=True)) == "ready"
+    assert len(calls) == 1
+
+
+def test_changed_account_discards_optional_enrollment_result(optional_enrollment, monkeypatch):
+    import os
+
+    bridge = optional_enrollment
+
+    async def replace_session(stage):
+        account = bridge.state / "account.json"
+        generation = account.stat().st_mtime_ns
+        os.utime(account, ns=(generation + 1000000, generation + 1000000))
+        return "enrollment_failed"
+
+    monkeypatch.setattr(bridge, "_register_people", replace_session)
+    assert asyncio.run(bridge.enroll_people()) == "superseded"
+    assert not (bridge.state / "people-enrollment-attempt.json").exists()
+
+
+@pytest.mark.parametrize(("exit_code", "detail"), [
+    (14, "apns_probe"), (23, "apns_identity_unavailable"),
+    (22, "apns_courier"), (None, "timed out"),
+])
+def test_push_enrollment_failure_logs_warning(optional_enrollment, monkeypatch, caplog, exit_code, detail):
+    import logging
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    bridge = optional_enrollment
+    wait = AsyncMock(return_value=exit_code, side_effect=TimeoutError if exit_code is None else None)
+    command = SimpleNamespace(wait=wait, returncode=1 if exit_code is None else exit_code)
+    monkeypatch.setattr(asyncio, "create_subprocess_exec", AsyncMock(return_value=command))
+    with caplog.at_level(logging.WARNING):
+        assert asyncio.run(bridge._register_people(bridge.state)) == "enrollment_failed"
+    assert any(record.levelno == logging.WARNING and detail in record.getMessage()
+               for record in caplog.records)
+
+
+def test_login_finishes_while_device_service_is_unavailable(monkeypatch, tmp_path):
+    import io
+    import logging
+    import sys
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock, Mock
+    from findmy import LoginState
+    from custom_components.apple_find.backend import apple_probe, native_authorization, native_devices
+
+    data = {"account": {"password": "test"}, "login": {"data": {"dsid": "42"}}}
+    account = SimpleNamespace(_uid="user", _devid="device", ids_bootstrap={}, close=AsyncMock(),
+                              login=AsyncMock(return_value=LoginState.LOGGED_IN), to_json=lambda: data)
+    provider = SimpleNamespace(get_headers=AsyncMock(return_value={"X-Mme-Device-Id": "device"}),
+                               _mac_provider=SimpleNamespace(identity={"local_user_uuid": "user"}), to_json=dict)
+    monkeypatch.setattr(apple_probe, "PRIVATE", tmp_path)
+    monkeypatch.setattr(apple_probe, "ResearchAccount", lambda _: account)
+    monkeypatch.setattr(apple_probe, "ResearchAnisetteProvider", lambda **_: provider)
+    monkeypatch.setattr(apple_probe, "VerifiedHttpSession", Mock())
+    discover = AsyncMock(side_effect=ConnectionError)
+    monkeypatch.setattr(native_devices, "fetch_devices", discover)
+    monkeypatch.setattr(native_devices, "prepare_device_session", discover)
+    monkeypatch.setattr(logging, "disable", lambda *_: None)
+    monkeypatch.setattr(sys, "stdin", io.StringIO('{"username":"user","password":"test"}\n'))
+    # The worker redirects its diagnostic stdout and replies through a duplicate fd.
+    response = tmp_path / "response"
+    with response.open("w") as stream, monkeypatch.context() as patch:
+        patch.setattr(sys, "stdout", stream)
+        asyncio.run(native_authorization.worker())
+    assert json.loads(response.read_text()) == {"status": "authenticated"}
+    assert json.loads((tmp_path / "account.json").read_text())["account"]["password"] is None
+    assert not (tmp_path / "native-devices.json").exists()
+    discover.assert_not_awaited()

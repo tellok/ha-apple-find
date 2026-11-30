@@ -53,11 +53,27 @@
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Mostrar nomes dos Contatos do iCloud",
+          "friend_locations": "Registrar para ver a localização dos amigos",
+          "friend_locations_completed": "Registrar para ver a localização dos amigos (Concluído)"
+        }
+      },
+      "icloud_contacts": {
         "title": "Mostrar nomes dos Contatos do iCloud",
         "description": "Mostre os nomes dos seus contatos do iCloud na lista de contatos. O Apple Find combina cada pessoa pelo endereço de e-mail ou número de telefone que ela usa para compartilhar sua localização. Se nenhum nome for encontrado, a lista mostrará o endereço de e-mail ou número de telefone. Para ativar a correspondência de nomes, insira uma senha específica do aplicativo gerada para a mesma conta Apple. Deixe este campo em branco para desligá-lo.\n\n[Crie uma senha específica do aplicativo]({password_guide_url})",
         "data": {
           "contacts_password": "Senha específica do aplicativo"
         }
+      },
+      "friend_locations": {
+        "title": "Registrar para ver a localização dos amigos",
+        "description": "Você pode localizar seus dispositivos e os do seu grupo familiar. As localizações compartilhadas por amigos estão temporariamente indisponíveis.\n\nPara saber o motivo e acompanhar as novidades, consulte [GitHub #14]({issue_url})."
+      },
+      "friend_locations_completed": {
+        "title": "Registrar para ver a localização dos amigos (Concluído)",
+        "description": "O registro para localizar amigos está ativo.\n\nPara saber o motivo e acompanhar as novidades, consulte [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -69,7 +85,9 @@
     "contacts": "Contatos",
     "devices": "Dispositivos",
     "reauth_notification_title": "Faça login no Apple Find novamente",
-    "reauth_notification_message": "A Apple exige que você faça login novamente. Siga as instruções de login no Home Assistant.\n\n[Reparos](/config/repairs)"
+    "reauth_notification_message": "A Apple exige que você faça login novamente. Siga as instruções de login no Home Assistant.\n\n[Reparos](/config/repairs)",
+    "friends_registration": "Você pode localizar seus dispositivos e os do seu grupo familiar. As localizações compartilhadas por amigos estão temporariamente indisponíveis.\n\nPara saber o motivo e acompanhar as novidades, consulte [GitHub #14]({issue_url}).",
+    "registration_completed": "Novas entidades registradas"
   },
   "device": {
     "me": {

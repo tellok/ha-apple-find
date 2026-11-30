@@ -53,11 +53,27 @@
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Weist Nimm vun iCloud Kontakter",
+          "friend_locations": "Registréiere fir d'Standuerter vu Frënn ze gesinn",
+          "friend_locations_completed": "Registréiere fir d'Standuerter vu Frënn ze gesinn (Ofgeschloss)"
+        }
+      },
+      "icloud_contacts": {
         "title": "Weist Nimm vun iCloud Kontakter",
         "description": "Weist Nimm vun Ärem iCloud Kontakter an der Kontaktlëscht. Apple Find entsprécht all Persoun duerch d'E-Mailadress oder d'Telefonsnummer déi se benotze fir hir Positioun ze deelen. Wann keen Numm fonnt gëtt, weist d'Lëscht d'E-Mailadress oder d'Telefonsnummer. Fir den Numm Matching auszeschalten, gitt en appspezifesche Passwuert fir deeselwechten Apple Kont generéiert. Loosst dëst Feld eidel fir et auszeschalten.\n\n[Erstellt en appspezifesche Passwuert]({password_guide_url})",
         "data": {
           "contacts_password": "App-spezifesch Passwuert"
         }
+      },
+      "friend_locations": {
+        "title": "Registréiere fir d'Standuerter vu Frënn ze gesinn",
+        "description": "Dir kënnt Är eegen Apparater an déi vun Ärer Familljegrupp fannen. D'Standuerten, déi Frënn deelen, sinn temporär net disponibel.\n\nDe Grond an déi lescht Informatioune fannt Dir ënner [GitHub #14]({issue_url})."
+      },
+      "friend_locations_completed": {
+        "title": "Registréiere fir d'Standuerter vu Frënn ze gesinn (Ofgeschloss)",
+        "description": "D'Registréierung fir Frënn ass aktiv.\n\nDe Grond an déi lescht Informatioune fannt Dir ënner [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -69,7 +85,9 @@
     "contacts": "Kontakter",
     "devices": "Apparater",
     "reauth_notification_title": "Mellt Iech erëm bei Apple Find un",
-    "reauth_notification_message": "Apple verlaangt datt Dir Iech erëm umellt. Follegt d'Umeldungsinstruktiounen am Home Assistant.\n\n[Repairs](/config/repairs)"
+    "reauth_notification_message": "Apple verlaangt datt Dir Iech erëm umellt. Follegt d'Umeldungsinstruktiounen am Home Assistant.\n\n[Repairs](/config/repairs)",
+    "friends_registration": "Dir kënnt Är eegen Apparater an déi vun Ärer Familljegrupp fannen. D'Standuerten, déi Frënn deelen, sinn temporär net disponibel.\n\nDe Grond an déi lescht Informatioune fannt Dir ënner [GitHub #14]({issue_url}).",
+    "registration_completed": "Nei Entitéite registréiert"
   },
   "device": {
     "me": {

@@ -39,3 +39,22 @@ def test_locale_covers_english_keys_and_placeholders(path):
         assert isinstance(value, str) and value.strip(), key
         assert placeholders(value) == placeholders(english[key]), key
     assert "](/config/repairs)" in locale["common.reauth_notification_message"]
+
+
+def test_options_menu_links_to_separate_contacts_and_location_forms():
+    steps = json.loads((COMPONENT / "strings.json").read_text())["options"]["step"]
+    assert set(steps["init"]["menu_options"]) == {"icloud_contacts", "friend_locations", "friend_locations_completed"}
+    assert set(steps["icloud_contacts"]["data"]) == {"contacts_password"}
+    assert "data" not in steps["friend_locations"]
+
+
+@pytest.mark.parametrize("path", sorted(TRANSLATIONS.glob("*.json")), ids=lambda path: path.stem)
+def test_friend_registration_notices_link_to_the_tracking_issue(path):
+    strings = json.loads(path.read_text())
+    steps = strings["options"]["step"]
+    for key in ("friend_locations", "friend_locations_completed"):
+        assert steps["init"]["menu_options"][key] == steps[key]["title"]
+        assert "menu_options" not in steps[key]
+        assert "]({issue_url})" in steps[key]["description"]
+    assert steps["friend_locations_completed"]["title"] != steps["friend_locations"]["title"]
+    assert "]({issue_url})" in strings["common"]["friends_registration"]
