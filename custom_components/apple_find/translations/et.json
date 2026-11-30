@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Registreeru sõprade asukohtade vaatamiseks",
-        "description": "Sõprade asukohtade käsitsi registreerimine on ajutiselt peatatud.\n\n[GitHub #14]({issue_url})",
+        "description": "Sõprade asukohtade käsitsi registreerimine on ajutiselt peatatud.\n\n[Vaata registreerimisprobleemi üksikasju ja värskendusi GitHubis]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Registreeru sõprade asukohtade vaatamiseks (Lõpetatud)",
-        "description": "Sõprade asukohad on lubatud.\n\n[GitHub #14]({issue_url})",
+        "description": "Sõprade asukohad on lubatud.\n\n[Vaata registreerimisprobleemi üksikasju ja värskendusi GitHubis]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Seadmed",
     "reauth_notification_title": "Logige uuesti sisse teenusesse Apple Find",
     "reauth_notification_message": "Apple nõuab teilt uuesti sisse logimist. Järgige koduabilise sisselogimisviipasid.\n\n[Parandused](/config/repairs)",
-    "friends_registration": "Sõprade asukohtade automaatne registreerimine ebaõnnestus. Seadmete jälgimine on endiselt saadaval.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "Sõprade asukohtade automaatne registreerimine ebaõnnestus. Seadmete jälgimine on endiselt saadaval.\n\n[Vaata registreerimisprobleemi üksikasju ja värskendusi GitHubis]({issue_url})",
     "registration_completed": "Uued olemid registreeritud"
   },
   "device": {

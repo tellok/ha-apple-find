@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Registriĝi por vidi la lokojn de amikoj",
-        "description": "Mana registrado por lokoj de amikoj estas provizore paŭzita.\n\n[GitHub #14]({issue_url})",
+        "description": "Mana registrado por lokoj de amikoj estas provizore paŭzita.\n\n[Vidu detalojn kaj novaĵojn pri la registra problemo ĉe GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Registriĝi por vidi la lokojn de amikoj (Finita)",
-        "description": "Amikaj lokoj estas ebligitaj.\n\n[GitHub #14]({issue_url})",
+        "description": "Amikaj lokoj estas ebligitaj.\n\n[Vidu detalojn kaj novaĵojn pri la registra problemo ĉe GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Aparatoj",
     "reauth_notification_title": "Ensalutu al Apple Find denove",
     "reauth_notification_message": "Apple postulas vin ensaluti denove. Sekvu la ensalutilojn en Hejma Asistanto.\n\n[Repairs](/config/repairs)",
-    "friends_registration": "Aŭtomata registrado por lokoj de amikoj malsukcesis. Spurado de aparatoj restas disponebla.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "Aŭtomata registrado por lokoj de amikoj malsukcesis. Spurado de aparatoj restas disponebla.\n\n[Vidu detalojn kaj novaĵojn pri la registra problemo ĉe GitHub]({issue_url})",
     "registration_completed": "Novaj entoj registritaj"
   },
   "device": {

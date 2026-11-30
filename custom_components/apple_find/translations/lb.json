@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Registréiere fir d'Standuerter vu Frënn ze gesinn",
-        "description": "Déi manuell Registréierung fir d'Standuerter vu Frënn ass temporär ausgesat.\n\n[GitHub #14]({issue_url})",
+        "description": "Déi manuell Registréierung fir d'Standuerter vu Frënn ass temporär ausgesat.\n\n[Detailer an Neiegkeeten zum Registréierungsproblem op GitHub kucken]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Registréiere fir d'Standuerter vu Frënn ze gesinn (Ofgeschloss)",
-        "description": "D'Registréierung fir Frënn ass aktiv.\n\n[GitHub #14]({issue_url})",
+        "description": "D'Registréierung fir Frënn ass aktiv.\n\n[Detailer an Neiegkeeten zum Registréierungsproblem op GitHub kucken]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Apparater",
     "reauth_notification_title": "Mellt Iech erëm bei Apple Find un",
     "reauth_notification_message": "Apple verlaangt datt Dir Iech erëm umellt. Follegt d'Umeldungsinstruktiounen am Home Assistant.\n\n[Repairs](/config/repairs)",
-    "friends_registration": "Déi automatesch Registréierung fir Frënn ass feelgeschloen. D'Geräterortung bleift verfügbar.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "Déi automatesch Registréierung fir Frënn ass feelgeschloen. D'Geräterortung bleift verfügbar.\n\n[Detailer an Neiegkeeten zum Registréierungsproblem op GitHub kucken]({issue_url})",
     "registration_completed": "Nei Entitéite registréiert"
   },
   "device": {

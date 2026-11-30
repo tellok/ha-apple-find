@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Registracija za prikaz lokacija prijatelja",
-        "description": "Ručna registracija za lokacije prijatelja privremeno je obustavljena.\n\n[GitHub #14]({issue_url})",
+        "description": "Ručna registracija za lokacije prijatelja privremeno je obustavljena.\n\n[Pogledajte pojedinosti i novosti o problemu s registracijom na GitHubu]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Registracija za prikaz lokacija prijatelja (Dovršeno)",
-        "description": "Lokacije prijatelja su omogućene.\n\n[GitHub #14]({issue_url})",
+        "description": "Lokacije prijatelja su omogućene.\n\n[Pogledajte pojedinosti i novosti o problemu s registracijom na GitHubu]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Uređaji",
     "reauth_notification_title": "Ponovno se prijavite na Apple Find",
     "reauth_notification_message": "Apple zahtijeva da se ponovno prijavite. Slijedite upute za prijavu u Home Assistant.\n\n[Popravci](/config/repairs)",
-    "friends_registration": "Automatska registracija za prijatelje nije uspjela. Praćenje uređaja i dalje je dostupno.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "Automatska registracija za prijatelje nije uspjela. Praćenje uređaja i dalje je dostupno.\n\n[Pogledajte pojedinosti i novosti o problemu s registracijom na GitHubu]({issue_url})",
     "registration_completed": "Registrirani su novi entiteti"
   },
   "device": {

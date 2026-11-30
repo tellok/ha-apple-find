@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Registra’t per veure la ubicació dels amics",
-        "description": "El registre manual per localitzar amics està suspès temporalment.\n\n[GitHub #14]({issue_url})",
+        "description": "El registre manual per localitzar amics està suspès temporalment.\n\n[Consulta els detalls i les novetats del problema de registre a GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Registra’t per veure la ubicació dels amics (Completat)",
-        "description": "La ubicació dels amics està activada.\n\n[GitHub #14]({issue_url})",
+        "description": "La ubicació dels amics està activada.\n\n[Consulta els detalls i les novetats del problema de registre a GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Dispositius",
     "reauth_notification_title": "Torna a iniciar la sessió a Apple Find",
     "reauth_notification_message": "Apple requereix que torneu a iniciar la sessió. Seguiu les instruccions d'inici de sessió a Home Assistant.\n\n[Reparacions](/config/repairs)",
-    "friends_registration": "Ha fallat el registre automàtic per localitzar amics. La localització de dispositius continua disponible.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "Ha fallat el registre automàtic per localitzar amics. La localització de dispositius continua disponible.\n\n[Consulta els detalls i les novetats del problema de registre a GitHub]({issue_url})",
     "registration_completed": "S’han registrat entitats noves"
   },
   "device": {

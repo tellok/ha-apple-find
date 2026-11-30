@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Reģistrēties, lai redzētu draugu atrašanās vietas",
-        "description": "Draugu atrašanās vietas manuālā reģistrācija ir īslaicīgi apturēta.\n\n[GitHub #14]({issue_url})",
+        "description": "Draugu atrašanās vietas manuālā reģistrācija ir īslaicīgi apturēta.\n\n[Skatīt reģistrācijas problēmas aprakstu un jaunāko informāciju vietnē GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Reģistrēties, lai redzētu draugu atrašanās vietas (Pabeigts)",
-        "description": "Draugu atrašanās vietas reģistrācija ir aktīva.\n\n[GitHub #14]({issue_url})",
+        "description": "Draugu atrašanās vietas reģistrācija ir aktīva.\n\n[Skatīt reģistrācijas problēmas aprakstu un jaunāko informāciju vietnē GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Ierīces",
     "reauth_notification_title": "Vēlreiz pierakstieties pakalpojumā Apple Find",
     "reauth_notification_message": "Apple pieprasa vēlreiz pierakstīties. Izpildiet mājas palīgā redzamos pierakstīšanās norādījumus.\n\n[Problēmu novēršana](/config/repairs)",
-    "friends_registration": "Draugu atrašanās vietas automātiskā reģistrācija neizdevās. Ierīču atrašanās vietas noteikšana joprojām ir pieejama.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "Draugu atrašanās vietas automātiskā reģistrācija neizdevās. Ierīču atrašanās vietas noteikšana joprojām ir pieejama.\n\n[Skatīt reģistrācijas problēmas aprakstu un jaunāko informāciju vietnē GitHub]({issue_url})",
     "registration_completed": "Reģistrētas jaunas entītijas"
   },
   "device": {

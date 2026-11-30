@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "註冊以查看好友位置",
-        "description": "好友位置手動註冊已暫停。現有的有效註冊可繼續使用。\n\n[GitHub #14]({issue_url})",
+        "description": "好友位置手動註冊已暫停。現有的有效註冊可繼續使用。\n\n[在 GitHub 查看好友註冊問題的詳情與最新進展]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "註冊以查看好友位置（已完成）",
-        "description": "好友位置註冊已生效。\n\n[GitHub #14]({issue_url})",
+        "description": "好友位置註冊已生效。\n\n[在 GitHub 查看好友註冊問題的詳情與最新進展]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "裝置",
     "reauth_notification_title": "再次登入 Apple Find",
     "reauth_notification_message": "Apple 要求您重新登入。請依照 Home Assistant 中的登入提示操作。\n\n[修復](/config/repairs)",
-    "friends_registration": "好友位置自動註冊失敗。裝置定位仍可使用。\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "好友位置自動註冊失敗。裝置定位仍可使用。\n\n[在 GitHub 查看好友註冊問題的詳情與最新進展]({issue_url})",
     "registration_completed": "新實體註冊完成"
   },
   "device": {

@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Registruotis norint matyti draugų vietą",
-        "description": "Rankinė draugų vietos registracija laikinai sustabdyta.\n\n[GitHub #14]({issue_url})",
+        "description": "Rankinė draugų vietos registracija laikinai sustabdyta.\n\n[Peržiūrėti registracijos problemos informaciją ir naujienas „GitHub“]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Registruotis norint matyti draugų vietą (Baigta)",
-        "description": "Draugų vietos registracija aktyvi.\n\n[GitHub #14]({issue_url})",
+        "description": "Draugų vietos registracija aktyvi.\n\n[Peržiūrėti registracijos problemos informaciją ir naujienas „GitHub“]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Prietaisai",
     "reauth_notification_title": "Dar kartą prisijunkite prie „Apple Find“.",
     "reauth_notification_message": "„Apple“ reikalauja vėl prisijungti. Vykdykite „Home Assistant“ prisijungimo raginimus.\n\n[Remontai](/config/repairs)",
-    "friends_registration": "Automatinė draugų vietos registracija nepavyko. Įrenginių vietos nustatymas tebėra pasiekiamas.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "Automatinė draugų vietos registracija nepavyko. Įrenginių vietos nustatymas tebėra pasiekiamas.\n\n[Peržiūrėti registracijos problemos informaciją ir naujienas „GitHub“]({issue_url})",
     "registration_completed": "Užregistruoti nauji objektai"
   },
   "device": {

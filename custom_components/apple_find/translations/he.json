@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "הרשמה להצגת מיקומי חברים",
-        "description": "הרישום הידני למיקומי חברים מושהה זמנית.\n\n[GitHub #14]({issue_url})",
+        "description": "הרישום הידני למיקומי חברים מושהה זמנית.\n\n[הצגת פרטים ועדכונים על בעיית הרישום ב־GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "הרשמה להצגת מיקומי חברים (הושלם)",
-        "description": "רישום מיקומי החברים פעיל.\n\n[GitHub #14]({issue_url})",
+        "description": "רישום מיקומי החברים פעיל.\n\n[הצגת פרטים ועדכונים על בעיית הרישום ב־GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "התקנים",
     "reauth_notification_title": "היכנס שוב ל-Apple Find",
     "reauth_notification_message": "אפל דורשת ממך להיכנס שוב. עקוב אחר הנחיות הכניסה ב-Home Assistant.\n\n[תיקונים](/config/repairs)",
-    "friends_registration": "הרישום האוטומטי למיקומי חברים נכשל. איתור המכשירים עדיין זמין.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "הרישום האוטומטי למיקומי חברים נכשל. איתור המכשירים עדיין זמין.\n\n[הצגת פרטים ועדכונים על בעיית הרישום ב־GitHub]({issue_url})",
     "registration_completed": "ישויות חדשות נרשמו"
   },
   "device": {

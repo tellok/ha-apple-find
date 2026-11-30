@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "స్నేహితుల స్థానాలను చూడటానికి నమోదు చేసుకోండి",
-        "description": "స్నేహితుల స్థానాల కోసం మాన్యువల్ నమోదు తాత్కాలికంగా నిలిపివేయబడింది.\n\n[GitHub #14]({issue_url})",
+        "description": "స్నేహితుల స్థానాల కోసం మాన్యువల్ నమోదు తాత్కాలికంగా నిలిపివేయబడింది.\n\n[నమోదు సమస్య వివరాలు మరియు తాజా సమాచారాన్ని GitHubలో చూడండి]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "స్నేహితుల స్థానాలను చూడటానికి నమోదు చేసుకోండి (పూర్తయింది)",
-        "description": "స్నేహితుల స్థానాల నమోదు సక్రియంగా ఉంది.\n\n[GitHub #14]({issue_url})",
+        "description": "స్నేహితుల స్థానాల నమోదు సక్రియంగా ఉంది.\n\n[నమోదు సమస్య వివరాలు మరియు తాజా సమాచారాన్ని GitHubలో చూడండి]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "పరికరాలు",
     "reauth_notification_title": "Apple Find మళ్లీ సైన్ ఇన్ చేయండి",
     "reauth_notification_message": "Appleకి మీరు మళ్లీ సైన్ ఇన్ చేయాల్సి ఉంటుంది. హోమ్ అసిస్టెంట్‌లో సైన్-ఇన్ ప్రాంప్ట్‌లను అనుసరించండి.\n\n[ui::panel::config::repairs::caption](/config/repairs)",
-    "friends_registration": "స్నేహితుల స్థానాల స్వయంచాలక నమోదు విఫలమైంది. పరికరాల స్థానాలు ఇప్పటికీ అందుబాటులో ఉన్నాయి.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "స్నేహితుల స్థానాల స్వయంచాలక నమోదు విఫలమైంది. పరికరాల స్థానాలు ఇప్పటికీ అందుబాటులో ఉన్నాయి.\n\n[నమోదు సమస్య వివరాలు మరియు తాజా సమాచారాన్ని GitHubలో చూడండి]({issue_url})",
     "registration_completed": "కొత్త ఎంటిటీలు నమోదయ్యాయి"
   },
   "device": {

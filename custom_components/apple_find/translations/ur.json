@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "دوستوں کے مقامات دیکھنے کے لیے رجسٹر کریں",
-        "description": "دوستوں کے مقامات کے لیے دستی رجسٹریشن عارضی طور پر روک دی گئی ہے۔\n\n[GitHub #14]({issue_url})",
+        "description": "دوستوں کے مقامات کے لیے دستی رجسٹریشن عارضی طور پر روک دی گئی ہے۔\n\n[GitHub پر رجسٹریشن کے مسئلے کی تفصیلات اور تازہ پیش رفت دیکھیں]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "دوستوں کے مقامات دیکھنے کے لیے رجسٹر کریں (مکمل)",
-        "description": "دوستوں کے مقامات کی رجسٹریشن فعال ہے۔\n\n[GitHub #14]({issue_url})",
+        "description": "دوستوں کے مقامات کی رجسٹریشن فعال ہے۔\n\n[GitHub پر رجسٹریشن کے مسئلے کی تفصیلات اور تازہ پیش رفت دیکھیں]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "آلات",
     "reauth_notification_title": "ایپل فائنڈ میں دوبارہ سائن ان کریں۔",
     "reauth_notification_message": "Apple آپ سے دوبارہ سائن ان کرنے کا تقاضا کرتا ہے۔ ہوم اسسٹنٹ میں سائن ان پرامپٹس پر عمل کریں۔\n\n[Repairs](/config/repairs)",
-    "friends_registration": "دوستوں کے مقامات کی خودکار رجسٹریشن ناکام رہی۔ آلات کا مقام اب بھی دستیاب ہے۔\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "دوستوں کے مقامات کی خودکار رجسٹریشن ناکام رہی۔ آلات کا مقام اب بھی دستیاب ہے۔\n\n[GitHub پر رجسٹریشن کے مسئلے کی تفصیلات اور تازہ پیش رفت دیکھیں]({issue_url})",
     "registration_completed": "نئی اکائیاں رجسٹر ہو گئیں"
   },
   "device": {

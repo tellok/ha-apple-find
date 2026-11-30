@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Skráning til að sjá staðsetningu vina",
-        "description": "Handvirk skráning fyrir staðsetningu vina er tímabundið í bið.\n\n[GitHub #14]({issue_url})",
+        "description": "Handvirk skráning fyrir staðsetningu vina er tímabundið í bið.\n\n[Sjá nánari upplýsingar og fréttir af skráningarvandanum á GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Skráning til að sjá staðsetningu vina (Lokið)",
-        "description": "Skráning fyrir staðsetningu vina er virk.\n\n[GitHub #14]({issue_url})",
+        "description": "Skráning fyrir staðsetningu vina er virk.\n\n[Sjá nánari upplýsingar og fréttir af skráningarvandanum á GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Tæki",
     "reauth_notification_title": "Skráðu þig aftur inn á Apple Find",
     "reauth_notification_message": "Apple krefst þess að þú skráir þig inn aftur. Fylgdu innskráningarleiðbeiningunum í Home Assistant.\n\n[Lagfæringar](/config/repairs)",
-    "friends_registration": "Sjálfvirk skráning fyrir staðsetningu vina mistókst. Staðsetning tækja er áfram tiltæk.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "Sjálfvirk skráning fyrir staðsetningu vina mistókst. Staðsetning tækja er áfram tiltæk.\n\n[Sjá nánari upplýsingar og fréttir af skráningarvandanum á GitHub]({issue_url})",
     "registration_completed": "Nýjar einingar skráðar"
   },
   "device": {

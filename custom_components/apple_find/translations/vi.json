@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Đăng ký để xem vị trí bạn bè",
-        "description": "Tạm dừng đăng ký thủ công vị trí bạn bè.\n\n[GitHub #14]({issue_url})",
+        "description": "Tạm dừng đăng ký thủ công vị trí bạn bè.\n\n[Xem chi tiết và tiến độ xử lý vấn đề đăng ký trên GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Đăng ký để xem vị trí bạn bè (Hoàn tất)",
-        "description": "Đăng ký vị trí bạn bè đang hoạt động.\n\n[GitHub #14]({issue_url})",
+        "description": "Đăng ký vị trí bạn bè đang hoạt động.\n\n[Xem chi tiết và tiến độ xử lý vấn đề đăng ký trên GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Thiết bị",
     "reauth_notification_title": "Đăng nhập lại vào Apple Find",
     "reauth_notification_message": "Apple yêu cầu bạn đăng nhập lại. Làm theo lời nhắc đăng nhập trong Home Assistant.\n\n[Sửa chữa](/config/repairs)",
-    "friends_registration": "Đăng ký tự động vị trí bạn bè không thành công. Bạn vẫn có thể định vị thiết bị.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "Đăng ký tự động vị trí bạn bè không thành công. Bạn vẫn có thể định vị thiết bị.\n\n[Xem chi tiết và tiến độ xử lý vấn đề đăng ký trên GitHub]({issue_url})",
     "registration_completed": "Đã đăng ký thực thể mới"
   },
   "device": {

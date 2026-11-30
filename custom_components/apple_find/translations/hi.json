@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "मित्रों के स्थान देखने के लिए पंजीकरण करें",
-        "description": "मित्रों के स्थान के लिए मैन्युअल पंजीकरण अस्थायी रूप से रोक दिया गया है।\n\n[GitHub #14]({issue_url})",
+        "description": "मित्रों के स्थान के लिए मैन्युअल पंजीकरण अस्थायी रूप से रोक दिया गया है।\n\n[GitHub पर पंजीकरण समस्या का विवरण और ताज़ा जानकारी देखें]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "मित्रों के स्थान देखने के लिए पंजीकरण करें (पूर्ण)",
-        "description": "मित्रों के स्थान का पंजीकरण सक्रिय है।\n\n[GitHub #14]({issue_url})",
+        "description": "मित्रों के स्थान का पंजीकरण सक्रिय है।\n\n[GitHub पर पंजीकरण समस्या का विवरण और ताज़ा जानकारी देखें]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "उपकरण",
     "reauth_notification_title": "Apple Find में फिर से साइन इन करें",
     "reauth_notification_message": "Apple को आपको दोबारा साइन इन करना होगा. होम असिस्टेंट में साइन-इन संकेतों का पालन करें।\n\n[Repairs](/config/repairs)",
-    "friends_registration": "मित्रों के स्थान का स्वचालित पंजीकरण विफल रहा। डिवाइस का स्थान अब भी उपलब्ध है।\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "मित्रों के स्थान का स्वचालित पंजीकरण विफल रहा। डिवाइस का स्थान अब भी उपलब्ध है।\n\n[GitHub पर पंजीकरण समस्या का विवरण और ताज़ा जानकारी देखें]({issue_url})",
     "registration_completed": "नई इकाइयाँ पंजीकृत हुईं"
   },
   "device": {

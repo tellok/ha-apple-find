@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "বন্ধুদের অবস্থান দেখতে নিবন্ধন করুন",
-        "description": "বন্ধুদের অবস্থানের জন্য ম্যানুয়াল নিবন্ধন সাময়িকভাবে বন্ধ।\n\n[GitHub #14]({issue_url})",
+        "description": "বন্ধুদের অবস্থানের জন্য ম্যানুয়াল নিবন্ধন সাময়িকভাবে বন্ধ।\n\n[GitHub-এ নিবন্ধন সমস্যার বিবরণ ও সর্বশেষ খবর দেখুন]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "বন্ধুদের অবস্থান দেখতে নিবন্ধন করুন (সম্পন্ন)",
-        "description": "বন্ধুদের অবস্থান চালু আছে।\n\n[GitHub #14]({issue_url})",
+        "description": "বন্ধুদের অবস্থান চালু আছে।\n\n[GitHub-এ নিবন্ধন সমস্যার বিবরণ ও সর্বশেষ খবর দেখুন]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "ডিভাইস",
     "reauth_notification_title": "আবার Apple Find এ সাইন ইন করুন",
     "reauth_notification_message": "Apple আপনাকে আবার সাইন ইন করতে হবে। হোম অ্যাসিস্ট্যান্ট-এ সাইন-ইন প্রম্পটগুলি অনুসরণ করুন।\n\n[Repairs](/config/repairs)",
-    "friends_registration": "বন্ধুদের অবস্থানের স্বয়ংক্রিয় নিবন্ধন ব্যর্থ হয়েছে। ডিভাইসের অবস্থান দেখা যায়।\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "বন্ধুদের অবস্থানের স্বয়ংক্রিয় নিবন্ধন ব্যর্থ হয়েছে। ডিভাইসের অবস্থান দেখা যায়।\n\n[GitHub-এ নিবন্ধন সমস্যার বিবরণ ও সর্বশেষ খবর দেখুন]({issue_url})",
     "registration_completed": "নতুন এনটিটি নিবন্ধিত হয়েছে"
   },
   "device": {

@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Arkadaşların konumlarını görmek için kaydol",
-        "description": "Arkadaş konumları için elle kayıt geçici olarak duraklatıldı.\n\n[GitHub #14]({issue_url})",
+        "description": "Arkadaş konumları için elle kayıt geçici olarak duraklatıldı.\n\n[Kayıt sorununun ayrıntılarını ve güncel durumunu GitHub’da görün]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Arkadaşların konumlarını görmek için kaydol (Tamamlandı)",
-        "description": "Arkadaş konumları için kayıt etkin.\n\n[GitHub #14]({issue_url})",
+        "description": "Arkadaş konumları için kayıt etkin.\n\n[Kayıt sorununun ayrıntılarını ve güncel durumunu GitHub’da görün]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Cihazlar",
     "reauth_notification_title": "Apple Find'da tekrar oturum açın",
     "reauth_notification_message": "Apple tekrar oturum açmanızı gerektiriyor. Ev Asistanı'ndaki oturum açma talimatlarını izleyin.\n\n[Onarımlar](/config/repairs)",
-    "friends_registration": "Arkadaş konumları için otomatik kayıt başarısız oldu. Aygıt takibi kullanılabilir durumda.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "Arkadaş konumları için otomatik kayıt başarısız oldu. Aygıt takibi kullanılabilir durumda.\n\n[Kayıt sorununun ayrıntılarını ve güncel durumunu GitHub’da görün]({issue_url})",
     "registration_completed": "Yeni varlıklar kaydedildi"
   },
   "device": {

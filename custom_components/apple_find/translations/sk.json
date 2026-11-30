@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Registrácia na zobrazenie polohy priateľov",
-        "description": "Manuálna registrácia polohy priateľov je dočasne pozastavená.\n\n[GitHub #14]({issue_url})",
+        "description": "Manuálna registrácia polohy priateľov je dočasne pozastavená.\n\n[Zobraziť podrobnosti a novinky o probléme s registráciou na GitHube]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Registrácia na zobrazenie polohy priateľov (Dokončené)",
-        "description": "Registrácia polohy priateľov je aktívna.\n\n[GitHub #14]({issue_url})",
+        "description": "Registrácia polohy priateľov je aktívna.\n\n[Zobraziť podrobnosti a novinky o probléme s registráciou na GitHube]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Zariadenia",
     "reauth_notification_title": "Znova sa prihláste do Apple Find",
     "reauth_notification_message": "Apple vyžaduje, aby ste sa znova prihlásili. Postupujte podľa pokynov na prihlásenie v aplikácii Home Assistant.\n\n[Opravy](/config/repairs)",
-    "friends_registration": "Automatická registrácia polohy priateľov zlyhala. Vyhľadávanie zariadení je naďalej dostupné.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "Automatická registrácia polohy priateľov zlyhala. Vyhľadávanie zariadení je naďalej dostupné.\n\n[Zobraziť podrobnosti a novinky o probléme s registráciou na GitHube]({issue_url})",
     "registration_completed": "Novozaregistrované entity"
   },
   "device": {

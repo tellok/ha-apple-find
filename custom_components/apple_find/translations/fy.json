@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Registrearje om lokaasjes fan freonen te sjen",
-        "description": "Hânmjittige registraasje foar freonelokaasjes is tydlik ûnderbrutsen.\n\n[GitHub #14]({issue_url})",
+        "description": "Hânmjittige registraasje foar freonelokaasjes is tydlik ûnderbrutsen.\n\n[Besjoch details en nijs oer it registraasjeprobleem op GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Registrearje om lokaasjes fan freonen te sjen (Foltôge)",
-        "description": "Freonelokaasjes binne ynskeakele.\n\n[GitHub #14]({issue_url})",
+        "description": "Freonelokaasjes binne ynskeakele.\n\n[Besjoch details en nijs oer it registraasjeprobleem op GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Apparaten",
     "reauth_notification_title": "Oanmelde by Apple Find wer",
     "reauth_notification_message": "Apple fereasket dat jo opnij oanmelde. Folgje de oanmeldprompts yn Home Assistant.\n\n[Reparaasjes](/config/repairs)",
-    "friends_registration": "Automatyske registraasje foar freonelokaasjes is mislearre. It folgjen fan apparaten bliuwt beskikber.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "Automatyske registraasje foar freonelokaasjes is mislearre. It folgjen fan apparaten bliuwt beskikber.\n\n[Besjoch details en nijs oer it registraasjeprobleem op GitHub]({issue_url})",
     "registration_completed": "Nije entiteiten registrearre"
   },
   "device": {

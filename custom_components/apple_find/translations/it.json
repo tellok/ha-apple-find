@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Registrati per vedere la posizione degli amici",
-        "description": "La registrazione manuale per localizzare gli amici è temporaneamente sospesa.\n\n[GitHub #14]({issue_url})",
+        "description": "La registrazione manuale per localizzare gli amici è temporaneamente sospesa.\n\n[Consulta i dettagli e gli aggiornamenti sul problema di registrazione su GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Registrati per vedere la posizione degli amici (Completato)",
-        "description": "La registrazione per localizzare gli amici è attiva.\n\n[GitHub #14]({issue_url})",
+        "description": "La registrazione per localizzare gli amici è attiva.\n\n[Consulta i dettagli e gli aggiornamenti sul problema di registrazione su GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Dispositivi",
     "reauth_notification_title": "Accedi di nuovo ad Apple Find",
     "reauth_notification_message": "Apple richiede di accedere nuovamente. Segui le istruzioni di accesso in Home Assistant.\n\n[Riparazioni](/config/repairs)",
-    "friends_registration": "La registrazione automatica per localizzare gli amici non è riuscita. La localizzazione dei dispositivi resta disponibile.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "La registrazione automatica per localizzare gli amici non è riuscita. La localizzazione dei dispositivi resta disponibile.\n\n[Consulta i dettagli e gli aggiornamenti sul problema di registrazione su GitHub]({issue_url})",
     "registration_completed": "Nuove entità registrate"
   },
   "device": {

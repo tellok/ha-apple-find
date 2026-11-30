@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "Registrera för att se vänners platser",
-        "description": "Manuell registrering för vänners platser är tillfälligt pausad.\n\n[GitHub #14]({issue_url})",
+        "description": "Manuell registrering för vänners platser är tillfälligt pausad.\n\n[Se detaljer och uppdateringar om registreringsproblemet på GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "Registrera för att se vänners platser (Klart)",
-        "description": "Registreringen för vänners platser är aktiv.\n\n[GitHub #14]({issue_url})",
+        "description": "Registreringen för vänners platser är aktiv.\n\n[Se detaljer och uppdateringar om registreringsproblemet på GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "Enheter",
     "reauth_notification_title": "Logga in på Apple Find igen",
     "reauth_notification_message": "Apple kräver att du loggar in igen. Följ inloggningsanvisningarna i Home Assistant.\n\n[Lagningar](/config/repairs)",
-    "friends_registration": "Automatisk registrering för vänners platser misslyckades. Enhetsspårning är fortfarande tillgänglig.\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "Automatisk registrering för vänners platser misslyckades. Enhetsspårning är fortfarande tillgänglig.\n\n[Se detaljer och uppdateringar om registreringsproblemet på GitHub]({issue_url})",
     "registration_completed": "Nya entiteter har registrerats"
   },
   "device": {

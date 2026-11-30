@@ -69,14 +69,14 @@
       },
       "friend_locations": {
         "title": "ลงทะเบียนเพื่อดูตำแหน่งของเพื่อน",
-        "description": "ระงับการลงทะเบียนตำแหน่งของเพื่อนด้วยตนเองชั่วคราว\n\n[GitHub #14]({issue_url})",
+        "description": "ระงับการลงทะเบียนตำแหน่งของเพื่อนด้วยตนเองชั่วคราว\n\n[ดูรายละเอียดและความคืบหน้าของปัญหาการลงทะเบียนบน GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
       },
       "friend_locations_completed": {
         "title": "ลงทะเบียนเพื่อดูตำแหน่งของเพื่อน (เสร็จแล้ว)",
-        "description": "การลงทะเบียนตำแหน่งของเพื่อนเปิดใช้งานอยู่\n\n[GitHub #14]({issue_url})",
+        "description": "การลงทะเบียนตำแหน่งของเพื่อนเปิดใช้งานอยู่\n\n[ดูรายละเอียดและความคืบหน้าของปัญหาการลงทะเบียนบน GitHub]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
@@ -92,7 +92,7 @@
     "devices": "อุปกรณ์",
     "reauth_notification_title": "ลงชื่อเข้าใช้ Apple Find อีกครั้ง",
     "reauth_notification_message": "Apple ต้องการให้คุณลงชื่อเข้าใช้อีกครั้ง ปฏิบัติตามคำแนะนำในการลงชื่อเข้าใช้ใน Home Assistant\n\n[การซ่อมแซม](/config/repairs)",
-    "friends_registration": "ลงทะเบียนตำแหน่งของเพื่อนโดยอัตโนมัติไม่สำเร็จ การติดตามอุปกรณ์ยังคงใช้งานได้\n\n[GitHub #14]({issue_url})",
+    "friends_registration": "ลงทะเบียนตำแหน่งของเพื่อนโดยอัตโนมัติไม่สำเร็จ การติดตามอุปกรณ์ยังคงใช้งานได้\n\n[ดูรายละเอียดและความคืบหน้าของปัญหาการลงทะเบียนบน GitHub]({issue_url})",
     "registration_completed": "ลงทะเบียนเอนทิตีใหม่แล้ว"
   },
   "device": {
