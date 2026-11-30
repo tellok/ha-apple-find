@@ -37,13 +37,28 @@ def test_prepare_people_identifies_failed_push_step(monkeypatch):
     assert failure.value.code == prepare_people.STEP_EXIT_CODES["apns_probe"]
 
 
-def test_signature_rejection_survives_enrollment_subprocess(monkeypatch):
+def test_missing_push_identity_survives_enrollment_subprocess(monkeypatch):
     import subprocess
     from unittest.mock import Mock
     import pytest
     from custom_components.apple_find.backend import prepare_people
 
-    monkeypatch.setattr(subprocess, "run", Mock(side_effect=subprocess.CalledProcessError(21, "apns_probe")))
+    monkeypatch.setattr(subprocess, "run", Mock(side_effect=subprocess.CalledProcessError(23, "apns_probe")))
     with pytest.raises(SystemExit) as failure:
         prepare_people.step("apns_probe")
-    assert prepare_people.APNS_FAILURES[failure.value.code] == "apns_activation_signature_rejected"
+    assert prepare_people.APNS_FAILURES[failure.value.code] == "apns_identity_unavailable"
+
+
+def test_missing_push_identity_stops_before_network(monkeypatch, tmp_path):
+    import asyncio
+    from unittest.mock import Mock
+    import pytest
+    from custom_components.apple_find.backend import apns_probe, prepare_people
+
+    monkeypatch.setattr(apns_probe, "PRIVATE", tmp_path)
+    http = Mock()
+    monkeypatch.setattr(apns_probe, "VerifiedHttpSession", http)
+    with pytest.raises(SystemExit) as failure:
+        asyncio.run(apns_probe.main())
+    assert failure.value.code == prepare_people.APNS_IDENTITY_UNAVAILABLE
+    http.assert_not_called()

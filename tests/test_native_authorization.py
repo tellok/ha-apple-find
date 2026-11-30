@@ -182,7 +182,7 @@ def test_changed_account_discards_optional_enrollment_result(optional_enrollment
 
 
 @pytest.mark.parametrize(("exit_code", "detail"), [
-    (14, "apns_probe"), (20, "apns_activation"), (21, "apns_activation_signature_rejected"),
+    (14, "apns_probe"), (23, "apns_identity_unavailable"),
     (22, "apns_courier"), (None, "timed out"),
 ])
 def test_push_enrollment_failure_logs_warning(optional_enrollment, monkeypatch, caplog, exit_code, detail):

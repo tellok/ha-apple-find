@@ -21,9 +21,9 @@ STEP_EXIT_CODES = {
 }
 
 
+APNS_IDENTITY_UNAVAILABLE = 23
 APNS_FAILURES = {
-    20: "apns_activation",
-    21: "apns_activation_signature_rejected",
+    APNS_IDENTITY_UNAVAILABLE: "apns_identity_unavailable",
     22: "apns_courier",
 }
 
@@ -47,6 +47,9 @@ def main():
     if not login.get("dsid") or not login.get("mobileme_data"):
         raise ValueError("Complete Apple login first")
 
+    # Fresh APNs activation is unavailable. Check the saved receiver before IDS enrollment.
+    step("apns_probe")
+
     # Use the PET promptly after 2FA and get a fresh validation blob for each registration request.
     step("nac_probe")
     step("people_bootstrap", "--ids-only", "--region", args.region)
@@ -61,7 +64,6 @@ def main():
     if not tokens.get("mmeFMFAppToken") or not tokens.get("searchPartyToken"):
         raise ValueError("Apple did not issue both Find My People tokens")
     step("ids_enroll")
-    step("apns_probe")
     step("nac_probe")
     step("ids_register")
     print(json.dumps({"stage": "people_enrollment", "status": "ready_for_selected_share"}))
