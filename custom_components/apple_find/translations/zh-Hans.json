@@ -91,7 +91,7 @@
       },
       "location_history": {
         "title": "位置历史",
-        "description": "默认关闭独立归档，定位历史由 Home Assistant 的 Recorder 记录。开启后，请设置轨迹保留天数。缩短保留期会清理较早的归档记录。",
+        "description": "默认关闭独立归档，定位历史由 Home Assistant 的 Recorder 记录。开启后，请设置轨迹保留天数。缩短保留期会清理较早的归档记录。保留时间过长时，累积的定位数据可能写满可用存储空间。",
         "data": {
           "history_enabled": "启用独立 SQLite 归档",
           "history_keep_days": "保留天数"

@@ -91,7 +91,7 @@
       },
       "location_history": {
         "title": "Historial de ubicaciones",
-        "description": "El archivo local está desactivado de forma predeterminada. Home Assistant Recorder guarda las ubicaciones. Si lo activas, elige cuántos días conservar. Si reduces el periodo, se eliminarán los puntos anteriores.",
+        "description": "El archivo local está desactivado de forma predeterminada. Home Assistant Recorder guarda las ubicaciones. Si lo activas, elige cuántos días conservar. Si reduces el periodo, se eliminarán los puntos anteriores. Si conservas los datos durante mucho tiempo, las ubicaciones guardadas pueden agotar el espacio de almacenamiento disponible.",
         "data": {
           "history_enabled": "Activar el archivo local SQLite",
           "history_keep_days": "Días de conservación"

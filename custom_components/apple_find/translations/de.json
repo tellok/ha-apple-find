@@ -91,7 +91,7 @@
       },
       "location_history": {
         "title": "Standortverlauf",
-        "description": "Das lokale Archiv ist standardmäßig deaktiviert. Der Home Assistant Recorder erfasst die Standortupdates. Lege beim Aktivieren die Aufbewahrungsdauer fest. Beim Verkürzen werden ältere Archivdaten gelöscht.",
+        "description": "Das lokale Archiv ist standardmäßig deaktiviert. Der Home Assistant Recorder erfasst die Standortupdates. Lege beim Aktivieren die Aufbewahrungsdauer fest. Beim Verkürzen werden ältere Archivdaten gelöscht. Bei langer Aufbewahrung können die Standortdaten den verfügbaren Speicherplatz aufbrauchen.",
         "data": {
           "history_enabled": "Lokales SQLite-Archiv aktivieren",
           "history_keep_days": "Aufbewahrung in Tagen"
