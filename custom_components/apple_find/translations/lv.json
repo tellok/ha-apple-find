@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Rādīt vārdus no iCloud kontaktpersonām",
           "friend_locations": "Reģistrēties, lai redzētu draugu atrašanās vietas",
-          "friend_locations_completed": "Reģistrēties, lai redzētu draugu atrašanās vietas (Pabeigts)"
+          "friend_locations_completed": "Reģistrēties, lai redzētu draugu atrašanās vietas (Pabeigts)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Mēģināt vēlreiz"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple noraidīja piekļuvi kontaktpersonām. Pārbaudiet lietotnes paroli.",
-      "contacts_unavailable": "Nevarēja nolasīt iCloud kontaktpersonas. Mēģiniet vēlreiz."
+      "contacts_unavailable": "Nevarēja nolasīt iCloud kontaktpersonas. Mēģiniet vēlreiz.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Notiek reģistrēšana…"

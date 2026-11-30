@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Name us de iCloud-Kontäkt übernäh",
           "friend_locations": "Registriere, zum d Standört vo Fründe z gseh",
-          "friend_locations_completed": "Registriere, zum d Standört vo Fründe z gseh (Abgschlosse)"
+          "friend_locations_completed": "Registriere, zum d Standört vo Fründe z gseh (Abgschlosse)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Nomol versueche"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple hät de Zugriff uf d Kontäkt verweigeret. Prüef s appspezifische Passwort.",
-      "contacts_unavailable": "D iCloud-Kontäkt händ nöd chönne gläse werde. Versuech s nomal."
+      "contacts_unavailable": "D iCloud-Kontäkt händ nöd chönne gläse werde. Versuech s nomal.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Registrierig lauft…"

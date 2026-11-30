@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Afficher les noms des contacts iCloud",
           "friend_locations": "S’inscrire pour voir la position des amis",
-          "friend_locations_completed": "S’inscrire pour voir la position des amis (Terminé)"
+          "friend_locations_completed": "S’inscrire pour voir la position des amis (Terminé)",
+          "location_history": "Historique des positions"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Réessayer"
         }
+      },
+      "location_history": {
+        "title": "Historique des positions",
+        "description": "Choisissez le nombre de jours de données GPS à conserver dans Apple Find. Réduire cette durée supprime les positions plus anciennes. Recorder a ses propres réglages.",
+        "data": {
+          "history_keep_days": "Jours de conservation"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple a refusé l'accès aux contacts. Vérifiez le mot de passe spécifique à l'application.",
-      "contacts_unavailable": "Impossible de lire les contacts iCloud. Essayer à nouveau."
+      "contacts_unavailable": "Impossible de lire les contacts iCloud. Essayer à nouveau.",
+      "invalid_history_keep_days": "Saisissez un nombre entier d’au moins un jour."
     },
     "progress": {
       "friend_registration": "Inscription en cours…"

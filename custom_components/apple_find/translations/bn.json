@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "iCloud পরিচিতি থেকে নাম দেখান",
           "friend_locations": "বন্ধুদের অবস্থান দেখতে নিবন্ধন করুন",
-          "friend_locations_completed": "বন্ধুদের অবস্থান দেখতে নিবন্ধন করুন (সম্পন্ন)"
+          "friend_locations_completed": "বন্ধুদের অবস্থান দেখতে নিবন্ধন করুন (সম্পন্ন)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "আবার চেষ্টা করুন"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "অ্যাপল পরিচিতিতে অ্যাক্সেস প্রত্যাখ্যান করেছে। অ্যাপ-নির্দিষ্ট পাসওয়ার্ড চেক করুন।",
-      "contacts_unavailable": "iCloud পরিচিতি পড়া যায়নি. আবার চেষ্টা করুন"
+      "contacts_unavailable": "iCloud পরিচিতি পড়া যায়নি. আবার চেষ্টা করুন",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "নিবন্ধন চলছে…"

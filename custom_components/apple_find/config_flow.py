@@ -4,8 +4,9 @@ import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.core import callback
+from homeassistant.helpers.selector import NumberSelector, NumberSelectorConfig, NumberSelectorMode
 
-from . import DEVICES_ID, DOMAIN
+from . import CONF_HISTORY_KEEP_DAYS, DEVICES_ID, DOMAIN, history_config_entry, history_keep_days
 from .authorization import FRIEND_REGISTRATION_ISSUE, SECRET, AppleAuthorizationFlow, authorization_request, state_path
 from .backend.icloud_contacts import CONF_CONTACT_NAMES, CONF_CONTACTS_PASSWORD
 from .runtime import async_get_runtime
@@ -97,7 +98,30 @@ class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
         return "friend_locations_completed" if await self._people_registered() else "friend_locations"
 
     async def async_step_init(self, user_input=None):
-        return self.async_show_menu(step_id="init", menu_options=["icloud_contacts", await self._friend_location_step()])
+        menu = ["icloud_contacts", await self._friend_location_step()]
+        if self.config_entry is history_config_entry(self.hass):
+            menu.append("location_history")
+        return self.async_show_menu(step_id="init", menu_options=menu)
+
+    async def async_step_location_history(self, user_input=None):
+        errors = {}
+        if user_input is not None:
+            days = user_input[CONF_HISTORY_KEEP_DAYS]
+            if days >= 1 and days % 1 == 0:
+                return self.async_create_entry(
+                    title="",
+                    data={**self.config_entry.options, CONF_HISTORY_KEEP_DAYS: int(days)},
+                )
+            errors[CONF_HISTORY_KEEP_DAYS] = "invalid_history_keep_days"
+        return self.async_show_form(
+            step_id="location_history",
+            data_schema=vol.Schema({
+                vol.Required(CONF_HISTORY_KEEP_DAYS, default=history_keep_days(self.hass)): NumberSelector(
+                    NumberSelectorConfig(min=1, step=1, mode=NumberSelectorMode.BOX),
+                ),
+            }),
+            errors=errors,
+        )
 
     async def async_step_icloud_contacts(self, user_input=None):
         errors = {}

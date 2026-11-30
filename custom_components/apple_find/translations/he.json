@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "הצג שמות מאנשי קשר של iCloud",
           "friend_locations": "הרשמה להצגת מיקומי חברים",
-          "friend_locations_completed": "הרשמה להצגת מיקומי חברים (הושלם)"
+          "friend_locations_completed": "הרשמה להצגת מיקומי חברים (הושלם)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "ניסיון חוזר"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "אפל דחתה גישה לאנשי קשר. בדוק את הסיסמה הספציפית לאפליקציה.",
-      "contacts_unavailable": "לא ניתן היה לקרוא את אנשי הקשר של iCloud. נסה שוב."
+      "contacts_unavailable": "לא ניתן היה לקרוא את אנשי הקשר של iCloud. נסה שוב.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "מתבצע רישום…"

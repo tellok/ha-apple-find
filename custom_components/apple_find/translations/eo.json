@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Montru nomojn de iCloud Kontaktoj",
           "friend_locations": "Registriĝi por vidi la lokojn de amikoj",
-          "friend_locations_completed": "Registriĝi por vidi la lokojn de amikoj (Finita)"
+          "friend_locations_completed": "Registriĝi por vidi la lokojn de amikoj (Finita)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Reprovi"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple malakceptis aliron al Kontaktoj. Kontrolu la specifan pasvorton de la aplikaĵo.",
-      "contacts_unavailable": "Ne eblis legi iCloud Kontaktojn. Provu denove."
+      "contacts_unavailable": "Ne eblis legi iCloud Kontaktojn. Provu denove.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Registrado…"

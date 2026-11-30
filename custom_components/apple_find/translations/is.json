@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Sýna nöfn úr iCloud tengiliðum",
           "friend_locations": "Skráning til að sjá staðsetningu vina",
-          "friend_locations_completed": "Skráning til að sjá staðsetningu vina (Lokið)"
+          "friend_locations_completed": "Skráning til að sjá staðsetningu vina (Lokið)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Reyna aftur"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple hafnaði aðgangi að tengiliðum. Athugaðu forritssértæka lykilorðið.",
-      "contacts_unavailable": "Gat ekki lesið iCloud tengiliði. Reyndu aftur."
+      "contacts_unavailable": "Gat ekki lesið iCloud tengiliði. Reyndu aftur.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Skráning í gangi…"

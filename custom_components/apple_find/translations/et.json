@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Kuva nimed iCloudi kontaktidest",
           "friend_locations": "Registreeru sõprade asukohtade vaatamiseks",
-          "friend_locations_completed": "Registreeru sõprade asukohtade vaatamiseks (Lõpetatud)"
+          "friend_locations_completed": "Registreeru sõprade asukohtade vaatamiseks (Lõpetatud)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Proovi uuesti"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple keeldus juurdepääsust kontaktidele. Kontrollige rakendusepõhist parooli.",
-      "contacts_unavailable": "ICloudi kontakte ei õnnestunud lugeda. Proovi uuesti."
+      "contacts_unavailable": "ICloudi kontakte ei õnnestunud lugeda. Proovi uuesti.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Registreerimine…"

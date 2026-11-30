@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Εμφάνιση ονομάτων από τις Επαφές iCloud",
           "friend_locations": "Εγγραφή για προβολή τοποθεσιών φίλων",
-          "friend_locations_completed": "Εγγραφή για προβολή τοποθεσιών φίλων (Ολοκληρώθηκε)"
+          "friend_locations_completed": "Εγγραφή για προβολή τοποθεσιών φίλων (Ολοκληρώθηκε)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Δοκιμάστε ξανά"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Η Apple απέρριψε την πρόσβαση στις Επαφές. Ελέγξτε τον κωδικό πρόσβασης για συγκεκριμένη εφαρμογή.",
-      "contacts_unavailable": "Δεν ήταν δυνατή η ανάγνωση των Επαφών iCloud. Προσπαθήστε ξανά."
+      "contacts_unavailable": "Δεν ήταν δυνατή η ανάγνωση των Επαφών iCloud. Προσπαθήστε ξανά.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Εγγραφή σε εξέλιξη…"

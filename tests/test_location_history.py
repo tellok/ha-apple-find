@@ -1,7 +1,11 @@
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 import sqlite3
+from types import SimpleNamespace
 
+import pytest
+
+from custom_components.apple_find import CONF_HISTORY_KEEP_DAYS, DOMAIN, history_keep_days
 from custom_components.apple_find.location_history_store import (
     Fix, microseconds, pin_backup_files, read_fixes, write_fixes,
 )
@@ -32,10 +36,11 @@ def test_location_history_upserts_and_reads_only_requested_fixes(tmp_path):
     assert path.stat().st_mode & 0o777 == 0o600
 
 
-def test_location_history_purges_only_expired_rows(tmp_path):
+@pytest.mark.parametrize("keep_days", [30, 720])
+def test_location_history_purges_only_expired_rows(tmp_path, keep_days):
     path = tmp_path / "location-history.sqlite3"
     now = datetime(2026, 11, 30, tzinfo=timezone.utc)
-    cutoff = now - timedelta(days=720)
+    cutoff = now - timedelta(days=keep_days)
     fix = Fix(b"tracker", microseconds(cutoff), 10.0, 20.0, 1.0, None, "home")
     trackers = {"device_tracker.tracker": b"tracker"}
 
@@ -44,6 +49,19 @@ def test_location_history_purges_only_expired_rows(tmp_path):
     rows = read_fixes(path, trackers, cutoff - timedelta(days=1), now)["device_tracker.tracker"]
     assert [row["a"]["last_seen"] for row in rows] == [cutoff.isoformat()]
     assert "floor" not in rows[0]["a"]
+
+
+def test_location_history_uses_the_account_entry_retention_or_default():
+    account = SimpleNamespace(data={"kind": "devices"}, options={})
+    manual = SimpleNamespace(data={}, options={CONF_HISTORY_KEEP_DAYS: 60})
+    hass = SimpleNamespace(config_entries=SimpleNamespace(
+        async_entries=lambda domain: [manual, account] if domain == DOMAIN else [],
+    ))
+    assert history_keep_days(hass) == 30
+    account.options[CONF_HISTORY_KEEP_DAYS] = 1000
+    assert history_keep_days(hass) == 1000
+    hass.config_entries.async_entries = lambda domain: [manual]
+    assert history_keep_days(hass) == 60
 
 
 def test_location_history_backup_keeps_wal_when_other_connections_close(tmp_path):

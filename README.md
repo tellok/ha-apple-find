@@ -142,7 +142,7 @@ recorder:
 
 Restart Home Assistant to apply the change. Choose a retention period that fits your available storage. The setting applies to all entities recorded by Recorder, and increasing it cannot recover history that has already been purged. See the [official Home Assistant Recorder configuration documentation](https://www.home-assistant.io/integrations/recorder/#customizing-the-recorder-configuration).
 
-Apple Find also keeps up to 720 days of validated GPS fixes in `apple_find/state/location-history.sqlite3` under your Home Assistant configuration directory. It saves fixes as they are received, keyed by tracker and Apple's report time, so repeated polls of the same report share one record. This archive is independent of Recorder's retention and contains precise locations. Keep it private and include it in backups if you want to preserve it across restores.
+Apple Find keeps validated GPS fixes in `apple_find/state/location-history.sqlite3` under your Home Assistant configuration directory. It saves fixes as they are received, keyed by tracker and Apple's report time, so repeated polls of the same report share one record. The archive keeps **30 days by default**. To change it, open **Settings → Devices & services → Apple Find → Configure → Location history** and enter the number of days to keep. Shortening the retention removes older archived fixes. This setting applies only to the Apple Find archive. Recorder has its own retention settings. The archive contains precise locations, so keep it private.
 
 Home Assistant configuration backups include this archive. Apple Find flushes queued fixes before the backup and pauses writes while Home Assistant copies the files. Select Home Assistant settings when restoring the archive.
 

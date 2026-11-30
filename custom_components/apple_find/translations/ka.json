@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "სახელების ჩვენება iCloud Contacts-დან",
           "friend_locations": "რეგისტრაცია მეგობრების მდებარეობის სანახავად",
-          "friend_locations_completed": "რეგისტრაცია მეგობრების მდებარეობის სანახავად (დასრულებულია)"
+          "friend_locations_completed": "რეგისტრაცია მეგობრების მდებარეობის სანახავად (დასრულებულია)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "ხელახლა ცდა"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple-მა უარყო წვდომა კონტაქტებზე. შეამოწმეთ აპის სპეციფიკური პაროლი.",
-      "contacts_unavailable": "iCloud კონტაქტების წაკითხვა ვერ მოხერხდა. სცადეთ ხელახლა."
+      "contacts_unavailable": "iCloud კონტაქტების წაკითხვა ვერ მოხერხდა. სცადეთ ხელახლა.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "მიმდინარეობს რეგისტრაცია…"

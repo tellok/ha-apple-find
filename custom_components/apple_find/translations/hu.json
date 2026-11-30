@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Nevek megjelenítése az iCloud Névjegyekből",
           "friend_locations": "Regisztráció az ismerősök helyzetének megtekintéséhez",
-          "friend_locations_completed": "Regisztráció az ismerősök helyzetének megtekintéséhez (Kész)"
+          "friend_locations_completed": "Regisztráció az ismerősök helyzetének megtekintéséhez (Kész)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Újrapróbálkozás"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Az Apple megtagadta a hozzáférést a Névjegyekhez. Ellenőrizze az alkalmazásfüggő jelszót.",
-      "contacts_unavailable": "Nem sikerült beolvasni az iCloud névjegyeket. Próbáld újra."
+      "contacts_unavailable": "Nem sikerült beolvasni az iCloud névjegyeket. Próbáld újra.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Regisztráció folyamatban…"

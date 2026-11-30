@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "แสดงชื่อจากรายชื่อ iCloud",
           "friend_locations": "ลงทะเบียนเพื่อดูตำแหน่งของเพื่อน",
-          "friend_locations_completed": "ลงทะเบียนเพื่อดูตำแหน่งของเพื่อน (เสร็จแล้ว)"
+          "friend_locations_completed": "ลงทะเบียนเพื่อดูตำแหน่งของเพื่อน (เสร็จแล้ว)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "ลองอีกครั้ง"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple ปฏิเสธการเข้าถึงผู้ติดต่อ ตรวจสอบรหัสผ่านเฉพาะแอป",
-      "contacts_unavailable": "ไม่สามารถอ่านรายชื่อ iCloud ได้ ลองอีกครั้ง"
+      "contacts_unavailable": "ไม่สามารถอ่านรายชื่อ iCloud ได้ ลองอีกครั้ง",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "กำลังลงทะเบียน…"

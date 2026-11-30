@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Fyll inn namn frå iCloud-kontaktar",
           "friend_locations": "Registrer deg for å sjå posisjonane til vener",
-          "friend_locations_completed": "Registrer deg for å sjå posisjonane til vener (Fullført)"
+          "friend_locations_completed": "Registrer deg for å sjå posisjonane til vener (Fullført)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Prøv på nytt"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple avviste tilgangen til kontaktane. Kontroller det appspesifikke passordet.",
-      "contacts_unavailable": "Kunne ikkje lese iCloud-kontaktane. Prøv igjen."
+      "contacts_unavailable": "Kunne ikkje lese iCloud-kontaktane. Prøv igjen.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Registrerer…"

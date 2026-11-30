@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "iCloud పరిచయాల నుండి పేర్లను చూపించు",
           "friend_locations": "స్నేహితుల స్థానాలను చూడటానికి నమోదు చేసుకోండి",
-          "friend_locations_completed": "స్నేహితుల స్థానాలను చూడటానికి నమోదు చేసుకోండి (పూర్తయింది)"
+          "friend_locations_completed": "స్నేహితుల స్థానాలను చూడటానికి నమోదు చేసుకోండి (పూర్తయింది)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "మళ్లీ ప్రయత్నించండి"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple పరిచయాలకు యాక్సెస్‌ని తిరస్కరించింది. యాప్-నిర్దిష్ట పాస్‌వర్డ్‌ను తనిఖీ చేయండి.",
-      "contacts_unavailable": "iCloud పరిచయాలను చదవడం సాధ్యపడలేదు. మళ్లీ ప్రయత్నించండి."
+      "contacts_unavailable": "iCloud పరిచయాలను చదవడం సాధ్యపడలేదు. మళ్లీ ప్రయత్నించండి.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "నమోదు జరుగుతోంది…"

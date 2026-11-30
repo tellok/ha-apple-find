@@ -20,7 +20,7 @@ from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.json import json_bytes
 from homeassistant.util import dt as dt_util
 
-from . import DOMAIN, workspace_path
+from . import DOMAIN, history_keep_days, workspace_path
 from .location_history_store import Fix, microseconds, pin_backup_files, read_fixes, write_fixes
 
 _LOGGER = logging.getLogger(__name__)
@@ -28,7 +28,6 @@ _HISTORY_KEY = f"{DOMAIN}_location_history"
 _COMMAND = f"{DOMAIN}/location_history"
 _UNAVAILABLE = "apple_find_archive_unavailable"
 _DATABASE_ERRORS = (OSError, sqlite3.Error)
-_KEEP = timedelta(days=720)
 _FLUSH = timedelta(seconds=15)
 
 
@@ -41,6 +40,7 @@ class LocationHistory:
         self._pending = deque(maxlen=20_000)
         self._lock = Lock()
         self._next_purge = None
+        self._last_keep_days = None
         self._disabled = False
         self._backup_active = False
         self._backup_connection = None
@@ -78,12 +78,13 @@ class LocationHistory:
 
     async def _async_write_pending(self) -> None:
         now = dt_util.utcnow()
-        purge = self._next_purge is None or now >= self._next_purge
+        keep_days = history_keep_days(self.hass)
+        purge = keep_days != self._last_keep_days or self._next_purge is None or now >= self._next_purge
         if not self._pending and not purge:
             return
         fixes = list(self._pending)
         self._pending.clear()
-        cutoff = microseconds(now - _KEEP) if purge else None
+        cutoff = microseconds(_history_cutoff(now, keep_days)) if purge else None
         try:
             if fixes or await self.hass.async_add_executor_job(self.path.is_file):
                 await self.hass.async_add_executor_job(write_fixes, self.path, fixes, cutoff)
@@ -91,6 +92,7 @@ class LocationHistory:
             self._async_disable("writing", error)
             return
         if purge:
+            self._last_keep_days = keep_days
             self._next_purge = now + timedelta(days=1)
 
     async def async_read_response(self, message_id, trackers, start, end):
@@ -172,7 +174,7 @@ async def websocket_location_history(hass, connection, msg) -> None:
     if start.tzinfo is None or end.tzinfo is None:
         connection.send_error(msg["id"], "invalid_period", "Timestamps must include a UTC offset")
         return
-    start = max(start, dt_util.utcnow() - _KEEP)
+    start = max(start, _history_cutoff(dt_util.utcnow(), history_keep_days(hass)))
     if start >= end:
         connection.send_result(msg["id"], {})
         return
@@ -194,6 +196,11 @@ async def websocket_location_history(hass, connection, msg) -> None:
 
 def _tracker_key(unique_id: str) -> bytes:
     return sha256(unique_id.encode()).digest()
+
+
+def _history_cutoff(now, keep_days):
+    # Keep very large configured values within datetime's representable range.
+    return now - timedelta(days=min(keep_days, now.toordinal() - 1))
 
 
 def _read_response(message_id, path, trackers, start, end):

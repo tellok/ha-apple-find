@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "顯示 iCloud 聯絡人姓名",
           "friend_locations": "註冊以查看好友位置",
-          "friend_locations_completed": "註冊以查看好友位置（已完成）"
+          "friend_locations_completed": "註冊以查看好友位置（已完成）",
+          "location_history": "位置歷史"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "重試註冊"
         }
+      },
+      "location_history": {
+        "title": "位置歷史",
+        "description": "設定 Apple Find 軌跡歷史的保留天數。縮短保留期間會刪除較早的封存記錄。Home Assistant 的 Recorder 有獨立的保留設定。",
+        "data": {
+          "history_keep_days": "保留天數"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple 拒絕存取通訊錄。檢查應用程式專用密碼。",
-      "contacts_unavailable": "無法讀取 iCloud 通訊錄。再試一次。"
+      "contacts_unavailable": "無法讀取 iCloud 通訊錄。再試一次。",
+      "invalid_history_keep_days": "請輸入至少為 1 的整數天數。"
     },
     "progress": {
       "friend_registration": "正在註冊好友位置…"

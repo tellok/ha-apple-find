@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Vis navne fra iCloud-kontakter",
           "friend_locations": "Registrer dig for at se venners placeringer",
-          "friend_locations_completed": "Registrer dig for at se venners placeringer (Fuldført)"
+          "friend_locations_completed": "Registrer dig for at se venners placeringer (Fuldført)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Prøv igen"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple afviste adgang til kontakter. Tjek den app-specifikke adgangskode.",
-      "contacts_unavailable": "Kunne ikke læse iCloud-kontakter. Prøv igen."
+      "contacts_unavailable": "Kunne ikke læse iCloud-kontakter. Prøv igen.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Registrerer…"

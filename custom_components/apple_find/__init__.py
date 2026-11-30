@@ -7,10 +7,27 @@ from time import monotonic
 
 DOMAIN = "apple_find"
 DEVICES_ID = "apple_findmy_native_devices"
+CONF_HISTORY_KEEP_DAYS = "history_keep_days"
+DEFAULT_HISTORY_KEEP_DAYS = 30
 LOGGER = logging.getLogger(__name__)
 
 _LEGACY_WORKSPACE = ".findmy-people-headless"
 _WORKSPACE_TASK = (DOMAIN, "workspace_setup")
+
+
+def history_config_entry(hass):
+    """Use the account entry to configure the one shared location archive."""
+    entries = hass.config_entries.async_entries(DOMAIN) if hass.config_entries else []
+    return next(
+        (entry for entry in entries if entry.data.get("kind") == "devices"),
+        entries[0] if entries else None,
+    )
+
+
+def history_keep_days(hass) -> int:
+    entry = history_config_entry(hass)
+    days = entry.options.get(CONF_HISTORY_KEEP_DAYS) if entry else None
+    return days if type(days) is int and days >= 1 else DEFAULT_HISTORY_KEEP_DAYS
 
 
 def workspace_path(hass):

@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "iCloud Kişilerindeki adları göster",
           "friend_locations": "Arkadaşların konumlarını görmek için kaydol",
-          "friend_locations_completed": "Arkadaşların konumlarını görmek için kaydol (Tamamlandı)"
+          "friend_locations_completed": "Arkadaşların konumlarını görmek için kaydol (Tamamlandı)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Tekrar dene"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple, Kişiler'e erişimi reddetti. Uygulamaya özel şifreyi kontrol edin.",
-      "contacts_unavailable": "iCloud Kişileri okunamadı. Tekrar deneyin."
+      "contacts_unavailable": "iCloud Kişileri okunamadı. Tekrar deneyin.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Kayıt yapılıyor…"

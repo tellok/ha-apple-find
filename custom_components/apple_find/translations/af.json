@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Wys name vanaf iCloud-kontakte",
           "friend_locations": "Registreer om vriende se liggings te sien",
-          "friend_locations_completed": "Registreer om vriende se liggings te sien (Voltooi)"
+          "friend_locations_completed": "Registreer om vriende se liggings te sien (Voltooi)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Probeer weer"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple het toegang tot kontakte geweier. Gaan die programspesifieke wagwoord na.",
-      "contacts_unavailable": "Kon nie iCloud-kontakte lees nie. Probeer weer."
+      "contacts_unavailable": "Kon nie iCloud-kontakte lees nie. Probeer weer.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Registreer tans…"

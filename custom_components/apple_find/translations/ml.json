@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "iCloud കോൺടാക്റ്റുകളിൽ നിന്നുള്ള പേരുകൾ കാണിക്കുക",
           "friend_locations": "സുഹൃത്തുക്കളുടെ സ്ഥാനങ്ങൾ കാണാൻ രജിസ്റ്റർ ചെയ്യുക",
-          "friend_locations_completed": "സുഹൃത്തുക്കളുടെ സ്ഥാനങ്ങൾ കാണാൻ രജിസ്റ്റർ ചെയ്യുക (പൂർത്തിയായി)"
+          "friend_locations_completed": "സുഹൃത്തുക്കളുടെ സ്ഥാനങ്ങൾ കാണാൻ രജിസ്റ്റർ ചെയ്യുക (പൂർത്തിയായി)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "വീണ്ടും ശ്രമിക്കുക"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "കോൺടാക്‌റ്റുകളിലേക്കുള്ള ആക്‌സസ് ആപ്പിൾ നിരസിച്ചു. ആപ്പ്-നിർദ്ദിഷ്ട പാസ്‌വേഡ് പരിശോധിക്കുക.",
-      "contacts_unavailable": "iCloud കോൺടാക്റ്റുകൾ വായിക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക."
+      "contacts_unavailable": "iCloud കോൺടാക്റ്റുകൾ വായിക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "രജിസ്റ്റർ ചെയ്യുന്നു…"

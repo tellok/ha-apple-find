@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Pokaži imena iz stikov iCloud",
           "friend_locations": "Registracija za ogled lokacij prijateljev",
-          "friend_locations_completed": "Registracija za ogled lokacij prijateljev (Končano)"
+          "friend_locations_completed": "Registracija za ogled lokacij prijateljev (Končano)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Poskusi znova"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple je zavrnil dostop do stikov. Preverite geslo za aplikacijo.",
-      "contacts_unavailable": "Stikov iCloud ni bilo mogoče prebrati. poskusi ponovno"
+      "contacts_unavailable": "Stikov iCloud ni bilo mogoče prebrati. poskusi ponovno",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Registracija poteka…"

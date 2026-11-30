@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "iCloud 연락처의 이름 표시",
           "friend_locations": "친구 위치를 보려면 등록",
-          "friend_locations_completed": "친구 위치를 보려면 등록 (완료)"
+          "friend_locations_completed": "친구 위치를 보려면 등록 (완료)",
+          "location_history": "위치 기록"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "다시 시도"
         }
+      },
+      "location_history": {
+        "title": "위치 기록",
+        "description": "Apple Find의 GPS 기록을 보관할 일수를 설정합니다. 기간을 줄이면 오래된 위치가 삭제됩니다. Recorder의 보관 설정은 별도입니다.",
+        "data": {
+          "history_keep_days": "보관 일수"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple은 연락처에 대한 액세스를 거부했습니다. 앱별 비밀번호를 확인하세요.",
-      "contacts_unavailable": "iCloud 연락처를 읽을 수 없습니다. 다시 시도해 보세요."
+      "contacts_unavailable": "iCloud 연락처를 읽을 수 없습니다. 다시 시도해 보세요.",
+      "invalid_history_keep_days": "1일 이상의 정수를 입력하세요."
     },
     "progress": {
       "friend_registration": "등록 중…"

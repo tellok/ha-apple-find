@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Прикажи имиња од iCloud Contacts",
           "friend_locations": "Регистрација за преглед на локациите на пријателите",
-          "friend_locations_completed": "Регистрација за преглед на локациите на пријателите (Завршено)"
+          "friend_locations_completed": "Регистрација за преглед на локациите на пријателите (Завршено)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Обиди се повторно"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple го одби пристапот до Контакти. Проверете ја лозинката специфична за апликацијата.",
-      "contacts_unavailable": "Не можев да ги прочитам iCloud Contacts. Обидете се повторно."
+      "contacts_unavailable": "Не можев да ги прочитам iCloud Contacts. Обидете се повторно.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Регистрацијата е во тек…"

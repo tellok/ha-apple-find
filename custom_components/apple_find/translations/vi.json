@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Hiển thị tên từ Danh bạ iCloud",
           "friend_locations": "Đăng ký để xem vị trí bạn bè",
-          "friend_locations_completed": "Đăng ký để xem vị trí bạn bè (Hoàn tất)"
+          "friend_locations_completed": "Đăng ký để xem vị trí bạn bè (Hoàn tất)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Thử lại"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple từ chối quyền truy cập vào Danh bạ. Kiểm tra mật khẩu dành riêng cho ứng dụng.",
-      "contacts_unavailable": "Không thể đọc Danh bạ iCloud. Hãy thử lại."
+      "contacts_unavailable": "Không thể đọc Danh bạ iCloud. Hãy thử lại.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Đang đăng ký…"

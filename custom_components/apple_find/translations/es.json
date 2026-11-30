@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Mostrar nombres de Contactos de iCloud",
           "friend_locations": "Registrarse para ver la ubicación de amigos",
-          "friend_locations_completed": "Registrarse para ver la ubicación de amigos (Completado)"
+          "friend_locations_completed": "Registrarse para ver la ubicación de amigos (Completado)",
+          "location_history": "Historial de ubicaciones"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Reintentar"
         }
+      },
+      "location_history": {
+        "title": "Historial de ubicaciones",
+        "description": "Elige cuántos días de historial GPS guardará Apple Find. Si reduces el periodo, se eliminarán las ubicaciones anteriores. Recorder tiene su propia configuración.",
+        "data": {
+          "history_keep_days": "Días de conservación"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple rechazó el acceso a Contactos. Verifique la contraseña específica de la aplicación.",
-      "contacts_unavailable": "No se pudieron leer los contactos de iCloud. Intentar otra vez."
+      "contacts_unavailable": "No se pudieron leer los contactos de iCloud. Intentar otra vez.",
+      "invalid_history_keep_days": "Introduce un número entero de al menos un día."
     },
     "progress": {
       "friend_registration": "Registrando…"

@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Afișați numele din Contacte iCloud",
           "friend_locations": "Înregistrare pentru a vedea locațiile prietenilor",
-          "friend_locations_completed": "Înregistrare pentru a vedea locațiile prietenilor (Finalizat)"
+          "friend_locations_completed": "Înregistrare pentru a vedea locațiile prietenilor (Finalizat)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Încearcă din nou"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple a respins accesul la Contacte. Verificați parola specifică aplicației.",
-      "contacts_unavailable": "Nu s-a putut citi Contacte iCloud. Încearcă din nou."
+      "contacts_unavailable": "Nu s-a putut citi Contacte iCloud. Încearcă din nou.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Se înregistrează…"

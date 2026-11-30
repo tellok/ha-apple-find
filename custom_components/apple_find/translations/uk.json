@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Показувати імена з контактів iCloud",
           "friend_locations": "Реєстрація для перегляду геопозицій друзів",
-          "friend_locations_completed": "Реєстрація для перегляду геопозицій друзів (Завершено)"
+          "friend_locations_completed": "Реєстрація для перегляду геопозицій друзів (Завершено)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Спробувати ще раз"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple відхилила доступ до Контактів. Перевірте пароль програми.",
-      "contacts_unavailable": "Не вдалося прочитати контакти iCloud. Спробуйте знову."
+      "contacts_unavailable": "Не вдалося прочитати контакти iCloud. Спробуйте знову.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Триває реєстрація…"

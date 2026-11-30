@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Näytä nimet iCloud-yhteystiedoista",
           "friend_locations": "Rekisteröidy katsomaan ystävien sijainteja",
-          "friend_locations_completed": "Rekisteröidy katsomaan ystävien sijainteja (Valmis)"
+          "friend_locations_completed": "Rekisteröidy katsomaan ystävien sijainteja (Valmis)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Yritä uudelleen"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple esti pääsyn yhteystietoihin. Tarkista sovelluskohtainen salasana.",
-      "contacts_unavailable": "iCloud-yhteystietoja ei voitu lukea. Yritä uudelleen."
+      "contacts_unavailable": "iCloud-yhteystietoja ei voitu lukea. Yritä uudelleen.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Rekisteröidään…"

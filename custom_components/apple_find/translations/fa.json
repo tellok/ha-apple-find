@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "نمایش نام ها از مخاطبین iCloud",
           "friend_locations": "ثبت‌نام برای مشاهده موقعیت دوستان",
-          "friend_locations_completed": "ثبت‌نام برای مشاهده موقعیت دوستان (تکمیل شده)"
+          "friend_locations_completed": "ثبت‌نام برای مشاهده موقعیت دوستان (تکمیل شده)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "تلاش دوباره"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "اپل دسترسی به مخاطبین را رد کرد. رمز عبور مخصوص برنامه را بررسی کنید.",
-      "contacts_unavailable": "نمی توان مخاطبین iCloud را خواند. دوباره امتحان کنید."
+      "contacts_unavailable": "نمی توان مخاطبین iCloud را خواند. دوباره امتحان کنید.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "در حال ثبت…"

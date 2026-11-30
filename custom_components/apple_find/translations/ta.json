@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "iCloud தொடர்புகளிலிருந்து பெயர்களைக் காட்டு",
           "friend_locations": "நண்பர்களின் இருப்பிடங்களைப் பார்க்கப் பதிவு செய்யவும்",
-          "friend_locations_completed": "நண்பர்களின் இருப்பிடங்களைப் பார்க்கப் பதிவு செய்யவும் (முடிந்தது)"
+          "friend_locations_completed": "நண்பர்களின் இருப்பிடங்களைப் பார்க்கப் பதிவு செய்யவும் (முடிந்தது)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "மீண்டும் முயலவும்"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "ஆப்பிள் தொடர்புகளுக்கான அணுகலை நிராகரித்தது. ஆப்ஸ் சார்ந்த கடவுச்சொல்லைச் சரிபார்க்கவும்.",
-      "contacts_unavailable": "iCloud தொடர்புகளைப் படிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+      "contacts_unavailable": "iCloud தொடர்புகளைப் படிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "பதிவு நடைபெறுகிறது…"

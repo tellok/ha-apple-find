@@ -2,7 +2,7 @@
 "ha-apple-find": minor
 ---
 
-Keep up to 720 days of validated tracker fixes in a local SQLite archive and expose an authenticated history query for compatible dashboards.
+Keep validated tracker fixes in a local SQLite archive and expose an authenticated history query for compatible dashboards. Configure the archive's retention in the integration options, with 30 days by default.
 
 Use `apple_find` as the private workspace and atomically move the legacy directory into place on upgrade when the destination is empty.
 

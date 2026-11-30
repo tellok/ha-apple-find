@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "iCloud संपर्कों से नाम दिखाएँ",
           "friend_locations": "मित्रों के स्थान देखने के लिए पंजीकरण करें",
-          "friend_locations_completed": "मित्रों के स्थान देखने के लिए पंजीकरण करें (पूर्ण)"
+          "friend_locations_completed": "मित्रों के स्थान देखने के लिए पंजीकरण करें (पूर्ण)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "फिर कोशिश करें"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple ने संपर्कों तक पहुंच अस्वीकार कर दी. ऐप-विशिष्ट पासवर्ड जांचें.",
-      "contacts_unavailable": "iCloud संपर्क नहीं पढ़ सका. पुनः प्रयास करें।"
+      "contacts_unavailable": "iCloud संपर्क नहीं पढ़ सका. पुनः प्रयास करें।",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "पंजीकरण जारी है…"

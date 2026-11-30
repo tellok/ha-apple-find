@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Mostrar os nomes dos contactos de iCloud",
           "friend_locations": "Rexistrarse para ver a localización das amizades",
-          "friend_locations_completed": "Rexistrarse para ver a localización das amizades (Completado)"
+          "friend_locations_completed": "Rexistrarse para ver a localización das amizades (Completado)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Tentar de novo"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple rexeitou o acceso a Contactos. Comprobe o contrasinal específico da aplicación.",
-      "contacts_unavailable": "Non se puido ler os contactos de iCloud. Téntao de novo."
+      "contacts_unavailable": "Non se puido ler os contactos de iCloud. Téntao de novo.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Rexistrando…"

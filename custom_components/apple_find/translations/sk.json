@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Zobraziť mená z kontaktov iCloud",
           "friend_locations": "Registrácia na zobrazenie polohy priateľov",
-          "friend_locations_completed": "Registrácia na zobrazenie polohy priateľov (Dokončené)"
+          "friend_locations_completed": "Registrácia na zobrazenie polohy priateľov (Dokončené)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Skúsiť znova"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple odmietol prístup ku kontaktom. Skontrolujte heslo pre konkrétnu aplikáciu.",
-      "contacts_unavailable": "Nepodarilo sa prečítať kontakty iCloud. Skúste to znova."
+      "contacts_unavailable": "Nepodarilo sa prečítať kontakty iCloud. Skúste to znova.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Prebieha registrácia…"

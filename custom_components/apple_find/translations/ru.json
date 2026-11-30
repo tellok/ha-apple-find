@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Показать имена из контактов iCloud",
           "friend_locations": "Регистрация для просмотра геопозиций друзей",
-          "friend_locations_completed": "Регистрация для просмотра геопозиций друзей (Завершено)"
+          "friend_locations_completed": "Регистрация для просмотра геопозиций друзей (Завершено)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Повторить попытку"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple отказала в доступе к контактам. Проверьте пароль приложения.",
-      "contacts_unavailable": "Не удалось прочитать контакты iCloud. Попробуйте еще раз."
+      "contacts_unavailable": "Не удалось прочитать контакты iCloud. Попробуйте еще раз.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Выполняется регистрация…"

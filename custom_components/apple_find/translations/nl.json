@@ -57,7 +57,8 @@
         "menu_options": {
           "icloud_contacts": "Namen uit iCloud-contacten invullen",
           "friend_locations": "Registreren om locaties van vrienden te bekijken",
-          "friend_locations_completed": "Registreren om locaties van vrienden te bekijken (Voltooid)"
+          "friend_locations_completed": "Registreren om locaties van vrienden te bekijken (Voltooid)",
+          "location_history": "Location history"
         }
       },
       "icloud_contacts": {
@@ -87,11 +88,19 @@
         "menu_options": {
           "retry_friend_locations": "Opnieuw proberen"
         }
+      },
+      "location_history": {
+        "title": "Location history",
+        "description": "Choose how many days of Apple Find GPS history to keep. Older locations are deleted when you shorten this period. Recorder has its own settings.",
+        "data": {
+          "history_keep_days": "Days to keep"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple heeft de toegang tot je contacten geweigerd. Controleer het app-specifieke wachtwoord.",
-      "contacts_unavailable": "De iCloud-contacten konden niet worden opgehaald. Probeer het opnieuw."
+      "contacts_unavailable": "De iCloud-contacten konden niet worden opgehaald. Probeer het opnieuw.",
+      "invalid_history_keep_days": "Enter a whole number of at least one day."
     },
     "progress": {
       "friend_registration": "Bezig met registreren…"
