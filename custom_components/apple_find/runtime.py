@@ -11,7 +11,7 @@ from time import monotonic
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP
 from homeassistant.exceptions import HomeAssistantError
 
-from . import DOMAIN, workspace_path
+from . import DOMAIN, async_prepare_workspace, contact_snapshot_path, workspace_path
 from .backend import environment as backend_environment
 from .snapshots import notify_snapshot_changed
 
@@ -184,7 +184,9 @@ class NativeRuntime:
 
     async def _sync_people(self):
         people = [
-            (entry["target_id"].removeprefix("friend:"), entry["snapshot_path"], entry["poll_seconds"], None, 300)
+            (entry["target_id"].removeprefix("friend:"),
+             str(contact_snapshot_path(self.hass, entry["snapshot_path"])),
+             entry["poll_seconds"], None, 300)
             for entry in self.entries.values() if entry.get("kind") != "devices"
         ]
         manual = {handle for handle, *_ in people}
@@ -431,6 +433,7 @@ class NativeRuntime:
 
 
 async def async_get_runtime(hass):
+    await async_prepare_workspace(hass)
     key = (DOMAIN, "runtime")
     runtime = hass.data.get(key)
     if runtime is None:
