@@ -17,9 +17,7 @@ Apple Find is a custom integration for Home Assistant Core. Its People and Devic
 - **Keep a record of daily outings and trips.** Let Home Assistant record your daily routes and those of family members who share their location with you. Use [Location History Card](https://github.com/tellok/ha-location-history-card) to replay those routes on a map. When you travel, retrace your route and stops to put together a travel route guide.
 - **Replay driving routes with more detail.** Apple Find checks for new locations every 15 seconds under normal conditions, substantially more often than routine polling in Home Assistant’s [built-in Apple iCloud integration](https://www.home-assistant.io/integrations/icloud/). When Apple provides fresh reports, Home Assistant can record points closer together in time, so [Location History Card](https://github.com/tellok/ha-location-history-card) can show a driving route that follows road bends more closely. Scrub the timeline to compare tracks or select a time range to replay on the map.
 
-  ![Location History Card showing a driving route recorded with Apple Find](docs/images/apple-find-driving-route.png)
-
-  *Place and tracker labels were changed for privacy.*
+  [View an example driving route](docs/images/apple-find-driving-route.png). Place and tracker labels were changed for privacy.
 
 [![Open Apple Find in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=tellok&repository=ha-apple-find&category=integration)
 
