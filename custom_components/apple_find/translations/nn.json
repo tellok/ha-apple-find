@@ -56,20 +56,24 @@
         "title": "Fyll inn namn frå iCloud-kontaktar",
         "description": "Vis namna frå iCloud-kontaktane dine i kontaktlista til Apple Find i Home Assistant. Apple Find slår opp kvar kontakt ved hjelp av e-postadressa eller telefonnummeret dei deler posisjonen sin med. Dersom det ikkje finst noko namn, blir e-postadressa eller telefonnummeret vist. Skriv inn eit appspesifikt passord for den same Apple-kontoen for å slå på funksjonen. La feltet stå tomt for å slå han av.\n\n[Slik opprettar du eit appspesifikt passord]({password_guide_url})",
         "data": {
-          "contacts_password": "Appspesifikt passord for iCloud-kontaktar"
+          "contacts_password": "Appspesifikt passord for iCloud-kontaktar",
+          "retry_friends": "Prøv registrering for veneposisjonar på nytt"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple avviste tilgangen til kontaktane. Kontroller det appspesifikke passordet.",
-      "contacts_unavailable": "Kunne ikkje lese iCloud-kontaktane. Prøv igjen."
+      "contacts_unavailable": "Kunne ikkje lese iCloud-kontaktane. Prøv igjen.",
+      "enrollment_failed": "Kunne ikkje registrere Apple Find. Prøv igjen."
     }
   },
   "common": {
     "contacts": "Kontaktar",
     "devices": "Einingar",
     "reauth_notification_title": "Logg inn på Apple Find igjen",
-    "reauth_notification_message": "Apple krev at du loggar inn på nytt. Opne [Reparasjonar](/config/repairs) og følg stega for å logge inn."
+    "reauth_notification_message": "Apple krev at du loggar inn på nytt. Opne [Reparasjonar](/config/repairs) og følg stega for å logge inn.",
+    "friends_registration": "Einingssporing er tilgjengeleg. Prøv registrering for veneposisjonar på nytt i [Apple Find-innstillingane](/config/integrations/integration/apple_find).",
+    "registration_completed": "Nye entitetar registrerte"
   },
   "device": {
     "me": {

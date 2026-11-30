@@ -56,20 +56,24 @@
         "title": "Dangos enwau o iCloud Contacts",
         "description": "Dangoswch enwau o'ch Cysylltiadau iCloud yn y rhestr gyswllt. Mae Apple Find yn cyfateb i bob person yn ôl y cyfeiriad e-bost neu'r rhif ffôn y maent yn ei ddefnyddio i rannu eu lleoliad. Os na cheir enw, mae'r rhestr yn dangos y cyfeiriad e-bost neu'r rhif ffôn. I droi paru enwau ymlaen, rhowch gyfrinair app-benodol a gynhyrchir ar gyfer yr un Cyfrif Apple. Gadewch y maes hwn yn wag i'w ddiffodd.\n\n[Creu cyfrinair app-benodol]({password_guide_url})",
         "data": {
-          "contacts_password": "Cyfrinair ap-benodol"
+          "contacts_password": "Cyfrinair ap-benodol",
+          "retry_friends": "Ailgynnig cofrestru ffrindiau"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Gwrthododd Apple fynediad i Contacts. Gwiriwch y cyfrinair app-benodol.",
-      "contacts_unavailable": "Methu darllen iCloud Contacts. Ceisiwch eto."
+      "contacts_unavailable": "Methu darllen iCloud Contacts. Ceisiwch eto.",
+      "enrollment_failed": "Methu gorffen cofrestru Apple Find. Ceisiwch eto."
     }
   },
   "common": {
     "contacts": "Cysylltiadau",
     "devices": "Dyfeisiau",
     "reauth_notification_title": "Mewngofnodwch i Apple Find eto",
-    "reauth_notification_message": "Mae Apple yn gofyn i chi fewngofnodi eto. Dilynwch yr awgrymiadau mewngofnodi yn Home Assistant.\n\n[Repairs](/config/repairs)"
+    "reauth_notification_message": "Mae Apple yn gofyn i chi fewngofnodi eto. Dilynwch yr awgrymiadau mewngofnodi yn Home Assistant.\n\n[Repairs](/config/repairs)",
+    "friends_registration": "Mae olrhain dyfeisiau ar gael. Rhowch gynnig arall ar gofrestru ffrindiau yng [ngosodiadau Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Endidau newydd wedi’u cofrestru"
   },
   "device": {
     "me": {

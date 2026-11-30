@@ -56,20 +56,24 @@
         "title": "Mostra els noms dels contactes d'iCloud",
         "description": "Mostra els noms dels teus contactes d'iCloud a la llista de contactes. Apple Find coincideix amb cada persona per l'adreça de correu electrònic o el número de telèfon que utilitzen per compartir la seva ubicació. Si no es troba cap nom, la llista mostra l'adreça de correu electrònic o el número de telèfon. Per activar la concordança de noms, introduïu una contrasenya específica de l'aplicació generada per al mateix compte d'Apple. Deixeu aquest camp en blanc per desactivar-lo.\n\n[Creeu una contrasenya específica de l'aplicació]({password_guide_url})",
         "data": {
-          "contacts_password": "Contrasenya específica de l'aplicació"
+          "contacts_password": "Contrasenya específica de l'aplicació",
+          "retry_friends": "Torna a provar el registre d’amics"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple va rebutjar l'accés a Contactes. Comproveu la contrasenya específica de l'aplicació.",
-      "contacts_unavailable": "No s'han pogut llegir els contactes d'iCloud. Torna-ho a provar."
+      "contacts_unavailable": "No s'han pogut llegir els contactes d'iCloud. Torna-ho a provar.",
+      "enrollment_failed": "No s'ha pogut acabar de registrar Apple Find. Torna-ho a provar."
     }
   },
   "common": {
     "contacts": "Contactes",
     "devices": "Dispositius",
     "reauth_notification_title": "Torna a iniciar la sessió a Apple Find",
-    "reauth_notification_message": "Apple requereix que torneu a iniciar la sessió. Seguiu les instruccions d'inici de sessió a Home Assistant.\n\n[Reparacions](/config/repairs)"
+    "reauth_notification_message": "Apple requereix que torneu a iniciar la sessió. Seguiu les instruccions d'inici de sessió a Home Assistant.\n\n[Reparacions](/config/repairs)",
+    "friends_registration": "El seguiment de dispositius està disponible. Torna a provar el registre d’amics a la [configuració d’Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "S’han registrat entitats noves"
   },
   "device": {
     "me": {

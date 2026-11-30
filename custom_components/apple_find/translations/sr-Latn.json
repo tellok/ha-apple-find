@@ -56,20 +56,24 @@
         "title": "Prikaži imena iz iCloud kontakata",
         "description": "Prikažite imena iz vaših iCloud kontakata na listi kontakata. Apple Find odgovara svakoj osobi prema adresi e-pošte ili broju telefona koji koriste za deljenje svoje lokacije. Ako nije pronađeno ime, na listi se prikazuje adresa e-pošte ili broj telefona. Da biste uključili podudaranje imena, unesite posebnu lozinku za aplikaciju generisanu za isti Apple nalog. Ostavite ovo polje prazno da biste ga isključili.\n\n[Napravite posebnu lozinku za aplikaciju]({password_guide_url})",
         "data": {
-          "contacts_password": "Posebna lozinka za aplikaciju"
+          "contacts_password": "Posebna lozinka za aplikaciju",
+          "retry_friends": "Ponovi registraciju za lokacije prijatelja"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple je odbio pristup Kontaktima. Proverite lozinku za specifičnu aplikaciju.",
-      "contacts_unavailable": "Nije moguće pročitati iCloud kontakte. Pokušajte ponovo."
+      "contacts_unavailable": "Nije moguće pročitati iCloud kontakte. Pokušajte ponovo.",
+      "enrollment_failed": "Nije moguće završiti registraciju Apple Find-a. Pokušajte ponovo."
     }
   },
   "common": {
     "contacts": "Kontakti",
     "devices": "Uređaji",
     "reauth_notification_title": "Ponovo se prijavite na Apple Find",
-    "reauth_notification_message": "Apple zahteva da se ponovo prijavite. Pratite uputstva za prijavljivanje u Home Assistant-u.\n\n[Popravke](/config/repairs)"
+    "reauth_notification_message": "Apple zahteva da se ponovo prijavite. Pratite uputstva za prijavljivanje u Home Assistant-u.\n\n[Popravke](/config/repairs)",
+    "friends_registration": "Praćenje uređaja je dostupno. Ponovite registraciju za lokacije prijatelja u [podešavanjima Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Registrovani su novi entiteti"
   },
   "device": {
     "me": {

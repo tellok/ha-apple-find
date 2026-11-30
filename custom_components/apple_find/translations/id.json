@@ -56,20 +56,24 @@
         "title": "Tampilkan nama dari Kontak iCloud",
         "description": "Tampilkan nama dari Kontak iCloud Anda di daftar kontak. Apple Find mencocokkan setiap orang berdasarkan alamat email atau nomor telepon yang mereka gunakan untuk berbagi lokasi. Jika tidak ada nama yang ditemukan, daftar akan menampilkan alamat email atau nomor telepon. Untuk mengaktifkan pencocokan nama, masukkan kata sandi khusus aplikasi yang dibuat untuk Akun Apple yang sama. Biarkan bidang ini kosong untuk mematikannya.\n\n[Buat kata sandi khusus aplikasi]({password_guide_url})",
         "data": {
-          "contacts_password": "Kata sandi khusus aplikasi"
+          "contacts_password": "Kata sandi khusus aplikasi",
+          "retry_friends": "Coba lagi pendaftaran lokasi teman"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple menolak akses ke Kontak. Periksa kata sandi khusus aplikasi.",
-      "contacts_unavailable": "Tidak dapat membaca Kontak iCloud. Coba lagi."
+      "contacts_unavailable": "Tidak dapat membaca Kontak iCloud. Coba lagi.",
+      "enrollment_failed": "Tidak dapat menyelesaikan pendaftaran Apple Find. Coba lagi."
     }
   },
   "common": {
     "contacts": "Kontak",
     "devices": "Perangkat",
     "reauth_notification_title": "Masuk ke Apple Find lagi",
-    "reauth_notification_message": "Apple mengharuskan Anda masuk lagi. Ikuti petunjuk masuk di Home Assistant.\n\n[Perbaikan](/config/repairs)"
+    "reauth_notification_message": "Apple mengharuskan Anda masuk lagi. Ikuti petunjuk masuk di Home Assistant.\n\n[Perbaikan](/config/repairs)",
+    "friends_registration": "Pelacakan perangkat tersedia. Coba lagi pendaftaran lokasi teman di [pengaturan Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Entitas baru terdaftar"
   },
   "device": {
     "me": {

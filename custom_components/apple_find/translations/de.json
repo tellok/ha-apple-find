@@ -56,20 +56,24 @@
         "title": "Namen aus iCloud-Kontakten anzeigen",
         "description": "Zeigen Sie in der Kontaktliste die Namen aus Ihren iCloud-Kontakten an. Apple Find ordnet jede Person anhand der E-Mail-Adresse oder Telefonnummer zu, mit der sie ihren Standort teilt. Wenn kein Name gefunden wird, bleibt die E-Mail-Adresse oder Telefonnummer sichtbar. Geben Sie zum Aktivieren ein anwendungsspezifisches Passwort für denselben Apple Account ein. Lassen Sie das Feld leer, um die Funktion zu deaktivieren.\n\n[Anwendungsspezifisches Passwort erstellen]({password_guide_url})",
         "data": {
-          "contacts_password": "Anwendungsspezifisches Passwort"
+          "contacts_password": "Anwendungsspezifisches Passwort",
+          "retry_friends": "Registrierung für Freundesstandorte erneut versuchen"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple hat den Zugriff auf Kontakte abgelehnt. Überprüfen Sie das App-spezifische Passwort.",
-      "contacts_unavailable": "iCloud-Kontakte konnten nicht gelesen werden. Versuchen Sie es erneut."
+      "contacts_unavailable": "iCloud-Kontakte konnten nicht gelesen werden. Versuchen Sie es erneut.",
+      "enrollment_failed": "Die Registrierung von Apple Find konnte nicht abgeschlossen werden. Versuchen Sie es erneut."
     }
   },
   "common": {
     "contacts": "Kontakte",
     "devices": "Geräte",
     "reauth_notification_title": "Erneut bei Apple Find anmelden",
-    "reauth_notification_message": "Apple verlangt von Ihnen eine erneute Anmeldung. Befolgen Sie die Anmeldeanweisungen in Home Assistant.\n\n[Reparaturen](/config/repairs)"
+    "reauth_notification_message": "Apple verlangt von Ihnen eine erneute Anmeldung. Befolgen Sie die Anmeldeanweisungen in Home Assistant.\n\n[Reparaturen](/config/repairs)",
+    "friends_registration": "Die Geräteortung ist verfügbar. Wiederhole die Registrierung für Freundesstandorte in den [Apple Find-Einstellungen](/config/integrations/integration/apple_find).",
+    "registration_completed": "Neue Entitäten registriert"
   },
   "device": {
     "me": {

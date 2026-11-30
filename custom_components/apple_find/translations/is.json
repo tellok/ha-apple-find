@@ -56,20 +56,24 @@
         "title": "Sýna nöfn úr iCloud tengiliðum",
         "description": "Sýndu nöfn úr iCloud tengiliðunum þínum á tengiliðalistanum. Apple Find passar við hvern einstakling með netfanginu eða símanúmerinu sem þeir nota til að deila staðsetningu sinni. Ef ekkert nafn finnst sýnir listinn netfangið eða símanúmerið. Til að kveikja á nafnasamsvörun skaltu slá inn app-sérstakt lykilorð sem er búið til fyrir sama Apple reikning. Skildu þennan reit eftir auðan til að slökkva á honum.\n\n[Búðu til forritssérstakt lykilorð]({password_guide_url})",
         "data": {
-          "contacts_password": "Appsértækt lykilorð"
+          "contacts_password": "Appsértækt lykilorð",
+          "retry_friends": "Reyna aftur skráningu fyrir staðsetningu vina"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple hafnaði aðgangi að tengiliðum. Athugaðu forritssértæka lykilorðið.",
-      "contacts_unavailable": "Gat ekki lesið iCloud tengiliði. Reyndu aftur."
+      "contacts_unavailable": "Gat ekki lesið iCloud tengiliði. Reyndu aftur.",
+      "enrollment_failed": "Gat ekki klárað skráningu Apple Find. Reyndu aftur."
     }
   },
   "common": {
     "contacts": "Tengiliðir",
     "devices": "Tæki",
     "reauth_notification_title": "Skráðu þig aftur inn á Apple Find",
-    "reauth_notification_message": "Apple krefst þess að þú skráir þig inn aftur. Fylgdu innskráningarleiðbeiningunum í Home Assistant.\n\n[Lagfæringar](/config/repairs)"
+    "reauth_notification_message": "Apple krefst þess að þú skráir þig inn aftur. Fylgdu innskráningarleiðbeiningunum í Home Assistant.\n\n[Lagfæringar](/config/repairs)",
+    "friends_registration": "Staðsetning tækja er tiltæk. Reyndu aftur skráningu fyrir staðsetningu vina í [stillingum Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Nýjar einingar skráðar"
   },
   "device": {
     "me": {

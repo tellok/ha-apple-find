@@ -56,20 +56,24 @@
         "title": "Mostrar nombres de Contactos de iCloud",
         "description": "Muestra en la lista los nombres de tus Contactos de iCloud. Apple Find busca a cada persona por la dirección de correo electrónico o el número de teléfono que usa para compartir su ubicación. Si no encuentra ningún nombre, la lista muestra la dirección de correo o el número de teléfono. Para activar esta función, ingresa una contraseña específica para apps generada para la misma cuenta de Apple. Deja el campo vacío para desactivarla.\n\n[Crear una contraseña específica para apps]({password_guide_url})",
         "data": {
-          "contacts_password": "Contraseña específica para apps"
+          "contacts_password": "Contraseña específica para apps",
+          "retry_friends": "Reintentar el registro para localizar amigos"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple rechazó el acceso a Contactos. Verifique la contraseña específica de la aplicación.",
-      "contacts_unavailable": "No se pudieron leer los contactos de iCloud. Intentar otra vez."
+      "contacts_unavailable": "No se pudieron leer los contactos de iCloud. Intentar otra vez.",
+      "enrollment_failed": "No se pudo terminar de registrar Apple Find. Intentar otra vez."
     }
   },
   "common": {
     "contacts": "Contactos",
     "devices": "Dispositivos",
     "reauth_notification_title": "Vuelve a iniciar sesión en Apple Find",
-    "reauth_notification_message": "Apple requiere que inicies sesión nuevamente. Siga las instrucciones de inicio de sesión en Home Assistant.\n\n[Reparaciones](/config/repairs)"
+    "reauth_notification_message": "Apple requiere que inicies sesión nuevamente. Siga las instrucciones de inicio de sesión en Home Assistant.\n\n[Reparaciones](/config/repairs)",
+    "friends_registration": "La localización de dispositivos está disponible. Vuelve a intentar el registro para localizar amigos en la [configuración de Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Nuevas entidades registradas"
   },
   "device": {
     "me": {

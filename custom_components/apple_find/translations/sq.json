@@ -56,20 +56,24 @@
         "title": "Shfaq emrat nga iCloud Contacts",
         "description": "Shfaqni emrat nga Kontaktet tuaja iCloud në listën e kontakteve. Apple Find përputhet me çdo person me adresën e emailit ose numrin e telefonit që përdorin për të ndarë vendndodhjen e tyre. Nëse nuk gjendet asnjë emër, lista tregon adresën e emailit ose numrin e telefonit. Për të aktivizuar përputhjen e emrit, futni një fjalëkalim specifik të aplikacionit të krijuar për të njëjtën llogari Apple. Lëreni këtë fushë bosh për ta fikur.\n\n[Krijo një fjalëkalim specifik për aplikacionin]({password_guide_url})",
         "data": {
-          "contacts_password": "Fjalëkalim specifik për aplikacionin"
+          "contacts_password": "Fjalëkalim specifik për aplikacionin",
+          "retry_friends": "Riprovo regjistrimin për vendndodhjen e miqve"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple refuzoi aksesin te Kontaktet. Kontrolloni fjalëkalimin specifik të aplikacionit.",
-      "contacts_unavailable": "Nuk mund të lexohen Kontaktet iCloud. Provo sërish."
+      "contacts_unavailable": "Nuk mund të lexohen Kontaktet iCloud. Provo sërish.",
+      "enrollment_failed": "Nuk mund të përfundonte regjistrimin e Apple Find. Provo sërish."
     }
   },
   "common": {
     "contacts": "Kontaktet",
     "devices": "Pajisjet",
     "reauth_notification_title": "Hyni përsëri në Apple Find",
-    "reauth_notification_message": "Apple kërkon që ju të identifikoheni përsëri. Ndiqni kërkesat e identifikimit në Home Assistant.\n\n[Riparime](/config/repairs)"
+    "reauth_notification_message": "Apple kërkon që ju të identifikoheni përsëri. Ndiqni kërkesat e identifikimit në Home Assistant.\n\n[Riparime](/config/repairs)",
+    "friends_registration": "Gjurmimi i pajisjeve është i disponueshëm. Riprovo regjistrimin për vendndodhjen e miqve te [cilësimet e Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "U regjistruan entitete të reja"
   },
   "device": {
     "me": {

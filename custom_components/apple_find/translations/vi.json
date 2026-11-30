@@ -56,20 +56,24 @@
         "title": "Hiển thị tên từ Danh bạ iCloud",
         "description": "Hiển thị tên từ Danh bạ iCloud của bạn trong danh sách liên hệ. Apple Find khớp từng người theo địa chỉ email hoặc số điện thoại họ sử dụng để chia sẻ vị trí của mình. Nếu không tìm thấy tên, danh sách sẽ hiển thị địa chỉ email hoặc số điện thoại. Để bật tính năng khớp tên, hãy nhập mật khẩu dành riêng cho ứng dụng được tạo cho cùng một Tài khoản Apple. Để trống trường này để tắt nó.\n\n[Tạo mật khẩu dành riêng cho ứng dụng]({password_guide_url})",
         "data": {
-          "contacts_password": "Mật khẩu dành riêng cho ứng dụng"
+          "contacts_password": "Mật khẩu dành riêng cho ứng dụng",
+          "retry_friends": "Thử đăng ký lại vị trí bạn bè"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple từ chối quyền truy cập vào Danh bạ. Kiểm tra mật khẩu dành riêng cho ứng dụng.",
-      "contacts_unavailable": "Không thể đọc Danh bạ iCloud. Hãy thử lại."
+      "contacts_unavailable": "Không thể đọc Danh bạ iCloud. Hãy thử lại.",
+      "enrollment_failed": "Không thể hoàn tất đăng ký Apple Find. Hãy thử lại."
     }
   },
   "common": {
     "contacts": "Danh bạ",
     "devices": "Thiết bị",
     "reauth_notification_title": "Đăng nhập lại vào Apple Find",
-    "reauth_notification_message": "Apple yêu cầu bạn đăng nhập lại. Làm theo lời nhắc đăng nhập trong Home Assistant.\n\n[Sửa chữa](/config/repairs)"
+    "reauth_notification_message": "Apple yêu cầu bạn đăng nhập lại. Làm theo lời nhắc đăng nhập trong Home Assistant.\n\n[Sửa chữa](/config/repairs)",
+    "friends_registration": "Có thể định vị thiết bị. Hãy thử đăng ký lại vị trí bạn bè trong [cài đặt Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Đã đăng ký thực thể mới"
   },
   "device": {
     "me": {

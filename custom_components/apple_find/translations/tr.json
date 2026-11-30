@@ -56,20 +56,24 @@
         "title": "iCloud Kişilerindeki adları göster",
         "description": "Kişi listesinde iCloud Kişilerinizdeki adları gösterin. Apple Find, her kişiyi konumunu paylaşmak için kullandıkları e-posta adresine veya telefon numarasına göre eşleştirir. İsim bulunamazsa listede e-posta adresi veya telefon numarası gösterilir. Ad eşleştirmeyi açmak için aynı Apple Hesabı için oluşturulan uygulamaya özel parolayı girin. Kapatmak için bu alanı boş bırakın.\n\n[Uygulamaya özel bir şifre oluşturun]({password_guide_url})",
         "data": {
-          "contacts_password": "Uygulamaya özel şifre"
+          "contacts_password": "Uygulamaya özel şifre",
+          "retry_friends": "Arkadaş konumları için kaydı yeniden dene"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple, Kişiler'e erişimi reddetti. Uygulamaya özel şifreyi kontrol edin.",
-      "contacts_unavailable": "iCloud Kişileri okunamadı. Tekrar deneyin."
+      "contacts_unavailable": "iCloud Kişileri okunamadı. Tekrar deneyin.",
+      "enrollment_failed": "Apple Find'ın kaydı tamamlanamadı. Tekrar deneyin."
     }
   },
   "common": {
     "contacts": "Kişiler",
     "devices": "Cihazlar",
     "reauth_notification_title": "Apple Find'da tekrar oturum açın",
-    "reauth_notification_message": "Apple tekrar oturum açmanızı gerektiriyor. Ev Asistanı'ndaki oturum açma talimatlarını izleyin.\n\n[Onarımlar](/config/repairs)"
+    "reauth_notification_message": "Apple tekrar oturum açmanızı gerektiriyor. Ev Asistanı'ndaki oturum açma talimatlarını izleyin.\n\n[Onarımlar](/config/repairs)",
+    "friends_registration": "Aygıt takibi kullanılabilir. Arkadaş konumları için kaydı [Apple Find ayarlarında](/config/integrations/integration/apple_find) yeniden deneyin.",
+    "registration_completed": "Yeni varlıklar kaydedildi"
   },
   "device": {
     "me": {

@@ -56,20 +56,24 @@
         "title": "Mostrar os nomes dos contactos de iCloud",
         "description": "Mostra os nomes dos teus contactos de iCloud na lista de contactos. Apple Find fai coincidir cada persoa polo enderezo de correo electrónico ou número de teléfono que utiliza para compartir a súa localización. Se non se atopa ningún nome, a lista mostra o enderezo de correo electrónico ou o número de teléfono. Para activar a coincidencia de nomes, introduce un contrasinal específico da aplicación xerado para a mesma conta de Apple. Deixa este campo en branco para desactivalo.\n\n[Crea un contrasinal específico para a aplicación]({password_guide_url})",
         "data": {
-          "contacts_password": "Contrasinal específico da aplicación"
+          "contacts_password": "Contrasinal específico da aplicación",
+          "retry_friends": "Tentar de novo o rexistro para localizar amizades"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple rexeitou o acceso a Contactos. Comprobe o contrasinal específico da aplicación.",
-      "contacts_unavailable": "Non se puido ler os contactos de iCloud. Téntao de novo."
+      "contacts_unavailable": "Non se puido ler os contactos de iCloud. Téntao de novo.",
+      "enrollment_failed": "Non se puido rematar de rexistrar Apple Find. Téntao de novo."
     }
   },
   "common": {
     "contacts": "Contactos",
     "devices": "Dispositivos",
     "reauth_notification_title": "Inicia sesión de novo en Apple Find",
-    "reauth_notification_message": "Apple esixe que inicies sesión de novo. Sigue as indicacións de inicio de sesión en Home Assistant.\n\n[Reparacións](/config/repairs)"
+    "reauth_notification_message": "Apple esixe que inicies sesión de novo. Sigue as indicacións de inicio de sesión en Home Assistant.\n\n[Reparacións](/config/repairs)",
+    "friends_registration": "O seguimento de dispositivos está dispoñible. Tenta de novo o rexistro para localizar amizades na [configuración de Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Rexistráronse novas entidades"
   },
   "device": {
     "me": {

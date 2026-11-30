@@ -4,16 +4,42 @@ import argparse
 import json
 import os
 import subprocess
+import sys
 
-from .apple_probe import PRIVATE
 from .environment import module_command
 
 
+# Expose only the failed command through the process exit status. Its output
+# can contain private account data and stays outside the Home Assistant log.
+STEP_EXIT_CODES = {
+    "nac_probe": 10,
+    "people_bootstrap": 11,
+    "account_settings": 12,
+    "ids_enroll": 13,
+    "apns_probe": 14,
+    "ids_register": 15,
+}
+
+
+APNS_FAILURES = {
+    20: "apns_activation",
+    21: "apns_activation_signature_rejected",
+    22: "apns_courier",
+}
+
+
 def step(script, *arguments):
-    subprocess.run(module_command(script, *arguments), check=True)
+    try:
+        subprocess.run(module_command(script, *arguments), check=True)
+    except subprocess.CalledProcessError as error:
+        if script == "apns_probe" and error.returncode in APNS_FAILURES:
+            sys.exit(error.returncode)
+        sys.exit(STEP_EXIT_CODES[script])
 
 
 def main():
+    from .apple_probe import PRIVATE
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--region", choices=("global", "cn"), default="global")
     args = parser.parse_args()
@@ -45,6 +71,6 @@ if __name__ == "__main__":
     os.umask(0o077)
     try:
         main()
-    except (KeyError, OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (KeyError, OSError, ValueError) as error:
         print(json.dumps({"stage": "people_enrollment", "status": "failed", "error": type(error).__name__}))
         raise SystemExit(1) from None

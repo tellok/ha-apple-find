@@ -50,6 +50,10 @@ async def read_frame(reader):
     return header[0], fields
 
 
+class ActivationSignatureRejected(RuntimeError):
+    """Apple explicitly rejected the activation signature."""
+
+
 async def activate(http):
     path = PRIVATE / "apns-identity.json"
     if path.exists():
@@ -84,6 +88,8 @@ async def activate(http):
         data={"activation-info": activation},
         headers={"User-Agent": "ApplePushService/4.0 CFNetwork/1408.0.4 Darwin/22.5.0"})
     log_diagnostic(json.dumps({"stage": "apns_activation", "http_status": response.status_code}), flush=True)
+    if "SIGNATURE_VERIFICATION_FAILED" in response.text():
+        raise ActivationSignatureRejected("Apple rejected the activation signature")
     if not response.ok:
         raise RuntimeError("APNs activation rejected")
     match = re.search(r"<Protocol>(.*?)</Protocol>", response.text(), re.S)
@@ -195,8 +201,18 @@ async def connect(http, identity, *, keep_open=False, signed=False):
 async def main():
     http = VerifiedHttpSession(PROXY)
     try:
-        identity = await activate(http)
-        await connect(http, identity)
+        try:
+            identity = await activate(http)
+        except ActivationSignatureRejected:
+            raise SystemExit(21) from None
+        except Exception as error:
+            log_diagnostic(json.dumps({"stage": "apns_activation", "error_type": type(error).__name__}), flush=True)
+            raise SystemExit(20) from None
+        try:
+            await connect(http, identity)
+        except Exception as error:
+            log_diagnostic(json.dumps({"stage": "apns_courier", "error_type": type(error).__name__}), flush=True)
+            raise SystemExit(22) from None
     finally:
         await http.close()
 

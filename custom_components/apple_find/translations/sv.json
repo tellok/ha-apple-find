@@ -56,20 +56,24 @@
         "title": "Visa namn från iCloud-kontakter",
         "description": "Visa namn från dina iCloud-kontakter i kontaktlistan. Apple Find matchar varje person med den e-postadress eller telefonnummer de använder för att dela sin plats. Om inget namn hittas visar listan e-postadressen eller telefonnumret. För att aktivera namnmatchning anger du ett appspecifikt lösenord som genererats för samma Apple-konto. Lämna detta fält tomt för att stänga av det.\n\n[Skapa ett appspecifikt lösenord]({password_guide_url})",
         "data": {
-          "contacts_password": "Appspecifikt lösenord"
+          "contacts_password": "Appspecifikt lösenord",
+          "retry_friends": "Försök registrera vänners platser igen"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple nekade åtkomst till kontakter. Kontrollera det appspecifika lösenordet.",
-      "contacts_unavailable": "Kunde inte läsa iCloud-kontakter. Försök igen."
+      "contacts_unavailable": "Kunde inte läsa iCloud-kontakter. Försök igen.",
+      "enrollment_failed": "Det gick inte att slutföra registreringen av Apple Find. Försök igen."
     }
   },
   "common": {
     "contacts": "Kontakter",
     "devices": "Enheter",
     "reauth_notification_title": "Logga in på Apple Find igen",
-    "reauth_notification_message": "Apple kräver att du loggar in igen. Följ inloggningsanvisningarna i Home Assistant.\n\n[Lagningar](/config/repairs)"
+    "reauth_notification_message": "Apple kräver att du loggar in igen. Följ inloggningsanvisningarna i Home Assistant.\n\n[Lagningar](/config/repairs)",
+    "friends_registration": "Enhetsspårning är tillgänglig. Försök registrera vänners platser igen i [inställningarna för Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Nya entiteter har registrerats"
   },
   "device": {
     "me": {

@@ -56,20 +56,24 @@
         "title": "Mostra i nomi dai contatti di iCloud",
         "description": "Mostra i nomi dei tuoi contatti iCloud nell'elenco dei contatti. Apple Find abbina ogni persona in base all'indirizzo e-mail o al numero di telefono che utilizza per condividere la propria posizione. Se non viene trovato alcun nome, l'elenco mostra l'indirizzo e-mail o il numero di telefono. Per attivare la corrispondenza dei nomi, inserisci una password specifica per l'app generata per lo stesso account Apple. Lascia vuoto questo campo per disattivarlo.\n\n[Crea una password specifica per l'app]({password_guide_url})",
         "data": {
-          "contacts_password": "Password specifica per l'app"
+          "contacts_password": "Password specifica per l'app",
+          "retry_friends": "Riprova la registrazione per localizzare gli amici"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple ha rifiutato l'accesso ai Contatti. Controlla la password specifica dell'app.",
-      "contacts_unavailable": "Impossibile leggere i contatti di iCloud. Riprova."
+      "contacts_unavailable": "Impossibile leggere i contatti di iCloud. Riprova.",
+      "enrollment_failed": "Impossibile completare la registrazione di Apple Find. Riprova."
     }
   },
   "common": {
     "contacts": "Contatti",
     "devices": "Dispositivi",
     "reauth_notification_title": "Accedi di nuovo ad Apple Find",
-    "reauth_notification_message": "Apple richiede di accedere nuovamente. Segui le istruzioni di accesso in Home Assistant.\n\n[Riparazioni](/config/repairs)"
+    "reauth_notification_message": "Apple richiede di accedere nuovamente. Segui le istruzioni di accesso in Home Assistant.\n\n[Riparazioni](/config/repairs)",
+    "friends_registration": "La localizzazione dei dispositivi è disponibile. Riprova la registrazione per localizzare gli amici nelle [impostazioni di Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Nuove entità registrate"
   },
   "device": {
     "me": {

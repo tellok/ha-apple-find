@@ -56,20 +56,24 @@
         "title": "Toan nammen fan iCloud Kontakten",
         "description": "Lit nammen sjen fan jo iCloud-kontakten yn 'e kontaktlist. Apple Find komt oerien mei elke persoan troch it e-mailadres of telefoannûmer dat se brûke om har lokaasje te dielen. As gjin namme wurdt fûn, toant de list it e-mailadres of telefoannûmer. Om nammen oerienkomst yn te skeakeljen, fier in app-spesifyk wachtwurd yn dat is oanmakke foar itselde Apple-akkount. Lit dit fjild leech litte om it út te skeakeljen.\n\n[Meitsje in app-spesifyk wachtwurd]({password_guide_url})",
         "data": {
-          "contacts_password": "App-spesifike wachtwurd"
+          "contacts_password": "App-spesifike wachtwurd",
+          "retry_friends": "Besykje de registraasje foar freonen opnij"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple wegere tagong ta kontakten. Kontrolearje it app-spesifike wachtwurd.",
-      "contacts_unavailable": "Koe iCloud Kontakten net lêze. Besykje opnij."
+      "contacts_unavailable": "Koe iCloud Kontakten net lêze. Besykje opnij.",
+      "enrollment_failed": "Koe it registrearjen fan Apple Find net ôfmeitsje. Besykje opnij."
     }
   },
   "common": {
     "contacts": "Kontakten",
     "devices": "Apparaten",
     "reauth_notification_title": "Oanmelde by Apple Find wer",
-    "reauth_notification_message": "Apple fereasket dat jo opnij oanmelde. Folgje de oanmeldprompts yn Home Assistant.\n\n[Reparaasjes](/config/repairs)"
+    "reauth_notification_message": "Apple fereasket dat jo opnij oanmelde. Folgje de oanmeldprompts yn Home Assistant.\n\n[Reparaasjes](/config/repairs)",
+    "friends_registration": "It folgjen fan apparaten is beskikber. Besykje de registraasje foar freonen opnij yn de [Apple Find-ynstellingen](/config/integrations/integration/apple_find).",
+    "registration_completed": "Nije entiteiten registrearre"
   },
   "device": {
     "me": {

@@ -56,20 +56,24 @@
         "title": "Vis navne fra iCloud-kontakter",
         "description": "Vis navne fra dine iCloud-kontakter på kontaktlisten. Apple Find matcher hver person med den e-mailadresse eller telefonnummer, de bruger til at dele deres placering. Hvis der ikke findes noget navn, viser listen e-mailadressen eller telefonnummeret. For at aktivere navnematchning skal du indtaste en app-specifik adgangskode, der er genereret til den samme Apple-konto. Lad dette felt stå tomt for at slå det fra.\n\n[Opret en app-specifik adgangskode]({password_guide_url})",
         "data": {
-          "contacts_password": "App-specifik adgangskode"
+          "contacts_password": "App-specifik adgangskode",
+          "retry_friends": "Prøv registrering af venner igen"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple afviste adgang til kontakter. Tjek den app-specifikke adgangskode.",
-      "contacts_unavailable": "Kunne ikke læse iCloud-kontakter. Prøv igen."
+      "contacts_unavailable": "Kunne ikke læse iCloud-kontakter. Prøv igen.",
+      "enrollment_failed": "Kunne ikke afslutte registreringen af ​​Apple Find. Prøv igen."
     }
   },
   "common": {
     "contacts": "Kontaktpersoner",
     "devices": "Enheder",
     "reauth_notification_title": "Log ind på Apple Find igen",
-    "reauth_notification_message": "Apple kræver, at du logger ind igen. Følg login-prompterne i Home Assistant.\n\n[Reparationer](/config/repairs)"
+    "reauth_notification_message": "Apple kræver, at du logger ind igen. Følg login-prompterne i Home Assistant.\n\n[Reparationer](/config/repairs)",
+    "friends_registration": "Enhedssporing er tilgængelig. Prøv registrering af venner igen i [Apple Find-indstillinger](/config/integrations/integration/apple_find).",
+    "registration_completed": "Nye enheder er registreret"
   },
   "device": {
     "me": {

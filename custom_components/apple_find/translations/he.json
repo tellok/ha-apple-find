@@ -56,20 +56,24 @@
         "title": "הצג שמות מאנשי קשר של iCloud",
         "description": "הצג שמות מאנשי הקשר שלך ב-iCloud ברשימת אנשי הקשר. Apple Find תואם לכל אדם לפי כתובת הדוא\"ל או מספר הטלפון שבו הם משתמשים כדי לשתף את מיקומו. אם לא נמצא שם, הרשימה מציגה את כתובת הדוא\"ל או מספר הטלפון. כדי להפעיל את התאמת השמות, הזן סיסמה ספציפית לאפליקציה שנוצרה עבור אותו חשבון Apple. השאר שדה זה ריק כדי לכבות אותו.\n\n[צור סיסמה ספציפית לאפליקציה]({password_guide_url})",
         "data": {
-          "contacts_password": "סיסמה ספציפית לאפליקציה"
+          "contacts_password": "סיסמה ספציפית לאפליקציה",
+          "retry_friends": "ניסיון נוסף לרישום מיקומי חברים"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "אפל דחתה גישה לאנשי קשר. בדוק את הסיסמה הספציפית לאפליקציה.",
-      "contacts_unavailable": "לא ניתן היה לקרוא את אנשי הקשר של iCloud. נסה שוב."
+      "contacts_unavailable": "לא ניתן היה לקרוא את אנשי הקשר של iCloud. נסה שוב.",
+      "enrollment_failed": "לא ניתן היה לסיים את רישום Apple Find. נסה שוב."
     }
   },
   "common": {
     "contacts": "אנשי קשר",
     "devices": "התקנים",
     "reauth_notification_title": "היכנס שוב ל-Apple Find",
-    "reauth_notification_message": "אפל דורשת ממך להיכנס שוב. עקוב אחר הנחיות הכניסה ב-Home Assistant.\n\n[תיקונים](/config/repairs)"
+    "reauth_notification_message": "אפל דורשת ממך להיכנס שוב. עקוב אחר הנחיות הכניסה ב-Home Assistant.\n\n[תיקונים](/config/repairs)",
+    "friends_registration": "איתור המכשירים זמין. אפשר לנסות שוב להירשם למיקומי חברים דרך [הגדרות Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "ישויות חדשות נרשמו"
   },
   "device": {
     "me": {

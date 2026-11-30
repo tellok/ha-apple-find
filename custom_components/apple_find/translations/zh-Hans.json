@@ -56,20 +56,24 @@
         "title": "从 iCloud 通讯录填充联系人姓名",
         "description": "在 Home Assistant 的 Apple Find 联系人列表中显示你保存在 iCloud 通讯录里的姓名。Apple Find 通过共享邮箱或手机号查找对应的联系人，找不到姓名时继续显示邮箱或手机号。要启用此功能，请输入同一 Apple 账户生成的 App 专用密码。留空可关闭。\n\n[如何创建 App 专用密码]({password_guide_url}#中文指南)",
         "data": {
-          "contacts_password": "iCloud 通讯录 App 专用密码"
+          "contacts_password": "iCloud 通讯录 App 专用密码",
+          "retry_friends": "重试好友位置注册"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple 拒绝了这次通讯录授权，请检查 App 专用密码。",
-      "contacts_unavailable": "无法读取 iCloud 通讯录，请稍后重试。"
+      "contacts_unavailable": "无法读取 iCloud 通讯录，请稍后重试。",
+      "enrollment_failed": "查找身份注册失败，请重试。"
     }
   },
   "common": {
     "contacts": "联系人",
     "devices": "设备",
     "reauth_notification_title": "Apple Find 需要重新验证",
-    "reauth_notification_message": "Apple 要求重新验证「查找」账号。请在 [修复面板](/config/repairs) 打开重新验证流程。"
+    "reauth_notification_message": "Apple 要求重新验证「查找」账号。请在 [修复面板](/config/repairs) 打开重新验证流程。",
+    "friends_registration": "设备定位可用。要查看好友共享的位置，请在 [Apple Find 设置](/config/integrations/integration/apple_find) 中重试好友注册。",
+    "registration_completed": "新实体注册完成"
   },
   "device": {
     "me": {

@@ -56,20 +56,24 @@
         "title": "Tunjukkan nama daripada Kenalan iCloud",
         "description": "Tunjukkan nama daripada Kenalan iCloud anda dalam senarai kenalan. Apple Find memadankan setiap orang dengan alamat e-mel atau nombor telefon yang mereka gunakan untuk berkongsi lokasi mereka. Jika tiada nama ditemui, senarai menunjukkan alamat e-mel atau nombor telefon. Untuk menghidupkan padanan nama, masukkan kata laluan khusus apl yang dijana untuk Akaun Apple yang sama. Biarkan medan ini kosong untuk mematikannya.\n\n[Buat kata laluan khusus apl]({password_guide_url})",
         "data": {
-          "contacts_password": "Kata laluan khusus apl"
+          "contacts_password": "Kata laluan khusus apl",
+          "retry_friends": "Cuba semula pendaftaran lokasi rakan"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple menolak akses kepada Kenalan. Semak kata laluan khusus apl.",
-      "contacts_unavailable": "Tidak dapat membaca Kenalan iCloud. Cuba lagi."
+      "contacts_unavailable": "Tidak dapat membaca Kenalan iCloud. Cuba lagi.",
+      "enrollment_failed": "Tidak dapat menyelesaikan pendaftaran Apple Find. Cuba lagi."
     }
   },
   "common": {
     "contacts": "Kenalan",
     "devices": "Peranti",
     "reauth_notification_title": "Log masuk ke Apple Find sekali lagi",
-    "reauth_notification_message": "Apple memerlukan anda untuk log masuk semula. Ikut gesaan log masuk dalam Home Assistant.\n\n[Pembaikan](/config/repairs)"
+    "reauth_notification_message": "Apple memerlukan anda untuk log masuk semula. Ikut gesaan log masuk dalam Home Assistant.\n\n[Pembaikan](/config/repairs)",
+    "friends_registration": "Penjejakan peranti tersedia. Cuba semula pendaftaran lokasi rakan dalam [tetapan Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Entiti baharu didaftarkan"
   },
   "device": {
     "me": {

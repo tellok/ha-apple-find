@@ -56,20 +56,24 @@
         "title": "Afișați numele din Contacte iCloud",
         "description": "Afișați numele din Agenda iCloud în lista de contacte. Apple Find potrivește fiecare persoană după adresa de e-mail sau numărul de telefon pe care îl folosește pentru a-și partaja locația. Dacă nu este găsit niciun nume, lista arată adresa de e-mail sau numărul de telefon. Pentru a activa potrivirea numelor, introduceți o parolă specifică aplicației, generată pentru același cont Apple. Lăsați acest câmp necompletat pentru a-l dezactiva.\n\n[Creați o parolă specifică aplicației]({password_guide_url})",
         "data": {
-          "contacts_password": "Parolă specifică aplicației"
+          "contacts_password": "Parolă specifică aplicației",
+          "retry_friends": "Reîncearcă înregistrarea pentru locațiile prietenilor"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple a respins accesul la Contacte. Verificați parola specifică aplicației.",
-      "contacts_unavailable": "Nu s-a putut citi Contacte iCloud. Încearcă din nou."
+      "contacts_unavailable": "Nu s-a putut citi Contacte iCloud. Încearcă din nou.",
+      "enrollment_failed": "Nu s-a putut termina înregistrarea Apple Find. Încearcă din nou."
     }
   },
   "common": {
     "contacts": "Contacte",
     "devices": "Dispozitive",
     "reauth_notification_title": "Conectați-vă la Apple Find din nou",
-    "reauth_notification_message": "Apple vă solicită să vă conectați din nou. Urmați instrucțiunile de conectare din Home Assistant.\n\n[Remedieri](/config/repairs)"
+    "reauth_notification_message": "Apple vă solicită să vă conectați din nou. Urmați instrucțiunile de conectare din Home Assistant.\n\n[Remedieri](/config/repairs)",
+    "friends_registration": "Localizarea dispozitivelor este disponibilă. Reîncearcă înregistrarea pentru locațiile prietenilor în [setările Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Entități noi înregistrate"
   },
   "device": {
     "me": {

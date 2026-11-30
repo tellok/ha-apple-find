@@ -56,20 +56,24 @@
         "title": "Mostrar nomes dos Contatos do iCloud",
         "description": "Mostre os nomes dos seus contatos do iCloud na lista de contatos. O Apple Find combina cada pessoa pelo endereço de e-mail ou número de telefone que ela usa para compartilhar sua localização. Se nenhum nome for encontrado, a lista mostrará o endereço de e-mail ou número de telefone. Para ativar a correspondência de nomes, insira uma senha específica do aplicativo gerada para a mesma conta Apple. Deixe este campo em branco para desligá-lo.\n\n[Crie uma senha específica do aplicativo]({password_guide_url})",
         "data": {
-          "contacts_password": "Senha específica do aplicativo"
+          "contacts_password": "Senha específica do aplicativo",
+          "retry_friends": "Tentar novamente o registro para localizar amigos"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "A Apple rejeitou o acesso aos Contatos. Verifique a senha específica do aplicativo.",
-      "contacts_unavailable": "Não foi possível ler os Contatos do iCloud. Tente novamente."
+      "contacts_unavailable": "Não foi possível ler os Contatos do iCloud. Tente novamente.",
+      "enrollment_failed": "Não foi possível concluir o registro do Apple Find. Tente novamente."
     }
   },
   "common": {
     "contacts": "Contatos",
     "devices": "Dispositivos",
     "reauth_notification_title": "Faça login no Apple Find novamente",
-    "reauth_notification_message": "A Apple exige que você faça login novamente. Siga as instruções de login no Home Assistant.\n\n[Reparos](/config/repairs)"
+    "reauth_notification_message": "A Apple exige que você faça login novamente. Siga as instruções de login no Home Assistant.\n\n[Reparos](/config/repairs)",
+    "friends_registration": "A localização de dispositivos está disponível. Tente novamente o registro para localizar amigos nas [configurações do Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Novas entidades registradas"
   },
   "device": {
     "me": {

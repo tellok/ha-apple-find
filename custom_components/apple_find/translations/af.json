@@ -56,20 +56,24 @@
         "title": "Wys name vanaf iCloud-kontakte",
         "description": "Wys name van jou iCloud-kontakte in die kontaklys. Apple Find pas by elke persoon deur die e-posadres of telefoonnommer wat hulle gebruik om hul ligging te deel. As geen naam gevind word nie, wys die lys die e-posadres of telefoonnommer. Om naampassing aan te skakel, voer 'n programspesifieke wagwoord in wat vir dieselfde Apple-rekening gegenereer is. Laat hierdie veld leeg om dit af te skakel.\n\n[Skep 'n programspesifieke wagwoord]({password_guide_url})",
         "data": {
-          "contacts_password": "Programspesifieke wagwoord"
+          "contacts_password": "Programspesifieke wagwoord",
+          "retry_friends": "Probeer vrienderegistrasie weer"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple het toegang tot kontakte geweier. Gaan die programspesifieke wagwoord na.",
-      "contacts_unavailable": "Kon nie iCloud-kontakte lees nie. Probeer weer."
+      "contacts_unavailable": "Kon nie iCloud-kontakte lees nie. Probeer weer.",
+      "enrollment_failed": "Kon nie Apple Find klaar registreer nie. Probeer weer."
     }
   },
   "common": {
     "contacts": "Kontakte",
     "devices": "Toestelle",
     "reauth_notification_title": "Meld weer by Apple Find aan",
-    "reauth_notification_message": "Apple vereis dat jy weer aanmeld. Volg die aanmeldaanwysings in Home Assistant.\n\n[Repairs](/config/repairs)"
+    "reauth_notification_message": "Apple vereis dat jy weer aanmeld. Volg die aanmeldaanwysings in Home Assistant.\n\n[Repairs](/config/repairs)",
+    "friends_registration": "Toestelopsporing is beskikbaar. Probeer vrienderegistrasie weer in [Apple Find se instellings](/config/integrations/integration/apple_find).",
+    "registration_completed": "Nuwe entiteite geregistreer"
   },
   "device": {
     "me": {

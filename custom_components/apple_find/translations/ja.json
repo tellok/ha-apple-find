@@ -56,20 +56,24 @@
         "title": "iCloudの連絡先の名前を表示",
         "description": "iCloudの連絡先に保存されている名前を一覧に表示します。Apple Findは、相手が位置情報の共有に使っているメールアドレスや電話番号で連絡先を照合します。名前が見つからない場合は、メールアドレスまたは電話番号が表示されます。この機能を有効にするには、同じApple Accountで発行したアプリ用パスワードを入力してください。無効にするには、空欄のままにしてください。\n\n[アプリ用パスワードを作成する]({password_guide_url})",
         "data": {
-          "contacts_password": "アプリ用パスワード"
+          "contacts_password": "アプリ用パスワード",
+          "retry_friends": "友達の位置情報の登録を再試行"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple は連絡先へのアクセスを拒否しました。アプリ固有のパスワードを確認してください。",
-      "contacts_unavailable": "iCloud 連絡先を読み取れませんでした。もう一度やり直してください。"
+      "contacts_unavailable": "iCloud 連絡先を読み取れませんでした。もう一度やり直してください。",
+      "enrollment_failed": "Apple Find の登録を完了できませんでした。もう一度やり直してください。"
     }
   },
   "common": {
     "contacts": "連絡先",
     "devices": "デバイス",
     "reauth_notification_title": "Apple Find に再サインイン",
-    "reauth_notification_message": "Apple は再度サインインすることを要求します。ホーム アシスタントのサインイン プロンプトに従います。\n\n[修復](/config/repairs)"
+    "reauth_notification_message": "Apple は再度サインインすることを要求します。ホーム アシスタントのサインイン プロンプトに従います。\n\n[修復](/config/repairs)",
+    "friends_registration": "デバイスの位置情報を利用できます。友達の共有位置を表示するには、[Apple Find の設定](/config/integrations/integration/apple_find)で登録を再試行してください。",
+    "registration_completed": "新しいエンティティが登録されました"
   },
   "device": {
     "me": {

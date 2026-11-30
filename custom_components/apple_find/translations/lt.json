@@ -56,20 +56,24 @@
         "title": "Rodyti vardus iš „iCloud Contacts“.",
         "description": "Rodyti vardus iš „iCloud“ kontaktų kontaktų sąraše. „Apple Find“ atitinka kiekvieną asmenį pagal el. pašto adresą arba telefono numerį, kuriuo jie bendrina savo vietą. Jei vardo nerasta, sąraše rodomas el. pašto adresas arba telefono numeris. Norėdami įjungti vardo atitikimą, įveskite konkrečios programos slaptažodį, sugeneruotą tai pačiai Apple paskyrai. Palikite šį lauką tuščią, kad jį išjungtumėte.\n\n[Sukurkite konkrečios programos slaptažodį]({password_guide_url})",
         "data": {
-          "contacts_password": "Konkrečios programos slaptažodis"
+          "contacts_password": "Konkrečios programos slaptažodis",
+          "retry_friends": "Pakartoti draugų vietos registraciją"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "„Apple“ atmetė prieigą prie kontaktų. Patikrinkite konkrečios programos slaptažodį.",
-      "contacts_unavailable": "Nepavyko nuskaityti „iCloud“ kontaktų. Bandykite dar kartą."
+      "contacts_unavailable": "Nepavyko nuskaityti „iCloud“ kontaktų. Bandykite dar kartą.",
+      "enrollment_failed": "Nepavyko užbaigti „Apple Find“ registracijos. Bandykite dar kartą."
     }
   },
   "common": {
     "contacts": "Kontaktai",
     "devices": "Prietaisai",
     "reauth_notification_title": "Dar kartą prisijunkite prie „Apple Find“.",
-    "reauth_notification_message": "„Apple“ reikalauja vėl prisijungti. Vykdykite „Home Assistant“ prisijungimo raginimus.\n\n[Remontai](/config/repairs)"
+    "reauth_notification_message": "„Apple“ reikalauja vėl prisijungti. Vykdykite „Home Assistant“ prisijungimo raginimus.\n\n[Remontai](/config/repairs)",
+    "friends_registration": "Įrenginių vietos nustatymas veikia. Pakartokite draugų vietos registraciją [Apple Find nuostatose](/config/integrations/integration/apple_find).",
+    "registration_completed": "Užregistruoti nauji objektai"
   },
   "device": {
     "me": {

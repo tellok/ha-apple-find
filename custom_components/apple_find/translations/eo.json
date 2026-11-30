@@ -56,20 +56,24 @@
         "title": "Montru nomojn de iCloud Kontaktoj",
         "description": "Montru nomojn de viaj iCloud Kontaktoj en la kontaktlisto. Apple Find kongruas kun ĉiu persono laŭ la retadreso aŭ telefonnumero, kiun ili uzas por dividi sian lokon. Se neniu nomo estas trovita, la listo montras la retadreson aŭ telefonnumeron. Por ŝalti la kongruon de nomoj, enigu program-specifan pasvorton generitan por la sama Apple-Konto. Lasu ĉi tiun kampon malplena por malŝalti ĝin.\n\n[Kreu program-specifan pasvorton]({password_guide_url})",
         "data": {
-          "contacts_password": "Pasvorto specifa por aplikaĵo"
+          "contacts_password": "Pasvorto specifa por aplikaĵo",
+          "retry_friends": "Reprovi registradon por amikoj"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple malakceptis aliron al Kontaktoj. Kontrolu la specifan pasvorton de la aplikaĵo.",
-      "contacts_unavailable": "Ne eblis legi iCloud Kontaktojn. Provu denove."
+      "contacts_unavailable": "Ne eblis legi iCloud Kontaktojn. Provu denove.",
+      "enrollment_failed": "Ne eblis fini registri Apple Find. Provu denove."
     }
   },
   "common": {
     "contacts": "Kontaktoj",
     "devices": "Aparatoj",
     "reauth_notification_title": "Ensalutu al Apple Find denove",
-    "reauth_notification_message": "Apple postulas vin ensaluti denove. Sekvu la ensalutilojn en Hejma Asistanto.\n\n[Repairs](/config/repairs)"
+    "reauth_notification_message": "Apple postulas vin ensaluti denove. Sekvu la ensalutilojn en Hejma Asistanto.\n\n[Repairs](/config/repairs)",
+    "friends_registration": "Spurado de aparatoj disponeblas. Reprovu registradon por amikoj en la [agordoj de Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Novaj entoj registritaj"
   },
   "device": {
     "me": {

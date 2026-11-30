@@ -56,20 +56,24 @@
         "title": "Rādīt vārdus no iCloud kontaktpersonām",
         "description": "Rādīt vārdus no jūsu iCloud Contacts kontaktpersonu sarakstā. Apple Find saskaņo katru personu pēc e-pasta adreses vai tālruņa numura, ko viņi izmanto, lai kopīgotu savu atrašanās vietu. Ja vārds netiek atrasts, sarakstā tiek parādīta e-pasta adrese vai tālruņa numurs. Lai ieslēgtu vārda saskaņošanu, ievadiet tam pašam Apple kontam ģenerētu lietotnes paroli. Lai to izslēgtu, atstājiet šo lauku tukšu.\n\n[Izveidojiet lietotnes paroli]({password_guide_url})",
         "data": {
-          "contacts_password": "Lietotnei noteikta parole"
+          "contacts_password": "Lietotnei noteikta parole",
+          "retry_friends": "Atkārtot draugu atrašanās vietas reģistrāciju"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple noraidīja piekļuvi kontaktpersonām. Pārbaudiet lietotnes paroli.",
-      "contacts_unavailable": "Nevarēja nolasīt iCloud kontaktpersonas. Mēģiniet vēlreiz."
+      "contacts_unavailable": "Nevarēja nolasīt iCloud kontaktpersonas. Mēģiniet vēlreiz.",
+      "enrollment_failed": "Nevarēja pabeigt Apple Find reģistrāciju. Mēģiniet vēlreiz."
     }
   },
   "common": {
     "contacts": "Kontakti",
     "devices": "Ierīces",
     "reauth_notification_title": "Vēlreiz pierakstieties pakalpojumā Apple Find",
-    "reauth_notification_message": "Apple pieprasa vēlreiz pierakstīties. Izpildiet mājas palīgā redzamos pierakstīšanās norādījumus.\n\n[Problēmu novēršana](/config/repairs)"
+    "reauth_notification_message": "Apple pieprasa vēlreiz pierakstīties. Izpildiet mājas palīgā redzamos pierakstīšanās norādījumus.\n\n[Problēmu novēršana](/config/repairs)",
+    "friends_registration": "Ierīču atrašanās vietas noteikšana ir pieejama. Atkārtojiet draugu atrašanās vietas reģistrāciju [Apple Find iestatījumos](/config/integrations/integration/apple_find).",
+    "registration_completed": "Reģistrētas jaunas entītijas"
   },
   "device": {
     "me": {

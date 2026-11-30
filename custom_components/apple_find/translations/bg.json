@@ -56,20 +56,24 @@
         "title": "Показване на имена от iCloud Contacts",
         "description": "Показване на имена от вашите iCloud контакти в списъка с контакти. Apple Find съпоставя всеки човек по имейл адреса или телефонния номер, който използва, за да сподели местоположението си. Ако не бъде намерено име, списъкът показва имейл адреса или телефонния номер. За да включите съвпадението на имена, въведете парола за конкретно приложение, генерирана за същия акаунт в Apple. Оставете това поле празно, за да го изключите.\n\n[Създайте парола за конкретно приложение]({password_guide_url})",
         "data": {
-          "contacts_password": "Парола за конкретно приложение"
+          "contacts_password": "Парола за конкретно приложение",
+          "retry_friends": "Повторен опит за регистрация на приятели"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple отказа достъп до Контакти. Проверете паролата за конкретно приложение.",
-      "contacts_unavailable": "iCloud Contacts не може да се прочете. Опитайте отново."
+      "contacts_unavailable": "iCloud Contacts не може да се прочете. Опитайте отново.",
+      "enrollment_failed": "Регистрирането на Apple Find не можа да завърши. Опитайте отново."
     }
   },
   "common": {
     "contacts": "Контакти",
     "devices": "устройства",
     "reauth_notification_title": "Влезте отново в Apple Find",
-    "reauth_notification_message": "Apple изисква да влезете отново. Следвайте подканите за влизане в Home Assistant.\n\n[Ремонти](/config/repairs)"
+    "reauth_notification_message": "Apple изисква да влезете отново. Следвайте подканите за влизане в Home Assistant.\n\n[Ремонти](/config/repairs)",
+    "friends_registration": "Проследяването на устройства е достъпно. Повторете регистрацията за приятели в [настройките на Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Регистрирани са нови обекти"
   },
   "device": {
     "me": {

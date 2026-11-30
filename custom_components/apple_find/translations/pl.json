@@ -56,20 +56,24 @@
         "title": "Pokaż nazwy z Kontaktów iCloud",
         "description": "Pokaż nazwiska z kontaktów iCloud na liście kontaktów. Apple Find dopasowuje każdą osobę na podstawie adresu e-mail lub numeru telefonu, którego używają do udostępniania swojej lokalizacji. Jeśli nie zostanie znalezione żadne nazwisko, na liście pojawi się adres e-mail lub numer telefonu. Aby włączyć dopasowywanie nazw, wprowadź hasło aplikacji wygenerowane dla tego samego konta Apple. Pozostaw to pole puste, aby je wyłączyć.\n\n[Utwórz hasło specyficzne dla aplikacji]({password_guide_url})",
         "data": {
-          "contacts_password": "Hasło specyficzne dla aplikacji"
+          "contacts_password": "Hasło specyficzne dla aplikacji",
+          "retry_friends": "Ponów rejestrację lokalizacji znajomych"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple odrzuciło dostęp do Kontaktów. Sprawdź hasło aplikacji.",
-      "contacts_unavailable": "Nie można odczytać kontaktów iCloud. Spróbuj ponownie."
+      "contacts_unavailable": "Nie można odczytać kontaktów iCloud. Spróbuj ponownie.",
+      "enrollment_failed": "Nie można dokończyć rejestracji Apple Find. Spróbuj ponownie."
     }
   },
   "common": {
     "contacts": "Kontakty",
     "devices": "Urządzenia",
     "reauth_notification_title": "Zaloguj się ponownie do Apple Find",
-    "reauth_notification_message": "Apple wymaga ponownego zalogowania. Postępuj zgodnie z instrukcjami logowania wyświetlanymi w Home Assistant.\n\n[Problemy](/config/repairs)"
+    "reauth_notification_message": "Apple wymaga ponownego zalogowania. Postępuj zgodnie z instrukcjami logowania wyświetlanymi w Home Assistant.\n\n[Problemy](/config/repairs)",
+    "friends_registration": "Lokalizowanie urządzeń jest dostępne. Ponów rejestrację lokalizacji znajomych w [ustawieniach Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Zarejestrowano nowe encje"
   },
   "device": {
     "me": {

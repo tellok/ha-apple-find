@@ -56,20 +56,24 @@
         "title": "Kuva nimed iCloudi kontaktidest",
         "description": "Kuvage kontaktiloendis oma iCloudi kontaktide nimesid. Apple Find tuvastab iga inimese e-posti aadressi või telefoninumbri järgi, mida nad oma asukoha jagamiseks kasutavad. Kui nime ei leita, kuvatakse loendis e-posti aadress või telefoninumber. Nime sobitamise sisselülitamiseks sisestage sama Apple'i konto jaoks loodud rakendusepõhine parool. Selle väljalülitamiseks jätke see väli tühjaks.\n\n[Looge rakendusepõhine parool]({password_guide_url})",
         "data": {
-          "contacts_password": "Rakendusepõhine parool"
+          "contacts_password": "Rakendusepõhine parool",
+          "retry_friends": "Proovi sõprade registreerimist uuesti"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple keeldus juurdepääsust kontaktidele. Kontrollige rakendusepõhist parooli.",
-      "contacts_unavailable": "ICloudi kontakte ei õnnestunud lugeda. Proovi uuesti."
+      "contacts_unavailable": "ICloudi kontakte ei õnnestunud lugeda. Proovi uuesti.",
+      "enrollment_failed": "Apple Findi registreerimist ei saanud lõpetada. Proovi uuesti."
     }
   },
   "common": {
     "contacts": "Kontaktid",
     "devices": "Seadmed",
     "reauth_notification_title": "Logige uuesti sisse teenusesse Apple Find",
-    "reauth_notification_message": "Apple nõuab teilt uuesti sisse logimist. Järgige koduabilise sisselogimisviipasid.\n\n[Parandused](/config/repairs)"
+    "reauth_notification_message": "Apple nõuab teilt uuesti sisse logimist. Järgige koduabilise sisselogimisviipasid.\n\n[Parandused](/config/repairs)",
+    "friends_registration": "Seadmete jälgimine on saadaval. Proovi sõprade registreerimist uuesti [Apple Find seadetes](/config/integrations/integration/apple_find).",
+    "registration_completed": "Uued olemid registreeritud"
   },
   "device": {
     "me": {

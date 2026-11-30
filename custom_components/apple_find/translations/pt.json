@@ -56,20 +56,24 @@
         "title": "Mostrar nomes dos Contactos do iCloud",
         "description": "Mostre os nomes dos seus contactos do iCloud na lista de contactos. O Apple Find combina cada pessoa pelo endereço de e-mail ou número de telefone que utiliza para partilhar a sua localização. Se não for encontrado nenhum nome, a lista mostra o endereço de e-mail ou o número de telefone. Para ativar a correspondência de nomes, introduza uma palavra-passe específica da aplicação gerada para a mesma conta Apple. Deixe este campo em branco para o desligar.\n\n[Crie uma palavra-passe específica do aplicativo]({password_guide_url})",
         "data": {
-          "contacts_password": "Palavra-passe específica do aplicativo"
+          "contacts_password": "Palavra-passe específica do aplicativo",
+          "retry_friends": "Tentar novamente o registo para localizar amigos"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "A Apple rejeitou o acesso aos Contactos. Verifique a palavra-passe específica do aplicativo.",
-      "contacts_unavailable": "Não foi possível ler os Contactos do iCloud. Tente novamente."
+      "contacts_unavailable": "Não foi possível ler os Contactos do iCloud. Tente novamente.",
+      "enrollment_failed": "Não foi possível concluir o registo do Apple Find. Tente novamente."
     }
   },
   "common": {
     "contacts": "Contatos",
     "devices": "Dispositivos",
     "reauth_notification_title": "Faça login no Apple Find novamente",
-    "reauth_notification_message": "A Apple exige que volte a fazer login. Siga as instruções de login no Home Assistant.\n\n[Correções](/config/repairs)"
+    "reauth_notification_message": "A Apple exige que volte a fazer login. Siga as instruções de login no Home Assistant.\n\n[Correções](/config/repairs)",
+    "friends_registration": "A localização de dispositivos está disponível. Tente novamente o registo para localizar amigos nas [definições do Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Novas entidades registadas"
   },
   "device": {
     "me": {

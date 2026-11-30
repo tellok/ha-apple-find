@@ -56,20 +56,24 @@
         "title": "Nevek megjelenítése az iCloud Névjegyekből",
         "description": "Az iCloud-névjegyekből származó nevek megjelenítése a névjegyzékben. Az Apple Find minden egyes személyt a tartózkodási helyük megosztásához használt e-mail cím vagy telefonszám alapján egyeztet. Ha nem található név, a lista megjeleníti az e-mail címet vagy telefonszámot. A névegyeztetés bekapcsolásához adjon meg egy alkalmazásspecifikus jelszót, amelyet ugyanahhoz az Apple-fiókhoz generáltak. Hagyja üresen ezt a mezőt a kikapcsoláshoz.\n\n[Hozzon létre egy alkalmazásspecifikus jelszót]({password_guide_url})",
         "data": {
-          "contacts_password": "Alkalmazásspecifikus jelszó"
+          "contacts_password": "Alkalmazásspecifikus jelszó",
+          "retry_friends": "Az ismerősök helyzetéhez szükséges regisztráció újrapróbálása"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Az Apple megtagadta a hozzáférést a Névjegyekhez. Ellenőrizze az alkalmazásfüggő jelszót.",
-      "contacts_unavailable": "Nem sikerült beolvasni az iCloud névjegyeket. Próbáld újra."
+      "contacts_unavailable": "Nem sikerült beolvasni az iCloud névjegyeket. Próbáld újra.",
+      "enrollment_failed": "Nem sikerült befejezni az Apple Find regisztrációját. Próbáld újra."
     }
   },
   "common": {
     "contacts": "Kapcsolatok",
     "devices": "Eszközök",
     "reauth_notification_title": "Jelentkezzen be újra az Apple Find szolgáltatásba",
-    "reauth_notification_message": "Az Apple újra be kell jelentkeznie. Kövesse a Home Assistant bejelentkezési utasításait.\n\n[Javítások](/config/repairs)"
+    "reauth_notification_message": "Az Apple újra be kell jelentkeznie. Kövesse a Home Assistant bejelentkezési utasításait.\n\n[Javítások](/config/repairs)",
+    "friends_registration": "Az eszközök követése elérhető. Próbáld újra a regisztrációt az ismerősök helyzetéhez az [Apple Find beállításaiban](/config/integrations/integration/apple_find).",
+    "registration_completed": "Új entitások regisztrálva"
   },
   "device": {
     "me": {

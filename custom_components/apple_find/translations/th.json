@@ -56,20 +56,24 @@
         "title": "แสดงชื่อจากรายชื่อ iCloud",
         "description": "แสดงชื่อจากรายชื่อ iCloud ของคุณในรายชื่อผู้ติดต่อ Apple Find จะจับคู่แต่ละคนตามที่อยู่อีเมลหรือหมายเลขโทรศัพท์ที่พวกเขาใช้เพื่อแชร์ตำแหน่งที่ตั้ง หากไม่พบชื่อ รายการจะแสดงที่อยู่อีเมลหรือหมายเลขโทรศัพท์ หากต้องการเปิดการจับคู่ชื่อ ให้ป้อนรหัสผ่านเฉพาะแอปที่สร้างขึ้นสำหรับบัญชี Apple เดียวกัน ปล่อยช่องนี้ว่างไว้เพื่อปิด\n\n[สร้างรหัสผ่านเฉพาะแอป]({password_guide_url})",
         "data": {
-          "contacts_password": "รหัสผ่านเฉพาะแอป"
+          "contacts_password": "รหัสผ่านเฉพาะแอป",
+          "retry_friends": "ลองลงทะเบียนตำแหน่งของเพื่อนอีกครั้ง"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple ปฏิเสธการเข้าถึงผู้ติดต่อ ตรวจสอบรหัสผ่านเฉพาะแอป",
-      "contacts_unavailable": "ไม่สามารถอ่านรายชื่อ iCloud ได้ ลองอีกครั้ง"
+      "contacts_unavailable": "ไม่สามารถอ่านรายชื่อ iCloud ได้ ลองอีกครั้ง",
+      "enrollment_failed": "ไม่สามารถลงทะเบียน Apple Find ให้เสร็จสิ้นได้ ลองอีกครั้ง"
     }
   },
   "common": {
     "contacts": "รายชื่อผู้ติดต่อ",
     "devices": "อุปกรณ์",
     "reauth_notification_title": "ลงชื่อเข้าใช้ Apple Find อีกครั้ง",
-    "reauth_notification_message": "Apple ต้องการให้คุณลงชื่อเข้าใช้อีกครั้ง ปฏิบัติตามคำแนะนำในการลงชื่อเข้าใช้ใน Home Assistant\n\n[การซ่อมแซม](/config/repairs)"
+    "reauth_notification_message": "Apple ต้องการให้คุณลงชื่อเข้าใช้อีกครั้ง ปฏิบัติตามคำแนะนำในการลงชื่อเข้าใช้ใน Home Assistant\n\n[การซ่อมแซม](/config/repairs)",
+    "friends_registration": "การติดตามอุปกรณ์พร้อมใช้งาน ลองลงทะเบียนตำแหน่งของเพื่อนอีกครั้งใน [การตั้งค่า Apple Find](/config/integrations/integration/apple_find)",
+    "registration_completed": "ลงทะเบียนเอนทิตีใหม่แล้ว"
   },
   "device": {
     "me": {

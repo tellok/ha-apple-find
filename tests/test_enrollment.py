@@ -23,3 +23,27 @@ def test_ids_csr_has_legacy_signature_and_profile_cn():
     assert csr.signature_hash_algorithm.name == "sha1"
     assert csr.subject.get_attributes_for_oid(NameOID.COMMON_NAME)[0].value == hashlib.sha1(b"synthetic-profile").hexdigest().upper()
     assert payload["realm-user-id"] == "synthetic-profile"
+
+
+def test_prepare_people_identifies_failed_push_step(monkeypatch):
+    import subprocess
+    from unittest.mock import Mock
+    import pytest
+    from custom_components.apple_find.backend import prepare_people
+
+    monkeypatch.setattr(subprocess, "run", Mock(side_effect=subprocess.CalledProcessError(1, "apns_probe")))
+    with pytest.raises(SystemExit) as failure:
+        prepare_people.step("apns_probe")
+    assert failure.value.code == prepare_people.STEP_EXIT_CODES["apns_probe"]
+
+
+def test_signature_rejection_survives_enrollment_subprocess(monkeypatch):
+    import subprocess
+    from unittest.mock import Mock
+    import pytest
+    from custom_components.apple_find.backend import prepare_people
+
+    monkeypatch.setattr(subprocess, "run", Mock(side_effect=subprocess.CalledProcessError(21, "apns_probe")))
+    with pytest.raises(SystemExit) as failure:
+        prepare_people.step("apns_probe")
+    assert prepare_people.APNS_FAILURES[failure.value.code] == "apns_activation_signature_rejected"

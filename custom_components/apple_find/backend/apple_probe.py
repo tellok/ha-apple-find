@@ -313,10 +313,10 @@ class ResearchAccount(AsyncAppleAccount):
                       **getattr(self._http, "last_response_metadata", {})}
         save_private(PRIVATE / "twofactor-validation.json", diagnostic)
         print(json.dumps(diagnostic), flush=True)
-        if not response.ok:
-            raise RuntimeError("Two-factor validation endpoint rejected the request")
         if error == -21669:
             raise VerificationCodeRejected("Apple did not accept this verification code")
+        if not response.ok:
+            raise RuntimeError("Two-factor validation endpoint rejected the request")
         if error is not None and error != 0:
             raise RuntimeError("Two-factor code not accepted")
         self.harvest_header_tokens()

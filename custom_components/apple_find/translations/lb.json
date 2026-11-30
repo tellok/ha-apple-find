@@ -56,20 +56,24 @@
         "title": "Weist Nimm vun iCloud Kontakter",
         "description": "Weist Nimm vun Ärem iCloud Kontakter an der Kontaktlëscht. Apple Find entsprécht all Persoun duerch d'E-Mailadress oder d'Telefonsnummer déi se benotze fir hir Positioun ze deelen. Wann keen Numm fonnt gëtt, weist d'Lëscht d'E-Mailadress oder d'Telefonsnummer. Fir den Numm Matching auszeschalten, gitt en appspezifesche Passwuert fir deeselwechten Apple Kont generéiert. Loosst dëst Feld eidel fir et auszeschalten.\n\n[Erstellt en appspezifesche Passwuert]({password_guide_url})",
         "data": {
-          "contacts_password": "App-spezifesch Passwuert"
+          "contacts_password": "App-spezifesch Passwuert",
+          "retry_friends": "Registréierung fir Frënn nach eng Kéier probéieren"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple refuséiert Zougang zu Kontakter. Kontrolléiert d'App-spezifesch Passwuert.",
-      "contacts_unavailable": "Konnt iCloud Kontakter net liesen. Probéiert nach eng Kéier."
+      "contacts_unavailable": "Konnt iCloud Kontakter net liesen. Probéiert nach eng Kéier.",
+      "enrollment_failed": "Konnt d'Aschreiwung vun Apple Find net fäerdeg maachen. Probéiert nach eng Kéier."
     }
   },
   "common": {
     "contacts": "Kontakter",
     "devices": "Apparater",
     "reauth_notification_title": "Mellt Iech erëm bei Apple Find un",
-    "reauth_notification_message": "Apple verlaangt datt Dir Iech erëm umellt. Follegt d'Umeldungsinstruktiounen am Home Assistant.\n\n[Repairs](/config/repairs)"
+    "reauth_notification_message": "Apple verlaangt datt Dir Iech erëm umellt. Follegt d'Umeldungsinstruktiounen am Home Assistant.\n\n[Repairs](/config/repairs)",
+    "friends_registration": "D'Geräterortung ass verfügbar. Probéiert d'Registréierung fir Frënn nach eng Kéier an den [Apple Find-Astellungen](/config/integrations/integration/apple_find).",
+    "registration_completed": "Nei Entitéite registréiert"
   },
   "device": {
     "me": {

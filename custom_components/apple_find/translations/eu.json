@@ -56,20 +56,24 @@
         "title": "Erakutsi iCloud Kontaktuen izenak",
         "description": "Erakutsi zure iCloud Kontaktuen izenak kontaktuen zerrendan. Apple Find-ek pertsona bakoitzarekin bat egiten du bere kokapena partekatzeko erabiltzen duen helbide elektronikoaren edo telefono-zenbakiaren arabera. Izenik aurkitzen ez bada, zerrendak helbide elektronikoa edo telefono zenbakia erakusten du. Izenak bat etortzea aktibatzeko, sartu Apple kontu bererako sortutako aplikaziorako berariazko pasahitza. Utzi eremu hau hutsik desaktibatzeko.\n\n[Sortu aplikazioaren pasahitz espezifikoa]({password_guide_url})",
         "data": {
-          "contacts_password": "Aplikazioaren pasahitz espezifikoa"
+          "contacts_password": "Aplikazioaren pasahitz espezifikoa",
+          "retry_friends": "Saiatu berriro lagunen kokapenerako erregistroa egiten"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple-k Kontaktuetarako sarbidea baztertu du. Egiaztatu aplikazioaren pasahitza espezifikoa.",
-      "contacts_unavailable": "Ezin izan dira irakurri iCloud Kontaktuak. Saiatu berriro."
+      "contacts_unavailable": "Ezin izan dira irakurri iCloud Kontaktuak. Saiatu berriro.",
+      "enrollment_failed": "Ezin izan da Apple Find erregistratzen amaitu. Saiatu berriro."
     }
   },
   "common": {
     "contacts": "Kontaktuak",
     "devices": "Gailuak",
     "reauth_notification_title": "Hasi saioa berriro Apple Find-en",
-    "reauth_notification_message": "Applek berriro saioa hasteko eskatzen dizu. Jarraitu Home Assistant-en saioa hasteko gomendioak.\n\n[Konponketak](/config/repairs)"
+    "reauth_notification_message": "Applek berriro saioa hasteko eskatzen dizu. Jarraitu Home Assistant-en saioa hasteko gomendioak.\n\n[Konponketak](/config/repairs)",
+    "friends_registration": "Gailuak aurki daitezke. Saiatu berriro lagunen kokapenerako erregistroa egiten [Apple Find ezarpenetan](/config/integrations/integration/apple_find).",
+    "registration_completed": "Entitate berriak erregistratu dira"
   },
   "device": {
     "me": {

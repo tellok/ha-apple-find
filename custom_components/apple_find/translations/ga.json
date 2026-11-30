@@ -56,20 +56,24 @@
         "title": "Taispeáin ainmneacha ó iCloud Teagmhálacha",
         "description": "Taispeáin ainmneacha ó do Teagmhálacha iCloud sa liosta teagmhála. Meaitseálann Apple Find gach duine leis an seoladh ríomhphoist nó leis an uimhir theileafóin a úsáideann siad chun a suíomh a roinnt. Mura bhfuarthas aon ainm, taispeánann an liosta an seoladh ríomhphoist nó an uimhir theileafóin. Chun meaitseáil ainmneacha a chur ar siúl, cuir isteach pasfhocal a bhaineann go sonrach leis an aip a ghintear don Chuntas Apple céanna. Fág bán an réimse seo chun é a chasadh as.\n\n[Cruthaigh pasfhocal a bhaineann go sonrach leis an aip]({password_guide_url})",
         "data": {
-          "contacts_password": "Pasfhocal a bhaineann go sonrach leis an bhfeidhmchlár"
+          "contacts_password": "Pasfhocal a bhaineann go sonrach leis an bhfeidhmchlár",
+          "retry_friends": "Bain triail eile as clárú do shuíomhanna cairde"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Dhiúltaigh Apple rochtain ar Theagmhálaithe. Seiceáil an pasfhocal a bhaineann go sonrach leis an aip.",
-      "contacts_unavailable": "Níorbh fhéidir Teagmhálacha iCloud a léamh. Bain triail eile as."
+      "contacts_unavailable": "Níorbh fhéidir Teagmhálacha iCloud a léamh. Bain triail eile as.",
+      "enrollment_failed": "Níorbh fhéidir clárú Apple Find a chríochnú. Bain triail eile as."
     }
   },
   "common": {
     "contacts": "Teagmhálaithe",
     "devices": "Gléasanna",
     "reauth_notification_title": "Sínigh isteach arís in Apple Find",
-    "reauth_notification_message": "Éilíonn Apple ort síniú isteach arís. Lean na leideanna síniú isteach in Home Assistant.\n\n[Deisiúcháin](/config/repairs)"
+    "reauth_notification_message": "Éilíonn Apple ort síniú isteach arís. Lean na leideanna síniú isteach in Home Assistant.\n\n[Deisiúcháin](/config/repairs)",
+    "friends_registration": "Tá rianú gléasanna ar fáil. Bain triail eile as clárú do shuíomhanna cairde i [socruithe Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "Aonáin nua cláraithe"
   },
   "device": {
     "me": {

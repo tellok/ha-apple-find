@@ -56,20 +56,24 @@
         "title": "Näytä nimet iCloud-yhteystiedoista",
         "description": "Näytä iCloud-yhteystiedoissasi olevat nimet yhteystietoluettelossa. Apple Find etsii jokaista henkilöä sen sähköpostiosoitteen tai puhelinnumeron perusteella, jota he käyttävät sijaintinsa jakamiseen. Jos nimeä ei löydy, luettelossa näkyy sähköpostiosoite tai puhelinnumero. Ota nimien vastaavuus käyttöön kirjoittamalla samalle Apple-tilille luotu sovelluskohtainen salasana. Jätä tämä kenttä tyhjäksi poistaaksesi sen käytöstä.\n\n[Luo sovelluskohtainen salasana]({password_guide_url})",
         "data": {
-          "contacts_password": "Sovelluskohtainen salasana"
+          "contacts_password": "Sovelluskohtainen salasana",
+          "retry_friends": "Yritä ystävien sijaintien rekisteröintiä uudelleen"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple esti pääsyn yhteystietoihin. Tarkista sovelluskohtainen salasana.",
-      "contacts_unavailable": "iCloud-yhteystietoja ei voitu lukea. Yritä uudelleen."
+      "contacts_unavailable": "iCloud-yhteystietoja ei voitu lukea. Yritä uudelleen.",
+      "enrollment_failed": "Apple Findin rekisteröintiä ei voitu viimeistellä. Yritä uudelleen."
     }
   },
   "common": {
     "contacts": "Yhteystiedot",
     "devices": "Laitteet",
     "reauth_notification_title": "Kirjaudu uudelleen Apple Findiin",
-    "reauth_notification_message": "Apple vaatii sinua kirjautumaan uudelleen sisään. Noudata Home Assistantin kirjautumiskehotteita.\n\n[Korjaukset](/config/repairs)"
+    "reauth_notification_message": "Apple vaatii sinua kirjautumaan uudelleen sisään. Noudata Home Assistantin kirjautumiskehotteita.\n\n[Korjaukset](/config/repairs)",
+    "friends_registration": "Laitteiden paikannus on käytettävissä. Yritä ystävien sijaintien rekisteröintiä uudelleen [Apple Findin asetuksissa](/config/integrations/integration/apple_find).",
+    "registration_completed": "Uusia entiteettejä rekisteröity"
   },
   "device": {
     "me": {

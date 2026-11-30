@@ -1,7 +1,6 @@
 """Read location reports from the native Find My Devices service on Linux."""
 import argparse
 import asyncio
-import base64
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -39,8 +38,8 @@ def device_snapshot(devices, previous, now):
             continue
         target = device_target(identifier)
         sound = supports_sound(device)
-        if target in catalog:
-            catalog[target]["play_sound"] = sound
+        name = device.get("name") or device.get("deviceDisplayName") or catalog.get(target, {}).get("name") or "Apple device"
+        catalog[target] = {"target_id": target, "name": name, "play_sound": sound}
         location = device.get("location")
         if not device.get("locationEnabled") or not isinstance(location, dict) or location.get("isOld"):
             continue
@@ -58,30 +57,67 @@ def device_snapshot(devices, previous, now):
             Position.from_snapshot(position, target_id=target, now=now, max_age=MAX_AGE)
         except (KeyError, ValueError, TypeError, OSError, OverflowError):
             continue
-        name = device.get("name") or device.get("deviceDisplayName") or "Apple device"
-        catalog[target] = {"target_id": target, "name": name, "position": position, "play_sound": sound}
+        catalog[target]["position"] = position
         if device.get("fmlyShare") is False and (discovery_key := device_discovery_key(device.get("deviceDiscoveryId"))):
             catalog[target]["discovery_key"] = discovery_key
     return {"schema_version": 1, "devices": list(catalog.values())}
 
 
-async def _device_credentials(provider):
+async def prepare_device_session(state, provider, http):
+    """Resolve the device endpoint on demand for a signed-in account."""
+    login = state["login"]["data"]
+    mobileme = login["mobileme_data"]
+    locator = "com.apple.Dataclass.DeviceLocator"
+    if mobileme.get(locator, {}).get("appHostname"):
+        return
+    headers = await provider.get_headers(state["ids"]["uid"], state["ids"]["devid"])
+    headers["X-MMe-Client-Info"] = provider.client
+    for host in ("setup.icloud.com", "setup.icloud.com.cn"):
+        response = await http.get(f"https://{host}/setup/get_account_settings", headers=headers,
+                                  auth=(str(login["dsid"]), mobileme["tokens"]["mmeAuthToken"]))
+        if response.status_code == 429:
+            raise AppleRequestError("Device settings rate limited", 429)
+        if response.ok:
+            settings = response.plist().get("com.apple.mobileme", {}).get(locator, {})
+            if settings.get("appHostname"):
+                apple_url(f"https://{settings['appHostname']}")
+                mobileme[locator] = settings
+                return
+    raise ValueError("Apple did not provide a device locator endpoint")
+
+
+async def _device_credentials(provider, http):
     state = json.loads((PRIVATE / "account.json").read_text())
     login = state["login"]["data"]
     mobileme = login["mobileme_data"]
     dsid = str(int(login["dsid"]))
-    push = json.loads((PRIVATE / "apns-identity.json").read_text())
-    host = mobileme["com.apple.Dataclass.DeviceLocator"]["appHostname"]
+    device_id = state["ids"]["devid"]
+    locator = "com.apple.Dataclass.DeviceLocator"
+    host = mobileme.get(locator, {}).get("appHostname")
+    if not host:
+        # The sign-in response may contain only the token. Cache the endpoint separately
+        # so discovering it does not change the account generation during polling.
+        cache = PRIVATE / "device-service.json"
+        generation = account_generation()
+        try:
+            service = json.loads(cache.read_text())
+            if service["dsid"] == dsid and service["generation"] == generation:
+                host = service["host"]
+        except (OSError, KeyError, ValueError, TypeError):
+            pass
+        if not host:
+            await prepare_device_session(state, provider, http)
+            host = mobileme[locator]["appHostname"]
+            save_private(cache, {"dsid": dsid, "generation": generation, "host": host})
     url = apple_url(f"https://{host}/fmipservice/device/{dsid}")
-    headers = await provider.get_headers(state["ids"]["uid"], push["device_id"])
+    headers = await provider.get_headers(state["ids"]["uid"], device_id)
     headers.update({"X-MMe-Client-Info": provider.client, "X-Apple-Realm-Support": "1.0",
                     "X-Apple-Find-API-Ver": "3.0", "X-Apple-AuthScheme": "Forever",
                     "User-Agent": "FindMy/310.3.1 CFNetwork/1408.0.4 Darwin/22.5.0",
                     "Accept": "application/json"})
     context = {"appName": "FindMy", "appVersion": "7.0", "deviceClass": "Mac",
                "productType": provider._model, "osVersion": provider._os,
-               "deviceUDID": push["device_id"].upper(),
-               "apsToken": base64.b64decode(push["token"], validate=True).hex().upper(),
+               "deviceUDID": device_id.upper(),
                "fmly": True, "push": False, "shouldLocate": True, "selectedDevice": "all"}
     return url, (dsid, mobileme["tokens"]["mmeFMIPAppToken"]), headers, context
 
@@ -115,7 +151,7 @@ async def _init_client(http, credentials, *, locate):
 
 
 async def fetch_devices(provider, http):
-    credentials = await _device_credentials(provider)
+    credentials = await _device_credentials(provider, http)
     return (await _init_client(http, credentials, locate=True))["content"]
 
 
@@ -124,7 +160,7 @@ class SoundTargetUnavailable(RuntimeError):
 
 
 async def play_sound(provider, http, target):
-    credentials = await _device_credentials(provider)
+    credentials = await _device_credentials(provider, http)
     devices = await _init_client(http, credentials, locate=False)
     matches = [
         device for device in devices["content"] if isinstance(device.get("id"), str)

@@ -56,20 +56,24 @@
         "title": "إظهار الأسماء من جهات اتصال iCloud",
         "description": "إظهار الأسماء من جهات اتصال iCloud الخاصة بك في قائمة جهات الاتصال. يطابق Apple Find كل شخص حسب عنوان البريد الإلكتروني أو رقم الهاتف الذي يستخدمه لمشاركة موقعه. إذا لم يتم العثور على اسم، فستعرض القائمة عنوان البريد الإلكتروني أو رقم الهاتف. لتشغيل مطابقة الأسماء، أدخل كلمة المرور الخاصة بالتطبيق والتي تم إنشاؤها لنفس حساب Apple. اترك هذا الحقل فارغًا لإيقاف تشغيله.\n\n[قم بإنشاء كلمة مرور خاصة بالتطبيق]({password_guide_url})",
         "data": {
-          "contacts_password": "كلمة المرور الخاصة بالتطبيق"
+          "contacts_password": "كلمة المرور الخاصة بالتطبيق",
+          "retry_friends": "إعادة محاولة تسجيل الأصدقاء"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "رفضت شركة Apple الوصول إلى جهات الاتصال. تحقق من كلمة المرور الخاصة بالتطبيق.",
-      "contacts_unavailable": "لا يمكن قراءة جهات اتصال iCloud. حاول ثانية."
+      "contacts_unavailable": "لا يمكن قراءة جهات اتصال iCloud. حاول ثانية.",
+      "enrollment_failed": "تعذر إنهاء تسجيل Apple Find. حاول ثانية."
     }
   },
   "common": {
     "contacts": "جهات الاتصال",
     "devices": "الأجهزة",
     "reauth_notification_title": "قم بتسجيل الدخول إلى Apple Find مرة أخرى",
-    "reauth_notification_message": "تطلب Apple منك تسجيل الدخول مرة أخرى. اتبع مطالبات تسجيل الدخول في Home Assistant.\n\n[الإصلاحات](/config/repairs)"
+    "reauth_notification_message": "تطلب Apple منك تسجيل الدخول مرة أخرى. اتبع مطالبات تسجيل الدخول في Home Assistant.\n\n[الإصلاحات](/config/repairs)",
+    "friends_registration": "تتبّع الأجهزة متاح. أعد محاولة تسجيل الأصدقاء في [إعدادات Apple Find](/config/integrations/integration/apple_find).",
+    "registration_completed": "تم تسجيل كيانات جديدة"
   },
   "device": {
     "me": {

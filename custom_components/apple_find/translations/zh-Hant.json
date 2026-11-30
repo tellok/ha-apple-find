@@ -56,20 +56,24 @@
         "title": "顯示 iCloud 聯絡人姓名",
         "description": "在聯絡人清單中顯示 iCloud 聯絡人中儲存的姓名。Apple Find 會用對方分享位置時使用的電子郵件地址或電話號碼比對。如果找不到姓名，清單會顯示電子郵件地址或電話號碼。若要啟用這項功能，請輸入相同 Apple 帳號所產生的 App 專用密碼。留空即可停用。\n\n[如何產生 App 專用密碼]({password_guide_url})",
         "data": {
-          "contacts_password": "App 專用密碼"
+          "contacts_password": "App 專用密碼",
+          "retry_friends": "重試好友位置註冊"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple 拒絕存取通訊錄。檢查應用程式專用密碼。",
-      "contacts_unavailable": "無法讀取 iCloud 通訊錄。再試一次。"
+      "contacts_unavailable": "無法讀取 iCloud 通訊錄。再試一次。",
+      "enrollment_failed": "無法完成 Apple Find 註冊。再試一次。"
     }
   },
   "common": {
     "contacts": "聯絡人",
     "devices": "裝置",
     "reauth_notification_title": "再次登入 Apple Find",
-    "reauth_notification_message": "Apple 要求您重新登入。請依照 Home Assistant 中的登入提示操作。\n\n[修復](/config/repairs)"
+    "reauth_notification_message": "Apple 要求您重新登入。請依照 Home Assistant 中的登入提示操作。\n\n[修復](/config/repairs)",
+    "friends_registration": "裝置定位可用。若要查看好友分享的位置，請在 [Apple Find 設定](/config/integrations/integration/apple_find) 中重試好友註冊。",
+    "registration_completed": "新實體註冊完成"
   },
   "device": {
     "me": {

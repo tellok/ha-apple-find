@@ -56,20 +56,24 @@
         "title": "Name us de iCloud-Kontäkt übernäh",
         "description": "Zeigt d Name us dine iCloud-Kontäkt i de Kontaktlischte vo Apple Find i Home Assistant. Apple Find suecht jede Kontakt über d E-Mail-Adrässe oder d Telefonnummere, wo die Person zum Teile vom Standort brucht. Wänn kei Name gfunde wird, zeigt Apple Find wiiterhin d E-Mail-Adrässe oder d Telefonnummere. Zum Ischalte bruchsch es appspezifischs Passwort vom gliiche Apple-Account. Zum Usschalte lahsch s Fäld läär.\n\n[Es appspezifischs Passwort erstelle]({password_guide_url})",
         "data": {
-          "contacts_password": "Appspezifischs Passwort für iCloud-Kontäkt"
+          "contacts_password": "Appspezifischs Passwort für iCloud-Kontäkt",
+          "retry_friends": "Registrierig für Fründesstandort nomal probiere"
         }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple hät de Zugriff uf d Kontäkt verweigeret. Prüef s appspezifische Passwort.",
-      "contacts_unavailable": "D iCloud-Kontäkt händ nöd chönne gläse werde. Versuech s nomal."
+      "contacts_unavailable": "D iCloud-Kontäkt händ nöd chönne gläse werde. Versuech s nomal.",
+      "enrollment_failed": "Apple Find hät nöd chönne registriert werde. Versuech s nomal."
     }
   },
   "common": {
     "contacts": "Kontäkt",
     "devices": "Grät",
     "reauth_notification_title": "Mäld di nomal bi Apple Find aa",
-    "reauth_notification_message": "Apple verlangt, dass du di nomal aamäldisch. Mach [Reparature](/config/repairs) uf und folg de Schritt zum Aamälde."
+    "reauth_notification_message": "Apple verlangt, dass du di nomal aamäldisch. Mach [Reparature](/config/repairs) uf und folg de Schritt zum Aamälde.",
+    "friends_registration": "D Grätortig isch verfüegbar. Probier d Registrierig für Fründesstandort i de [Apple Find-Iistellige](/config/integrations/integration/apple_find) nomal.",
+    "registration_completed": "Neui Entitäte registriert"
   },
   "device": {
     "me": {
