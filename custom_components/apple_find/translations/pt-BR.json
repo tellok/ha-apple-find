@@ -91,7 +91,7 @@
       },
       "location_history": {
         "title": "Arquivo independente de localizações",
-        "description": "O Recorder tem um período de retenção global. Este arquivo permite guardar os trajetos do Apple Find durante mais tempo com um prazo próprio.\n\nO arquivo local fica desativado por padrão. O Recorder do Home Assistant registra as posições. Ao ativar, defina quantos dias manter. Reduzir o período exclui os dados arquivados mais antigos. Um período de retenção longo pode fazer com que os dados de localização ocupem todo o espaço de armazenamento disponível.",
+        "description": "O Recorder do Home Assistant aplica um prazo global e não permite definir um prazo específico para o Apple Find. Ative este arquivo para guardar os trajetos do Apple Find durante meses ou anos com um prazo próprio.\n\nAs versões compatíveis do [ha-location-history-card](https://github.com/tellok/ha-location-history-card) consultam automaticamente o arquivo para mostrar trajetos anteriores ao histórico disponível no Recorder.\n\nO arquivo local fica desativado por padrão. O Recorder do Home Assistant registra as posições. Ao ativar, defina quantos dias manter. Reduzir o período exclui os dados arquivados mais antigos. Um período de retenção longo pode fazer com que os dados de localização ocupem todo o espaço de armazenamento disponível.",
         "data": {
           "history_enabled": "Ativar o arquivo SQLite local",
           "history_keep_days": "Dias de retenção"

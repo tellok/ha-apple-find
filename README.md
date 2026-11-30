@@ -148,4 +148,4 @@ Home Assistant configuration backups include this archive. Apple Find flushes qu
 
 If the archive database fails, Apple Find logs a warning and disables archive reads and writes until Home Assistant restarts. Live trackers continue to update normally, including updates recorded by Recorder.
 
-[Location History Card](https://github.com/tellok/ha-location-history-card) can fill older portions of a selected range from this archive through Apple Find's authenticated Home Assistant API. The archive starts collecting when this version is installed. Older Recorder data and CSV exports require a separate migration.
+[Location History Card](https://github.com/tellok/ha-location-history-card) can fill older portions of a selected range from this archive through Apple Find's authenticated Home Assistant API. The archive starts collecting new fixes after you enable it. Older Recorder data and CSV exports require a separate migration.

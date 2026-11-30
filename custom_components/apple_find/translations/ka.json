@@ -91,7 +91,7 @@
       },
       "location_history": {
         "title": "Independent location archive",
-        "description": "Recorder has a global retention period. This archive lets you keep Apple Find tracks longer on their own schedule.\n\nThe local archive is off by default. Home Assistant Recorder still records tracker updates. When enabling the archive, set the number of days to keep. Shortening retention deletes older archived locations. Longer retention can accumulate enough location data to exhaust available storage.",
+        "description": "Home Assistant Recorder uses a global retention period, so Apple Find cannot have its own retention setting there. Enable this archive to keep Apple Find tracks for months or years on a separate schedule.\n\nCompatible versions of [ha-location-history-card](https://github.com/tellok/ha-location-history-card) automatically use the archive to show tracks older than the history available in Recorder.\n\nThe local archive is off by default. Home Assistant Recorder still records tracker updates. When enabling the archive, set the number of days to keep. Shortening retention deletes older archived locations. Longer retention can accumulate enough location data to exhaust available storage.",
         "data": {
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"

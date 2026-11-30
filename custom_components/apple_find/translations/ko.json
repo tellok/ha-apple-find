@@ -91,7 +91,7 @@
       },
       "location_history": {
         "title": "독립 위치 보관",
-        "description": "Recorder의 보관 기간은 전체에 적용됩니다. 이 보관 기능을 사용하면 Apple Find 위치 경로에 별도의 보관 기간을 지정해 오래 저장할 수 있습니다.\n\n로컬 보관은 기본적으로 꺼져 있습니다. Home Assistant Recorder는 위치 업데이트를 저장합니다. 기능을 켤 때 보관 일수를 설정하세요. 기간을 줄이면 오래된 보관 기록이 삭제됩니다. 보관 기간이 길면 위치 데이터가 쌓여 사용 가능한 저장 공간이 부족해질 수 있습니다.",
+        "description": "Home Assistant Recorder의 보관 기간은 전체에 적용되므로 Apple Find에만 별도로 설정할 수 없습니다. Apple Find의 이동 경로를 수개월 또는 수년간 보관하려면 이 기능을 켜세요.\n\n호환되는 [ha-location-history-card](https://github.com/tellok/ha-location-history-card) 버전은 이 보관 데이터를 자동으로 조회해 Recorder에 남아 있는 기록보다 오래된 경로를 표시합니다.\n\n로컬 보관은 기본적으로 꺼져 있습니다. Home Assistant Recorder는 위치 업데이트를 저장합니다. 기능을 켤 때 보관 일수를 설정하세요. 기간을 줄이면 오래된 보관 기록이 삭제됩니다. 보관 기간이 길면 위치 데이터가 쌓여 사용 가능한 저장 공간이 부족해질 수 있습니다.",
         "data": {
           "history_enabled": "로컬 SQLite 보관 활성화",
           "history_keep_days": "보관 일수"

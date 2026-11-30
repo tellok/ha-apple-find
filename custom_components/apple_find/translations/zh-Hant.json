@@ -91,7 +91,7 @@
       },
       "location_history": {
         "title": "獨立定位封存",
-        "description": "Recorder 的保留期全域生效，獨立封存可長期保存 Apple Find 軌跡。\n\n預設關閉獨立封存，定位歷史由 Home Assistant 的 Recorder 記錄。開啟後，請設定軌跡保留天數。縮短保留期間會清理較早的封存記錄。保留時間過長時，累積的定位資料可能用盡可用的儲存空間。",
+        "description": "Home Assistant 內建的 Recorder 採用全域保留期，無法為 Apple Find 單獨設定。若要單獨保留幾個月甚至幾年的定位軌跡，請啟用獨立封存並設定保留天數。\n\n使用支援此功能的 [ha-location-history-card](https://github.com/tellok/ha-location-history-card) 時，卡片會自動從獨立封存讀取 Recorder 已清除的軌跡，並在地圖上顯示。\n\n預設關閉獨立封存，定位歷史由 Home Assistant 的 Recorder 記錄。開啟後，請設定軌跡保留天數。縮短保留期間會清理較早的封存記錄。保留時間過長時，累積的定位資料可能用盡可用的儲存空間。",
         "data": {
           "history_enabled": "啟用獨立 SQLite 封存",
           "history_keep_days": "保留天數"
