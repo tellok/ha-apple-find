@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registracija za ogled lokacij prijateljev",
-        "description": "Poiščete lahko svoje naprave in naprave v družinski skupini. Lokacije, ki jih delijo prijatelji, začasno niso na voljo.\n\nZa razlog in najnovejše informacije glejte [GitHub #14]({issue_url})."
+        "description": "Poiščete lahko svoje naprave in naprave v družinski skupini. Lokacije, ki jih delijo prijatelji, začasno niso na voljo.\n\nZa razlog in najnovejše informacije glejte [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Poskusi znova"
+        }
       },
       "friend_locations_completed": {
         "title": "Registracija za ogled lokacij prijateljev (Končano)",
-        "description": "Registracija za lokacije prijateljev je aktivna.\n\nZa razlog in najnovejše informacije glejte [GitHub #14]({issue_url})."
+        "description": "Registracija za lokacije prijateljev je aktivna.\n\nZa razlog in najnovejše informacije glejte [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Poskusi znova"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registracija ni uspela",
+        "description": "Poiščete lahko svoje naprave in naprave v družinski skupini. Lokacije, ki jih delijo prijatelji, začasno niso na voljo.\n\nZa razlog in najnovejše informacije glejte [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Poskusi znova"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple je zavrnil dostop do stikov. Preverite geslo za aplikacijo.",
       "contacts_unavailable": "Stikov iCloud ni bilo mogoče prebrati. poskusi ponovno"
+    },
+    "progress": {
+      "friend_registration": "Registracija poteka…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Znova se prijavite v Apple Find",
     "reauth_notification_message": "Apple zahteva, da se znova prijavite. Sledite pozivom za prijavo v Home Assistant.\n\n[Popravila](/config/repairs)",
     "friends_registration": "Poiščete lahko svoje naprave in naprave v družinski skupini. Lokacije, ki jih delijo prijatelji, začasno niso na voljo.\n\nZa razlog in najnovejše informacije glejte [GitHub #14]({issue_url}).",
-    "registration_completed": "Registrirane so nove entitete"
+    "registration_completed": "Registrirane so nove entitete",
+    "friends_registration_success": "Registracija za lokacije prijateljev je aktivna."
   },
   "device": {
     "me": {

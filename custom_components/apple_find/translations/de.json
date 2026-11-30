@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registrierung zum Anzeigen von Freundesstandorten",
-        "description": "Du kannst deine eigenen Geräte und die Geräte deiner Familiengruppe orten. Von Freunden geteilte Standorte sind vorübergehend nicht verfügbar.\n\nDen Grund und den aktuellen Stand findest du unter [GitHub #14]({issue_url})."
+        "description": "Du kannst deine eigenen Geräte und die Geräte deiner Familiengruppe orten. Von Freunden geteilte Standorte sind vorübergehend nicht verfügbar.\n\nDen Grund und den aktuellen Stand findest du unter [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Erneut versuchen"
+        }
       },
       "friend_locations_completed": {
         "title": "Registrierung zum Anzeigen von Freundesstandorten (Abgeschlossen)",
-        "description": "Die Standortfreigabe von Freunden ist eingerichtet.\n\nDen Grund und den aktuellen Stand findest du unter [GitHub #14]({issue_url})."
+        "description": "Die Standortfreigabe von Freunden ist eingerichtet.\n\nDen Grund und den aktuellen Stand findest du unter [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Erneut versuchen"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registrierung fehlgeschlagen",
+        "description": "Du kannst deine eigenen Geräte und die Geräte deiner Familiengruppe orten. Von Freunden geteilte Standorte sind vorübergehend nicht verfügbar.\n\nDen Grund und den aktuellen Stand findest du unter [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Erneut versuchen"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple hat den Zugriff auf Kontakte abgelehnt. Überprüfen Sie das App-spezifische Passwort.",
       "contacts_unavailable": "iCloud-Kontakte konnten nicht gelesen werden. Versuchen Sie es erneut."
+    },
+    "progress": {
+      "friend_registration": "Registrierung läuft…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Erneut bei Apple Find anmelden",
     "reauth_notification_message": "Apple verlangt von Ihnen eine erneute Anmeldung. Befolgen Sie die Anmeldeanweisungen in Home Assistant.\n\n[Reparaturen](/config/repairs)",
     "friends_registration": "Du kannst deine eigenen Geräte und die Geräte deiner Familiengruppe orten. Von Freunden geteilte Standorte sind vorübergehend nicht verfügbar.\n\nDen Grund und den aktuellen Stand findest du unter [GitHub #14]({issue_url}).",
-    "registration_completed": "Neue Entitäten registriert"
+    "registration_completed": "Neue Entitäten registriert",
+    "friends_registration_success": "Die Standortfreigabe von Freunden ist eingerichtet."
   },
   "device": {
     "me": {

@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registra’t per veure la ubicació dels amics",
-        "description": "Pots localitzar els teus dispositius i els del grup familiar. Les ubicacions compartides pels amics no estan disponibles temporalment.\n\nPer conèixer el motiu i les novetats, consulta [GitHub #14]({issue_url})."
+        "description": "Pots localitzar els teus dispositius i els del grup familiar. Les ubicacions compartides pels amics no estan disponibles temporalment.\n\nPer conèixer el motiu i les novetats, consulta [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Torna-ho a provar"
+        }
       },
       "friend_locations_completed": {
         "title": "Registra’t per veure la ubicació dels amics (Completat)",
-        "description": "La ubicació dels amics està activada.\n\nPer conèixer el motiu i les novetats, consulta [GitHub #14]({issue_url})."
+        "description": "La ubicació dels amics està activada.\n\nPer conèixer el motiu i les novetats, consulta [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Torna-ho a provar"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "No s’ha pogut completar el registre",
+        "description": "Pots localitzar els teus dispositius i els del grup familiar. Les ubicacions compartides pels amics no estan disponibles temporalment.\n\nPer conèixer el motiu i les novetats, consulta [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Torna-ho a provar"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple va rebutjar l'accés a Contactes. Comproveu la contrasenya específica de l'aplicació.",
       "contacts_unavailable": "No s'han pogut llegir els contactes d'iCloud. Torna-ho a provar."
+    },
+    "progress": {
+      "friend_registration": "S’està registrant…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Torna a iniciar la sessió a Apple Find",
     "reauth_notification_message": "Apple requereix que torneu a iniciar la sessió. Seguiu les instruccions d'inici de sessió a Home Assistant.\n\n[Reparacions](/config/repairs)",
     "friends_registration": "Pots localitzar els teus dispositius i els del grup familiar. Les ubicacions compartides pels amics no estan disponibles temporalment.\n\nPer conèixer el motiu i les novetats, consulta [GitHub #14]({issue_url}).",
-    "registration_completed": "S’han registrat entitats noves"
+    "registration_completed": "S’han registrat entitats noves",
+    "friends_registration_success": "La ubicació dels amics està activada."
   },
   "device": {
     "me": {

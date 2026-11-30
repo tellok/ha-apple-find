@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registréiere fir d'Standuerter vu Frënn ze gesinn",
-        "description": "Dir kënnt Är eegen Apparater an déi vun Ärer Familljegrupp fannen. D'Standuerten, déi Frënn deelen, sinn temporär net disponibel.\n\nDe Grond an déi lescht Informatioune fannt Dir ënner [GitHub #14]({issue_url})."
+        "description": "Dir kënnt Är eegen Apparater an déi vun Ärer Familljegrupp fannen. D'Standuerten, déi Frënn deelen, sinn temporär net disponibel.\n\nDe Grond an déi lescht Informatioune fannt Dir ënner [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Nach eng Kéier probéieren"
+        }
       },
       "friend_locations_completed": {
         "title": "Registréiere fir d'Standuerter vu Frënn ze gesinn (Ofgeschloss)",
-        "description": "D'Registréierung fir Frënn ass aktiv.\n\nDe Grond an déi lescht Informatioune fannt Dir ënner [GitHub #14]({issue_url})."
+        "description": "D'Registréierung fir Frënn ass aktiv.\n\nDe Grond an déi lescht Informatioune fannt Dir ënner [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Nach eng Kéier probéieren"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registréierung feelgeschloen",
+        "description": "Dir kënnt Är eegen Apparater an déi vun Ärer Familljegrupp fannen. D'Standuerten, déi Frënn deelen, sinn temporär net disponibel.\n\nDe Grond an déi lescht Informatioune fannt Dir ënner [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Nach eng Kéier probéieren"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple refuséiert Zougang zu Kontakter. Kontrolléiert d'App-spezifesch Passwuert.",
       "contacts_unavailable": "Konnt iCloud Kontakter net liesen. Probéiert nach eng Kéier."
+    },
+    "progress": {
+      "friend_registration": "Registréierung leeft…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Mellt Iech erëm bei Apple Find un",
     "reauth_notification_message": "Apple verlaangt datt Dir Iech erëm umellt. Follegt d'Umeldungsinstruktiounen am Home Assistant.\n\n[Repairs](/config/repairs)",
     "friends_registration": "Dir kënnt Är eegen Apparater an déi vun Ärer Familljegrupp fannen. D'Standuerten, déi Frënn deelen, sinn temporär net disponibel.\n\nDe Grond an déi lescht Informatioune fannt Dir ënner [GitHub #14]({issue_url}).",
-    "registration_completed": "Nei Entitéite registréiert"
+    "registration_completed": "Nei Entitéite registréiert",
+    "friends_registration_success": "D'Registréierung fir Frënn ass aktiv."
   },
   "device": {
     "me": {

@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registriere, zum d Standört vo Fründe z gseh",
-        "description": "Du chasch dini eigete Grät und d Grät vo dinere Familiegruppe orte. D Standort, wo dini Fründe teiled, sind im Momänt nöd verfüegbar.\n\nDe Grund und de aktuell Stand findsch under [GitHub #14]({issue_url})."
+        "description": "Du chasch dini eigete Grät und d Grät vo dinere Familiegruppe orte. D Standort, wo dini Fründe teiled, sind im Momänt nöd verfüegbar.\n\nDe Grund und de aktuell Stand findsch under [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Nomol versueche"
+        }
       },
       "friend_locations_completed": {
         "title": "Registriere, zum d Standört vo Fründe z gseh (Abgschlosse)",
-        "description": "D Standortfreigab vo Fründe isch iigrichtet.\n\nDe Grund und de aktuell Stand findsch under [GitHub #14]({issue_url})."
+        "description": "D Standortfreigab vo Fründe isch iigrichtet.\n\nDe Grund und de aktuell Stand findsch under [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Nomol versueche"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registrierig fehlgschlage",
+        "description": "Du chasch dini eigete Grät und d Grät vo dinere Familiegruppe orte. D Standort, wo dini Fründe teiled, sind im Momänt nöd verfüegbar.\n\nDe Grund und de aktuell Stand findsch under [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Nomol versueche"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple hät de Zugriff uf d Kontäkt verweigeret. Prüef s appspezifische Passwort.",
       "contacts_unavailable": "D iCloud-Kontäkt händ nöd chönne gläse werde. Versuech s nomal."
+    },
+    "progress": {
+      "friend_registration": "Registrierig lauft…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Mäld di nomal bi Apple Find aa",
     "reauth_notification_message": "Apple verlangt, dass du di nomal aamäldisch. Mach [Reparature](/config/repairs) uf und folg de Schritt zum Aamälde.",
     "friends_registration": "Du chasch dini eigete Grät und d Grät vo dinere Familiegruppe orte. D Standort, wo dini Fründe teiled, sind im Momänt nöd verfüegbar.\n\nDe Grund und de aktuell Stand findsch under [GitHub #14]({issue_url}).",
-    "registration_completed": "Neui Entitäte registriert"
+    "registration_completed": "Neui Entitäte registriert",
+    "friends_registration_success": "D Standortfreigab vo Fründe isch iigrichtet."
   },
   "device": {
     "me": {

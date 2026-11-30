@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Regisztráció az ismerősök helyzetének megtekintéséhez",
-        "description": "A saját eszközeid és a családi csoport eszközei megkereshetők. Az ismerősök által megosztott helyzetek átmenetileg nem érhetők el.\n\nAz ok és a legfrissebb hírek itt olvashatók: [GitHub #14]({issue_url})."
+        "description": "A saját eszközeid és a családi csoport eszközei megkereshetők. Az ismerősök által megosztott helyzetek átmenetileg nem érhetők el.\n\nAz ok és a legfrissebb hírek itt olvashatók: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Újrapróbálkozás"
+        }
       },
       "friend_locations_completed": {
         "title": "Regisztráció az ismerősök helyzetének megtekintéséhez (Kész)",
-        "description": "Az ismerősök helyzetének regisztrációja aktív.\n\nAz ok és a legfrissebb hírek itt olvashatók: [GitHub #14]({issue_url})."
+        "description": "Az ismerősök helyzetének regisztrációja aktív.\n\nAz ok és a legfrissebb hírek itt olvashatók: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Újrapróbálkozás"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "A regisztráció sikertelen",
+        "description": "A saját eszközeid és a családi csoport eszközei megkereshetők. Az ismerősök által megosztott helyzetek átmenetileg nem érhetők el.\n\nAz ok és a legfrissebb hírek itt olvashatók: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Újrapróbálkozás"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Az Apple megtagadta a hozzáférést a Névjegyekhez. Ellenőrizze az alkalmazásfüggő jelszót.",
       "contacts_unavailable": "Nem sikerült beolvasni az iCloud névjegyeket. Próbáld újra."
+    },
+    "progress": {
+      "friend_registration": "Regisztráció folyamatban…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Jelentkezzen be újra az Apple Find szolgáltatásba",
     "reauth_notification_message": "Az Apple újra be kell jelentkeznie. Kövesse a Home Assistant bejelentkezési utasításait.\n\n[Javítások](/config/repairs)",
     "friends_registration": "A saját eszközeid és a családi csoport eszközei megkereshetők. Az ismerősök által megosztott helyzetek átmenetileg nem érhetők el.\n\nAz ok és a legfrissebb hírek itt olvashatók: [GitHub #14]({issue_url}).",
-    "registration_completed": "Új entitások regisztrálva"
+    "registration_completed": "Új entitások regisztrálva",
+    "friends_registration_success": "Az ismerősök helyzetének regisztrációja aktív."
   },
   "device": {
     "me": {

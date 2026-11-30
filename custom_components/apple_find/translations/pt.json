@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registar para ver a localização dos amigos",
-        "description": "Pode localizar os seus dispositivos e os do grupo familiar. As localizações partilhadas por amigos estão temporariamente indisponíveis.\n\nPara saber o motivo e acompanhar as novidades, consulte [GitHub #14]({issue_url})."
+        "description": "Pode localizar os seus dispositivos e os do grupo familiar. As localizações partilhadas por amigos estão temporariamente indisponíveis.\n\nPara saber o motivo e acompanhar as novidades, consulte [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Tentar novamente"
+        }
       },
       "friend_locations_completed": {
         "title": "Registar para ver a localização dos amigos (Concluído)",
-        "description": "O registo para localizar amigos está ativo.\n\nPara saber o motivo e acompanhar as novidades, consulte [GitHub #14]({issue_url})."
+        "description": "O registo para localizar amigos está ativo.\n\nPara saber o motivo e acompanhar as novidades, consulte [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Tentar novamente"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "O registo falhou",
+        "description": "Pode localizar os seus dispositivos e os do grupo familiar. As localizações partilhadas por amigos estão temporariamente indisponíveis.\n\nPara saber o motivo e acompanhar as novidades, consulte [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Tentar novamente"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "A Apple rejeitou o acesso aos Contactos. Verifique a palavra-passe específica do aplicativo.",
       "contacts_unavailable": "Não foi possível ler os Contactos do iCloud. Tente novamente."
+    },
+    "progress": {
+      "friend_registration": "A registar…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Faça login no Apple Find novamente",
     "reauth_notification_message": "A Apple exige que volte a fazer login. Siga as instruções de login no Home Assistant.\n\n[Correções](/config/repairs)",
     "friends_registration": "Pode localizar os seus dispositivos e os do grupo familiar. As localizações partilhadas por amigos estão temporariamente indisponíveis.\n\nPara saber o motivo e acompanhar as novidades, consulte [GitHub #14]({issue_url}).",
-    "registration_completed": "Novas entidades registadas"
+    "registration_completed": "Novas entidades registadas",
+    "friends_registration_success": "O registo para localizar amigos está ativo."
   },
   "device": {
     "me": {

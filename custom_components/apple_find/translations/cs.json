@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registrace pro zobrazení polohy přátel",
-        "description": "Můžete najít svá zařízení i zařízení ve skupině rodinného sdílení. Polohy sdílené přáteli jsou dočasně nedostupné.\n\nDůvod a aktuální informace najdete v [GitHub #14]({issue_url})."
+        "description": "Můžete najít svá zařízení i zařízení ve skupině rodinného sdílení. Polohy sdílené přáteli jsou dočasně nedostupné.\n\nDůvod a aktuální informace najdete v [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Zkusit znovu"
+        }
       },
       "friend_locations_completed": {
         "title": "Registrace pro zobrazení polohy přátel (Dokončeno)",
-        "description": "Poloha přátel je povolena.\n\nDůvod a aktuální informace najdete v [GitHub #14]({issue_url})."
+        "description": "Poloha přátel je povolena.\n\nDůvod a aktuální informace najdete v [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Zkusit znovu"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registrace se nezdařila",
+        "description": "Můžete najít svá zařízení i zařízení ve skupině rodinného sdílení. Polohy sdílené přáteli jsou dočasně nedostupné.\n\nDůvod a aktuální informace najdete v [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Zkusit znovu"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple odmítl přístup ke kontaktům. Zkontrolujte heslo pro konkrétní aplikaci.",
       "contacts_unavailable": "Kontakty na iCloudu nelze přečíst. Zkuste to znovu."
+    },
+    "progress": {
+      "friend_registration": "Probíhá registrace…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Znovu se přihlaste do Apple Find",
     "reauth_notification_message": "Apple vyžaduje, abyste se znovu přihlásili. Postupujte podle pokynů k přihlášení v Home Assistant.\n\n[Opravy](/config/repairs)",
     "friends_registration": "Můžete najít svá zařízení i zařízení ve skupině rodinného sdílení. Polohy sdílené přáteli jsou dočasně nedostupné.\n\nDůvod a aktuální informace najdete v [GitHub #14]({issue_url}).",
-    "registration_completed": "Nově zaregistrované entity"
+    "registration_completed": "Nově zaregistrované entity",
+    "friends_registration_success": "Poloha přátel je povolena."
   },
   "device": {
     "me": {

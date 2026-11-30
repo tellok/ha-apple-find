@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Rekisteröidy katsomaan ystävien sijainteja",
-        "description": "Voit paikantaa omat laitteesi ja perheryhmäsi laitteet. Ystävien jakamat sijainnit eivät ole tällä hetkellä saatavilla.\n\nKatso syy ja viimeisimmät tiedot: [GitHub #14]({issue_url})."
+        "description": "Voit paikantaa omat laitteesi ja perheryhmäsi laitteet. Ystävien jakamat sijainnit eivät ole tällä hetkellä saatavilla.\n\nKatso syy ja viimeisimmät tiedot: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Yritä uudelleen"
+        }
       },
       "friend_locations_completed": {
         "title": "Rekisteröidy katsomaan ystävien sijainteja (Valmis)",
-        "description": "Ystävien sijaintien rekisteröinti on voimassa.\n\nKatso syy ja viimeisimmät tiedot: [GitHub #14]({issue_url})."
+        "description": "Ystävien sijaintien rekisteröinti on voimassa.\n\nKatso syy ja viimeisimmät tiedot: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Yritä uudelleen"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Rekisteröinti epäonnistui",
+        "description": "Voit paikantaa omat laitteesi ja perheryhmäsi laitteet. Ystävien jakamat sijainnit eivät ole tällä hetkellä saatavilla.\n\nKatso syy ja viimeisimmät tiedot: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Yritä uudelleen"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple esti pääsyn yhteystietoihin. Tarkista sovelluskohtainen salasana.",
       "contacts_unavailable": "iCloud-yhteystietoja ei voitu lukea. Yritä uudelleen."
+    },
+    "progress": {
+      "friend_registration": "Rekisteröidään…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Kirjaudu uudelleen Apple Findiin",
     "reauth_notification_message": "Apple vaatii sinua kirjautumaan uudelleen sisään. Noudata Home Assistantin kirjautumiskehotteita.\n\n[Korjaukset](/config/repairs)",
     "friends_registration": "Voit paikantaa omat laitteesi ja perheryhmäsi laitteet. Ystävien jakamat sijainnit eivät ole tällä hetkellä saatavilla.\n\nKatso syy ja viimeisimmät tiedot: [GitHub #14]({issue_url}).",
-    "registration_completed": "Uusia entiteettejä rekisteröity"
+    "registration_completed": "Uusia entiteettejä rekisteröity",
+    "friends_registration_success": "Ystävien sijaintien rekisteröinti on voimassa."
   },
   "device": {
     "me": {

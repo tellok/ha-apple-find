@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "S’inscrire pour voir la position des amis",
-        "description": "Vous pouvez localiser vos appareils et ceux de votre groupe familial. Les positions partagées par vos amis sont temporairement indisponibles.\n\nPour connaître la cause et suivre les dernières avancées, consultez [GitHub #14]({issue_url})."
+        "description": "Vous pouvez localiser vos appareils et ceux de votre groupe familial. Les positions partagées par vos amis sont temporairement indisponibles.\n\nPour connaître la cause et suivre les dernières avancées, consultez [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Réessayer"
+        }
       },
       "friend_locations_completed": {
         "title": "S’inscrire pour voir la position des amis (Terminé)",
-        "description": "La localisation des amis est activée.\n\nPour connaître la cause et suivre les dernières avancées, consultez [GitHub #14]({issue_url})."
+        "description": "La localisation des amis est activée.\n\nPour connaître la cause et suivre les dernières avancées, consultez [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Réessayer"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Échec de l’inscription",
+        "description": "Vous pouvez localiser vos appareils et ceux de votre groupe familial. Les positions partagées par vos amis sont temporairement indisponibles.\n\nPour connaître la cause et suivre les dernières avancées, consultez [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Réessayer"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple a refusé l'accès aux contacts. Vérifiez le mot de passe spécifique à l'application.",
       "contacts_unavailable": "Impossible de lire les contacts iCloud. Essayer à nouveau."
+    },
+    "progress": {
+      "friend_registration": "Inscription en cours…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Reconnectez-vous à Apple Find",
     "reauth_notification_message": "Apple vous demande de vous reconnecter. Suivez les invites de connexion dans Home Assistant.\n\n[Corrections](/config/repairs)",
     "friends_registration": "Vous pouvez localiser vos appareils et ceux de votre groupe familial. Les positions partagées par vos amis sont temporairement indisponibles.\n\nPour connaître la cause et suivre les dernières avancées, consultez [GitHub #14]({issue_url}).",
-    "registration_completed": "Nouvelles entités enregistrées"
+    "registration_completed": "Nouvelles entités enregistrées",
+    "friends_registration_success": "La localisation des amis est activée."
   },
   "device": {
     "me": {

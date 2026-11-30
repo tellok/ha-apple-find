@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registrearje om lokaasjes fan freonen te sjen",
-        "description": "Jo kinne jo eigen apparaten en dy fan jo famyljegroep fine. Lokaasjes dy't freonen diele binne tydlik net beskikber.\n\nSjoch [GitHub #14]({issue_url}) foar de reden en it lêste nijs."
+        "description": "Jo kinne jo eigen apparaten en dy fan jo famyljegroep fine. Lokaasjes dy't freonen diele binne tydlik net beskikber.\n\nSjoch [GitHub #14]({issue_url}) foar de reden en it lêste nijs.",
+        "menu_options": {
+          "retry_friend_locations": "Besykje opnij"
+        }
       },
       "friend_locations_completed": {
         "title": "Registrearje om lokaasjes fan freonen te sjen (Foltôge)",
-        "description": "Freonelokaasjes binne ynskeakele.\n\nSjoch [GitHub #14]({issue_url}) foar de reden en it lêste nijs."
+        "description": "Freonelokaasjes binne ynskeakele.\n\nSjoch [GitHub #14]({issue_url}) foar de reden en it lêste nijs.",
+        "menu_options": {
+          "retry_friend_locations": "Besykje opnij"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registraasje mislearre",
+        "description": "Jo kinne jo eigen apparaten en dy fan jo famyljegroep fine. Lokaasjes dy't freonen diele binne tydlik net beskikber.\n\nSjoch [GitHub #14]({issue_url}) foar de reden en it lêste nijs.",
+        "menu_options": {
+          "retry_friend_locations": "Besykje opnij"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple wegere tagong ta kontakten. Kontrolearje it app-spesifike wachtwurd.",
       "contacts_unavailable": "Koe iCloud Kontakten net lêze. Besykje opnij."
+    },
+    "progress": {
+      "friend_registration": "Dwaande mei registrearjen…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Oanmelde by Apple Find wer",
     "reauth_notification_message": "Apple fereasket dat jo opnij oanmelde. Folgje de oanmeldprompts yn Home Assistant.\n\n[Reparaasjes](/config/repairs)",
     "friends_registration": "Jo kinne jo eigen apparaten en dy fan jo famyljegroep fine. Lokaasjes dy't freonen diele binne tydlik net beskikber.\n\nSjoch [GitHub #14]({issue_url}) foar de reden en it lêste nijs.",
-    "registration_completed": "Nije entiteiten registrearre"
+    "registration_completed": "Nije entiteiten registrearre",
+    "friends_registration_success": "Freonelokaasjes binne ynskeakele."
   },
   "device": {
     "me": {

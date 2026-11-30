@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registrer dig for at se venners placeringer",
-        "description": "Du kan finde dine egne enheder og enheder i din familiegruppe. Venners delte lokaliteter er midlertidigt utilgængelige.\n\nSe årsagen og seneste nyt i [GitHub #14]({issue_url})."
+        "description": "Du kan finde dine egne enheder og enheder i din familiegruppe. Venners delte lokaliteter er midlertidigt utilgængelige.\n\nSe årsagen og seneste nyt i [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Prøv igen"
+        }
       },
       "friend_locations_completed": {
         "title": "Registrer dig for at se venners placeringer (Fuldført)",
-        "description": "Venners placeringer er aktiveret.\n\nSe årsagen og seneste nyt i [GitHub #14]({issue_url})."
+        "description": "Venners placeringer er aktiveret.\n\nSe årsagen og seneste nyt i [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Prøv igen"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registreringen mislykkedes",
+        "description": "Du kan finde dine egne enheder og enheder i din familiegruppe. Venners delte lokaliteter er midlertidigt utilgængelige.\n\nSe årsagen og seneste nyt i [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Prøv igen"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple afviste adgang til kontakter. Tjek den app-specifikke adgangskode.",
       "contacts_unavailable": "Kunne ikke læse iCloud-kontakter. Prøv igen."
+    },
+    "progress": {
+      "friend_registration": "Registrerer…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Log ind på Apple Find igen",
     "reauth_notification_message": "Apple kræver, at du logger ind igen. Følg login-prompterne i Home Assistant.\n\n[Reparationer](/config/repairs)",
     "friends_registration": "Du kan finde dine egne enheder og enheder i din familiegruppe. Venners delte lokaliteter er midlertidigt utilgængelige.\n\nSe årsagen og seneste nyt i [GitHub #14]({issue_url}).",
-    "registration_completed": "Nye enheder er registreret"
+    "registration_completed": "Nye enheder er registreret",
+    "friends_registration_success": "Venners placeringer er aktiveret."
   },
   "device": {
     "me": {

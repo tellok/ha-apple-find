@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registracija za prikaz lokacija prijatelja",
-        "description": "Možete locirati svoje uređaje i uređaje u porodičnoj grupi. Lokacije koje prijatelji dijele privremeno nisu dostupne.\n\nZa razlog i najnovije informacije pogledajte [GitHub #14]({issue_url})."
+        "description": "Možete locirati svoje uređaje i uređaje u porodičnoj grupi. Lokacije koje prijatelji dijele privremeno nisu dostupne.\n\nZa razlog i najnovije informacije pogledajte [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Pokušaj ponovo"
+        }
       },
       "friend_locations_completed": {
         "title": "Registracija za prikaz lokacija prijatelja (Završeno)",
-        "description": "Lokacije prijatelja su omogućene.\n\nZa razlog i najnovije informacije pogledajte [GitHub #14]({issue_url})."
+        "description": "Lokacije prijatelja su omogućene.\n\nZa razlog i najnovije informacije pogledajte [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Pokušaj ponovo"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registracija nije uspjela",
+        "description": "Možete locirati svoje uređaje i uređaje u porodičnoj grupi. Lokacije koje prijatelji dijele privremeno nisu dostupne.\n\nZa razlog i najnovije informacije pogledajte [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Pokušaj ponovo"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple je odbio pristup Kontaktima. Provjerite posebnu lozinku za aplikaciju.",
       "contacts_unavailable": "Nije moguće pročitati iCloud kontakte. Pokušajte ponovo."
+    },
+    "progress": {
+      "friend_registration": "Registracija je u toku…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Ponovo se prijavite na Apple Find",
     "reauth_notification_message": "Apple traži da se ponovo prijavite. Slijedite upute za prijavu u Home Assistant-u.\n\n[Popravke](/config/repairs)",
     "friends_registration": "Možete locirati svoje uređaje i uređaje u porodičnoj grupi. Lokacije koje prijatelji dijele privremeno nisu dostupne.\n\nZa razlog i najnovije informacije pogledajte [GitHub #14]({issue_url}).",
-    "registration_completed": "Novi entiteti su registrovani"
+    "registration_completed": "Novi entiteti su registrovani",
+    "friends_registration_success": "Lokacije prijatelja su omogućene."
   },
   "device": {
     "me": {

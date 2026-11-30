@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Înregistrare pentru a vedea locațiile prietenilor",
-        "description": "Poți localiza dispozitivele tale și pe cele din grupul familial. Locațiile partajate de prieteni sunt temporar indisponibile.\n\nPentru motiv și ultimele noutăți, consultă [GitHub #14]({issue_url})."
+        "description": "Poți localiza dispozitivele tale și pe cele din grupul familial. Locațiile partajate de prieteni sunt temporar indisponibile.\n\nPentru motiv și ultimele noutăți, consultă [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Încearcă din nou"
+        }
       },
       "friend_locations_completed": {
         "title": "Înregistrare pentru a vedea locațiile prietenilor (Finalizat)",
-        "description": "Înregistrarea pentru locațiile prietenilor este activă.\n\nPentru motiv și ultimele noutăți, consultă [GitHub #14]({issue_url})."
+        "description": "Înregistrarea pentru locațiile prietenilor este activă.\n\nPentru motiv și ultimele noutăți, consultă [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Încearcă din nou"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Înregistrarea a eșuat",
+        "description": "Poți localiza dispozitivele tale și pe cele din grupul familial. Locațiile partajate de prieteni sunt temporar indisponibile.\n\nPentru motiv și ultimele noutăți, consultă [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Încearcă din nou"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple a respins accesul la Contacte. Verificați parola specifică aplicației.",
       "contacts_unavailable": "Nu s-a putut citi Contacte iCloud. Încearcă din nou."
+    },
+    "progress": {
+      "friend_registration": "Se înregistrează…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Conectați-vă la Apple Find din nou",
     "reauth_notification_message": "Apple vă solicită să vă conectați din nou. Urmați instrucțiunile de conectare din Home Assistant.\n\n[Remedieri](/config/repairs)",
     "friends_registration": "Poți localiza dispozitivele tale și pe cele din grupul familial. Locațiile partajate de prieteni sunt temporar indisponibile.\n\nPentru motiv și ultimele noutăți, consultă [GitHub #14]({issue_url}).",
-    "registration_completed": "Entități noi înregistrate"
+    "registration_completed": "Entități noi înregistrate",
+    "friends_registration_success": "Înregistrarea pentru locațiile prietenilor este activă."
   },
   "device": {
     "me": {

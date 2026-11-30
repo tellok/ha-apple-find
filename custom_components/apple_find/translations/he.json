@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "הרשמה להצגת מיקומי חברים",
-        "description": "אפשר לאתר את המכשירים שלך ואת המכשירים בקבוצת השיתוף המשפחתי. מיקומים שחברים משתפים אינם זמינים כרגע.\n\nלפרטים על הסיבה ולעדכונים האחרונים ראו [GitHub #14]({issue_url})."
+        "description": "אפשר לאתר את המכשירים שלך ואת המכשירים בקבוצת השיתוף המשפחתי. מיקומים שחברים משתפים אינם זמינים כרגע.\n\nלפרטים על הסיבה ולעדכונים האחרונים ראו [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "ניסיון חוזר"
+        }
       },
       "friend_locations_completed": {
         "title": "הרשמה להצגת מיקומי חברים (הושלם)",
-        "description": "רישום מיקומי החברים פעיל.\n\nלפרטים על הסיבה ולעדכונים האחרונים ראו [GitHub #14]({issue_url})."
+        "description": "רישום מיקומי החברים פעיל.\n\nלפרטים על הסיבה ולעדכונים האחרונים ראו [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "ניסיון חוזר"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "הרישום נכשל",
+        "description": "אפשר לאתר את המכשירים שלך ואת המכשירים בקבוצת השיתוף המשפחתי. מיקומים שחברים משתפים אינם זמינים כרגע.\n\nלפרטים על הסיבה ולעדכונים האחרונים ראו [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "ניסיון חוזר"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "אפל דחתה גישה לאנשי קשר. בדוק את הסיסמה הספציפית לאפליקציה.",
       "contacts_unavailable": "לא ניתן היה לקרוא את אנשי הקשר של iCloud. נסה שוב."
+    },
+    "progress": {
+      "friend_registration": "מתבצע רישום…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "היכנס שוב ל-Apple Find",
     "reauth_notification_message": "אפל דורשת ממך להיכנס שוב. עקוב אחר הנחיות הכניסה ב-Home Assistant.\n\n[תיקונים](/config/repairs)",
     "friends_registration": "אפשר לאתר את המכשירים שלך ואת המכשירים בקבוצת השיתוף המשפחתי. מיקומים שחברים משתפים אינם זמינים כרגע.\n\nלפרטים על הסיבה ולעדכונים האחרונים ראו [GitHub #14]({issue_url}).",
-    "registration_completed": "ישויות חדשות נרשמו"
+    "registration_completed": "ישויות חדשות נרשמו",
+    "friends_registration_success": "רישום מיקומי החברים פעיל."
   },
   "device": {
     "me": {
