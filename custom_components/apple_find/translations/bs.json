@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizacija iCloud kontakata je sačuvana. Apple Find odgovara imenima u pozadini, tako da može proći malo vremena da se lista kontakata automatski ažurira."
+      "contacts_matching_saved": "Autorizacija iCloud kontakata je sačuvana. Apple Find odgovara imenima u pozadini, tako da može proći malo vremena da se lista kontakata automatski ažurira.",
+      "friend_locations_enabled": "Lokacije prijatelja su omogućene."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Prikaži imena iz iCloud kontakata",
+          "friend_locations": "Dijeljene lokacije prijatelja"
+        }
+      },
+      "icloud_contacts": {
         "title": "Prikaži imena iz iCloud kontakata",
         "description": "Prikažite imena iz vaših iCloud kontakata na listi kontakata. Apple Find odgovara svakoj osobi prema adresi e-pošte ili broju telefona koji koriste za dijeljenje svoje lokacije. Ako nije pronađeno ime, lista prikazuje adresu e-pošte ili telefonski broj. Da biste uključili podudaranje imena, unesite posebnu lozinku za aplikaciju generiranu za isti Apple račun. Ostavite ovo polje praznim da ga isključite.\n\n[Kreirajte posebnu lozinku za aplikaciju]({password_guide_url})",
         "data": {
-          "contacts_password": "Posebna lozinka za aplikaciju",
-          "retry_friends": "Ponovi registraciju za prijatelje"
+          "contacts_password": "Posebna lozinka za aplikaciju"
         }
+      },
+      "friend_locations": {
+        "title": "Dijeljene lokacije prijatelja",
+        "description": "Ponovi registraciju za prijatelje"
       }
     },
     "error": {

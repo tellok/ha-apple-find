@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Contacts autorizācija tika saglabāta. Apple Find saskaņo vārdus fonā, tāpēc var paiet kāds laiks, līdz kontaktpersonu saraksts tiks automātiski atjaunināts."
+      "contacts_matching_saved": "iCloud Contacts autorizācija tika saglabāta. Apple Find saskaņo vārdus fonā, tāpēc var paiet kāds laiks, līdz kontaktpersonu saraksts tiks automātiski atjaunināts.",
+      "friend_locations_enabled": "Draugu atrašanās vietas reģistrācija ir aktīva."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Rādīt vārdus no iCloud kontaktpersonām",
+          "friend_locations": "Draugu kopīgotās atrašanās vietas"
+        }
+      },
+      "icloud_contacts": {
         "title": "Rādīt vārdus no iCloud kontaktpersonām",
         "description": "Rādīt vārdus no jūsu iCloud Contacts kontaktpersonu sarakstā. Apple Find saskaņo katru personu pēc e-pasta adreses vai tālruņa numura, ko viņi izmanto, lai kopīgotu savu atrašanās vietu. Ja vārds netiek atrasts, sarakstā tiek parādīta e-pasta adrese vai tālruņa numurs. Lai ieslēgtu vārda saskaņošanu, ievadiet tam pašam Apple kontam ģenerētu lietotnes paroli. Lai to izslēgtu, atstājiet šo lauku tukšu.\n\n[Izveidojiet lietotnes paroli]({password_guide_url})",
         "data": {
-          "contacts_password": "Lietotnei noteikta parole",
-          "retry_friends": "Atkārtot draugu atrašanās vietas reģistrāciju"
+          "contacts_password": "Lietotnei noteikta parole"
         }
+      },
+      "friend_locations": {
+        "title": "Draugu kopīgotās atrašanās vietas",
+        "description": "Atkārtot draugu atrašanās vietas reģistrāciju"
       }
     },
     "error": {

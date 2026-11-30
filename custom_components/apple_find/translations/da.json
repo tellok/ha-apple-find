@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Godkendelsen af ​​iCloud-kontakter blev gemt. Apple Find matcher navne i baggrunden, så det kan tage lidt tid, før kontaktlisten opdateres automatisk."
+      "contacts_matching_saved": "Godkendelsen af ​​iCloud-kontakter blev gemt. Apple Find matcher navne i baggrunden, så det kan tage lidt tid, før kontaktlisten opdateres automatisk.",
+      "friend_locations_enabled": "Venners placeringer er aktiveret."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Vis navne fra iCloud-kontakter",
+          "friend_locations": "Venners delte placeringer"
+        }
+      },
+      "icloud_contacts": {
         "title": "Vis navne fra iCloud-kontakter",
         "description": "Vis navne fra dine iCloud-kontakter på kontaktlisten. Apple Find matcher hver person med den e-mailadresse eller telefonnummer, de bruger til at dele deres placering. Hvis der ikke findes noget navn, viser listen e-mailadressen eller telefonnummeret. For at aktivere navnematchning skal du indtaste en app-specifik adgangskode, der er genereret til den samme Apple-konto. Lad dette felt stå tomt for at slå det fra.\n\n[Opret en app-specifik adgangskode]({password_guide_url})",
         "data": {
-          "contacts_password": "App-specifik adgangskode",
-          "retry_friends": "Prøv registrering af venner igen"
+          "contacts_password": "App-specifik adgangskode"
         }
+      },
+      "friend_locations": {
+        "title": "Venners delte placeringer",
+        "description": "Prøv registrering af venner igen"
       }
     },
     "error": {

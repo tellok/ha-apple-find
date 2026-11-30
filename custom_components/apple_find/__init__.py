@@ -46,10 +46,18 @@ async def async_setup_entry(hass, entry):
     await hass.config_entries.async_forward_entry_setups(entry, _platforms(entry))
     await runtime.async_entry_changed(entry.entry_id, dict(entry.data), entry.options)
     if entry.data.get("kind") == "devices":
+        entry.async_on_unload(entry.add_update_listener(_async_update_settings))
         entry.async_create_background_task(hass, enroll_optional_people(hass, entry, runtime), "Apple Find Friends registration")
     await setup_authorization_monitor(hass, entry)
     LOGGER.info("Apple Find %s entry ready in %.2fs", kind, monotonic() - started)
     return True
+
+
+async def _async_update_settings(hass, entry):
+    from .runtime import async_get_runtime
+
+    runtime = await async_get_runtime(hass)
+    await runtime.async_entry_changed(entry.entry_id, dict(entry.data), entry.options)
 
 
 async def async_unload_entry(hass, entry):

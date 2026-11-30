@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizarea iCloud Contacts a fost salvată. Apple Find se potrivește cu numele în fundal, așa că poate dura ceva timp până când lista de contacte se actualizează automat."
+      "contacts_matching_saved": "Autorizarea iCloud Contacts a fost salvată. Apple Find se potrivește cu numele în fundal, așa că poate dura ceva timp până când lista de contacte se actualizează automat.",
+      "friend_locations_enabled": "Înregistrarea pentru locațiile prietenilor este activă."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Afișați numele din Contacte iCloud",
+          "friend_locations": "Locații partajate de prieteni"
+        }
+      },
+      "icloud_contacts": {
         "title": "Afișați numele din Contacte iCloud",
         "description": "Afișați numele din Agenda iCloud în lista de contacte. Apple Find potrivește fiecare persoană după adresa de e-mail sau numărul de telefon pe care îl folosește pentru a-și partaja locația. Dacă nu este găsit niciun nume, lista arată adresa de e-mail sau numărul de telefon. Pentru a activa potrivirea numelor, introduceți o parolă specifică aplicației, generată pentru același cont Apple. Lăsați acest câmp necompletat pentru a-l dezactiva.\n\n[Creați o parolă specifică aplicației]({password_guide_url})",
         "data": {
-          "contacts_password": "Parolă specifică aplicației",
-          "retry_friends": "Reîncearcă înregistrarea pentru locațiile prietenilor"
+          "contacts_password": "Parolă specifică aplicației"
         }
+      },
+      "friend_locations": {
+        "title": "Locații partajate de prieteni",
+        "description": "Reîncearcă înregistrarea pentru locațiile prietenilor"
       }
     },
     "error": {

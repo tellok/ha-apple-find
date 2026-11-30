@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorisasjonen for iCloud-kontakter ble lagret. Apple Find samsvarer med navn i bakgrunnen, så det kan ta litt tid før kontaktlisten oppdateres automatisk."
+      "contacts_matching_saved": "Autorisasjonen for iCloud-kontakter ble lagret. Apple Find samsvarer med navn i bakgrunnen, så det kan ta litt tid før kontaktlisten oppdateres automatisk.",
+      "friend_locations_enabled": "Registrering for venners posisjoner er aktiv."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Vis navn fra iCloud-kontakter",
+          "friend_locations": "Venners delte posisjoner"
+        }
+      },
+      "icloud_contacts": {
         "title": "Vis navn fra iCloud-kontakter",
         "description": "Vis navn fra iCloud-kontaktene dine i kontaktlisten. Apple Find matcher hver person med e-postadressen eller telefonnummeret de bruker for å dele posisjonen sin. Hvis det ikke finnes noe navn, viser listen e-postadressen eller telefonnummeret. For å slå på navnetilpasning, skriv inn et appspesifikt passord generert for den samme Apple-kontoen. La dette feltet stå tomt for å slå det av.\n\n[Opprett et appspesifikt passord]({password_guide_url})",
         "data": {
-          "contacts_password": "Appspesifikt passord",
-          "retry_friends": "Prøv registrering for venners posisjon på nytt"
+          "contacts_password": "Appspesifikt passord"
         }
+      },
+      "friend_locations": {
+        "title": "Venners delte posisjoner",
+        "description": "Prøv registrering for venners posisjon på nytt"
       }
     },
     "error": {

@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Az iCloud-névjegyek engedélyezése mentve. Az Apple Find egyezik a nevekkel a háttérben, így eltarthat egy ideig, amíg a névjegyzék automatikusan frissül."
+      "contacts_matching_saved": "Az iCloud-névjegyek engedélyezése mentve. Az Apple Find egyezik a nevekkel a háttérben, így eltarthat egy ideig, amíg a névjegyzék automatikusan frissül.",
+      "friend_locations_enabled": "Az ismerősök helyzetének regisztrációja aktív."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Nevek megjelenítése az iCloud Névjegyekből",
+          "friend_locations": "Ismerősök megosztott helyzete"
+        }
+      },
+      "icloud_contacts": {
         "title": "Nevek megjelenítése az iCloud Névjegyekből",
         "description": "Az iCloud-névjegyekből származó nevek megjelenítése a névjegyzékben. Az Apple Find minden egyes személyt a tartózkodási helyük megosztásához használt e-mail cím vagy telefonszám alapján egyeztet. Ha nem található név, a lista megjeleníti az e-mail címet vagy telefonszámot. A névegyeztetés bekapcsolásához adjon meg egy alkalmazásspecifikus jelszót, amelyet ugyanahhoz az Apple-fiókhoz generáltak. Hagyja üresen ezt a mezőt a kikapcsoláshoz.\n\n[Hozzon létre egy alkalmazásspecifikus jelszót]({password_guide_url})",
         "data": {
-          "contacts_password": "Alkalmazásspecifikus jelszó",
-          "retry_friends": "Az ismerősök helyzetéhez szükséges regisztráció újrapróbálása"
+          "contacts_password": "Alkalmazásspecifikus jelszó"
         }
+      },
+      "friend_locations": {
+        "title": "Ismerősök megosztott helyzete",
+        "description": "Az ismerősök helyzetéhez szükséges regisztráció újrapróbálása"
       }
     },
     "error": {

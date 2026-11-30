@@ -9,3 +9,5 @@ Log the failed registration command when Find My enrollment fails after sign-in.
 Complete sign-in as soon as the account session is saved. Discover devices and shared contacts in the background after setup. Reuse existing friend registrations and offer a retry in Apple Find settings when registration fails.
 
 Group newly registered device, control and contact entities into one Home Assistant notification per five-minute window.
+
+Give iCloud contact name matching and shared friend locations separate settings screens. Changing the contact password updates the running integration without restarting friend registration.

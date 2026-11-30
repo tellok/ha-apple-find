@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Otorisasi Kontak iCloud telah disimpan. Apple Find mencocokkan nama di latar belakang, jadi mungkin perlu beberapa saat agar daftar kontak diperbarui secara otomatis."
+      "contacts_matching_saved": "Otorisasi Kontak iCloud telah disimpan. Apple Find mencocokkan nama di latar belakang, jadi mungkin perlu beberapa saat agar daftar kontak diperbarui secara otomatis.",
+      "friend_locations_enabled": "Pendaftaran lokasi teman aktif."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Tampilkan nama dari Kontak iCloud",
+          "friend_locations": "Lokasi yang dibagikan teman"
+        }
+      },
+      "icloud_contacts": {
         "title": "Tampilkan nama dari Kontak iCloud",
         "description": "Tampilkan nama dari Kontak iCloud Anda di daftar kontak. Apple Find mencocokkan setiap orang berdasarkan alamat email atau nomor telepon yang mereka gunakan untuk berbagi lokasi. Jika tidak ada nama yang ditemukan, daftar akan menampilkan alamat email atau nomor telepon. Untuk mengaktifkan pencocokan nama, masukkan kata sandi khusus aplikasi yang dibuat untuk Akun Apple yang sama. Biarkan bidang ini kosong untuk mematikannya.\n\n[Buat kata sandi khusus aplikasi]({password_guide_url})",
         "data": {
-          "contacts_password": "Kata sandi khusus aplikasi",
-          "retry_friends": "Coba lagi pendaftaran lokasi teman"
+          "contacts_password": "Kata sandi khusus aplikasi"
         }
+      },
+      "friend_locations": {
+        "title": "Lokasi yang dibagikan teman",
+        "description": "Coba lagi pendaftaran lokasi teman"
       }
     },
     "error": {

@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud連絡先の認証が保存されました。 Apple Find はバックグラウンドで名前を照合するため、連絡先リストが自動的に更新されるまでに少し時間がかかる場合があります。"
+      "contacts_matching_saved": "iCloud連絡先の認証が保存されました。 Apple Find はバックグラウンドで名前を照合するため、連絡先リストが自動的に更新されるまでに少し時間がかかる場合があります。",
+      "friend_locations_enabled": "友達の位置情報の登録は有効です。"
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "iCloudの連絡先の名前を表示",
+          "friend_locations": "友達が共有している位置情報"
+        }
+      },
+      "icloud_contacts": {
         "title": "iCloudの連絡先の名前を表示",
         "description": "iCloudの連絡先に保存されている名前を一覧に表示します。Apple Findは、相手が位置情報の共有に使っているメールアドレスや電話番号で連絡先を照合します。名前が見つからない場合は、メールアドレスまたは電話番号が表示されます。この機能を有効にするには、同じApple Accountで発行したアプリ用パスワードを入力してください。無効にするには、空欄のままにしてください。\n\n[アプリ用パスワードを作成する]({password_guide_url})",
         "data": {
-          "contacts_password": "アプリ用パスワード",
-          "retry_friends": "友達の位置情報の登録を再試行"
+          "contacts_password": "アプリ用パスワード"
         }
+      },
+      "friend_locations": {
+        "title": "友達が共有している位置情報",
+        "description": "友達の位置情報の登録を再試行"
       }
     },
     "error": {

@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizimi i iCloud Contacts u ruajt. Apple Find përputhet me emrat në sfond, kështu që mund të duhet pak kohë që lista e kontakteve të përditësohet automatikisht."
+      "contacts_matching_saved": "Autorizimi i iCloud Contacts u ruajt. Apple Find përputhet me emrat në sfond, kështu që mund të duhet pak kohë që lista e kontakteve të përditësohet automatikisht.",
+      "friend_locations_enabled": "Regjistrimi për vendndodhjet e miqve është aktiv."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Shfaq emrat nga iCloud Contacts",
+          "friend_locations": "Vendndodhjet e ndara nga miqtë"
+        }
+      },
+      "icloud_contacts": {
         "title": "Shfaq emrat nga iCloud Contacts",
         "description": "Shfaqni emrat nga Kontaktet tuaja iCloud në listën e kontakteve. Apple Find përputhet me çdo person me adresën e emailit ose numrin e telefonit që përdorin për të ndarë vendndodhjen e tyre. Nëse nuk gjendet asnjë emër, lista tregon adresën e emailit ose numrin e telefonit. Për të aktivizuar përputhjen e emrit, futni një fjalëkalim specifik të aplikacionit të krijuar për të njëjtën llogari Apple. Lëreni këtë fushë bosh për ta fikur.\n\n[Krijo një fjalëkalim specifik për aplikacionin]({password_guide_url})",
         "data": {
-          "contacts_password": "Fjalëkalim specifik për aplikacionin",
-          "retry_friends": "Riprovo regjistrimin për vendndodhjen e miqve"
+          "contacts_password": "Fjalëkalim specifik për aplikacionin"
         }
+      },
+      "friend_locations": {
+        "title": "Vendndodhjet e ndara nga miqtë",
+        "description": "Riprovo regjistrimin për vendndodhjen e miqve"
       }
     },
     "error": {

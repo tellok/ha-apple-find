@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizace kontaktů iCloud byla uložena. Apple Find porovnává jména na pozadí, takže může chvíli trvat, než se seznam kontaktů automaticky aktualizuje."
+      "contacts_matching_saved": "Autorizace kontaktů iCloud byla uložena. Apple Find porovnává jména na pozadí, takže může chvíli trvat, než se seznam kontaktů automaticky aktualizuje.",
+      "friend_locations_enabled": "Poloha přátel je povolena."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Zobrazit jména z Kontaktů na iCloudu",
+          "friend_locations": "Sdílená poloha přátel"
+        }
+      },
+      "icloud_contacts": {
         "title": "Zobrazit jména z Kontaktů na iCloudu",
         "description": "Zobrazit jména z vašich kontaktů na iCloudu v seznamu kontaktů. Apple Find porovná každou osobu podle e-mailové adresy nebo telefonního čísla, které používá ke sdílení své polohy. Pokud není nalezeno žádné jméno, zobrazí se v seznamu e-mailová adresa nebo telefonní číslo. Chcete-li zapnout shodu jmen, zadejte heslo pro konkrétní aplikaci vygenerované pro stejný účet Apple. Chcete-li jej vypnout, nechte toto pole prázdné.\n\n[Vytvořte heslo pro konkrétní aplikaci]({password_guide_url})",
         "data": {
-          "contacts_password": "Heslo pro konkrétní aplikaci",
-          "retry_friends": "Zkusit registraci přátel znovu"
+          "contacts_password": "Heslo pro konkrétní aplikaci"
         }
+      },
+      "friend_locations": {
+        "title": "Sdílená poloha přátel",
+        "description": "Zkusit registraci přátel znovu"
       }
     },
     "error": {

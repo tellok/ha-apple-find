@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Se guardó la autorización de Contactos de iCloud. Apple Find busca nombres en segundo plano, por lo que la lista de contactos puede tardar un poco en actualizarse automáticamente."
+      "contacts_matching_saved": "Se guardó la autorización de Contactos de iCloud. Apple Find busca nombres en segundo plano, por lo que la lista de contactos puede tardar un poco en actualizarse automáticamente.",
+      "friend_locations_enabled": "El registro de ubicaciones de amigos está activo."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Mostrar nombres de Contactos de iCloud",
+          "friend_locations": "Ubicaciones compartidas de amigos"
+        }
+      },
+      "icloud_contacts": {
         "title": "Mostrar nombres de Contactos de iCloud",
         "description": "Muestra en la lista los nombres de tus Contactos de iCloud. Apple Find busca a cada persona por la dirección de correo electrónico o el número de teléfono que usa para compartir su ubicación. Si no encuentra ningún nombre, la lista muestra la dirección de correo o el número de teléfono. Para activar esta función, ingresa una contraseña específica para apps generada para la misma cuenta de Apple. Deja el campo vacío para desactivarla.\n\n[Crear una contraseña específica para apps]({password_guide_url})",
         "data": {
-          "contacts_password": "Contraseña específica para apps",
-          "retry_friends": "Reintentar el registro para localizar amigos"
+          "contacts_password": "Contraseña específica para apps"
         }
+      },
+      "friend_locations": {
+        "title": "Ubicaciones compartidas de amigos",
+        "description": "Reintentar el registro para localizar amigos"
       }
     },
     "error": {

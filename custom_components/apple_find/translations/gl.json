@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Gardouse a autorización de Contactos de iCloud. Apple Find coincide cos nomes en segundo plano, polo que a lista de contactos pode tardar un pouco en actualizarse automaticamente."
+      "contacts_matching_saved": "Gardouse a autorización de Contactos de iCloud. Apple Find coincide cos nomes en segundo plano, polo que a lista de contactos pode tardar un pouco en actualizarse automaticamente.",
+      "friend_locations_enabled": "O rexistro de localizacións das amizades está activo."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Mostrar os nomes dos contactos de iCloud",
+          "friend_locations": "Localizacións compartidas das amizades"
+        }
+      },
+      "icloud_contacts": {
         "title": "Mostrar os nomes dos contactos de iCloud",
         "description": "Mostra os nomes dos teus contactos de iCloud na lista de contactos. Apple Find fai coincidir cada persoa polo enderezo de correo electrónico ou número de teléfono que utiliza para compartir a súa localización. Se non se atopa ningún nome, a lista mostra o enderezo de correo electrónico ou o número de teléfono. Para activar a coincidencia de nomes, introduce un contrasinal específico da aplicación xerado para a mesma conta de Apple. Deixa este campo en branco para desactivalo.\n\n[Crea un contrasinal específico para a aplicación]({password_guide_url})",
         "data": {
-          "contacts_password": "Contrasinal específico da aplicación",
-          "retry_friends": "Tentar de novo o rexistro para localizar amizades"
+          "contacts_password": "Contrasinal específico da aplicación"
         }
+      },
+      "friend_locations": {
+        "title": "Localizacións compartidas das amizades",
+        "description": "Tentar de novo o rexistro para localizar amizades"
       }
     },
     "error": {

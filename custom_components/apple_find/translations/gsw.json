@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "De Zugriff uf d iCloud-Kontäkt isch gspeicheret. Apple Find ordnet d Name im Hintergrund zue. Es cha drum es Wiili duure, bis d Kontaktlischte automatisch aktualisiert wird."
+      "contacts_matching_saved": "De Zugriff uf d iCloud-Kontäkt isch gspeicheret. Apple Find ordnet d Name im Hintergrund zue. Es cha drum es Wiili duure, bis d Kontaktlischte automatisch aktualisiert wird.",
+      "friend_locations_enabled": "D Standortfreigab vo Fründe isch iigrichtet."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Name us de iCloud-Kontäkt übernäh",
+          "friend_locations": "Teilti Standört vo Fründe"
+        }
+      },
+      "icloud_contacts": {
         "title": "Name us de iCloud-Kontäkt übernäh",
         "description": "Zeigt d Name us dine iCloud-Kontäkt i de Kontaktlischte vo Apple Find i Home Assistant. Apple Find suecht jede Kontakt über d E-Mail-Adrässe oder d Telefonnummere, wo die Person zum Teile vom Standort brucht. Wänn kei Name gfunde wird, zeigt Apple Find wiiterhin d E-Mail-Adrässe oder d Telefonnummere. Zum Ischalte bruchsch es appspezifischs Passwort vom gliiche Apple-Account. Zum Usschalte lahsch s Fäld läär.\n\n[Es appspezifischs Passwort erstelle]({password_guide_url})",
         "data": {
-          "contacts_password": "Appspezifischs Passwort für iCloud-Kontäkt",
-          "retry_friends": "Registrierig für Fründesstandort nomal probiere"
+          "contacts_password": "Appspezifischs Passwort für iCloud-Kontäkt"
         }
+      },
+      "friend_locations": {
+        "title": "Teilti Standört vo Fründe",
+        "description": "Registrierig für Fründesstandort nomal probiere"
       }
     },
     "error": {

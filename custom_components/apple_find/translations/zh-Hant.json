@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud 通訊錄授權已儲存。 Apple Find 在背景符合姓名，因此聯絡人清單可能需要一段時間才能自動更新。"
+      "contacts_matching_saved": "iCloud 通訊錄授權已儲存。 Apple Find 在背景符合姓名，因此聯絡人清單可能需要一段時間才能自動更新。",
+      "friend_locations_enabled": "好友位置註冊已生效。"
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "顯示 iCloud 聯絡人姓名",
+          "friend_locations": "好友位置共享"
+        }
+      },
+      "icloud_contacts": {
         "title": "顯示 iCloud 聯絡人姓名",
         "description": "在聯絡人清單中顯示 iCloud 聯絡人中儲存的姓名。Apple Find 會用對方分享位置時使用的電子郵件地址或電話號碼比對。如果找不到姓名，清單會顯示電子郵件地址或電話號碼。若要啟用這項功能，請輸入相同 Apple 帳號所產生的 App 專用密碼。留空即可停用。\n\n[如何產生 App 專用密碼]({password_guide_url})",
         "data": {
-          "contacts_password": "App 專用密碼",
-          "retry_friends": "重試好友位置註冊"
+          "contacts_password": "App 專用密碼"
         }
+      },
+      "friend_locations": {
+        "title": "好友位置共享",
+        "description": "重試好友位置註冊"
       }
     },
     "error": {

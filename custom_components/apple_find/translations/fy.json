@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Kontakten autorisaasje waard bewarre. Apple Find komt oerien mei nammen op 'e eftergrûn, dus it kin in skoft duorje foar de kontaktlist automatysk bywurke."
+      "contacts_matching_saved": "iCloud Kontakten autorisaasje waard bewarre. Apple Find komt oerien mei nammen op 'e eftergrûn, dus it kin in skoft duorje foar de kontaktlist automatysk bywurke.",
+      "friend_locations_enabled": "Freonelokaasjes binne ynskeakele."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Toan nammen fan iCloud Kontakten",
+          "friend_locations": "Dielde lokaasjes fan freonen"
+        }
+      },
+      "icloud_contacts": {
         "title": "Toan nammen fan iCloud Kontakten",
         "description": "Lit nammen sjen fan jo iCloud-kontakten yn 'e kontaktlist. Apple Find komt oerien mei elke persoan troch it e-mailadres of telefoannûmer dat se brûke om har lokaasje te dielen. As gjin namme wurdt fûn, toant de list it e-mailadres of telefoannûmer. Om nammen oerienkomst yn te skeakeljen, fier in app-spesifyk wachtwurd yn dat is oanmakke foar itselde Apple-akkount. Lit dit fjild leech litte om it út te skeakeljen.\n\n[Meitsje in app-spesifyk wachtwurd]({password_guide_url})",
         "data": {
-          "contacts_password": "App-spesifike wachtwurd",
-          "retry_friends": "Besykje de registraasje foar freonen opnij"
+          "contacts_password": "App-spesifike wachtwurd"
         }
+      },
+      "friend_locations": {
+        "title": "Dielde lokaasjes fan freonen",
+        "description": "Besykje de registraasje foar freonen opnij"
       }
     },
     "error": {

@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Sábháladh údarú Teagmhálacha iCloud. Meaitseálann Apple Find ainmneacha sa chúlra, mar sin seans go dtógfaidh sé tamall beag ar an liosta teagmhála a nuashonrú go huathoibríoch."
+      "contacts_matching_saved": "Sábháladh údarú Teagmhálacha iCloud. Meaitseálann Apple Find ainmneacha sa chúlra, mar sin seans go dtógfaidh sé tamall beag ar an liosta teagmhála a nuashonrú go huathoibríoch.",
+      "friend_locations_enabled": "Tá suíomhanna cairde cumasaithe."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Taispeáin ainmneacha ó iCloud Teagmhálacha",
+          "friend_locations": "Suíomhanna roinnte cairde"
+        }
+      },
+      "icloud_contacts": {
         "title": "Taispeáin ainmneacha ó iCloud Teagmhálacha",
         "description": "Taispeáin ainmneacha ó do Teagmhálacha iCloud sa liosta teagmhála. Meaitseálann Apple Find gach duine leis an seoladh ríomhphoist nó leis an uimhir theileafóin a úsáideann siad chun a suíomh a roinnt. Mura bhfuarthas aon ainm, taispeánann an liosta an seoladh ríomhphoist nó an uimhir theileafóin. Chun meaitseáil ainmneacha a chur ar siúl, cuir isteach pasfhocal a bhaineann go sonrach leis an aip a ghintear don Chuntas Apple céanna. Fág bán an réimse seo chun é a chasadh as.\n\n[Cruthaigh pasfhocal a bhaineann go sonrach leis an aip]({password_guide_url})",
         "data": {
-          "contacts_password": "Pasfhocal a bhaineann go sonrach leis an bhfeidhmchlár",
-          "retry_friends": "Bain triail eile as clárú do shuíomhanna cairde"
+          "contacts_password": "Pasfhocal a bhaineann go sonrach leis an bhfeidhmchlár"
         }
+      },
+      "friend_locations": {
+        "title": "Suíomhanna roinnte cairde",
+        "description": "Bain triail eile as clárú do shuíomhanna cairde"
       }
     },
     "error": {

@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud 연락처 인증이 저장되었습니다. Apple Find는 백그라운드에서 이름을 일치시키므로 연락처 목록이 자동으로 업데이트되는 데 약간의 시간이 걸릴 수 있습니다."
+      "contacts_matching_saved": "iCloud 연락처 인증이 저장되었습니다. Apple Find는 백그라운드에서 이름을 일치시키므로 연락처 목록이 자동으로 업데이트되는 데 약간의 시간이 걸릴 수 있습니다.",
+      "friend_locations_enabled": "친구 위치 등록이 활성화되어 있습니다."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "iCloud 연락처의 이름 표시",
+          "friend_locations": "친구가 공유한 위치"
+        }
+      },
+      "icloud_contacts": {
         "title": "iCloud 연락처의 이름 표시",
         "description": "연락처 목록에 iCloud 연락처에 저장된 이름을 표시합니다. Apple Find는 상대가 위치를 공유하는 데 사용하는 이메일 주소 또는 전화번호로 연락처를 찾습니다. 이름을 찾지 못하면 이메일 주소나 전화번호를 표시합니다. 이 기능을 켜려면 같은 Apple 계정에서 생성한 앱 암호를 입력하세요. 기능을 끄려면 이 칸을 비워 두세요.\n\n[앱 암호 생성하기]({password_guide_url})",
         "data": {
-          "contacts_password": "앱 암호",
-          "retry_friends": "친구 위치 등록 다시 시도"
+          "contacts_password": "앱 암호"
         }
+      },
+      "friend_locations": {
+        "title": "친구가 공유한 위치",
+        "description": "친구 위치 등록 다시 시도"
       }
     },
     "error": {

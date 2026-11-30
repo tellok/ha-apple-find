@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "„iCloud Contacts“ įgaliojimas išsaugotas. „Apple Find“ atitinka vardus fone, todėl gali šiek tiek užtrukti, kol kontaktų sąrašas bus automatiškai atnaujintas."
+      "contacts_matching_saved": "„iCloud Contacts“ įgaliojimas išsaugotas. „Apple Find“ atitinka vardus fone, todėl gali šiek tiek užtrukti, kol kontaktų sąrašas bus automatiškai atnaujintas.",
+      "friend_locations_enabled": "Draugų vietos registracija aktyvi."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Rodyti vardus iš „iCloud Contacts“.",
+          "friend_locations": "Draugų bendrinamos vietos"
+        }
+      },
+      "icloud_contacts": {
         "title": "Rodyti vardus iš „iCloud Contacts“.",
         "description": "Rodyti vardus iš „iCloud“ kontaktų kontaktų sąraše. „Apple Find“ atitinka kiekvieną asmenį pagal el. pašto adresą arba telefono numerį, kuriuo jie bendrina savo vietą. Jei vardo nerasta, sąraše rodomas el. pašto adresas arba telefono numeris. Norėdami įjungti vardo atitikimą, įveskite konkrečios programos slaptažodį, sugeneruotą tai pačiai Apple paskyrai. Palikite šį lauką tuščią, kad jį išjungtumėte.\n\n[Sukurkite konkrečios programos slaptažodį]({password_guide_url})",
         "data": {
-          "contacts_password": "Konkrečios programos slaptažodis",
-          "retry_friends": "Pakartoti draugų vietos registraciją"
+          "contacts_password": "Konkrečios programos slaptažodis"
         }
+      },
+      "friend_locations": {
+        "title": "Draugų bendrinamos vietos",
+        "description": "Pakartoti draugų vietos registraciją"
       }
     },
     "error": {

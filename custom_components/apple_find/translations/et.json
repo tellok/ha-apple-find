@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloudi kontaktide autoriseerimine salvestati. Apple Find otsib taustal nimesid, seega võib kontaktiloendi automaatne värskendamine veidi aega võtta."
+      "contacts_matching_saved": "iCloudi kontaktide autoriseerimine salvestati. Apple Find otsib taustal nimesid, seega võib kontaktiloendi automaatne värskendamine veidi aega võtta.",
+      "friend_locations_enabled": "Sõprade asukohad on lubatud."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Kuva nimed iCloudi kontaktidest",
+          "friend_locations": "Sõprade jagatud asukohad"
+        }
+      },
+      "icloud_contacts": {
         "title": "Kuva nimed iCloudi kontaktidest",
         "description": "Kuvage kontaktiloendis oma iCloudi kontaktide nimesid. Apple Find tuvastab iga inimese e-posti aadressi või telefoninumbri järgi, mida nad oma asukoha jagamiseks kasutavad. Kui nime ei leita, kuvatakse loendis e-posti aadress või telefoninumber. Nime sobitamise sisselülitamiseks sisestage sama Apple'i konto jaoks loodud rakendusepõhine parool. Selle väljalülitamiseks jätke see väli tühjaks.\n\n[Looge rakendusepõhine parool]({password_guide_url})",
         "data": {
-          "contacts_password": "Rakendusepõhine parool",
-          "retry_friends": "Proovi sõprade registreerimist uuesti"
+          "contacts_password": "Rakendusepõhine parool"
         }
+      },
+      "friend_locations": {
+        "title": "Sõprade jagatud asukohad",
+        "description": "Proovi sõprade registreerimist uuesti"
       }
     },
     "error": {

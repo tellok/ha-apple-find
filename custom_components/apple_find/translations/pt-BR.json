@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "A autorização dos Contatos do iCloud foi salva. O Apple Find corresponde aos nomes em segundo plano, por isso pode demorar um pouco para que a lista de contatos seja atualizada automaticamente."
+      "contacts_matching_saved": "A autorização dos Contatos do iCloud foi salva. O Apple Find corresponde aos nomes em segundo plano, por isso pode demorar um pouco para que a lista de contatos seja atualizada automaticamente.",
+      "friend_locations_enabled": "O registro para localizar amigos está ativo."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Mostrar nomes dos Contatos do iCloud",
+          "friend_locations": "Localizações compartilhadas por amigos"
+        }
+      },
+      "icloud_contacts": {
         "title": "Mostrar nomes dos Contatos do iCloud",
         "description": "Mostre os nomes dos seus contatos do iCloud na lista de contatos. O Apple Find combina cada pessoa pelo endereço de e-mail ou número de telefone que ela usa para compartilhar sua localização. Se nenhum nome for encontrado, a lista mostrará o endereço de e-mail ou número de telefone. Para ativar a correspondência de nomes, insira uma senha específica do aplicativo gerada para a mesma conta Apple. Deixe este campo em branco para desligá-lo.\n\n[Crie uma senha específica do aplicativo]({password_guide_url})",
         "data": {
-          "contacts_password": "Senha específica do aplicativo",
-          "retry_friends": "Tentar novamente o registro para localizar amigos"
+          "contacts_password": "Senha específica do aplicativo"
         }
+      },
+      "friend_locations": {
+        "title": "Localizações compartilhadas por amigos",
+        "description": "Tentar novamente o registro para localizar amigos"
       }
     },
     "error": {

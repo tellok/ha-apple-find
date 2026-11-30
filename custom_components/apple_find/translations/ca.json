@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "S'ha desat l'autorització dels contactes d'iCloud. Apple Find coincideix amb els noms en segon pla, de manera que la llista de contactes pot trigar una mica a actualitzar-se automàticament."
+      "contacts_matching_saved": "S'ha desat l'autorització dels contactes d'iCloud. Apple Find coincideix amb els noms en segon pla, de manera que la llista de contactes pot trigar una mica a actualitzar-se automàticament.",
+      "friend_locations_enabled": "La ubicació dels amics està activada."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Mostra els noms dels contactes d'iCloud",
+          "friend_locations": "Ubicacions compartides dels amics"
+        }
+      },
+      "icloud_contacts": {
         "title": "Mostra els noms dels contactes d'iCloud",
         "description": "Mostra els noms dels teus contactes d'iCloud a la llista de contactes. Apple Find coincideix amb cada persona per l'adreça de correu electrònic o el número de telèfon que utilitzen per compartir la seva ubicació. Si no es troba cap nom, la llista mostra l'adreça de correu electrònic o el número de telèfon. Per activar la concordança de noms, introduïu una contrasenya específica de l'aplicació generada per al mateix compte d'Apple. Deixeu aquest camp en blanc per desactivar-lo.\n\n[Creeu una contrasenya específica de l'aplicació]({password_guide_url})",
         "data": {
-          "contacts_password": "Contrasenya específica de l'aplicació",
-          "retry_friends": "Torna a provar el registre d’amics"
+          "contacts_password": "Contrasenya específica de l'aplicació"
         }
+      },
+      "friend_locations": {
+        "title": "Ubicacions compartides dels amics",
+        "description": "Torna a provar el registre d’amics"
       }
     },
     "error": {

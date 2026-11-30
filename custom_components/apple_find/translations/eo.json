@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "La rajtigo de iCloud Kontaktoj estis konservita. Apple Find kongruas kun nomoj en la fono, do eble daŭros iom da tempo por la kontaktlisto aŭtomate ĝisdatigi."
+      "contacts_matching_saved": "La rajtigo de iCloud Kontaktoj estis konservita. Apple Find kongruas kun nomoj en la fono, do eble daŭros iom da tempo por la kontaktlisto aŭtomate ĝisdatigi.",
+      "friend_locations_enabled": "Amikaj lokoj estas ebligitaj."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Montru nomojn de iCloud Kontaktoj",
+          "friend_locations": "Kunhavitaj lokoj de amikoj"
+        }
+      },
+      "icloud_contacts": {
         "title": "Montru nomojn de iCloud Kontaktoj",
         "description": "Montru nomojn de viaj iCloud Kontaktoj en la kontaktlisto. Apple Find kongruas kun ĉiu persono laŭ la retadreso aŭ telefonnumero, kiun ili uzas por dividi sian lokon. Se neniu nomo estas trovita, la listo montras la retadreson aŭ telefonnumeron. Por ŝalti la kongruon de nomoj, enigu program-specifan pasvorton generitan por la sama Apple-Konto. Lasu ĉi tiun kampon malplena por malŝalti ĝin.\n\n[Kreu program-specifan pasvorton]({password_guide_url})",
         "data": {
-          "contacts_password": "Pasvorto specifa por aplikaĵo",
-          "retry_friends": "Reprovi registradon por amikoj"
+          "contacts_password": "Pasvorto specifa por aplikaĵo"
         }
+      },
+      "friend_locations": {
+        "title": "Kunhavitaj lokoj de amikoj",
+        "description": "Reprovi registradon por amikoj"
       }
     },
     "error": {

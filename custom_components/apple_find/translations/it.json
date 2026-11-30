@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "L'autorizzazione dei contatti iCloud è stata salvata. Apple Find abbina i nomi in background, quindi potrebbe essere necessario un po' di tempo prima che l'elenco dei contatti si aggiorni automaticamente."
+      "contacts_matching_saved": "L'autorizzazione dei contatti iCloud è stata salvata. Apple Find abbina i nomi in background, quindi potrebbe essere necessario un po' di tempo prima che l'elenco dei contatti si aggiorni automaticamente.",
+      "friend_locations_enabled": "La registrazione per localizzare gli amici è attiva."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Mostra i nomi dai contatti di iCloud",
+          "friend_locations": "Posizioni condivise dagli amici"
+        }
+      },
+      "icloud_contacts": {
         "title": "Mostra i nomi dai contatti di iCloud",
         "description": "Mostra i nomi dei tuoi contatti iCloud nell'elenco dei contatti. Apple Find abbina ogni persona in base all'indirizzo e-mail o al numero di telefono che utilizza per condividere la propria posizione. Se non viene trovato alcun nome, l'elenco mostra l'indirizzo e-mail o il numero di telefono. Per attivare la corrispondenza dei nomi, inserisci una password specifica per l'app generata per lo stesso account Apple. Lascia vuoto questo campo per disattivarlo.\n\n[Crea una password specifica per l'app]({password_guide_url})",
         "data": {
-          "contacts_password": "Password specifica per l'app",
-          "retry_friends": "Riprova la registrazione per localizzare gli amici"
+          "contacts_password": "Password specifica per l'app"
         }
+      },
+      "friend_locations": {
+        "title": "Posizioni condivise dagli amici",
+        "description": "Riprova la registrazione per localizzare gli amici"
       }
     },
     "error": {

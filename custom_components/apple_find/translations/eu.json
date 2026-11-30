@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Contacts baimena gorde da. Apple Find-ek atzeko planoko izenekin bat egiten du, beraz, baliteke kontaktuen zerrenda automatikoki eguneratzeko denbora pixka bat behar izatea."
+      "contacts_matching_saved": "iCloud Contacts baimena gorde da. Apple Find-ek atzeko planoko izenekin bat egiten du, beraz, baliteke kontaktuen zerrenda automatikoki eguneratzeko denbora pixka bat behar izatea.",
+      "friend_locations_enabled": "Lagunen kokapenak gaituta daude."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Erakutsi iCloud Kontaktuen izenak",
+          "friend_locations": "Lagunek partekatutako kokapenak"
+        }
+      },
+      "icloud_contacts": {
         "title": "Erakutsi iCloud Kontaktuen izenak",
         "description": "Erakutsi zure iCloud Kontaktuen izenak kontaktuen zerrendan. Apple Find-ek pertsona bakoitzarekin bat egiten du bere kokapena partekatzeko erabiltzen duen helbide elektronikoaren edo telefono-zenbakiaren arabera. Izenik aurkitzen ez bada, zerrendak helbide elektronikoa edo telefono zenbakia erakusten du. Izenak bat etortzea aktibatzeko, sartu Apple kontu bererako sortutako aplikaziorako berariazko pasahitza. Utzi eremu hau hutsik desaktibatzeko.\n\n[Sortu aplikazioaren pasahitz espezifikoa]({password_guide_url})",
         "data": {
-          "contacts_password": "Aplikazioaren pasahitz espezifikoa",
-          "retry_friends": "Saiatu berriro lagunen kokapenerako erregistroa egiten"
+          "contacts_password": "Aplikazioaren pasahitz espezifikoa"
         }
+      },
+      "friend_locations": {
+        "title": "Lagunek partekatutako kokapenak",
+        "description": "Saiatu berriro lagunen kokapenerako erregistroa egiten"
       }
     },
     "error": {

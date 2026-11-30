@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Contacts authorization was saved. Apple Find matches names in the background, so it may take a little while for the contact list to update automatically."
+      "contacts_matching_saved": "iCloud Contacts authorization was saved. Apple Find matches names in the background, so it may take a little while for the contact list to update automatically.",
+      "friend_locations_enabled": "Friend location registration is active."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Fill in names from iCloud Contacts",
+          "friend_locations": "Shared friend locations"
+        }
+      },
+      "icloud_contacts": {
         "title": "Fill in names from iCloud Contacts",
         "description": "Show the names saved in your iCloud Contacts in the Apple Find contact list in Home Assistant. Apple Find looks up each contact by their sharing email address or phone number. If no name is found, it keeps showing the email address or phone number. To enable this, enter an app-specific password from the same Apple Account. Leave the field blank to turn it off.\n\n[How to create an app-specific password]({password_guide_url})",
         "data": {
-          "contacts_password": "iCloud Contacts app-specific password",
-          "retry_friends": "Retry friend registration"
+          "contacts_password": "iCloud Contacts app-specific password"
         }
+      },
+      "friend_locations": {
+        "title": "Shared friend locations",
+        "description": "Retry friend registration."
       }
     },
     "error": {

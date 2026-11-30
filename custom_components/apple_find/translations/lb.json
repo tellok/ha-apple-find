@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Kontakter Autorisatioun gouf gespäichert. Apple Find entsprécht Nimm am Hannergrond, sou datt et e bëssen Zäit dauert bis d'Kontaktlëscht automatesch aktualiséiert gëtt."
+      "contacts_matching_saved": "iCloud Kontakter Autorisatioun gouf gespäichert. Apple Find entsprécht Nimm am Hannergrond, sou datt et e bëssen Zäit dauert bis d'Kontaktlëscht automatesch aktualiséiert gëtt.",
+      "friend_locations_enabled": "D'Registréierung fir Frënn ass aktiv."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Weist Nimm vun iCloud Kontakter",
+          "friend_locations": "Gedeelte Standuerter vu Frënn"
+        }
+      },
+      "icloud_contacts": {
         "title": "Weist Nimm vun iCloud Kontakter",
         "description": "Weist Nimm vun Ärem iCloud Kontakter an der Kontaktlëscht. Apple Find entsprécht all Persoun duerch d'E-Mailadress oder d'Telefonsnummer déi se benotze fir hir Positioun ze deelen. Wann keen Numm fonnt gëtt, weist d'Lëscht d'E-Mailadress oder d'Telefonsnummer. Fir den Numm Matching auszeschalten, gitt en appspezifesche Passwuert fir deeselwechten Apple Kont generéiert. Loosst dëst Feld eidel fir et auszeschalten.\n\n[Erstellt en appspezifesche Passwuert]({password_guide_url})",
         "data": {
-          "contacts_password": "App-spezifesch Passwuert",
-          "retry_friends": "Registréierung fir Frënn nach eng Kéier probéieren"
+          "contacts_password": "App-spezifesch Passwuert"
         }
+      },
+      "friend_locations": {
+        "title": "Gedeelte Standuerter vu Frënn",
+        "description": "Registréierung fir Frënn nach eng Kéier probéieren"
       }
     },
     "error": {

@@ -39,3 +39,10 @@ def test_locale_covers_english_keys_and_placeholders(path):
         assert isinstance(value, str) and value.strip(), key
         assert placeholders(value) == placeholders(english[key]), key
     assert "](/config/repairs)" in locale["common.reauth_notification_message"]
+
+
+def test_options_menu_links_to_separate_contacts_and_location_forms():
+    steps = json.loads((COMPONENT / "strings.json").read_text())["options"]["step"]
+    assert set(steps["init"]["menu_options"]) == {"icloud_contacts", "friend_locations"}
+    assert set(steps["icloud_contacts"]["data"]) == {"contacts_password"}
+    assert "data" not in steps["friend_locations"]

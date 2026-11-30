@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "De autorisatie voor iCloud-contacten is opgeslagen. Apple Find koppelt de namen op de achtergrond. Het kan even duren voordat de contactenlijst automatisch wordt bijgewerkt."
+      "contacts_matching_saved": "De autorisatie voor iCloud-contacten is opgeslagen. Apple Find koppelt de namen op de achtergrond. Het kan even duren voordat de contactenlijst automatisch wordt bijgewerkt.",
+      "friend_locations_enabled": "De registratie voor vriendlocaties is actief."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Namen uit iCloud-contacten invullen",
+          "friend_locations": "Gedeelde locaties van vrienden"
+        }
+      },
+      "icloud_contacts": {
         "title": "Namen uit iCloud-contacten invullen",
         "description": "Toon de namen uit je iCloud-contacten in de contactenlijst van Apple Find in Home Assistant. Apple Find zoekt elk contact op aan de hand van het e-mailadres of telefoonnummer waarmee diegene een locatie deelt. Als er geen naam wordt gevonden, blijft het e-mailadres of telefoonnummer zichtbaar. Voer een app-specifiek wachtwoord voor dezelfde Apple Account in om deze functie in te schakelen. Laat het veld leeg om de functie uit te schakelen.\n\n[Een app-specifiek wachtwoord aanmaken]({password_guide_url})",
         "data": {
-          "contacts_password": "App-specifiek wachtwoord voor iCloud-contacten",
-          "retry_friends": "Registratie voor vriendlocaties opnieuw proberen"
+          "contacts_password": "App-specifiek wachtwoord voor iCloud-contacten"
         }
+      },
+      "friend_locations": {
+        "title": "Gedeelde locaties van vrienden",
+        "description": "Registratie voor vriendlocaties opnieuw proberen"
       }
     },
     "error": {

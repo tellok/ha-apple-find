@@ -49,16 +49,27 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Keizinan Kenalan iCloud telah disimpan. Apple Find sepadan dengan nama di latar belakang, jadi ia mungkin mengambil sedikit masa untuk senarai kenalan dikemas kini secara automatik."
+      "contacts_matching_saved": "Keizinan Kenalan iCloud telah disimpan. Apple Find sepadan dengan nama di latar belakang, jadi ia mungkin mengambil sedikit masa untuk senarai kenalan dikemas kini secara automatik.",
+      "friend_locations_enabled": "Pendaftaran lokasi rakan aktif."
     },
     "step": {
       "init": {
+        "title": "Apple Find",
+        "menu_options": {
+          "icloud_contacts": "Tunjukkan nama daripada Kenalan iCloud",
+          "friend_locations": "Lokasi yang dikongsi oleh rakan"
+        }
+      },
+      "icloud_contacts": {
         "title": "Tunjukkan nama daripada Kenalan iCloud",
         "description": "Tunjukkan nama daripada Kenalan iCloud anda dalam senarai kenalan. Apple Find memadankan setiap orang dengan alamat e-mel atau nombor telefon yang mereka gunakan untuk berkongsi lokasi mereka. Jika tiada nama ditemui, senarai menunjukkan alamat e-mel atau nombor telefon. Untuk menghidupkan padanan nama, masukkan kata laluan khusus apl yang dijana untuk Akaun Apple yang sama. Biarkan medan ini kosong untuk mematikannya.\n\n[Buat kata laluan khusus apl]({password_guide_url})",
         "data": {
-          "contacts_password": "Kata laluan khusus apl",
-          "retry_friends": "Cuba semula pendaftaran lokasi rakan"
+          "contacts_password": "Kata laluan khusus apl"
         }
+      },
+      "friend_locations": {
+        "title": "Lokasi yang dikongsi oleh rakan",
+        "description": "Cuba semula pendaftaran lokasi rakan"
       }
     },
     "error": {
