@@ -1,27 +1,32 @@
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 
-from custom_components.apple_find.registration_notifications import completed_batches, window_start
+from custom_components.apple_find.registration_notifications import WINDOW, completed_device_names
 
 
-def test_completed_windows_exclude_old_updated_and_unrelated_entities():
-    start = datetime(2026, 11, 30, 11, 0, tzinfo=timezone.utc)
-    since = start + timedelta(minutes=2)
-    end = start + timedelta(minutes=10)
+def test_login_window_lists_automatically_registered_devices_once():
+    start = datetime(2026, 11, 30, 11, 2, tzinfo=timezone.utc)
+    end = start + WINDOW
 
-    def row(entity_id, minutes, platform="apple_find"):
-        return SimpleNamespace(entity_id=entity_id, platform=platform,
-                               created_at=start + timedelta(minutes=minutes), modified_at=end)
+    def row(entity_id, minutes, name, *, platform="apple_find", group="family", device=None, modified=None):
+        return SimpleNamespace(
+            id=entity_id, entity_id=entity_id, unique_id=entity_id, platform=platform, name=name, device_id=device,
+            config_subentry_id=group, created_at=start + timedelta(minutes=minutes),
+            modified_at=start + timedelta(minutes=minutes if modified is None else modified),
+        )
 
-    entities = [row("device_tracker.existing_friend", 1), row("device_tracker.phone", 2),
-                row("button.phone_play_sound", 4.9), row("device_tracker.shared_friend", 5),
-                row("device_tracker.next_batch", 10), row("device_tracker.other", 6, "mqtt")]
-    assert completed_batches(entities, since, end) == [
-        (start, ["device_tracker.phone", "button.phone_play_sound"]),
-        (start + timedelta(minutes=5), ["device_tracker.shared_friend"]),
+    entities = [
+        row("device_tracker.old", -1, "Old", modified=2),
+        row("device_tracker.restored", -4, "Restored", modified=1),
+        row("device_tracker.phone", 0, "Phone", device="phone"),
+        row("device_tracker.phone_duplicate", 1, "Phone", device="phone"),
+        row("button.phone_play_sound", 2, "Play Sound"),
+        row("device_tracker.friend", 4.9, "Friend", group="contacts"),
+        row("device_tracker.tag", 3.5, "Tag", group="items"),
+        row("device_tracker.late", 5, "Late"),
+        row("device_tracker.other", 3, "Other", platform="mqtt"),
     ]
-    assert completed_batches(entities, end, end + timedelta(minutes=5)) == [
-        (end, ["device_tracker.next_batch"])
-    ]
-    assert completed_batches(entities, end + timedelta(minutes=5), end + timedelta(minutes=10)) == []
-    assert window_start(end + timedelta(seconds=2)) == end
+    assert completed_device_names(
+        entities, start, end, {"items": start + timedelta(minutes=3)}, {"device_tracker.old"},
+        lambda entity: entity.name,
+    ) == ["Friend", "Phone", "Restored"]

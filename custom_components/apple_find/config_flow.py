@@ -3,11 +3,22 @@
 import voluptuous as vol
 
 from homeassistant import config_entries
+from homeassistant.components import persistent_notification
 from homeassistant.core import callback
+from homeassistant.helpers.selector import SelectSelector, SelectSelectorConfig
 
-from . import DEVICES_ID, DOMAIN
-from .authorization import FRIEND_REGISTRATION_ISSUE, SECRET, AppleAuthorizationFlow, authorization_request, state_path
+from . import DEVICES_ID, DOMAIN, FRESH_LOGIN
+from .authorization import (
+    FRIEND_REGISTRATION_ISSUE,
+    ITEM_SETUP_NOTIFICATION,
+    SECRET,
+    SIGN_IN_AFTER_REMOVAL,
+    AppleAuthorizationFlow,
+    authorization_request,
+    state_path,
+)
 from .backend.icloud_contacts import CONF_CONTACT_NAMES, CONF_CONTACTS_PASSWORD
+from .registration_notifications import exclude_manual_discovery
 from .runtime import async_get_runtime
 
 PASSWORD_GUIDE_URL = (
@@ -49,16 +60,21 @@ class ContactsForm:
 
 class FindMyConfigFlow(AppleAuthorizationFlow, ContactsForm, config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
+    _fresh_login = False
 
     async def async_step_user(self, user_input=None):
         await self.async_set_unique_id(DEVICES_ID)
         self._abort_if_unique_id_configured()
+        unlink_marker = state_path(self.hass) / SIGN_IN_AFTER_REMOVAL
+        if await self.hass.async_add_executor_job(unlink_marker.is_file):
+            return await self.async_step_apple_login()
         status = (await authorization_request(self.hass, "status"))["status"]
         if status != "authorized":
             return await self.async_step_apple_login()
         return await self._authorized_setup()
 
-    async def _authorized_setup(self):
+    async def _authorized_setup(self, *, fresh_login=False):
+        self._fresh_login = fresh_login
         self._abort_if_unique_id_configured()
         if not await self._people_registered():
             return await self.async_step_icloud_contacts({})
@@ -69,10 +85,16 @@ class FindMyConfigFlow(AppleAuthorizationFlow, ContactsForm, config_entries.Conf
         if user_input is not None:
             options, errors = await self._contacts_form_result(user_input)
             if not errors:
+                if self._fresh_login:
+                    unlink_marker = state_path(self.hass) / SIGN_IN_AFTER_REMOVAL
+                    await self.hass.async_add_executor_job(unlink_marker.unlink, True)
                 self._abort_if_unique_id_configured()
+                data = {"kind": "devices"}
+                if self._fresh_login:
+                    data[FRESH_LOGIN] = True
                 return self.async_create_entry(
                     title="Apple Find",
-                    data={"kind": "devices"},
+                    data=data,
                     options=options,
                     description="contacts_matching_saved" if options else None,
                 )
@@ -85,6 +107,8 @@ class FindMyConfigFlow(AppleAuthorizationFlow, ContactsForm, config_entries.Conf
 
 
 class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
+    _item_session = None
+    _item_devices = ()
     _friend_retry_task = None
 
     @callback
@@ -92,12 +116,20 @@ class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
         super().async_remove()
         if self._friend_retry_task is not None:
             self._friend_retry_task.cancel()
+        if self._item_session:
+            self.hass.async_create_task(self._item_request("cancel"))
 
     async def _friend_location_step(self):
         return "friend_locations_completed" if await self._people_registered() else "friend_locations"
 
     async def async_step_init(self, user_input=None):
-        return self.async_show_menu(step_id="init", menu_options=["icloud_contacts", await self._friend_location_step()])
+        from .backend.item_state import read_items
+
+        menu = ["icloud_contacts", await self._friend_location_step()]
+        if self.config_entry.data.get("kind") == "devices":
+            configured = await self.hass.async_add_executor_job(read_items, state_path(self.hass))
+            menu.append("items_configured" if configured else "items")
+        return self.async_show_menu(step_id="init", menu_options=menu)
 
     async def async_step_icloud_contacts(self, user_input=None):
         errors = {}
@@ -131,6 +163,7 @@ class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
 
     async def async_step_retry_friend_locations(self, user_input=None):
         if self._friend_retry_task is None:
+            exclude_manual_discovery(self.hass, self.config_entry, "contacts")
             self._friend_retry_task = self.hass.async_create_task(self._retry_friend_locations())
         if not self._friend_retry_task.done():
             return self.async_show_progress(
@@ -150,3 +183,91 @@ class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
             return await runtime.async_enroll_people(retry=True)
         except RuntimeError:
             return "enrollment_failed"
+
+    async def _item_request(self, action, **fields):
+        try:
+            runtime = await async_get_runtime(self.hass)
+            return await runtime.async_item_authorization(action, {"session": self._item_session, **fields})
+        except RuntimeError:
+            return {"status": "items_unavailable"}
+
+    async def async_step_items_configured(self, user_input=None):
+        return self.async_show_menu(step_id="items_configured", menu_options=["items"])
+
+    async def async_step_items(self, user_input=None):
+        if user_input is not None:
+            result = await self._item_request("start")
+            if result["status"] == "unlock":
+                return await self._show_item_devices(result)
+            if result["status"] == "confirm":
+                return await self.async_step_items_confirm()
+            return self._show_item_intro(result["status"])
+        return self._show_item_intro()
+
+    def _show_item_intro(self, error=None):
+        return self.async_show_form(step_id="items", errors={"base": error} if error else {})
+
+    async def async_step_items_confirm(self, user_input=None):
+        error = None
+        if user_input is not None:
+            result = await self._item_request("confirm", password=user_input["password"])
+            status = result["status"]
+            if status == "verify":
+                self._item_session = result["session"]
+                return await self.async_step_items_verify()
+            if status == "unlock":
+                return await self._show_item_devices(result)
+            error = status
+        return self.async_show_form(
+            step_id="items_confirm", errors={"base": error} if error else {},
+            data_schema=vol.Schema({vol.Required("password"): SECRET}),
+        )
+
+    async def async_step_items_verify(self, user_input=None):
+        error = None
+        if user_input is not None:
+            code = user_input["code"].strip().replace(" ", "")
+            if len(code) == 6 and code.isascii() and code.isdecimal():
+                result = await self._item_request("verify", code=code)
+                if result["status"] == "unlock":
+                    return await self._show_item_devices(result)
+                error = result["status"]
+                if error != "items_invalid_code":
+                    return self._show_item_intro(error)
+            else:
+                error = "items_invalid_code"
+        return self.async_show_form(
+            step_id="items_verify", errors={"code": error} if error else {},
+            data_schema=vol.Schema({vol.Required("code"): SECRET}),
+        )
+
+    async def _show_item_devices(self, result):
+        self._item_session = result["session"]
+        self._item_devices = result["devices"]
+        return await self.async_step_items_unlock()
+
+    async def async_step_items_unlock(self, user_input=None):
+        error = None
+        if user_input is not None:
+            exclude_manual_discovery(self.hass, self.config_entry, "items")
+            result = await self._item_request("unlock", device=user_input["device"], passcode=user_input["passcode"])
+            status = result["status"]
+            if status == "configured":
+                self._item_session = None
+                persistent_notification.async_dismiss(self.hass, ITEM_SETUP_NOTIFICATION)
+                return self.async_abort(reason="items_saved")
+            if status != "items_invalid_device":
+                self._item_session = None
+                return self._show_item_intro(status)
+            error = status
+        device = vol.Required("device", default=self._item_devices[0]["value"]) if len(self._item_devices) == 1 else vol.Required("device")
+        errors = {"device": error} if error else {}
+        if len(self._item_devices) > 1:
+            errors["base"] = "items_try_another_device"
+        return self.async_show_form(
+            step_id="items_unlock", errors=errors,
+            data_schema=vol.Schema({
+                device: SelectSelector(SelectSelectorConfig(options=self._item_devices)),
+                vol.Required("passcode"): SECRET,
+            }),
+        )

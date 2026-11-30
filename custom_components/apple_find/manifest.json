@@ -11,6 +11,7 @@
   "issue_tracker": "https://github.com/tellok/ha-apple-find/issues",
   "requirements": [
     "findmy==0.10.2",
+    "protobuf>=5.28.1,<8",
     "unicorn==2.1.4",
     "defusedxml>=0.7.1",
     "phonenumbers==9.0.43",

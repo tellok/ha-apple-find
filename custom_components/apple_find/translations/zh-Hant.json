@@ -49,7 +49,8 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud 聯絡人姓名比對已完成。"
+      "contacts_matching_saved": "iCloud 聯絡人姓名比對已完成。",
+      "items_saved": "已設定「尋找」物品。Home Assistant 正在建立定位實體並取得最新位置。"
     },
     "step": {
       "init": {
@@ -57,7 +58,9 @@
         "menu_options": {
           "icloud_contacts": "顯示 iCloud 聯絡人姓名",
           "friend_locations": "註冊以查看好友位置",
-          "friend_locations_completed": "註冊以查看好友位置（已完成）"
+          "friend_locations_completed": "註冊以查看好友位置（已完成）",
+          "items": "新增 AirTag 和「尋找」相容配件",
+          "items_configured": "AirTag 和「尋找」相容配件（已設定）"
         }
       },
       "icloud_contacts": {
@@ -87,11 +90,57 @@
         "menu_options": {
           "retry_friend_locations": "重試註冊"
         }
+      },
+      "items": {
+        "title": "新增 AirTag 和「尋找」相容配件",
+        "description": "需要一部已登入此 Apple 帳號並開啟 iCloud 鑰匙圈的 iPhone。Apple 使用 iPhone 鎖定密碼保護配件密鑰。繼續後選擇你的 iPhone，並在 Home Assistant 對話框內輸入手機的鎖定密碼。無需 Mac 或匯出密鑰。"
+      },
+      "items_configured": {
+        "title": "AirTag 和「尋找」相容配件（已設定）",
+        "description": "已設定「尋找」物品，位置會自動更新。可使用下方的選項重新讀取物品清單。",
+        "menu_options": {
+          "items": "新增 AirTag 和「尋找」相容配件"
+        }
+      },
+      "items_verify": {
+        "title": "確認 Apple 雙重認證",
+        "description": "請輸入受信任的 Apple 裝置上顯示的六位數驗證碼。",
+        "data": {
+          "code": "Apple 驗證碼"
+        }
+      },
+      "items_unlock": {
+        "title": "新增 AirTag 和「尋找」相容配件",
+        "description": "請選擇此 Apple 帳號下的一部裝置，在下方輸入這部 iPhone 的鎖定密碼或這部 Mac 的登入密碼。Apple Find 只會用它解鎖配件密鑰，設定後會清除該密碼。",
+        "data": {
+          "device": "Apple 裝置",
+          "passcode": "所選裝置的鎖定密碼"
+        }
+      },
+      "items_confirm": {
+        "title": "確認 Apple 帳號密碼",
+        "description": "Apple 要求重新確認帳號，才能解鎖 iCloud 鑰匙圈。請在此重新輸入 Apple 帳號密碼。如果 Apple 要求雙重認證，Home Assistant 會另行顯示驗證對話框。",
+        "data": {
+          "password": "Apple 帳號密碼"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple 拒絕存取通訊錄。檢查應用程式專用密碼。",
-      "contacts_unavailable": "無法讀取 iCloud 通訊錄。再試一次。"
+      "contacts_unavailable": "無法讀取 iCloud 通訊錄。再試一次。",
+      "items_login_required": "請先登入 Apple Find。",
+      "items_invalid_auth": "Apple 未接受帳號確認。",
+      "items_invalid_code": "請輸入 Apple 顯示的六位數驗證碼。",
+      "items_no_recovery_device": "此帳號沒有可用於解鎖 iCloud 鑰匙圈的裝置。請檢查 iPhone 的 iCloud 鑰匙圈。",
+      "items_expired": "授權已逾時，請重新開始物品設定。",
+      "items_try_another_device": "如果某部裝置授權失敗，可以試試清單中的其他裝置，並輸入所選裝置的密碼。",
+      "items_invalid_device": "請從清單選擇裝置。",
+      "items_unlock_failed": "Apple 無法解鎖所選裝置的 iCloud 鑰匙圈。請選擇正確的裝置並輸入其鎖定密碼。",
+      "items_no_accessories": "此帳號沒有傳回可用的配件密鑰。請確認此帳號為物品擁有者。",
+      "items_unavailable": "Apple Find 無法讀取物品資訊，請重試。",
+      "items_recovery_failed": "Apple Find 無法完成所選裝置的 iCloud 鑰匙圈復原。",
+      "items_no_keychain_keys": "裝置復原已完成，但 iCloud 鑰匙圈未提供可讀取的「尋找」密鑰。",
+      "items_records_failed": "Apple Find 已取得鑰匙圈密鑰，但無法從 iCloud 讀取配件記錄。"
     },
     "progress": {
       "friend_registration": "正在註冊好友位置…"
@@ -103,8 +152,16 @@
     "reauth_notification_title": "再次登入 Apple Find",
     "reauth_notification_message": "Apple 要求您重新登入。請依照 Home Assistant 中的登入提示操作。\n\n[修復](/config/repairs)",
     "friends_registration": "目前只能定位你自己的裝置和家人共享群組內的裝置，暫時無法查看好友分享的位置。\n\n詳細原因與最新進展請見 [GitHub #14]({issue_url})。",
+    "friends_registration_success": "好友位置註冊已生效。",
     "registration_completed": "新實體註冊完成",
-    "friends_registration_success": "好友位置註冊已生效。"
+    "discovery_result": "背景同步結果",
+    "discovery_completed": "背景同步已完成。",
+    "discovery_failed_devices": "無法同步你的 Apple 裝置或家人共享裝置。",
+    "discovery_failed_contacts": "無法啟用好友定位，可在 Apple Find 的「設定」中重試。",
+    "discovery_failed_items": "無法同步部分「尋找」配件的位置。",
+    "items": "物品",
+    "item_setup_title": "新增 AirTag 和「尋找」相容配件",
+    "item_setup_message": "Apple 帳號已登入。若要定位 AirTag 或相容配件，請開啟 [Apple Find](/config/integrations/integration/apple_find)，點選「設定」，再選擇「新增 AirTag 和『尋找』相容配件」。請準備登入同一 Apple 帳號的 iPhone，以完成首次裝置密碼授權。"
   },
   "device": {
     "me": {

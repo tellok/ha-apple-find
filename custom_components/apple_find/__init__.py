@@ -5,6 +5,7 @@ from pathlib import Path
 from time import monotonic
 
 DOMAIN = "apple_find"
+FRESH_LOGIN = "discovery_after_login"
 DEVICES_ID = "apple_findmy_native_devices"
 LOGGER = logging.getLogger(__name__)
 
@@ -57,7 +58,12 @@ async def _async_remove_legacy_contacts_password(hass, entry):
 async def async_setup_entry(hass, entry):
     from homeassistant.exceptions import ConfigEntryNotReady
 
-    from .authorization import enroll_optional_people, setup_authorization_monitor, start_registration_notifications
+    from .authorization import (
+        enroll_optional_people,
+        notify_item_setup,
+        setup_authorization_monitor,
+        start_registration_notifications,
+    )
     from .runtime import async_get_runtime
 
     await _async_remove_legacy_contacts_password(hass, entry)
@@ -70,6 +76,17 @@ async def async_setup_entry(hass, entry):
     except RuntimeError as error:
         raise ConfigEntryNotReady(str(error)) from None
 
+    fresh_login = entry.data.get(FRESH_LOGIN, False)
+    notifications = await start_registration_notifications(hass)
+    if fresh_login:
+        from .backend.item_state import read_items
+
+        items = await hass.async_add_executor_job(read_items, workspace_path(hass) / "state")
+        await notifications.async_begin(entry, items_configured=bool(items))
+        data = dict(entry.data)
+        data.pop(FRESH_LOGIN)
+        hass.config_entries.async_update_entry(entry, data=data)
+
     if entry.data.get("kind") == "devices":
         from .devices import DevicesCoordinator
         from .groups import async_setup_groups
@@ -77,12 +94,16 @@ async def async_setup_entry(hass, entry):
         await async_setup_groups(hass, entry)
         entry.runtime_data = DevicesCoordinator(hass, entry)
         await entry.runtime_data.async_refresh()
-    await start_registration_notifications(hass)
     await hass.config_entries.async_forward_entry_setups(entry, _platforms(entry))
     await runtime.async_entry_changed(entry.entry_id, dict(entry.data), entry.options)
     if entry.data.get("kind") == "devices":
         entry.async_on_unload(entry.add_update_listener(_async_update_settings))
-        entry.async_create_background_task(hass, enroll_optional_people(hass, entry, runtime), "Apple Find Friends registration")
+        entry.async_create_background_task(
+            hass, enroll_optional_people(hass, runtime),
+            "Apple Find Friends registration",
+        )
+        if fresh_login:
+            entry.async_create_background_task(hass, notify_item_setup(hass), "Apple Find item setup notice")
     await setup_authorization_monitor(hass, entry)
     LOGGER.info("Apple Find %s entry ready in %.2fs", kind, monotonic() - started)
     return True
@@ -110,4 +131,22 @@ async def async_unload_entry(hass, entry):
 async def async_remove_entry(hass, entry):
     from homeassistant.components import persistent_notification
 
+    from .registration_notifications import NOTIFICATIONS
+
+    if service := hass.data.get(NOTIFICATIONS):
+        await service.async_discard(entry.entry_id)
+    persistent_notification.async_dismiss(hass, f"apple_find_discovery_{entry.entry_id}")
     persistent_notification.async_dismiss(hass, f"apple_find_friends_{entry.entry_id}")
+
+    if entry.data.get("kind") == "devices":
+        from .authorization import ITEM_SETUP_NOTIFICATION, require_sign_in_after_removal, state_path
+
+        persistent_notification.async_dismiss(hass, ITEM_SETUP_NOTIFICATION)
+        await hass.async_add_executor_job(require_sign_in_after_removal, state_path(hass))
+        runtime = hass.data.get((DOMAIN, "runtime"))
+        if runtime is not None:
+            await runtime.async_forget_items()
+        else:
+            state = workspace_path(hass) / "state"
+            for name in ("item-keys.json", "native-items.json", "reauth-items.json"):
+                await hass.async_add_executor_job((state / name).unlink, True)
