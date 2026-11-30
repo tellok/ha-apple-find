@@ -4,11 +4,18 @@
 
 Apple Find is a custom integration for Home Assistant Core. Its People and Devices clients share one Apple session and provisioned CoreADI state on the HA host. The People client receives contact share keys via Apple push. A SearchParty notification prompts it to check for new location reports from existing shares. The Devices client polls Apple's native device service and discovers trackers for personal and Family Sharing devices.
 
+> [!WARNING]
+> **Apple currently blocks new Find My People registrations.** A change on Apple's servers prevents installations that need a new registration from receiving shared locations for friends and other contacts, including family members. These installations can still track your own devices and devices visible through Family Sharing.
+>
+> If this installation already has a valid Find My People registration, shared locations continue to update normally. Keep its saved registration when upgrading. [View registration issue details and updates on GitHub](https://github.com/tellok/ha-apple-find/issues/14).
+
 **Common uses**
 
 - **Find a misplaced device by sound.** Press **Play Sound** in Home Assistant to make a supported Apple device ring and help you locate it nearby.
 - **Check where you left a device.** See the last reported location of your iPhone, iPad, or Mac on the Home Assistant map.
 - **See where family and friends are.** View the latest locations of people who already share their location with you through Apple Find My.
+
+[![Open Apple Find in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=tellok&repository=ha-apple-find&category=integration)
 
 > [!TIP]
 > See where your Apple Find contacts and devices have been with [Location History Card](https://github.com/tellok/ha-location-history-card). Scrub a shared timeline to compare their tracks, or select a time range to replay on the map.
@@ -70,8 +77,6 @@ See the [Changesets and release workflow](.changeset/README.md) for versioned ch
 ## Home Assistant setup
 
 On Home Assistant 2026.11 or later, open **Settings → Marketplace → Add from link** and enter `https://github.com/tellok/ha-apple-find`. Install **Apple Find** and restart Home Assistant when prompted.
-
-[![Open Apple Find in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=tellok&repository=ha-apple-find&category=integration)
 
 The installation includes the integration code, brand assets, CoreADI emulator and library, Apple trust roots, and enrollment resources. On first sign-in, HA provisions a new ADI identity and stores it in `.findmy-people-headless/state` under its configuration directory. This directory also holds the Apple session, registration keys, contact share keys, and location snapshots. Preserve it when updating an existing Apple Find installation.
 
