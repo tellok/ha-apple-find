@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registrarse para ver la ubicación de amigos",
-        "description": "Puedes localizar tus dispositivos y los de tu grupo familiar. Las ubicaciones que comparten tus amigos no están disponibles por el momento.\n\nPara conocer el motivo y las últimas novedades, consulta [GitHub #14]({issue_url})."
+        "description": "Puedes localizar tus dispositivos y los de tu grupo familiar. Las ubicaciones que comparten tus amigos no están disponibles por el momento.\n\nPara conocer el motivo y las últimas novedades, consulta [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Reintentar"
+        }
       },
       "friend_locations_completed": {
         "title": "Registrarse para ver la ubicación de amigos (Completado)",
-        "description": "El registro de ubicaciones de amigos está activo.\n\nPara conocer el motivo y las últimas novedades, consulta [GitHub #14]({issue_url})."
+        "description": "El registro de ubicaciones de amigos está activo.\n\nPara conocer el motivo y las últimas novedades, consulta [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Reintentar"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "No se pudo completar el registro",
+        "description": "Puedes localizar tus dispositivos y los de tu grupo familiar. Las ubicaciones que comparten tus amigos no están disponibles por el momento.\n\nPara conocer el motivo y las últimas novedades, consulta [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Reintentar"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple rechazó el acceso a Contactos. Verifique la contraseña específica de la aplicación.",
       "contacts_unavailable": "No se pudieron leer los contactos de iCloud. Intentar otra vez."
+    },
+    "progress": {
+      "friend_registration": "Registrando…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Vuelve a iniciar sesión en Apple Find",
     "reauth_notification_message": "Apple requiere que inicies sesión nuevamente. Siga las instrucciones de inicio de sesión en Home Assistant.\n\n[Reparaciones](/config/repairs)",
     "friends_registration": "Puedes localizar tus dispositivos y los de tu grupo familiar. Las ubicaciones que comparten tus amigos no están disponibles por el momento.\n\nPara conocer el motivo y las últimas novedades, consulta [GitHub #14]({issue_url}).",
-    "registration_completed": "Nuevas entidades registradas"
+    "registration_completed": "Nuevas entidades registradas",
+    "friends_registration_success": "El registro de ubicaciones de amigos está activo."
   },
   "device": {
     "me": {

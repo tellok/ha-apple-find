@@ -1,20 +1,27 @@
-"""Verify the courier connection for a saved APNs receiver identity."""
+"""Activate a persistent emulated APNs receiver and verify its courier connection.
+
+No Apple account password or location request is used here. Activation constants
+come from the MIT-licensed, pinned pypush research checkout.
+"""
 import asyncio
 import base64
 import json
 import logging
 import os
 import plistlib
+import re
 import secrets
 import time
+import uuid
 from urllib.parse import urlparse
 
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import padding
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
+from cryptography.x509.oid import NameOID
 
 from .environment import log_diagnostic
-from .apple_probe import PROXY, PRIVATE, VerifiedHttpSession, save_private
+from .apple_probe import PROXY, PRIVATE, ASSETS, VerifiedHttpSession, save_private
 
 
 def frame(command, fields):
@@ -39,6 +46,64 @@ async def read_frame(reader):
         fields.append((payload[0], payload[3:3 + length]))
         payload = payload[3 + length:]
     return header[0], fields
+
+
+class ActivationSignatureRejected(RuntimeError):
+    """Apple explicitly rejected the activation signature."""
+
+
+async def activate(http):
+    path = PRIVATE / "apns-identity.json"
+    from ..enrollment import _der
+    key = rsa.generate_private_key(public_exponent=65537, key_size=1024)
+    subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Client Push Certificate")]).public_bytes()
+    public = key.public_key().public_bytes(serialization.Encoding.DER,
+                                          serialization.PublicFormat.SubjectPublicKeyInfo)
+    request = _der(0x30, b"\x02\x01\x00" + subject + public + b"\xa0\x00")
+    csr = _der(0x30, request + bytes.fromhex("300d06092a864886f70d0101050500")
+               + _der(0x03, b"\x00" + key.sign(request, padding.PKCS1v15(), hashes.SHA1())))
+    csr_pem = x509.load_der_x509_csr(csr).public_bytes(serialization.Encoding.PEM)
+    device_id = json.loads((PRIVATE / "client-identity.json").read_text())["devid"]
+    hardware = plistlib.loads((ASSETS / "research/vendor/pypush-full/emulated/data.plist").read_bytes())["iokit"]
+    info = plistlib.dumps({
+        "ActivationRandomness": str(uuid.uuid4()), "ActivationState": "Unactivated",
+        "BuildVersion": "21H1320", "DeviceCertRequest": csr_pem,
+        "DeviceClass": "MacOS", "ProductType": "Macmini7,1", "ProductVersion": "12.7.6",
+        "SerialNumber": hardware["IOPlatformSerialNumber"], "UniqueDeviceID": device_id.upper(),
+    })
+    legacy = ASSETS / "research/vendor/rustpush/certs/legacy-fairplay"
+    keybytes = (legacy / "fairplay.pem").read_bytes()
+    loader = serialization.load_pem_private_key if keybytes.startswith(b"-----") else serialization.load_der_private_key
+    fairplay = loader(keybytes, password=None)
+    activation = plistlib.dumps({"ActivationInfoComplete": True, "ActivationInfoXML": info,
+        "FairPlayCertChain": (legacy / "fairplay.crt").read_bytes(),
+        "FairPlaySignature": fairplay.sign(info, padding.PKCS1v15(), hashes.SHA1())})
+    response = await http.post(
+        "https://albert.apple.com/deviceservices/deviceActivation?device=MacOS",
+        data={"activation-info": activation},
+        headers={"User-Agent": "ApplePushService/4.0 CFNetwork/1408.0.4 Darwin/22.5.0"})
+    log_diagnostic(json.dumps({"stage": "apns_activation", "http_status": response.status_code}), flush=True)
+    if "SIGNATURE_VERIFICATION_FAILED" in response.text():
+        raise ActivationSignatureRejected("Apple rejected the activation signature")
+    if not response.ok:
+        raise RuntimeError("APNs activation rejected")
+    match = re.search(r"<Protocol>(.*?)</Protocol>", response.text(), re.S)
+    if not match:
+        raise RuntimeError("Missing activation protocol")
+    result = plistlib.loads(match.group(1).encode())
+    if "device-activation" not in result:
+        log_diagnostic(json.dumps({"stage": "activation_protocol", "fields": sorted(result),
+                          "nested_fields": {k: sorted(v) for k, v in result.items() if isinstance(v, dict)}}), flush=True)
+        raise RuntimeError("Activation did not return a device record")
+    pem = result["device-activation"]["activation-record"]["DeviceCertificate"]
+    cert = x509.load_pem_x509_certificate(pem)
+    if cert.public_key().public_numbers() != key.public_key().public_numbers():
+        raise ValueError("APNs certificate public key mismatch")
+    identity = {"key": key.private_bytes(serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode(),
+        "cert": pem.decode(), "device_id": device_id}
+    save_private(path, identity)
+    return identity
 
 
 def courier_connect_fields(identity, *, signed):
@@ -107,13 +172,15 @@ async def connect(http, identity, *, keep_open=False, signed=False):
         values = dict(fields)
         if command != 8 or values.get(1) != b"\x00":
             raise RuntimeError("Courier connect rejected")
-        token = values.get(3) or base64.b64decode(identity.get("token", ""))
+        previous_token = base64.b64decode(identity.get("token", ""))
+        token = values.get(3) or previous_token
         if not token:
             raise RuntimeError("Courier did not issue a token")
-        if signed and identity.get("token") and token != base64.b64decode(identity["token"]):
+        if signed and previous_token and token != previous_token:
             raise RuntimeError("Signed courier did not retain the registered token")
-        identity["token"] = base64.b64encode(token).decode()
-        save_private(PRIVATE / "apns-identity.json", identity)
+        if token != previous_token:
+            identity["token"] = base64.b64encode(token).decode()
+            save_private(PRIVATE / "apns-identity.json", identity)
         log_diagnostic(json.dumps({"stage": "apns_courier", "tls_verified": True, "protocol": negotiated,
                           "token_bytes": len(token)}), flush=True)
         if keep_open:
@@ -130,14 +197,25 @@ async def connect(http, identity, *, keep_open=False, signed=False):
 
 async def main():
     from .native_authorization import saved_push
-    from .prepare_people import APNS_IDENTITY_UNAVAILABLE
 
-    identity = saved_push(PRIVATE)
-    if identity is None:
-        log_diagnostic(json.dumps({"stage": "apns_identity_unavailable"}), flush=True)
-        raise SystemExit(APNS_IDENTITY_UNAVAILABLE)
     http = VerifiedHttpSession(PROXY)
     try:
+        identity = saved_push(PRIVATE)
+        if identity is not None:
+            try:
+                await connect(http, identity, signed=bool(identity.get("token")))
+                return
+            except Exception as error:
+                log_diagnostic(json.dumps({
+                    "stage": "apns_saved_receiver", "error_type": type(error).__name__,
+                }), flush=True)
+        try:
+            identity = await activate(http)
+        except ActivationSignatureRejected:
+            raise SystemExit(21) from None
+        except Exception as error:
+            log_diagnostic(json.dumps({"stage": "apns_activation", "error_type": type(error).__name__}), flush=True)
+            raise SystemExit(20) from None
         try:
             await connect(http, identity)
         except Exception as error:

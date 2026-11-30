@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registreeru sõprade asukohtade vaatamiseks",
-        "description": "Saad leida enda ja oma peregrupi seadmeid. Sõprade jagatud asukohad pole ajutiselt kättesaadavad.\n\nPõhjust ja viimaseid uudiseid vaata siit: [GitHub #14]({issue_url})."
+        "description": "Saad leida enda ja oma peregrupi seadmeid. Sõprade jagatud asukohad pole ajutiselt kättesaadavad.\n\nPõhjust ja viimaseid uudiseid vaata siit: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Proovi uuesti"
+        }
       },
       "friend_locations_completed": {
         "title": "Registreeru sõprade asukohtade vaatamiseks (Lõpetatud)",
-        "description": "Sõprade asukohad on lubatud.\n\nPõhjust ja viimaseid uudiseid vaata siit: [GitHub #14]({issue_url})."
+        "description": "Sõprade asukohad on lubatud.\n\nPõhjust ja viimaseid uudiseid vaata siit: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Proovi uuesti"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registreerimine ebaõnnestus",
+        "description": "Saad leida enda ja oma peregrupi seadmeid. Sõprade jagatud asukohad pole ajutiselt kättesaadavad.\n\nPõhjust ja viimaseid uudiseid vaata siit: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Proovi uuesti"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple keeldus juurdepääsust kontaktidele. Kontrollige rakendusepõhist parooli.",
       "contacts_unavailable": "ICloudi kontakte ei õnnestunud lugeda. Proovi uuesti."
+    },
+    "progress": {
+      "friend_registration": "Registreerimine…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Logige uuesti sisse teenusesse Apple Find",
     "reauth_notification_message": "Apple nõuab teilt uuesti sisse logimist. Järgige koduabilise sisselogimisviipasid.\n\n[Parandused](/config/repairs)",
     "friends_registration": "Saad leida enda ja oma peregrupi seadmeid. Sõprade jagatud asukohad pole ajutiselt kättesaadavad.\n\nPõhjust ja viimaseid uudiseid vaata siit: [GitHub #14]({issue_url}).",
-    "registration_completed": "Uued olemid registreeritud"
+    "registration_completed": "Uued olemid registreeritud",
+    "friends_registration_success": "Sõprade asukohad on lubatud."
   },
   "device": {
     "me": {

@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Arkadaşların konumlarını görmek için kaydol",
-        "description": "Kendi aygıtlarınızı ve aile grubunuzdaki aygıtları bulabilirsiniz. Arkadaşlarınızın paylaştığı konumlar geçici olarak kullanılamıyor.\n\nNedeni ve son gelişmeler için [GitHub #14]({issue_url}) kaydına bakın."
+        "description": "Kendi aygıtlarınızı ve aile grubunuzdaki aygıtları bulabilirsiniz. Arkadaşlarınızın paylaştığı konumlar geçici olarak kullanılamıyor.\n\nNedeni ve son gelişmeler için [GitHub #14]({issue_url}) kaydına bakın.",
+        "menu_options": {
+          "retry_friend_locations": "Tekrar dene"
+        }
       },
       "friend_locations_completed": {
         "title": "Arkadaşların konumlarını görmek için kaydol (Tamamlandı)",
-        "description": "Arkadaş konumları için kayıt etkin.\n\nNedeni ve son gelişmeler için [GitHub #14]({issue_url}) kaydına bakın."
+        "description": "Arkadaş konumları için kayıt etkin.\n\nNedeni ve son gelişmeler için [GitHub #14]({issue_url}) kaydına bakın.",
+        "menu_options": {
+          "retry_friend_locations": "Tekrar dene"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Kayıt başarısız oldu",
+        "description": "Kendi aygıtlarınızı ve aile grubunuzdaki aygıtları bulabilirsiniz. Arkadaşlarınızın paylaştığı konumlar geçici olarak kullanılamıyor.\n\nNedeni ve son gelişmeler için [GitHub #14]({issue_url}) kaydına bakın.",
+        "menu_options": {
+          "retry_friend_locations": "Tekrar dene"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple, Kişiler'e erişimi reddetti. Uygulamaya özel şifreyi kontrol edin.",
       "contacts_unavailable": "iCloud Kişileri okunamadı. Tekrar deneyin."
+    },
+    "progress": {
+      "friend_registration": "Kayıt yapılıyor…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Apple Find'da tekrar oturum açın",
     "reauth_notification_message": "Apple tekrar oturum açmanızı gerektiriyor. Ev Asistanı'ndaki oturum açma talimatlarını izleyin.\n\n[Onarımlar](/config/repairs)",
     "friends_registration": "Kendi aygıtlarınızı ve aile grubunuzdaki aygıtları bulabilirsiniz. Arkadaşlarınızın paylaştığı konumlar geçici olarak kullanılamıyor.\n\nNedeni ve son gelişmeler için [GitHub #14]({issue_url}) kaydına bakın.",
-    "registration_completed": "Yeni varlıklar kaydedildi"
+    "registration_completed": "Yeni varlıklar kaydedildi",
+    "friends_registration_success": "Arkadaş konumları için kayıt etkin."
   },
   "device": {
     "me": {

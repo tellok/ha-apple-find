@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registruotis norint matyti draugų vietą",
-        "description": "Galite rasti savo ir šeimos grupės įrenginius. Draugų bendrinamos vietos laikinai nepasiekiamos.\n\nPriežastį ir naujausią informaciją rasite čia: [GitHub #14]({issue_url})."
+        "description": "Galite rasti savo ir šeimos grupės įrenginius. Draugų bendrinamos vietos laikinai nepasiekiamos.\n\nPriežastį ir naujausią informaciją rasite čia: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Bandyti dar kartą"
+        }
       },
       "friend_locations_completed": {
         "title": "Registruotis norint matyti draugų vietą (Baigta)",
-        "description": "Draugų vietos registracija aktyvi.\n\nPriežastį ir naujausią informaciją rasite čia: [GitHub #14]({issue_url})."
+        "description": "Draugų vietos registracija aktyvi.\n\nPriežastį ir naujausią informaciją rasite čia: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Bandyti dar kartą"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registracija nepavyko",
+        "description": "Galite rasti savo ir šeimos grupės įrenginius. Draugų bendrinamos vietos laikinai nepasiekiamos.\n\nPriežastį ir naujausią informaciją rasite čia: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Bandyti dar kartą"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "„Apple“ atmetė prieigą prie kontaktų. Patikrinkite konkrečios programos slaptažodį.",
       "contacts_unavailable": "Nepavyko nuskaityti „iCloud“ kontaktų. Bandykite dar kartą."
+    },
+    "progress": {
+      "friend_registration": "Registruojama…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Dar kartą prisijunkite prie „Apple Find“.",
     "reauth_notification_message": "„Apple“ reikalauja vėl prisijungti. Vykdykite „Home Assistant“ prisijungimo raginimus.\n\n[Remontai](/config/repairs)",
     "friends_registration": "Galite rasti savo ir šeimos grupės įrenginius. Draugų bendrinamos vietos laikinai nepasiekiamos.\n\nPriežastį ir naujausią informaciją rasite čia: [GitHub #14]({issue_url}).",
-    "registration_completed": "Užregistruoti nauji objektai"
+    "registration_completed": "Užregistruoti nauji objektai",
+    "friends_registration_success": "Draugų vietos registracija aktyvi."
   },
   "device": {
     "me": {

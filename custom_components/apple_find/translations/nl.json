@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registreren om locaties van vrienden te bekijken",
-        "description": "Je kunt je eigen apparaten en die van je gezinsgroep vinden. Locaties die vrienden delen zijn tijdelijk niet beschikbaar.\n\nZie [GitHub #14]({issue_url}) voor de oorzaak en de laatste ontwikkelingen."
+        "description": "Je kunt je eigen apparaten en die van je gezinsgroep vinden. Locaties die vrienden delen zijn tijdelijk niet beschikbaar.\n\nZie [GitHub #14]({issue_url}) voor de oorzaak en de laatste ontwikkelingen.",
+        "menu_options": {
+          "retry_friend_locations": "Opnieuw proberen"
+        }
       },
       "friend_locations_completed": {
         "title": "Registreren om locaties van vrienden te bekijken (Voltooid)",
-        "description": "De registratie voor vriendlocaties is actief.\n\nZie [GitHub #14]({issue_url}) voor de oorzaak en de laatste ontwikkelingen."
+        "description": "De registratie voor vriendlocaties is actief.\n\nZie [GitHub #14]({issue_url}) voor de oorzaak en de laatste ontwikkelingen.",
+        "menu_options": {
+          "retry_friend_locations": "Opnieuw proberen"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registratie mislukt",
+        "description": "Je kunt je eigen apparaten en die van je gezinsgroep vinden. Locaties die vrienden delen zijn tijdelijk niet beschikbaar.\n\nZie [GitHub #14]({issue_url}) voor de oorzaak en de laatste ontwikkelingen.",
+        "menu_options": {
+          "retry_friend_locations": "Opnieuw proberen"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple heeft de toegang tot je contacten geweigerd. Controleer het app-specifieke wachtwoord.",
       "contacts_unavailable": "De iCloud-contacten konden niet worden opgehaald. Probeer het opnieuw."
+    },
+    "progress": {
+      "friend_registration": "Bezig met registreren…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Log opnieuw in bij Apple Find",
     "reauth_notification_message": "Apple vraagt je om opnieuw in te loggen bij Zoek mijn. Open [Reparaties](/config/repairs) en volg de stappen om in te loggen.",
     "friends_registration": "Je kunt je eigen apparaten en die van je gezinsgroep vinden. Locaties die vrienden delen zijn tijdelijk niet beschikbaar.\n\nZie [GitHub #14]({issue_url}) voor de oorzaak en de laatste ontwikkelingen.",
-    "registration_completed": "Nieuwe entiteiten geregistreerd"
+    "registration_completed": "Nieuwe entiteiten geregistreerd",
+    "friends_registration_success": "De registratie voor vriendlocaties is actief."
   },
   "device": {
     "me": {

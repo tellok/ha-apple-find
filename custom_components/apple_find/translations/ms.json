@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Daftar untuk melihat lokasi rakan",
-        "description": "Anda boleh mencari peranti sendiri dan peranti dalam kumpulan keluarga. Lokasi yang dikongsi oleh rakan tidak tersedia buat sementara waktu.\n\nUntuk sebab dan perkembangan terkini, lihat [GitHub #14]({issue_url})."
+        "description": "Anda boleh mencari peranti sendiri dan peranti dalam kumpulan keluarga. Lokasi yang dikongsi oleh rakan tidak tersedia buat sementara waktu.\n\nUntuk sebab dan perkembangan terkini, lihat [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Cuba lagi"
+        }
       },
       "friend_locations_completed": {
         "title": "Daftar untuk melihat lokasi rakan (Selesai)",
-        "description": "Pendaftaran lokasi rakan aktif.\n\nUntuk sebab dan perkembangan terkini, lihat [GitHub #14]({issue_url})."
+        "description": "Pendaftaran lokasi rakan aktif.\n\nUntuk sebab dan perkembangan terkini, lihat [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Cuba lagi"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Pendaftaran gagal",
+        "description": "Anda boleh mencari peranti sendiri dan peranti dalam kumpulan keluarga. Lokasi yang dikongsi oleh rakan tidak tersedia buat sementara waktu.\n\nUntuk sebab dan perkembangan terkini, lihat [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Cuba lagi"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple menolak akses kepada Kenalan. Semak kata laluan khusus apl.",
       "contacts_unavailable": "Tidak dapat membaca Kenalan iCloud. Cuba lagi."
+    },
+    "progress": {
+      "friend_registration": "Sedang mendaftar…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Log masuk ke Apple Find sekali lagi",
     "reauth_notification_message": "Apple memerlukan anda untuk log masuk semula. Ikut gesaan log masuk dalam Home Assistant.\n\n[Pembaikan](/config/repairs)",
     "friends_registration": "Anda boleh mencari peranti sendiri dan peranti dalam kumpulan keluarga. Lokasi yang dikongsi oleh rakan tidak tersedia buat sementara waktu.\n\nUntuk sebab dan perkembangan terkini, lihat [GitHub #14]({issue_url}).",
-    "registration_completed": "Entiti baharu didaftarkan"
+    "registration_completed": "Entiti baharu didaftarkan",
+    "friends_registration_success": "Pendaftaran lokasi rakan aktif."
   },
   "device": {
     "me": {

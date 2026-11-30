@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Đăng ký để xem vị trí bạn bè",
-        "description": "Bạn có thể định vị thiết bị của mình và các thiết bị trong nhóm gia đình. Vị trí do bạn bè chia sẻ hiện tạm thời không xem được.\n\nĐể biết nguyên nhân và tiến độ mới nhất, xem [GitHub #14]({issue_url})."
+        "description": "Bạn có thể định vị thiết bị của mình và các thiết bị trong nhóm gia đình. Vị trí do bạn bè chia sẻ hiện tạm thời không xem được.\n\nĐể biết nguyên nhân và tiến độ mới nhất, xem [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Thử lại"
+        }
       },
       "friend_locations_completed": {
         "title": "Đăng ký để xem vị trí bạn bè (Hoàn tất)",
-        "description": "Đăng ký vị trí bạn bè đang hoạt động.\n\nĐể biết nguyên nhân và tiến độ mới nhất, xem [GitHub #14]({issue_url})."
+        "description": "Đăng ký vị trí bạn bè đang hoạt động.\n\nĐể biết nguyên nhân và tiến độ mới nhất, xem [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Thử lại"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Đăng ký không thành công",
+        "description": "Bạn có thể định vị thiết bị của mình và các thiết bị trong nhóm gia đình. Vị trí do bạn bè chia sẻ hiện tạm thời không xem được.\n\nĐể biết nguyên nhân và tiến độ mới nhất, xem [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Thử lại"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple từ chối quyền truy cập vào Danh bạ. Kiểm tra mật khẩu dành riêng cho ứng dụng.",
       "contacts_unavailable": "Không thể đọc Danh bạ iCloud. Hãy thử lại."
+    },
+    "progress": {
+      "friend_registration": "Đang đăng ký…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Đăng nhập lại vào Apple Find",
     "reauth_notification_message": "Apple yêu cầu bạn đăng nhập lại. Làm theo lời nhắc đăng nhập trong Home Assistant.\n\n[Sửa chữa](/config/repairs)",
     "friends_registration": "Bạn có thể định vị thiết bị của mình và các thiết bị trong nhóm gia đình. Vị trí do bạn bè chia sẻ hiện tạm thời không xem được.\n\nĐể biết nguyên nhân và tiến độ mới nhất, xem [GitHub #14]({issue_url}).",
-    "registration_completed": "Đã đăng ký thực thể mới"
+    "registration_completed": "Đã đăng ký thực thể mới",
+    "friends_registration_success": "Đăng ký vị trí bạn bè đang hoạt động."
   },
   "device": {
     "me": {

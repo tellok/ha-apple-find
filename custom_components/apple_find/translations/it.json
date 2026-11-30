@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registrati per vedere la posizione degli amici",
-        "description": "Puoi localizzare i tuoi dispositivi e quelli del tuo gruppo famiglia. Le posizioni condivise dagli amici sono temporaneamente indisponibili.\n\nPer conoscere il motivo e gli ultimi aggiornamenti, consulta [GitHub #14]({issue_url})."
+        "description": "Puoi localizzare i tuoi dispositivi e quelli del tuo gruppo famiglia. Le posizioni condivise dagli amici sono temporaneamente indisponibili.\n\nPer conoscere il motivo e gli ultimi aggiornamenti, consulta [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Riprova"
+        }
       },
       "friend_locations_completed": {
         "title": "Registrati per vedere la posizione degli amici (Completato)",
-        "description": "La registrazione per localizzare gli amici è attiva.\n\nPer conoscere il motivo e gli ultimi aggiornamenti, consulta [GitHub #14]({issue_url})."
+        "description": "La registrazione per localizzare gli amici è attiva.\n\nPer conoscere il motivo e gli ultimi aggiornamenti, consulta [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Riprova"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registrazione non riuscita",
+        "description": "Puoi localizzare i tuoi dispositivi e quelli del tuo gruppo famiglia. Le posizioni condivise dagli amici sono temporaneamente indisponibili.\n\nPer conoscere il motivo e gli ultimi aggiornamenti, consulta [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Riprova"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple ha rifiutato l'accesso ai Contatti. Controlla la password specifica dell'app.",
       "contacts_unavailable": "Impossibile leggere i contatti di iCloud. Riprova."
+    },
+    "progress": {
+      "friend_registration": "Registrazione in corso…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Accedi di nuovo ad Apple Find",
     "reauth_notification_message": "Apple richiede di accedere nuovamente. Segui le istruzioni di accesso in Home Assistant.\n\n[Riparazioni](/config/repairs)",
     "friends_registration": "Puoi localizzare i tuoi dispositivi e quelli del tuo gruppo famiglia. Le posizioni condivise dagli amici sono temporaneamente indisponibili.\n\nPer conoscere il motivo e gli ultimi aggiornamenti, consulta [GitHub #14]({issue_url}).",
-    "registration_completed": "Nuove entità registrate"
+    "registration_completed": "Nuove entità registrate",
+    "friends_registration_success": "La registrazione per localizzare gli amici è attiva."
   },
   "device": {
     "me": {

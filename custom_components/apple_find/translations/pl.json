@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Zarejestruj się, aby zobaczyć lokalizacje znajomych",
-        "description": "Możesz lokalizować swoje urządzenia oraz urządzenia grupy rodzinnej. Lokalizacje udostępniane przez znajomych są tymczasowo niedostępne.\n\nPrzyczynę i najnowsze informacje znajdziesz w [GitHub #14]({issue_url})."
+        "description": "Możesz lokalizować swoje urządzenia oraz urządzenia grupy rodzinnej. Lokalizacje udostępniane przez znajomych są tymczasowo niedostępne.\n\nPrzyczynę i najnowsze informacje znajdziesz w [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Spróbuj ponownie"
+        }
       },
       "friend_locations_completed": {
         "title": "Zarejestruj się, aby zobaczyć lokalizacje znajomych (Ukończono)",
-        "description": "Rejestracja lokalizacji znajomych jest aktywna.\n\nPrzyczynę i najnowsze informacje znajdziesz w [GitHub #14]({issue_url})."
+        "description": "Rejestracja lokalizacji znajomych jest aktywna.\n\nPrzyczynę i najnowsze informacje znajdziesz w [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Spróbuj ponownie"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Rejestracja nie powiodła się",
+        "description": "Możesz lokalizować swoje urządzenia oraz urządzenia grupy rodzinnej. Lokalizacje udostępniane przez znajomych są tymczasowo niedostępne.\n\nPrzyczynę i najnowsze informacje znajdziesz w [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Spróbuj ponownie"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple odrzuciło dostęp do Kontaktów. Sprawdź hasło aplikacji.",
       "contacts_unavailable": "Nie można odczytać kontaktów iCloud. Spróbuj ponownie."
+    },
+    "progress": {
+      "friend_registration": "Trwa rejestracja…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Zaloguj się ponownie do Apple Find",
     "reauth_notification_message": "Apple wymaga ponownego zalogowania. Postępuj zgodnie z instrukcjami logowania wyświetlanymi w Home Assistant.\n\n[Problemy](/config/repairs)",
     "friends_registration": "Możesz lokalizować swoje urządzenia oraz urządzenia grupy rodzinnej. Lokalizacje udostępniane przez znajomych są tymczasowo niedostępne.\n\nPrzyczynę i najnowsze informacje znajdziesz w [GitHub #14]({issue_url}).",
-    "registration_completed": "Zarejestrowano nowe encje"
+    "registration_completed": "Zarejestrowano nowe encje",
+    "friends_registration_success": "Rejestracja lokalizacji znajomych jest aktywna."
   },
   "device": {
     "me": {

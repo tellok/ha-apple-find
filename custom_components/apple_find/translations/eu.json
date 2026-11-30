@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Erregistratu lagunen kokapena ikusteko",
-        "description": "Zure gailuak eta familia-taldekoak koka ditzakezu. Lagunek partekatutako kokapenak ez daude erabilgarri oraingoz.\n\nArrazoia eta azken berriak ikusteko, kontsultatu [GitHub #14]({issue_url})."
+        "description": "Zure gailuak eta familia-taldekoak koka ditzakezu. Lagunek partekatutako kokapenak ez daude erabilgarri oraingoz.\n\nArrazoia eta azken berriak ikusteko, kontsultatu [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Saiatu berriro"
+        }
       },
       "friend_locations_completed": {
         "title": "Erregistratu lagunen kokapena ikusteko (Osatuta)",
-        "description": "Lagunen kokapenak gaituta daude.\n\nArrazoia eta azken berriak ikusteko, kontsultatu [GitHub #14]({issue_url})."
+        "description": "Lagunen kokapenak gaituta daude.\n\nArrazoia eta azken berriak ikusteko, kontsultatu [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Saiatu berriro"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Erregistroak huts egin du",
+        "description": "Zure gailuak eta familia-taldekoak koka ditzakezu. Lagunek partekatutako kokapenak ez daude erabilgarri oraingoz.\n\nArrazoia eta azken berriak ikusteko, kontsultatu [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Saiatu berriro"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple-k Kontaktuetarako sarbidea baztertu du. Egiaztatu aplikazioaren pasahitza espezifikoa.",
       "contacts_unavailable": "Ezin izan dira irakurri iCloud Kontaktuak. Saiatu berriro."
+    },
+    "progress": {
+      "friend_registration": "Erregistratzen…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Hasi saioa berriro Apple Find-en",
     "reauth_notification_message": "Applek berriro saioa hasteko eskatzen dizu. Jarraitu Home Assistant-en saioa hasteko gomendioak.\n\n[Konponketak](/config/repairs)",
     "friends_registration": "Zure gailuak eta familia-taldekoak koka ditzakezu. Lagunek partekatutako kokapenak ez daude erabilgarri oraingoz.\n\nArrazoia eta azken berriak ikusteko, kontsultatu [GitHub #14]({issue_url}).",
-    "registration_completed": "Entitate berriak erregistratu dira"
+    "registration_completed": "Entitate berriak erregistratu dira",
+    "friends_registration_success": "Lagunen kokapenak gaituta daude."
   },
   "device": {
     "me": {

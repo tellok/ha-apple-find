@@ -121,7 +121,6 @@ class NativeRuntime:
 
     async def _entry_changed(self, entry_id, data, options):
         from .backend.icloud_contacts import CONF_CONTACT_NAMES
-        from .backend.native_authorization import people_registered
 
         async with self.entry_lock:
             previous = self.entries.get(entry_id)
@@ -142,21 +141,26 @@ class NativeRuntime:
                 return
 
             devices = any(entry.get("kind") == "devices" for entry in self.entries.values())
-            friends = people_registered(self.state)
-            await self._set_collector("contacts", devices and friends, self._discover_contacts)
-            if not (devices and friends):
-                self.contacts = ()
-                self.own_device = None
-            if friends:
-                await self._sync_people()
-            else:
-                await self._set_collector("people", None, None)
+            await self._sync_friend_collectors(devices)
             await self._set_collector(
                 "devices", devices,
                 lambda: self.native_devices.run(
                     DEVICE_POLL_SECONDS, provider=self.provider, on_snapshot_changed=self._snapshot_changed,
                 ),
             )
+
+    async def _sync_friend_collectors(self, devices):
+        from .backend.native_authorization import people_registered
+
+        friends = people_registered(self.state)
+        await self._set_collector("contacts", devices and friends, self._discover_contacts)
+        if not (devices and friends):
+            self.contacts = ()
+            self.own_device = None
+        if friends:
+            await self._sync_people()
+        else:
+            await self._set_collector("people", None, None)
 
     async def async_enroll_people(self, *, retry=False):
         return await self._call(self._enroll_people, retry)
@@ -166,10 +170,17 @@ class NativeRuntime:
             if self.provider is None:
                 return "login_required"
             try:
-                return await self.authorization.enroll_people(retry=retry)
+                status = await self.authorization.enroll_people(retry=retry)
             except Exception as error:
                 LOGGER.warning("Optional Find My Friends registration failed (%s)", backend_environment.failure_origin(error))
                 return "enrollment_failed"
+            if status == "registered":
+                async with self.entry_lock:
+                    # Existing collectors may still hold the previous receiver in memory.
+                    await self._set_collector("people", None, None)
+                    devices = any(entry.get("kind") == "devices" for entry in self.entries.values())
+                    await self._sync_friend_collectors(devices)
+            return status
 
     async def _sync_people(self):
         people = [

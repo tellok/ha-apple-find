@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registrer deg for å sjå posisjonane til vener",
-        "description": "Du kan finne dine eigne einingar og einingane i familiegruppa. Posisjonar som vener deler, er mellombels utilgjengelege.\n\nSjå [GitHub #14]({issue_url}) for årsaka og siste nytt."
+        "description": "Du kan finne dine eigne einingar og einingane i familiegruppa. Posisjonar som vener deler, er mellombels utilgjengelege.\n\nSjå [GitHub #14]({issue_url}) for årsaka og siste nytt.",
+        "menu_options": {
+          "retry_friend_locations": "Prøv på nytt"
+        }
       },
       "friend_locations_completed": {
         "title": "Registrer deg for å sjå posisjonane til vener (Fullført)",
-        "description": "Registrering for veneposisjonar er aktiv.\n\nSjå [GitHub #14]({issue_url}) for årsaka og siste nytt."
+        "description": "Registrering for veneposisjonar er aktiv.\n\nSjå [GitHub #14]({issue_url}) for årsaka og siste nytt.",
+        "menu_options": {
+          "retry_friend_locations": "Prøv på nytt"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registreringa mislukkast",
+        "description": "Du kan finne dine eigne einingar og einingane i familiegruppa. Posisjonar som vener deler, er mellombels utilgjengelege.\n\nSjå [GitHub #14]({issue_url}) for årsaka og siste nytt.",
+        "menu_options": {
+          "retry_friend_locations": "Prøv på nytt"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple avviste tilgangen til kontaktane. Kontroller det appspesifikke passordet.",
       "contacts_unavailable": "Kunne ikkje lese iCloud-kontaktane. Prøv igjen."
+    },
+    "progress": {
+      "friend_registration": "Registrerer…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Logg inn på Apple Find igjen",
     "reauth_notification_message": "Apple krev at du loggar inn på nytt. Opne [Reparasjonar](/config/repairs) og følg stega for å logge inn.",
     "friends_registration": "Du kan finne dine eigne einingar og einingane i familiegruppa. Posisjonar som vener deler, er mellombels utilgjengelege.\n\nSjå [GitHub #14]({issue_url}) for årsaka og siste nytt.",
-    "registration_completed": "Nye entitetar registrerte"
+    "registration_completed": "Nye entitetar registrerte",
+    "friends_registration_success": "Registrering for veneposisjonar er aktiv."
   },
   "device": {
     "me": {

@@ -48,20 +48,15 @@ def authorization_required(directory):
     return False
 
 
-async def enroll_optional_people(hass, entry, runtime, *, retry=False):
-    status = await runtime.async_enroll_people(retry=retry)
-    notification_id = f"apple_find_friends_{entry.entry_id}"
-    if status in ("ready", "registered"):
-        persistent_notification.async_dismiss(hass, notification_id)
-        if status == "registered":
-            await runtime.async_entry_changed(entry.entry_id, dict(entry.data), entry.options)
-    elif status == "enrollment_failed":
+async def enroll_optional_people(hass, entry, runtime):
+    status = await runtime.async_enroll_people()
+    if status in ("registered", "enrollment_failed"):
         translations = await async_get_translations(hass, hass.config.language, "common", [DOMAIN])
-        message = translations[f"component.{DOMAIN}.common.friends_registration"].format(issue_url=FRIEND_REGISTRATION_ISSUE)
+        key = "friends_registration_success" if status == "registered" else "friends_registration"
+        message = translations[f"component.{DOMAIN}.common.{key}"].format(issue_url=FRIEND_REGISTRATION_ISSUE)
         persistent_notification.async_create(
-            hass, message, title="Apple Find", notification_id=notification_id,
+            hass, message, title="Apple Find", notification_id=f"apple_find_friends_{entry.entry_id}",
         )
-    return status
 
 
 async def setup_authorization_monitor(hass, entry):

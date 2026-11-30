@@ -21,9 +21,9 @@ STEP_EXIT_CODES = {
 }
 
 
-APNS_IDENTITY_UNAVAILABLE = 23
 APNS_FAILURES = {
-    APNS_IDENTITY_UNAVAILABLE: "apns_identity_unavailable",
+    20: "apns_activation",
+    21: "apns_activation_signature_rejected",
     22: "apns_courier",
 }
 
@@ -39,6 +39,7 @@ def step(script, *arguments):
 
 def main():
     from .apple_probe import PRIVATE
+    from .native_authorization import saved_push
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--region", choices=("global", "cn"), default="global")
@@ -47,8 +48,11 @@ def main():
     if not login.get("dsid") or not login.get("mobileme_data"):
         raise ValueError("Complete Apple login first")
 
-    # Fresh APNs activation is unavailable. Check the saved receiver before IDS enrollment.
+    # Reuse the saved receiver or activate one before enrolling it in IDS.
+    previous_push = saved_push(PRIVATE)
     step("apns_probe")
+    push_path = PRIVATE / "apns-identity.json"
+    reused_push = previous_push is not None and previous_push["cert"] == json.loads(push_path.read_text())["cert"]
 
     # Use the PET promptly after 2FA and get a fresh validation blob for each registration request.
     step("nac_probe")
@@ -65,7 +69,16 @@ def main():
         raise ValueError("Apple did not issue both Find My People tokens")
     step("ids_enroll")
     step("nac_probe")
-    step("ids_register")
+    try:
+        step("ids_register")
+    except SystemExit as error:
+        if not reused_push or error.code != STEP_EXIT_CODES["ids_register"]:
+            raise
+        # IDS can reject the saved receiver even after the courier accepted it.
+        push_path.unlink()
+        step("apns_probe")
+        step("nac_probe")
+        step("ids_register")
     print(json.dumps({"stage": "people_enrollment", "status": "ready_for_selected_share"}))
 
 

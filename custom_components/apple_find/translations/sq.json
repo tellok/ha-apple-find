@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Regjistrohu për të parë vendndodhjet e miqve",
-        "description": "Mund të gjeni pajisjet tuaja dhe pajisjet e grupit familjar. Vendndodhjet që ndajnë miqtë nuk janë përkohësisht të disponueshme.\n\nPër arsyen dhe zhvillimet e fundit, shihni [GitHub #14]({issue_url})."
+        "description": "Mund të gjeni pajisjet tuaja dhe pajisjet e grupit familjar. Vendndodhjet që ndajnë miqtë nuk janë përkohësisht të disponueshme.\n\nPër arsyen dhe zhvillimet e fundit, shihni [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Provo përsëri"
+        }
       },
       "friend_locations_completed": {
         "title": "Regjistrohu për të parë vendndodhjet e miqve (Përfunduar)",
-        "description": "Regjistrimi për vendndodhjet e miqve është aktiv.\n\nPër arsyen dhe zhvillimet e fundit, shihni [GitHub #14]({issue_url})."
+        "description": "Regjistrimi për vendndodhjet e miqve është aktiv.\n\nPër arsyen dhe zhvillimet e fundit, shihni [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Provo përsëri"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Regjistrimi dështoi",
+        "description": "Mund të gjeni pajisjet tuaja dhe pajisjet e grupit familjar. Vendndodhjet që ndajnë miqtë nuk janë përkohësisht të disponueshme.\n\nPër arsyen dhe zhvillimet e fundit, shihni [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Provo përsëri"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple refuzoi aksesin te Kontaktet. Kontrolloni fjalëkalimin specifik të aplikacionit.",
       "contacts_unavailable": "Nuk mund të lexohen Kontaktet iCloud. Provo sërish."
+    },
+    "progress": {
+      "friend_registration": "Regjistrimi po kryhet…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Hyni përsëri në Apple Find",
     "reauth_notification_message": "Apple kërkon që ju të identifikoheni përsëri. Ndiqni kërkesat e identifikimit në Home Assistant.\n\n[Riparime](/config/repairs)",
     "friends_registration": "Mund të gjeni pajisjet tuaja dhe pajisjet e grupit familjar. Vendndodhjet që ndajnë miqtë nuk janë përkohësisht të disponueshme.\n\nPër arsyen dhe zhvillimet e fundit, shihni [GitHub #14]({issue_url}).",
-    "registration_completed": "U regjistruan entitete të reja"
+    "registration_completed": "U regjistruan entitete të reja",
+    "friends_registration_success": "Regjistrimi për vendndodhjet e miqve është aktiv."
   },
   "device": {
     "me": {

@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registrera för att se vänners platser",
-        "description": "Du kan hitta dina egna enheter och enheterna i din familjegrupp. Platser som vänner delar är tillfälligt otillgängliga.\n\nSe [GitHub #14]({issue_url}) för orsaken och de senaste uppdateringarna."
+        "description": "Du kan hitta dina egna enheter och enheterna i din familjegrupp. Platser som vänner delar är tillfälligt otillgängliga.\n\nSe [GitHub #14]({issue_url}) för orsaken och de senaste uppdateringarna.",
+        "menu_options": {
+          "retry_friend_locations": "Försök igen"
+        }
       },
       "friend_locations_completed": {
         "title": "Registrera för att se vänners platser (Klart)",
-        "description": "Registreringen för vänners platser är aktiv.\n\nSe [GitHub #14]({issue_url}) för orsaken och de senaste uppdateringarna."
+        "description": "Registreringen för vänners platser är aktiv.\n\nSe [GitHub #14]({issue_url}) för orsaken och de senaste uppdateringarna.",
+        "menu_options": {
+          "retry_friend_locations": "Försök igen"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registreringen misslyckades",
+        "description": "Du kan hitta dina egna enheter och enheterna i din familjegrupp. Platser som vänner delar är tillfälligt otillgängliga.\n\nSe [GitHub #14]({issue_url}) för orsaken och de senaste uppdateringarna.",
+        "menu_options": {
+          "retry_friend_locations": "Försök igen"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple nekade åtkomst till kontakter. Kontrollera det appspecifika lösenordet.",
       "contacts_unavailable": "Kunde inte läsa iCloud-kontakter. Försök igen."
+    },
+    "progress": {
+      "friend_registration": "Registrerar…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Logga in på Apple Find igen",
     "reauth_notification_message": "Apple kräver att du loggar in igen. Följ inloggningsanvisningarna i Home Assistant.\n\n[Lagningar](/config/repairs)",
     "friends_registration": "Du kan hitta dina egna enheter och enheterna i din familjegrupp. Platser som vänner delar är tillfälligt otillgängliga.\n\nSe [GitHub #14]({issue_url}) för orsaken och de senaste uppdateringarna.",
-    "registration_completed": "Nya entiteter har registrerats"
+    "registration_completed": "Nya entiteter har registrerats",
+    "friends_registration_success": "Registreringen för vänners platser är aktiv."
   },
   "device": {
     "me": {

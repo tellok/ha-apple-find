@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "친구 위치를 보려면 등록",
-        "description": "본인 기기와 가족 공유 그룹의 기기는 찾을 수 있습니다. 친구가 공유한 위치는 현재 확인할 수 없습니다.\n\n원인과 최신 진행 상황은 [GitHub #14]({issue_url})에서 확인하세요."
+        "description": "본인 기기와 가족 공유 그룹의 기기는 찾을 수 있습니다. 친구가 공유한 위치는 현재 확인할 수 없습니다.\n\n원인과 최신 진행 상황은 [GitHub #14]({issue_url})에서 확인하세요.",
+        "menu_options": {
+          "retry_friend_locations": "다시 시도"
+        }
       },
       "friend_locations_completed": {
         "title": "친구 위치를 보려면 등록 (완료)",
-        "description": "친구 위치 등록이 활성화되어 있습니다.\n\n원인과 최신 진행 상황은 [GitHub #14]({issue_url})에서 확인하세요."
+        "description": "친구 위치 등록이 활성화되어 있습니다.\n\n원인과 최신 진행 상황은 [GitHub #14]({issue_url})에서 확인하세요.",
+        "menu_options": {
+          "retry_friend_locations": "다시 시도"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "등록에 실패했습니다",
+        "description": "본인 기기와 가족 공유 그룹의 기기는 찾을 수 있습니다. 친구가 공유한 위치는 현재 확인할 수 없습니다.\n\n원인과 최신 진행 상황은 [GitHub #14]({issue_url})에서 확인하세요.",
+        "menu_options": {
+          "retry_friend_locations": "다시 시도"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple은 연락처에 대한 액세스를 거부했습니다. 앱별 비밀번호를 확인하세요.",
       "contacts_unavailable": "iCloud 연락처를 읽을 수 없습니다. 다시 시도해 보세요."
+    },
+    "progress": {
+      "friend_registration": "등록 중…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Apple Find에 다시 로그인",
     "reauth_notification_message": "Apple에서는 다시 로그인하도록 요구합니다. 홈어시스턴트의 로그인 프롬프트를 따르세요.\n\n[문제 해결](/config/repairs)",
     "friends_registration": "본인 기기와 가족 공유 그룹의 기기는 찾을 수 있습니다. 친구가 공유한 위치는 현재 확인할 수 없습니다.\n\n원인과 최신 진행 상황은 [GitHub #14]({issue_url})에서 확인하세요.",
-    "registration_completed": "새 엔티티가 등록되었습니다"
+    "registration_completed": "새 엔티티가 등록되었습니다",
+    "friends_registration_success": "친구 위치 등록이 활성화되어 있습니다."
   },
   "device": {
     "me": {

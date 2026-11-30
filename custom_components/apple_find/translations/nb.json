@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registrer deg for å se venners posisjoner",
-        "description": "Du kan finne dine egne enheter og enheter i familiegruppen. Posisjoner som venner deler, er midlertidig utilgjengelige.\n\nSe [GitHub #14]({issue_url}) for årsaken og siste nytt."
+        "description": "Du kan finne dine egne enheter og enheter i familiegruppen. Posisjoner som venner deler, er midlertidig utilgjengelige.\n\nSe [GitHub #14]({issue_url}) for årsaken og siste nytt.",
+        "menu_options": {
+          "retry_friend_locations": "Prøv igjen"
+        }
       },
       "friend_locations_completed": {
         "title": "Registrer deg for å se venners posisjoner (Fullført)",
-        "description": "Registrering for venners posisjoner er aktiv.\n\nSe [GitHub #14]({issue_url}) for årsaken og siste nytt."
+        "description": "Registrering for venners posisjoner er aktiv.\n\nSe [GitHub #14]({issue_url}) for årsaken og siste nytt.",
+        "menu_options": {
+          "retry_friend_locations": "Prøv igjen"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registreringen mislyktes",
+        "description": "Du kan finne dine egne enheter og enheter i familiegruppen. Posisjoner som venner deler, er midlertidig utilgjengelige.\n\nSe [GitHub #14]({issue_url}) for årsaken og siste nytt.",
+        "menu_options": {
+          "retry_friend_locations": "Prøv igjen"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple avviste tilgang til kontakter. Sjekk det appspesifikke passordet.",
       "contacts_unavailable": "Kunne ikke lese iCloud-kontakter. Prøv igjen."
+    },
+    "progress": {
+      "friend_registration": "Registrerer…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Logg på Apple Find igjen",
     "reauth_notification_message": "Apple krever at du logger på igjen. Følg påloggingsinstruksjonene i Home Assistant.\n\n[Reparasjoner](/config/repairs)",
     "friends_registration": "Du kan finne dine egne enheter og enheter i familiegruppen. Posisjoner som venner deler, er midlertidig utilgjengelige.\n\nSe [GitHub #14]({issue_url}) for årsaken og siste nytt.",
-    "registration_completed": "Nye entiteter registrert"
+    "registration_completed": "Nye entiteter registrert",
+    "friends_registration_success": "Registrering for venners posisjoner er aktiv."
   },
   "device": {
     "me": {

@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "التسجيل لعرض مواقع الأصدقاء",
-        "description": "يمكنك تحديد مواقع أجهزتك وأجهزة مجموعة المشاركة العائلية. مواقع الأصدقاء المشتركة غير متاحة مؤقتًا.\n\nللاطلاع على السبب وآخر المستجدات، راجع [GitHub #14]({issue_url})."
+        "description": "يمكنك تحديد مواقع أجهزتك وأجهزة مجموعة المشاركة العائلية. مواقع الأصدقاء المشتركة غير متاحة مؤقتًا.\n\nللاطلاع على السبب وآخر المستجدات، راجع [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "إعادة المحاولة"
+        }
       },
       "friend_locations_completed": {
         "title": "التسجيل لعرض مواقع الأصدقاء (مكتمل)",
-        "description": "تم تفعيل مواقع الأصدقاء.\n\nللاطلاع على السبب وآخر المستجدات، راجع [GitHub #14]({issue_url})."
+        "description": "تم تفعيل مواقع الأصدقاء.\n\nللاطلاع على السبب وآخر المستجدات، راجع [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "إعادة المحاولة"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "تعذّر التسجيل",
+        "description": "يمكنك تحديد مواقع أجهزتك وأجهزة مجموعة المشاركة العائلية. مواقع الأصدقاء المشتركة غير متاحة مؤقتًا.\n\nللاطلاع على السبب وآخر المستجدات، راجع [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "إعادة المحاولة"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "رفضت شركة Apple الوصول إلى جهات الاتصال. تحقق من كلمة المرور الخاصة بالتطبيق.",
       "contacts_unavailable": "لا يمكن قراءة جهات اتصال iCloud. حاول ثانية."
+    },
+    "progress": {
+      "friend_registration": "جارٍ التسجيل…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "قم بتسجيل الدخول إلى Apple Find مرة أخرى",
     "reauth_notification_message": "تطلب Apple منك تسجيل الدخول مرة أخرى. اتبع مطالبات تسجيل الدخول في Home Assistant.\n\n[الإصلاحات](/config/repairs)",
     "friends_registration": "يمكنك تحديد مواقع أجهزتك وأجهزة مجموعة المشاركة العائلية. مواقع الأصدقاء المشتركة غير متاحة مؤقتًا.\n\nللاطلاع على السبب وآخر المستجدات، راجع [GitHub #14]({issue_url}).",
-    "registration_completed": "تم تسجيل كيانات جديدة"
+    "registration_completed": "تم تسجيل كيانات جديدة",
+    "friends_registration_success": "تم تفعيل مواقع الأصدقاء."
   },
   "device": {
     "me": {

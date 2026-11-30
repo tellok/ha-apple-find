@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Skráning til að sjá staðsetningu vina",
-        "description": "Þú getur fundið þín eigin tæki og tæki í fjölskylduhópnum. Staðsetningar sem vinir deila eru tímabundið óaðgengilegar.\n\nSjá [GitHub #14]({issue_url}) fyrir skýringar og nýjustu upplýsingar."
+        "description": "Þú getur fundið þín eigin tæki og tæki í fjölskylduhópnum. Staðsetningar sem vinir deila eru tímabundið óaðgengilegar.\n\nSjá [GitHub #14]({issue_url}) fyrir skýringar og nýjustu upplýsingar.",
+        "menu_options": {
+          "retry_friend_locations": "Reyna aftur"
+        }
       },
       "friend_locations_completed": {
         "title": "Skráning til að sjá staðsetningu vina (Lokið)",
-        "description": "Skráning fyrir staðsetningu vina er virk.\n\nSjá [GitHub #14]({issue_url}) fyrir skýringar og nýjustu upplýsingar."
+        "description": "Skráning fyrir staðsetningu vina er virk.\n\nSjá [GitHub #14]({issue_url}) fyrir skýringar og nýjustu upplýsingar.",
+        "menu_options": {
+          "retry_friend_locations": "Reyna aftur"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Skráning mistókst",
+        "description": "Þú getur fundið þín eigin tæki og tæki í fjölskylduhópnum. Staðsetningar sem vinir deila eru tímabundið óaðgengilegar.\n\nSjá [GitHub #14]({issue_url}) fyrir skýringar og nýjustu upplýsingar.",
+        "menu_options": {
+          "retry_friend_locations": "Reyna aftur"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple hafnaði aðgangi að tengiliðum. Athugaðu forritssértæka lykilorðið.",
       "contacts_unavailable": "Gat ekki lesið iCloud tengiliði. Reyndu aftur."
+    },
+    "progress": {
+      "friend_registration": "Skráning í gangi…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Skráðu þig aftur inn á Apple Find",
     "reauth_notification_message": "Apple krefst þess að þú skráir þig inn aftur. Fylgdu innskráningarleiðbeiningunum í Home Assistant.\n\n[Lagfæringar](/config/repairs)",
     "friends_registration": "Þú getur fundið þín eigin tæki og tæki í fjölskylduhópnum. Staðsetningar sem vinir deila eru tímabundið óaðgengilegar.\n\nSjá [GitHub #14]({issue_url}) fyrir skýringar og nýjustu upplýsingar.",
-    "registration_completed": "Nýjar einingar skráðar"
+    "registration_completed": "Nýjar einingar skráðar",
+    "friends_registration_success": "Skráning fyrir staðsetningu vina er virk."
   },
   "device": {
     "me": {

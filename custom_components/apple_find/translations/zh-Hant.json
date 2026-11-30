@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "註冊以查看好友位置",
-        "description": "目前只能定位你自己的裝置和家人共享群組內的裝置，暫時無法查看好友分享的位置。\n\n詳細原因與最新進展請見 [GitHub #14]({issue_url})。"
+        "description": "目前只能定位你自己的裝置和家人共享群組內的裝置，暫時無法查看好友分享的位置。\n\n詳細原因與最新進展請見 [GitHub #14]({issue_url})。",
+        "menu_options": {
+          "retry_friend_locations": "重試註冊"
+        }
       },
       "friend_locations_completed": {
         "title": "註冊以查看好友位置（已完成）",
-        "description": "好友位置註冊已生效。\n\n詳細原因與最新進展請見 [GitHub #14]({issue_url})。"
+        "description": "好友位置註冊已生效。\n\n詳細原因與最新進展請見 [GitHub #14]({issue_url})。",
+        "menu_options": {
+          "retry_friend_locations": "重試註冊"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "註冊失敗",
+        "description": "目前只能定位你自己的裝置和家人共享群組內的裝置，暫時無法查看好友分享的位置。\n\n詳細原因與最新進展請見 [GitHub #14]({issue_url})。",
+        "menu_options": {
+          "retry_friend_locations": "重試註冊"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple 拒絕存取通訊錄。檢查應用程式專用密碼。",
       "contacts_unavailable": "無法讀取 iCloud 通訊錄。再試一次。"
+    },
+    "progress": {
+      "friend_registration": "正在註冊好友位置…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "再次登入 Apple Find",
     "reauth_notification_message": "Apple 要求您重新登入。請依照 Home Assistant 中的登入提示操作。\n\n[修復](/config/repairs)",
     "friends_registration": "目前只能定位你自己的裝置和家人共享群組內的裝置，暫時無法查看好友分享的位置。\n\n詳細原因與最新進展請見 [GitHub #14]({issue_url})。",
-    "registration_completed": "新實體註冊完成"
+    "registration_completed": "新實體註冊完成",
+    "friends_registration_success": "好友位置註冊已生效。"
   },
   "device": {
     "me": {

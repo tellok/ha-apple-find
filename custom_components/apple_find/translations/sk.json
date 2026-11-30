@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registrácia na zobrazenie polohy priateľov",
-        "description": "Môžete nájsť svoje zariadenia aj zariadenia v rodinnej skupine. Polohy zdieľané priateľmi sú dočasne nedostupné.\n\nDôvod a najnovšie informácie nájdete v [GitHub #14]({issue_url})."
+        "description": "Môžete nájsť svoje zariadenia aj zariadenia v rodinnej skupine. Polohy zdieľané priateľmi sú dočasne nedostupné.\n\nDôvod a najnovšie informácie nájdete v [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Skúsiť znova"
+        }
       },
       "friend_locations_completed": {
         "title": "Registrácia na zobrazenie polohy priateľov (Dokončené)",
-        "description": "Registrácia polohy priateľov je aktívna.\n\nDôvod a najnovšie informácie nájdete v [GitHub #14]({issue_url})."
+        "description": "Registrácia polohy priateľov je aktívna.\n\nDôvod a najnovšie informácie nájdete v [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Skúsiť znova"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registrácia zlyhala",
+        "description": "Môžete nájsť svoje zariadenia aj zariadenia v rodinnej skupine. Polohy zdieľané priateľmi sú dočasne nedostupné.\n\nDôvod a najnovšie informácie nájdete v [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Skúsiť znova"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple odmietol prístup ku kontaktom. Skontrolujte heslo pre konkrétnu aplikáciu.",
       "contacts_unavailable": "Nepodarilo sa prečítať kontakty iCloud. Skúste to znova."
+    },
+    "progress": {
+      "friend_registration": "Prebieha registrácia…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Znova sa prihláste do Apple Find",
     "reauth_notification_message": "Apple vyžaduje, aby ste sa znova prihlásili. Postupujte podľa pokynov na prihlásenie v aplikácii Home Assistant.\n\n[Opravy](/config/repairs)",
     "friends_registration": "Môžete nájsť svoje zariadenia aj zariadenia v rodinnej skupine. Polohy zdieľané priateľmi sú dočasne nedostupné.\n\nDôvod a najnovšie informácie nájdete v [GitHub #14]({issue_url}).",
-    "registration_completed": "Novozaregistrované entity"
+    "registration_completed": "Novozaregistrované entity",
+    "friends_registration_success": "Registrácia polohy priateľov je aktívna."
   },
   "device": {
     "me": {

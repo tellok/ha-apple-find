@@ -85,6 +85,14 @@ class FindMyConfigFlow(AppleAuthorizationFlow, ContactsForm, config_entries.Conf
 
 
 class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
+    _friend_retry_task = None
+
+    @callback
+    def async_remove(self):
+        super().async_remove()
+        if self._friend_retry_task is not None:
+            self._friend_retry_task.cancel()
+
     async def _friend_location_step(self):
         return "friend_locations_completed" if await self._people_registered() else "friend_locations"
 
@@ -106,11 +114,39 @@ class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
         return self._show_contacts_form(errors, user_input)
 
     async def async_step_friend_locations(self, user_input=None):
+        return self._show_friend_locations(await self._friend_location_step())
+
+    def _show_friend_locations(self, step_id):
         return self.async_show_menu(
-            step_id=await self._friend_location_step(),
-            menu_options=[],
+            step_id=step_id,
+            menu_options=["retry_friend_locations"],
             description_placeholders={"issue_url": FRIEND_REGISTRATION_ISSUE},
         )
 
     async def async_step_friend_locations_completed(self, user_input=None):
         return await self.async_step_friend_locations(user_input)
+
+    async def async_step_friend_locations_failed(self, user_input=None):
+        return self._show_friend_locations("friend_locations_failed")
+
+    async def async_step_retry_friend_locations(self, user_input=None):
+        if self._friend_retry_task is None:
+            self._friend_retry_task = self.hass.async_create_task(self._retry_friend_locations())
+        if not self._friend_retry_task.done():
+            return self.async_show_progress(
+                step_id="retry_friend_locations",
+                progress_action="friend_registration",
+                progress_task=self._friend_retry_task,
+            )
+        status = self._friend_retry_task.result()
+        self._friend_retry_task = None
+        return self.async_show_progress_done(
+            next_step_id="friend_locations_completed" if status in ("ready", "registered") else "friend_locations_failed",
+        )
+
+    async def _retry_friend_locations(self):
+        try:
+            runtime = await async_get_runtime(self.hass)
+            return await runtime.async_enroll_people(retry=True)
+        except RuntimeError:
+            return "enrollment_failed"

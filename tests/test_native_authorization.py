@@ -112,7 +112,7 @@ def test_failed_optional_enrollment_is_retryable_without_replacing_device_sessio
 
     async def run():
         assert await bridge.enroll_people() == "enrollment_failed"
-        assert await bridge.enroll_people() == "enrollment_failed"
+        assert await bridge.enroll_people() == "previous_failure"
         assert register.await_count == 1
         assert await bridge.enroll_people(retry=True) == "enrollment_failed"
         assert register.await_count == 2
@@ -129,6 +129,7 @@ def test_optional_enrollment_reuses_existing_registration_and_partial_push(optio
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import rsa
     from cryptography.x509.oid import NameOID
+    from unittest.mock import AsyncMock
     from custom_components.apple_find.backend.native_authorization import people_registered
 
     bridge = optional_enrollment
@@ -159,10 +160,28 @@ def test_optional_enrollment_reuses_existing_registration_and_partial_push(optio
         return "ready"
 
     monkeypatch.setattr(bridge, "_register_people", register)
+    verify = AsyncMock(return_value=True)
+    monkeypatch.setattr(bridge, "_verify_saved_push", verify)
     assert asyncio.run(bridge.enroll_people()) == "registered"
     assert people_registered(bridge.state)
+    assert asyncio.run(bridge.enroll_people()) == "ready"
+    verify.assert_not_awaited()
     assert asyncio.run(bridge.enroll_people(retry=True)) == "ready"
+    verify.assert_awaited_once()
     assert len(calls) == 1
+
+    # A failed verification starts fresh, but a failed enrollment keeps the original IDS pair.
+    verify.return_value = False
+
+    async def failed_replacement(stage):
+        assert not (stage / "apns-identity.json").exists()
+        (stage / "apns-identity.json").write_text(json.dumps(push | {"token": "replacement"}))
+        return "enrollment_failed"
+
+    monkeypatch.setattr(bridge, "_register_people", failed_replacement)
+    assert asyncio.run(bridge.enroll_people(retry=True)) == "enrollment_failed"
+    assert json.loads((bridge.state / "apns-identity.json").read_text()) == push
+    assert asyncio.run(bridge.enroll_people()) == "previous_failure"
 
 
 def test_changed_account_discards_optional_enrollment_result(optional_enrollment, monkeypatch):
@@ -182,7 +201,7 @@ def test_changed_account_discards_optional_enrollment_result(optional_enrollment
 
 
 @pytest.mark.parametrize(("exit_code", "detail"), [
-    (14, "apns_probe"), (23, "apns_identity_unavailable"),
+    (14, "apns_probe"), (20, "apns_activation"), (21, "apns_activation_signature_rejected"),
     (22, "apns_courier"), (None, "timed out"),
 ])
 def test_push_enrollment_failure_logs_warning(optional_enrollment, monkeypatch, caplog, exit_code, detail):

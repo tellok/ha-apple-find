@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Daftar untuk melihat lokasi teman",
-        "description": "Anda dapat menemukan perangkat sendiri dan perangkat dalam grup keluarga. Lokasi yang dibagikan teman untuk sementara tidak tersedia.\n\nUntuk mengetahui penyebab dan perkembangan terbaru, lihat [GitHub #14]({issue_url})."
+        "description": "Anda dapat menemukan perangkat sendiri dan perangkat dalam grup keluarga. Lokasi yang dibagikan teman untuk sementara tidak tersedia.\n\nUntuk mengetahui penyebab dan perkembangan terbaru, lihat [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Coba lagi"
+        }
       },
       "friend_locations_completed": {
         "title": "Daftar untuk melihat lokasi teman (Selesai)",
-        "description": "Pendaftaran lokasi teman aktif.\n\nUntuk mengetahui penyebab dan perkembangan terbaru, lihat [GitHub #14]({issue_url})."
+        "description": "Pendaftaran lokasi teman aktif.\n\nUntuk mengetahui penyebab dan perkembangan terbaru, lihat [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Coba lagi"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Pendaftaran gagal",
+        "description": "Anda dapat menemukan perangkat sendiri dan perangkat dalam grup keluarga. Lokasi yang dibagikan teman untuk sementara tidak tersedia.\n\nUntuk mengetahui penyebab dan perkembangan terbaru, lihat [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Coba lagi"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple menolak akses ke Kontak. Periksa kata sandi khusus aplikasi.",
       "contacts_unavailable": "Tidak dapat membaca Kontak iCloud. Coba lagi."
+    },
+    "progress": {
+      "friend_registration": "Sedang mendaftar…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Masuk ke Apple Find lagi",
     "reauth_notification_message": "Apple mengharuskan Anda masuk lagi. Ikuti petunjuk masuk di Home Assistant.\n\n[Perbaikan](/config/repairs)",
     "friends_registration": "Anda dapat menemukan perangkat sendiri dan perangkat dalam grup keluarga. Lokasi yang dibagikan teman untuk sementara tidak tersedia.\n\nUntuk mengetahui penyebab dan perkembangan terbaru, lihat [GitHub #14]({issue_url}).",
-    "registration_completed": "Entitas baru terdaftar"
+    "registration_completed": "Entitas baru terdaftar",
+    "friends_registration_success": "Pendaftaran lokasi teman aktif."
   },
   "device": {
     "me": {

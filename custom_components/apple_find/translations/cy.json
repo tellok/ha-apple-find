@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Cofrestru i weld lleoliadau ffrindiau",
-        "description": "Gallwch ddod o hyd i'ch dyfeisiau eich hun a dyfeisiau eich grŵp teulu. Nid yw lleoliadau a rennir gan ffrindiau ar gael ar hyn o bryd.\n\nGweler [GitHub #14]({issue_url}) am y rheswm a'r newyddion diweddaraf."
+        "description": "Gallwch ddod o hyd i'ch dyfeisiau eich hun a dyfeisiau eich grŵp teulu. Nid yw lleoliadau a rennir gan ffrindiau ar gael ar hyn o bryd.\n\nGweler [GitHub #14]({issue_url}) am y rheswm a'r newyddion diweddaraf.",
+        "menu_options": {
+          "retry_friend_locations": "Rhowch gynnig arall arni"
+        }
       },
       "friend_locations_completed": {
         "title": "Cofrestru i weld lleoliadau ffrindiau (Wedi’i gwblhau)",
-        "description": "Mae lleoliadau ffrindiau wedi’u galluogi.\n\nGweler [GitHub #14]({issue_url}) am y rheswm a'r newyddion diweddaraf."
+        "description": "Mae lleoliadau ffrindiau wedi’u galluogi.\n\nGweler [GitHub #14]({issue_url}) am y rheswm a'r newyddion diweddaraf.",
+        "menu_options": {
+          "retry_friend_locations": "Rhowch gynnig arall arni"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Methodd y cofrestriad",
+        "description": "Gallwch ddod o hyd i'ch dyfeisiau eich hun a dyfeisiau eich grŵp teulu. Nid yw lleoliadau a rennir gan ffrindiau ar gael ar hyn o bryd.\n\nGweler [GitHub #14]({issue_url}) am y rheswm a'r newyddion diweddaraf.",
+        "menu_options": {
+          "retry_friend_locations": "Rhowch gynnig arall arni"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Gwrthododd Apple fynediad i Contacts. Gwiriwch y cyfrinair app-benodol.",
       "contacts_unavailable": "Methu darllen iCloud Contacts. Ceisiwch eto."
+    },
+    "progress": {
+      "friend_registration": "Wrthi’n cofrestru…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Mewngofnodwch i Apple Find eto",
     "reauth_notification_message": "Mae Apple yn gofyn i chi fewngofnodi eto. Dilynwch yr awgrymiadau mewngofnodi yn Home Assistant.\n\n[Repairs](/config/repairs)",
     "friends_registration": "Gallwch ddod o hyd i'ch dyfeisiau eich hun a dyfeisiau eich grŵp teulu. Nid yw lleoliadau a rennir gan ffrindiau ar gael ar hyn o bryd.\n\nGweler [GitHub #14]({issue_url}) am y rheswm a'r newyddion diweddaraf.",
-    "registration_completed": "Endidau newydd wedi’u cofrestru"
+    "registration_completed": "Endidau newydd wedi’u cofrestru",
+    "friends_registration_success": "Mae lleoliadau ffrindiau wedi’u galluogi."
   },
   "device": {
     "me": {

@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Registriĝi por vidi la lokojn de amikoj",
-        "description": "Vi povas trovi viajn aparatojn kaj tiujn de via familia grupo. Lokoj dividitaj de amikoj estas provizore neatingeblaj.\n\nPri la kialo kaj la lastaj novaĵoj vidu [GitHub #14]({issue_url})."
+        "description": "Vi povas trovi viajn aparatojn kaj tiujn de via familia grupo. Lokoj dividitaj de amikoj estas provizore neatingeblaj.\n\nPri la kialo kaj la lastaj novaĵoj vidu [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Reprovi"
+        }
       },
       "friend_locations_completed": {
         "title": "Registriĝi por vidi la lokojn de amikoj (Finita)",
-        "description": "Amikaj lokoj estas ebligitaj.\n\nPri la kialo kaj la lastaj novaĵoj vidu [GitHub #14]({issue_url})."
+        "description": "Amikaj lokoj estas ebligitaj.\n\nPri la kialo kaj la lastaj novaĵoj vidu [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Reprovi"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Registrado malsukcesis",
+        "description": "Vi povas trovi viajn aparatojn kaj tiujn de via familia grupo. Lokoj dividitaj de amikoj estas provizore neatingeblaj.\n\nPri la kialo kaj la lastaj novaĵoj vidu [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Reprovi"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple malakceptis aliron al Kontaktoj. Kontrolu la specifan pasvorton de la aplikaĵo.",
       "contacts_unavailable": "Ne eblis legi iCloud Kontaktojn. Provu denove."
+    },
+    "progress": {
+      "friend_registration": "Registrado…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Ensalutu al Apple Find denove",
     "reauth_notification_message": "Apple postulas vin ensaluti denove. Sekvu la ensalutilojn en Hejma Asistanto.\n\n[Repairs](/config/repairs)",
     "friends_registration": "Vi povas trovi viajn aparatojn kaj tiujn de via familia grupo. Lokoj dividitaj de amikoj estas provizore neatingeblaj.\n\nPri la kialo kaj la lastaj novaĵoj vidu [GitHub #14]({issue_url}).",
-    "registration_completed": "Novaj entoj registritaj"
+    "registration_completed": "Novaj entoj registritaj",
+    "friends_registration_success": "Amikaj lokoj estas ebligitaj."
   },
   "device": {
     "me": {

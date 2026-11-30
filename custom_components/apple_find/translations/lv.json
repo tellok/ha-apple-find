@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Reģistrēties, lai redzētu draugu atrašanās vietas",
-        "description": "Varat atrast savas ierīces un ģimenes grupas ierīces. Draugu kopīgotās atrašanās vietas īslaicīgi nav pieejamas.\n\nPar iemeslu un jaunākajām izmaiņām lasiet šeit: [GitHub #14]({issue_url})."
+        "description": "Varat atrast savas ierīces un ģimenes grupas ierīces. Draugu kopīgotās atrašanās vietas īslaicīgi nav pieejamas.\n\nPar iemeslu un jaunākajām izmaiņām lasiet šeit: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Mēģināt vēlreiz"
+        }
       },
       "friend_locations_completed": {
         "title": "Reģistrēties, lai redzētu draugu atrašanās vietas (Pabeigts)",
-        "description": "Draugu atrašanās vietas reģistrācija ir aktīva.\n\nPar iemeslu un jaunākajām izmaiņām lasiet šeit: [GitHub #14]({issue_url})."
+        "description": "Draugu atrašanās vietas reģistrācija ir aktīva.\n\nPar iemeslu un jaunākajām izmaiņām lasiet šeit: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Mēģināt vēlreiz"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Reģistrācija neizdevās",
+        "description": "Varat atrast savas ierīces un ģimenes grupas ierīces. Draugu kopīgotās atrašanās vietas īslaicīgi nav pieejamas.\n\nPar iemeslu un jaunākajām izmaiņām lasiet šeit: [GitHub #14]({issue_url}).",
+        "menu_options": {
+          "retry_friend_locations": "Mēģināt vēlreiz"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple noraidīja piekļuvi kontaktpersonām. Pārbaudiet lietotnes paroli.",
       "contacts_unavailable": "Nevarēja nolasīt iCloud kontaktpersonas. Mēģiniet vēlreiz."
+    },
+    "progress": {
+      "friend_registration": "Notiek reģistrēšana…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Vēlreiz pierakstieties pakalpojumā Apple Find",
     "reauth_notification_message": "Apple pieprasa vēlreiz pierakstīties. Izpildiet mājas palīgā redzamos pierakstīšanās norādījumus.\n\n[Problēmu novēršana](/config/repairs)",
     "friends_registration": "Varat atrast savas ierīces un ģimenes grupas ierīces. Draugu kopīgotās atrašanās vietas īslaicīgi nav pieejamas.\n\nPar iemeslu un jaunākajām izmaiņām lasiet šeit: [GitHub #14]({issue_url}).",
-    "registration_completed": "Reģistrētas jaunas entītijas"
+    "registration_completed": "Reģistrētas jaunas entītijas",
+    "friends_registration_success": "Draugu atrašanās vietas reģistrācija ir aktīva."
   },
   "device": {
     "me": {

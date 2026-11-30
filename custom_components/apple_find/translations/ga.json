@@ -69,16 +69,32 @@
       },
       "friend_locations": {
         "title": "Cláraigh chun suíomhanna cairde a fheiceáil",
-        "description": "Is féidir leat do ghléasanna féin agus gléasanna do ghrúpa teaghlaigh a aimsiú. Níl suíomhanna a roinneann cairde ar fáil faoi láthair.\n\nFéach [GitHub #14]({issue_url}) don chúis agus don nuacht is déanaí."
+        "description": "Is féidir leat do ghléasanna féin agus gléasanna do ghrúpa teaghlaigh a aimsiú. Níl suíomhanna a roinneann cairde ar fáil faoi láthair.\n\nFéach [GitHub #14]({issue_url}) don chúis agus don nuacht is déanaí.",
+        "menu_options": {
+          "retry_friend_locations": "Bain triail eile as"
+        }
       },
       "friend_locations_completed": {
         "title": "Cláraigh chun suíomhanna cairde a fheiceáil (Críochnaithe)",
-        "description": "Tá suíomhanna cairde cumasaithe.\n\nFéach [GitHub #14]({issue_url}) don chúis agus don nuacht is déanaí."
+        "description": "Tá suíomhanna cairde cumasaithe.\n\nFéach [GitHub #14]({issue_url}) don chúis agus don nuacht is déanaí.",
+        "menu_options": {
+          "retry_friend_locations": "Bain triail eile as"
+        }
+      },
+      "friend_locations_failed": {
+        "title": "Theip ar an gclárú",
+        "description": "Is féidir leat do ghléasanna féin agus gléasanna do ghrúpa teaghlaigh a aimsiú. Níl suíomhanna a roinneann cairde ar fáil faoi láthair.\n\nFéach [GitHub #14]({issue_url}) don chúis agus don nuacht is déanaí.",
+        "menu_options": {
+          "retry_friend_locations": "Bain triail eile as"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Dhiúltaigh Apple rochtain ar Theagmhálaithe. Seiceáil an pasfhocal a bhaineann go sonrach leis an aip.",
       "contacts_unavailable": "Níorbh fhéidir Teagmhálacha iCloud a léamh. Bain triail eile as."
+    },
+    "progress": {
+      "friend_registration": "Clárú ar siúl…"
     }
   },
   "common": {
@@ -87,7 +103,8 @@
     "reauth_notification_title": "Sínigh isteach arís in Apple Find",
     "reauth_notification_message": "Éilíonn Apple ort síniú isteach arís. Lean na leideanna síniú isteach in Home Assistant.\n\n[Deisiúcháin](/config/repairs)",
     "friends_registration": "Is féidir leat do ghléasanna féin agus gléasanna do ghrúpa teaghlaigh a aimsiú. Níl suíomhanna a roinneann cairde ar fáil faoi láthair.\n\nFéach [GitHub #14]({issue_url}) don chúis agus don nuacht is déanaí.",
-    "registration_completed": "Aonáin nua cláraithe"
+    "registration_completed": "Aonáin nua cláraithe",
+    "friends_registration_success": "Tá suíomhanna cairde cumasaithe."
   },
   "device": {
     "me": {
