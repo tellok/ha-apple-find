@@ -4,9 +4,9 @@ import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.core import callback
-from homeassistant.helpers.selector import NumberSelector, NumberSelectorConfig, NumberSelectorMode
+from homeassistant.helpers.selector import BooleanSelector, NumberSelector, NumberSelectorConfig, NumberSelectorMode
 
-from . import CONF_HISTORY_KEEP_DAYS, DEVICES_ID, DOMAIN, history_config_entry, history_keep_days
+from . import CONF_HISTORY_ENABLED, CONF_HISTORY_KEEP_DAYS, DEFAULT_HISTORY_KEEP_DAYS, DEVICES_ID, DOMAIN, history_config_entry
 from .authorization import FRIEND_REGISTRATION_ISSUE, SECRET, AppleAuthorizationFlow, authorization_request, state_path
 from .backend.icloud_contacts import CONF_CONTACT_NAMES, CONF_CONTACTS_PASSWORD
 from .runtime import async_get_runtime
@@ -104,22 +104,34 @@ class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
         return self.async_show_menu(step_id="init", menu_options=menu)
 
     async def async_step_location_history(self, user_input=None):
+        options = self.config_entry.options
         errors = {}
         if user_input is not None:
-            days = user_input[CONF_HISTORY_KEEP_DAYS]
-            if days >= 1 and days % 1 == 0:
-                return self.async_create_entry(
-                    title="",
-                    data={**self.config_entry.options, CONF_HISTORY_KEEP_DAYS: int(days)},
-                )
+            enabled = user_input[CONF_HISTORY_ENABLED]
+            days = user_input.get(CONF_HISTORY_KEEP_DAYS)
+            valid_days = days is not None and days >= 1 and days % 1 == 0
+            if not enabled or valid_days:
+                new_options = {**options, CONF_HISTORY_ENABLED: enabled}
+                if valid_days:
+                    new_options[CONF_HISTORY_KEEP_DAYS] = int(days)
+                return self.async_create_entry(title="", data=new_options)
             errors[CONF_HISTORY_KEEP_DAYS] = "invalid_history_keep_days"
         return self.async_show_form(
             step_id="location_history",
-            data_schema=vol.Schema({
-                vol.Required(CONF_HISTORY_KEEP_DAYS, default=history_keep_days(self.hass)): NumberSelector(
-                    NumberSelectorConfig(min=1, step=1, mode=NumberSelectorMode.BOX),
-                ),
-            }),
+            data_schema=self.add_suggested_values_to_schema(
+                vol.Schema({
+                    vol.Required(CONF_HISTORY_ENABLED, default=options.get(CONF_HISTORY_ENABLED) is True):
+                        BooleanSelector(),
+                    vol.Optional(CONF_HISTORY_KEEP_DAYS): NumberSelector(
+                        NumberSelectorConfig(min=1, step=1, mode=NumberSelectorMode.BOX),
+                    ),
+                }),
+                {
+                    CONF_HISTORY_ENABLED: options.get(CONF_HISTORY_ENABLED, False),
+                    CONF_HISTORY_KEEP_DAYS: options.get(CONF_HISTORY_KEEP_DAYS, DEFAULT_HISTORY_KEEP_DAYS),
+                    **(user_input or {}),
+                },
+            ),
             errors=errors,
         )
 

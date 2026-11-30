@@ -91,8 +91,9 @@
       },
       "location_history": {
         "title": "Historique des positions",
-        "description": "Choisissez le nombre de jours de données GPS à conserver dans Apple Find. Réduire cette durée supprime les positions plus anciennes. Recorder a ses propres réglages.",
+        "description": "L’archive locale est désactivée par défaut. Recorder de Home Assistant enregistre les positions. Si vous activez l’archive, indiquez une durée de conservation. Réduire cette durée supprime les positions archivées plus anciennes.",
         "data": {
+          "history_enabled": "Activer l’archive SQLite locale",
           "history_keep_days": "Jours de conservation"
         }
       }

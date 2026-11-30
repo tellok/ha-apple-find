@@ -91,8 +91,9 @@
       },
       "location_history": {
         "title": "Histórico de localização",
-        "description": "Escolha por quantos dias o Apple Find deve guardar o histórico de GPS. Reduzir o período exclui as localizações mais antigas. O Recorder tem configurações próprias.",
+        "description": "O arquivo local fica desativado por padrão. O Recorder do Home Assistant registra as posições. Ao ativar, defina quantos dias manter. Reduzir o período exclui os dados arquivados mais antigos.",
         "data": {
+          "history_enabled": "Ativar o arquivo SQLite local",
           "history_keep_days": "Dias de retenção"
         }
       }

@@ -7,6 +7,7 @@ from time import monotonic
 
 DOMAIN = "apple_find"
 DEVICES_ID = "apple_findmy_native_devices"
+CONF_HISTORY_ENABLED = "history_enabled"
 CONF_HISTORY_KEEP_DAYS = "history_keep_days"
 DEFAULT_HISTORY_KEEP_DAYS = 30
 LOGGER = logging.getLogger(__name__)
@@ -24,10 +25,13 @@ def history_config_entry(hass):
     )
 
 
-def history_keep_days(hass) -> int:
+def history_keep_days(hass) -> int | None:
+    """Return the opted-in retention, or None when the archive is inactive."""
     entry = history_config_entry(hass)
-    days = entry.options.get(CONF_HISTORY_KEEP_DAYS) if entry else None
-    return days if type(days) is int and days >= 1 else DEFAULT_HISTORY_KEEP_DAYS
+    if entry is None or entry.options.get(CONF_HISTORY_ENABLED) is not True:
+        return None
+    days = entry.options.get(CONF_HISTORY_KEEP_DAYS)
+    return days if type(days) is int and days >= 1 else None
 
 
 def workspace_path(hass):

@@ -91,8 +91,9 @@
       },
       "location_history": {
         "title": "Standortverlauf",
-        "description": "Lege fest, wie viele Tage Apple Find den GPS-Verlauf speichert. Beim Verkürzen des Zeitraums werden ältere Standorte gelöscht. Der Recorder hat eigene Einstellungen.",
+        "description": "Das lokale Archiv ist standardmäßig deaktiviert. Der Home Assistant Recorder erfasst die Standortupdates. Lege beim Aktivieren die Aufbewahrungsdauer fest. Beim Verkürzen werden ältere Archivdaten gelöscht.",
         "data": {
+          "history_enabled": "Lokales SQLite-Archiv aktivieren",
           "history_keep_days": "Aufbewahrung in Tagen"
         }
       }

@@ -91,8 +91,9 @@
       },
       "location_history": {
         "title": "位置历史",
-        "description": "设置 Apple Find 轨迹历史的保留天数。缩短保留期会删除更早的归档记录。Home Assistant 的 Recorder 有独立的保留设置。",
+        "description": "默认关闭独立归档，定位历史由 Home Assistant 的 Recorder 记录。开启后，请设置轨迹保留天数。缩短保留期会清理较早的归档记录。",
         "data": {
+          "history_enabled": "启用独立 SQLite 归档",
           "history_keep_days": "保留天数"
         }
       }

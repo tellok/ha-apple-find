@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from custom_components.apple_find import CONF_HISTORY_KEEP_DAYS, DOMAIN, history_keep_days
+from custom_components.apple_find import CONF_HISTORY_ENABLED, CONF_HISTORY_KEEP_DAYS, DOMAIN, history_keep_days
 from custom_components.apple_find.location_history_store import (
     Fix, microseconds, pin_backup_files, read_fixes, write_fixes,
 )
@@ -51,15 +51,19 @@ def test_location_history_purges_only_expired_rows(tmp_path, keep_days):
     assert "floor" not in rows[0]["a"]
 
 
-def test_location_history_uses_the_account_entry_retention_or_default():
+def test_location_history_requires_opt_in_with_valid_account_retention():
     account = SimpleNamespace(data={"kind": "devices"}, options={})
-    manual = SimpleNamespace(data={}, options={CONF_HISTORY_KEEP_DAYS: 60})
+    manual = SimpleNamespace(data={}, options={CONF_HISTORY_ENABLED: True, CONF_HISTORY_KEEP_DAYS: 60})
     hass = SimpleNamespace(config_entries=SimpleNamespace(
         async_entries=lambda domain: [manual, account] if domain == DOMAIN else [],
     ))
-    assert history_keep_days(hass) == 30
+    assert history_keep_days(hass) is None
     account.options[CONF_HISTORY_KEEP_DAYS] = 1000
+    assert history_keep_days(hass) is None
+    account.options[CONF_HISTORY_ENABLED] = True
     assert history_keep_days(hass) == 1000
+    account.options[CONF_HISTORY_KEEP_DAYS] = 0
+    assert history_keep_days(hass) is None
     hass.config_entries.async_entries = lambda domain: [manual]
     assert history_keep_days(hass) == 60
 

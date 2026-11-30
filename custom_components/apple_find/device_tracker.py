@@ -178,8 +178,10 @@ class SelectedTracker(CoordinatorEntity, TrackerEntity):
     def _async_write_ha_state(self):
         super()._async_write_ha_state()
         position = self._position
-        if position is not None and self.available and position != self._archived_position:
-            async_record_position(self.hass, self.unique_id, position, self.state)
+        if (
+            position is not None and self.available and position != self._archived_position
+            and async_record_position(self.hass, self.unique_id, position, self.state)
+        ):
             self._archived_position = position
 
     @property

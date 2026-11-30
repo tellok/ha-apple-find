@@ -91,8 +91,9 @@
       },
       "location_history": {
         "title": "位置情報の履歴",
-        "description": "Apple Find の GPS 履歴を保存する日数を設定します。保存期間を短くすると古い位置情報が削除されます。Recorder には別の保存設定があります。",
+        "description": "ローカルアーカイブは既定で無効です。Home Assistant の Recorder は位置の更新を記録します。有効にする場合は保存日数を指定してください。期間を短くすると古い記録が削除されます。",
         "data": {
+          "history_enabled": "ローカル SQLite アーカイブを有効にする",
           "history_keep_days": "保存日数"
         }
       }

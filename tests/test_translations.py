@@ -47,7 +47,7 @@ def test_options_menu_links_to_separate_contacts_and_location_forms():
         "icloud_contacts", "friend_locations", "friend_locations_completed", "location_history",
     }
     assert set(steps["icloud_contacts"]["data"]) == {"contacts_password"}
-    assert set(steps["location_history"]["data"]) == {"history_keep_days"}
+    assert set(steps["location_history"]["data"]) == {"history_enabled", "history_keep_days"}
     assert "data" not in steps["friend_locations"]
 
 

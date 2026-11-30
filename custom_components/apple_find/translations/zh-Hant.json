@@ -91,8 +91,9 @@
       },
       "location_history": {
         "title": "位置歷史",
-        "description": "設定 Apple Find 軌跡歷史的保留天數。縮短保留期間會刪除較早的封存記錄。Home Assistant 的 Recorder 有獨立的保留設定。",
+        "description": "預設關閉獨立封存，定位歷史由 Home Assistant 的 Recorder 記錄。開啟後，請設定軌跡保留天數。縮短保留期間會清理較早的封存記錄。",
         "data": {
+          "history_enabled": "啟用獨立 SQLite 封存",
           "history_keep_days": "保留天數"
         }
       }
