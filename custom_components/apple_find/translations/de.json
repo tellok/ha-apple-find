@@ -91,7 +91,7 @@
       },
       "location_history": {
         "title": "Separates Standortarchiv",
-        "description": "Das lokale Archiv ist standardmäßig deaktiviert. Der Home Assistant Recorder erfasst die Standortupdates. Lege beim Aktivieren die Aufbewahrungsdauer fest. Beim Verkürzen werden ältere Archivdaten gelöscht. Bei langer Aufbewahrung können die Standortdaten den verfügbaren Speicherplatz aufbrauchen.",
+        "description": "Für den Recorder gilt eine globale Aufbewahrungsdauer. In diesem Archiv können Apple Find-Standortverläufe länger und mit eigener Frist gespeichert werden.\n\nDas lokale Archiv ist standardmäßig deaktiviert. Der Home Assistant Recorder erfasst die Standortupdates. Lege beim Aktivieren die Aufbewahrungsdauer fest. Beim Verkürzen werden ältere Archivdaten gelöscht. Bei langer Aufbewahrung können die Standortdaten den verfügbaren Speicherplatz aufbrauchen.",
         "data": {
           "history_enabled": "Lokales SQLite-Archiv aktivieren",
           "history_keep_days": "Aufbewahrung in Tagen"

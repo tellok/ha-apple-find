@@ -91,7 +91,7 @@
       },
       "location_history": {
         "title": "Arquivo independente de localizações",
-        "description": "O arquivo local está desativado por predefinição. O Recorder do Home Assistant guarda as posições. Ao ativar o arquivo, define o número de dias a manter. Reduzir o prazo elimina os registos arquivados mais antigos. Um período de retenção longo pode fazer com que os dados de localização ocupem todo o espaço de armazenamento disponível.",
+        "description": "O Recorder tem um período de retenção global. Este arquivo permite guardar os trajetos do Apple Find durante mais tempo com um prazo próprio.\n\nO arquivo local está desativado por predefinição. O Recorder do Home Assistant guarda as posições. Ao ativar o arquivo, define o número de dias a manter. Reduzir o prazo elimina os registos arquivados mais antigos. Um período de retenção longo pode fazer com que os dados de localização ocupem todo o espaço de armazenamento disponível.",
         "data": {
           "history_enabled": "Ativar arquivo SQLite local",
           "history_keep_days": "Dias a manter"

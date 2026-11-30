@@ -91,7 +91,7 @@
       },
       "location_history": {
         "title": "Independent location archive",
-        "description": "The local archive is off by default. Home Assistant Recorder still records tracker updates. When enabling the archive, set the number of days to keep. Shortening retention deletes older archived locations. Longer retention can accumulate enough location data to exhaust available storage.",
+        "description": "Recorder has a global retention period. This archive lets you keep Apple Find tracks longer on their own schedule.\n\nThe local archive is off by default. Home Assistant Recorder still records tracker updates. When enabling the archive, set the number of days to keep. Shortening retention deletes older archived locations. Longer retention can accumulate enough location data to exhaust available storage.",
         "data": {
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
