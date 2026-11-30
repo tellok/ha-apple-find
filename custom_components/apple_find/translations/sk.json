@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizácia kontaktov iCloud bola uložená. Aplikácia Apple Find zhoduje mená na pozadí, takže môže chvíľu trvať, kým sa zoznam kontaktov automaticky aktualizuje.",
-      "friend_locations_enabled": "Registrácia polohy priateľov je aktívna."
+      "contacts_matching_saved": "Autorizácia kontaktov iCloud bola uložená. Aplikácia Apple Find zhoduje mená na pozadí, takže môže chvíľu trvať, kým sa zoznam kontaktov automaticky aktualizuje."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Zdieľané polohy priateľov",
-        "description": "Zopakovať registráciu polohy priateľov"
+        "description": "Manuálna registrácia polohy priateľov je dočasne pozastavená.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple odmietol prístup ku kontaktom. Skontrolujte heslo pre konkrétnu aplikáciu.",
-      "contacts_unavailable": "Nepodarilo sa prečítať kontakty iCloud. Skúste to znova.",
-      "enrollment_failed": "Nepodarilo sa dokončiť registráciu Apple Find. Skúste to znova."
+      "contacts_unavailable": "Nepodarilo sa prečítať kontakty iCloud. Skúste to znova."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Zariadenia",
     "reauth_notification_title": "Znova sa prihláste do Apple Find",
     "reauth_notification_message": "Apple vyžaduje, aby ste sa znova prihlásili. Postupujte podľa pokynov na prihlásenie v aplikácii Home Assistant.\n\n[Opravy](/config/repairs)",
-    "friends_registration": "Vyhľadávanie zariadení je dostupné. Zopakujte registráciu polohy priateľov v [nastaveniach Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Automatická registrácia polohy priateľov zlyhala. Vyhľadávanie zariadení je naďalej dostupné.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Novozaregistrované entity"
   },
   "device": {

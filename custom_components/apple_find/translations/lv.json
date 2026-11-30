@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Contacts autorizācija tika saglabāta. Apple Find saskaņo vārdus fonā, tāpēc var paiet kāds laiks, līdz kontaktpersonu saraksts tiks automātiski atjaunināts.",
-      "friend_locations_enabled": "Draugu atrašanās vietas reģistrācija ir aktīva."
+      "contacts_matching_saved": "iCloud Contacts autorizācija tika saglabāta. Apple Find saskaņo vārdus fonā, tāpēc var paiet kāds laiks, līdz kontaktpersonu saraksts tiks automātiski atjaunināts."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Draugu kopīgotās atrašanās vietas",
-        "description": "Atkārtot draugu atrašanās vietas reģistrāciju"
+        "description": "Draugu atrašanās vietas manuālā reģistrācija ir īslaicīgi apturēta.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple noraidīja piekļuvi kontaktpersonām. Pārbaudiet lietotnes paroli.",
-      "contacts_unavailable": "Nevarēja nolasīt iCloud kontaktpersonas. Mēģiniet vēlreiz.",
-      "enrollment_failed": "Nevarēja pabeigt Apple Find reģistrāciju. Mēģiniet vēlreiz."
+      "contacts_unavailable": "Nevarēja nolasīt iCloud kontaktpersonas. Mēģiniet vēlreiz."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Ierīces",
     "reauth_notification_title": "Vēlreiz pierakstieties pakalpojumā Apple Find",
     "reauth_notification_message": "Apple pieprasa vēlreiz pierakstīties. Izpildiet mājas palīgā redzamos pierakstīšanās norādījumus.\n\n[Problēmu novēršana](/config/repairs)",
-    "friends_registration": "Ierīču atrašanās vietas noteikšana ir pieejama. Atkārtojiet draugu atrašanās vietas reģistrāciju [Apple Find iestatījumos](/config/integrations/integration/apple_find).",
+    "friends_registration": "Draugu atrašanās vietas automātiskā reģistrācija neizdevās. Ierīču atrašanās vietas noteikšana joprojām ir pieejama.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Reģistrētas jaunas entītijas"
   },
   "device": {

@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "تم حفظ ترخيص جهات اتصال iCloud. يطابق Apple Find الأسماء الموجودة في الخلفية، لذلك قد يستغرق الأمر بعض الوقت حتى يتم تحديث قائمة جهات الاتصال تلقائيًا.",
-      "friend_locations_enabled": "تم تفعيل مواقع الأصدقاء."
+      "contacts_matching_saved": "تم حفظ ترخيص جهات اتصال iCloud. يطابق Apple Find الأسماء الموجودة في الخلفية، لذلك قد يستغرق الأمر بعض الوقت حتى يتم تحديث قائمة جهات الاتصال تلقائيًا."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "مواقع الأصدقاء المشتركة",
-        "description": "إعادة محاولة تسجيل الأصدقاء"
+        "description": "تم إيقاف التسجيل اليدوي لمواقع الأصدقاء مؤقتًا.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "رفضت شركة Apple الوصول إلى جهات الاتصال. تحقق من كلمة المرور الخاصة بالتطبيق.",
-      "contacts_unavailable": "لا يمكن قراءة جهات اتصال iCloud. حاول ثانية.",
-      "enrollment_failed": "تعذر إنهاء تسجيل Apple Find. حاول ثانية."
+      "contacts_unavailable": "لا يمكن قراءة جهات اتصال iCloud. حاول ثانية."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "الأجهزة",
     "reauth_notification_title": "قم بتسجيل الدخول إلى Apple Find مرة أخرى",
     "reauth_notification_message": "تطلب Apple منك تسجيل الدخول مرة أخرى. اتبع مطالبات تسجيل الدخول في Home Assistant.\n\n[الإصلاحات](/config/repairs)",
-    "friends_registration": "تتبّع الأجهزة متاح. أعد محاولة تسجيل الأصدقاء في [إعدادات Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "فشل التسجيل التلقائي لمواقع الأصدقاء. لا يزال تتبّع الأجهزة متاحًا.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "تم تسجيل كيانات جديدة"
   },
   "device": {

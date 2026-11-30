@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Tilgangen til iCloud-kontaktane er lagra. Apple Find koplar namna til kontaktane i bakgrunnen, så det kan ta litt tid før kontaktlista blir oppdatert automatisk.",
-      "friend_locations_enabled": "Registrering for veneposisjonar er aktiv."
+      "contacts_matching_saved": "Tilgangen til iCloud-kontaktane er lagra. Apple Find koplar namna til kontaktane i bakgrunnen, så det kan ta litt tid før kontaktlista blir oppdatert automatisk."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Delte posisjonar frå vener",
-        "description": "Prøv registrering for veneposisjonar på nytt"
+        "description": "Manuell registrering for veneposisjonar er mellombels sett på pause.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple avviste tilgangen til kontaktane. Kontroller det appspesifikke passordet.",
-      "contacts_unavailable": "Kunne ikkje lese iCloud-kontaktane. Prøv igjen.",
-      "enrollment_failed": "Kunne ikkje registrere Apple Find. Prøv igjen."
+      "contacts_unavailable": "Kunne ikkje lese iCloud-kontaktane. Prøv igjen."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Einingar",
     "reauth_notification_title": "Logg inn på Apple Find igjen",
     "reauth_notification_message": "Apple krev at du loggar inn på nytt. Opne [Reparasjonar](/config/repairs) og følg stega for å logge inn.",
-    "friends_registration": "Einingssporing er tilgjengeleg. Prøv registrering for veneposisjonar på nytt i [Apple Find-innstillingane](/config/integrations/integration/apple_find).",
+    "friends_registration": "Automatisk registrering for veneposisjonar mislukkast. Einingssporing er framleis tilgjengeleg.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Nye entitetar registrerte"
   },
   "device": {

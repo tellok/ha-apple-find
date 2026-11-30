@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Godkendelsen af ​​iCloud-kontakter blev gemt. Apple Find matcher navne i baggrunden, så det kan tage lidt tid, før kontaktlisten opdateres automatisk.",
-      "friend_locations_enabled": "Venners placeringer er aktiveret."
+      "contacts_matching_saved": "Godkendelsen af ​​iCloud-kontakter blev gemt. Apple Find matcher navne i baggrunden, så det kan tage lidt tid, før kontaktlisten opdateres automatisk."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Venners delte placeringer",
-        "description": "Prøv registrering af venner igen"
+        "description": "Manuel registrering af venners placeringer er midlertidigt sat på pause.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple afviste adgang til kontakter. Tjek den app-specifikke adgangskode.",
-      "contacts_unavailable": "Kunne ikke læse iCloud-kontakter. Prøv igen.",
-      "enrollment_failed": "Kunne ikke afslutte registreringen af ​​Apple Find. Prøv igen."
+      "contacts_unavailable": "Kunne ikke læse iCloud-kontakter. Prøv igen."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Enheder",
     "reauth_notification_title": "Log ind på Apple Find igen",
     "reauth_notification_message": "Apple kræver, at du logger ind igen. Følg login-prompterne i Home Assistant.\n\n[Reparationer](/config/repairs)",
-    "friends_registration": "Enhedssporing er tilgængelig. Prøv registrering af venner igen i [Apple Find-indstillinger](/config/integrations/integration/apple_find).",
+    "friends_registration": "Automatisk registrering af venners placeringer mislykkedes. Enhedssporing er stadig tilgængelig.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Nye enheder er registreret"
   },
   "device": {

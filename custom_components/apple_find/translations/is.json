@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud tengiliðaheimild var vistuð. Apple Find passar við nöfn í bakgrunni, svo það gæti tekið smá stund fyrir tengiliðalistann að uppfærast sjálfkrafa.",
-      "friend_locations_enabled": "Skráning fyrir staðsetningu vina er virk."
+      "contacts_matching_saved": "iCloud tengiliðaheimild var vistuð. Apple Find passar við nöfn í bakgrunni, svo það gæti tekið smá stund fyrir tengiliðalistann að uppfærast sjálfkrafa."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Staðsetningar sem vinir deila",
-        "description": "Reyna aftur skráningu fyrir staðsetningu vina"
+        "description": "Handvirk skráning fyrir staðsetningu vina er tímabundið í bið.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple hafnaði aðgangi að tengiliðum. Athugaðu forritssértæka lykilorðið.",
-      "contacts_unavailable": "Gat ekki lesið iCloud tengiliði. Reyndu aftur.",
-      "enrollment_failed": "Gat ekki klárað skráningu Apple Find. Reyndu aftur."
+      "contacts_unavailable": "Gat ekki lesið iCloud tengiliði. Reyndu aftur."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Tæki",
     "reauth_notification_title": "Skráðu þig aftur inn á Apple Find",
     "reauth_notification_message": "Apple krefst þess að þú skráir þig inn aftur. Fylgdu innskráningarleiðbeiningunum í Home Assistant.\n\n[Lagfæringar](/config/repairs)",
-    "friends_registration": "Staðsetning tækja er tiltæk. Reyndu aftur skráningu fyrir staðsetningu vina í [stillingum Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Sjálfvirk skráning fyrir staðsetningu vina mistókst. Staðsetning tækja er áfram tiltæk.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Nýjar einingar skráðar"
   },
   "device": {

@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud 연락처 인증이 저장되었습니다. Apple Find는 백그라운드에서 이름을 일치시키므로 연락처 목록이 자동으로 업데이트되는 데 약간의 시간이 걸릴 수 있습니다.",
-      "friend_locations_enabled": "친구 위치 등록이 활성화되어 있습니다."
+      "contacts_matching_saved": "iCloud 연락처 인증이 저장되었습니다. Apple Find는 백그라운드에서 이름을 일치시키므로 연락처 목록이 자동으로 업데이트되는 데 약간의 시간이 걸릴 수 있습니다."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "친구가 공유한 위치",
-        "description": "친구 위치 등록 다시 시도"
+        "description": "친구 위치 수동 등록이 일시 중지되었습니다.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple은 연락처에 대한 액세스를 거부했습니다. 앱별 비밀번호를 확인하세요.",
-      "contacts_unavailable": "iCloud 연락처를 읽을 수 없습니다. 다시 시도해 보세요.",
-      "enrollment_failed": "Apple Find 등록을 완료할 수 없습니다. 다시 시도해 보세요."
+      "contacts_unavailable": "iCloud 연락처를 읽을 수 없습니다. 다시 시도해 보세요."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "장치",
     "reauth_notification_title": "Apple Find에 다시 로그인",
     "reauth_notification_message": "Apple에서는 다시 로그인하도록 요구합니다. 홈어시스턴트의 로그인 프롬프트를 따르세요.\n\n[문제 해결](/config/repairs)",
-    "friends_registration": "기기 위치 추적을 사용할 수 있습니다. 친구가 공유한 위치를 보려면 [Apple Find 설정](/config/integrations/integration/apple_find)에서 등록을 다시 시도하세요.",
+    "friends_registration": "친구 위치 자동 등록에 실패했습니다. 기기 위치 추적은 계속 사용할 수 있습니다.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "새 엔티티가 등록되었습니다"
   },
   "device": {

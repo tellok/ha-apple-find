@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Sábháladh údarú Teagmhálacha iCloud. Meaitseálann Apple Find ainmneacha sa chúlra, mar sin seans go dtógfaidh sé tamall beag ar an liosta teagmhála a nuashonrú go huathoibríoch.",
-      "friend_locations_enabled": "Tá suíomhanna cairde cumasaithe."
+      "contacts_matching_saved": "Sábháladh údarú Teagmhálacha iCloud. Meaitseálann Apple Find ainmneacha sa chúlra, mar sin seans go dtógfaidh sé tamall beag ar an liosta teagmhála a nuashonrú go huathoibríoch."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Suíomhanna roinnte cairde",
-        "description": "Bain triail eile as clárú do shuíomhanna cairde"
+        "description": "Tá clárú láimhe do shuíomhanna cairde ar sos go sealadach.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Dhiúltaigh Apple rochtain ar Theagmhálaithe. Seiceáil an pasfhocal a bhaineann go sonrach leis an aip.",
-      "contacts_unavailable": "Níorbh fhéidir Teagmhálacha iCloud a léamh. Bain triail eile as.",
-      "enrollment_failed": "Níorbh fhéidir clárú Apple Find a chríochnú. Bain triail eile as."
+      "contacts_unavailable": "Níorbh fhéidir Teagmhálacha iCloud a léamh. Bain triail eile as."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Gléasanna",
     "reauth_notification_title": "Sínigh isteach arís in Apple Find",
     "reauth_notification_message": "Éilíonn Apple ort síniú isteach arís. Lean na leideanna síniú isteach in Home Assistant.\n\n[Deisiúcháin](/config/repairs)",
-    "friends_registration": "Tá rianú gléasanna ar fáil. Bain triail eile as clárú do shuíomhanna cairde i [socruithe Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Theip ar chlárú uathoibríoch do shuíomhanna cairde. Tá rianú gléasanna ar fáil fós.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Aonáin nua cláraithe"
   },
   "device": {

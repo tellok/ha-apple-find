@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Kontakter Autorisatioun gouf gespäichert. Apple Find entsprécht Nimm am Hannergrond, sou datt et e bëssen Zäit dauert bis d'Kontaktlëscht automatesch aktualiséiert gëtt.",
-      "friend_locations_enabled": "D'Registréierung fir Frënn ass aktiv."
+      "contacts_matching_saved": "iCloud Kontakter Autorisatioun gouf gespäichert. Apple Find entsprécht Nimm am Hannergrond, sou datt et e bëssen Zäit dauert bis d'Kontaktlëscht automatesch aktualiséiert gëtt."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Gedeelte Standuerter vu Frënn",
-        "description": "Registréierung fir Frënn nach eng Kéier probéieren"
+        "description": "Déi manuell Registréierung fir d'Standuerter vu Frënn ass temporär ausgesat.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple refuséiert Zougang zu Kontakter. Kontrolléiert d'App-spezifesch Passwuert.",
-      "contacts_unavailable": "Konnt iCloud Kontakter net liesen. Probéiert nach eng Kéier.",
-      "enrollment_failed": "Konnt d'Aschreiwung vun Apple Find net fäerdeg maachen. Probéiert nach eng Kéier."
+      "contacts_unavailable": "Konnt iCloud Kontakter net liesen. Probéiert nach eng Kéier."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Apparater",
     "reauth_notification_title": "Mellt Iech erëm bei Apple Find un",
     "reauth_notification_message": "Apple verlaangt datt Dir Iech erëm umellt. Follegt d'Umeldungsinstruktiounen am Home Assistant.\n\n[Repairs](/config/repairs)",
-    "friends_registration": "D'Geräterortung ass verfügbar. Probéiert d'Registréierung fir Frënn nach eng Kéier an den [Apple Find-Astellungen](/config/integrations/integration/apple_find).",
+    "friends_registration": "Déi automatesch Registréierung fir Frënn ass feelgeschloen. D'Geräterortung bleift verfügbar.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Nei Entitéite registréiert"
   },
   "device": {

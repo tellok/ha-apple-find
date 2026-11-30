@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "„iCloud Contacts“ įgaliojimas išsaugotas. „Apple Find“ atitinka vardus fone, todėl gali šiek tiek užtrukti, kol kontaktų sąrašas bus automatiškai atnaujintas.",
-      "friend_locations_enabled": "Draugų vietos registracija aktyvi."
+      "contacts_matching_saved": "„iCloud Contacts“ įgaliojimas išsaugotas. „Apple Find“ atitinka vardus fone, todėl gali šiek tiek užtrukti, kol kontaktų sąrašas bus automatiškai atnaujintas."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Draugų bendrinamos vietos",
-        "description": "Pakartoti draugų vietos registraciją"
+        "description": "Rankinė draugų vietos registracija laikinai sustabdyta.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "„Apple“ atmetė prieigą prie kontaktų. Patikrinkite konkrečios programos slaptažodį.",
-      "contacts_unavailable": "Nepavyko nuskaityti „iCloud“ kontaktų. Bandykite dar kartą.",
-      "enrollment_failed": "Nepavyko užbaigti „Apple Find“ registracijos. Bandykite dar kartą."
+      "contacts_unavailable": "Nepavyko nuskaityti „iCloud“ kontaktų. Bandykite dar kartą."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Prietaisai",
     "reauth_notification_title": "Dar kartą prisijunkite prie „Apple Find“.",
     "reauth_notification_message": "„Apple“ reikalauja vėl prisijungti. Vykdykite „Home Assistant“ prisijungimo raginimus.\n\n[Remontai](/config/repairs)",
-    "friends_registration": "Įrenginių vietos nustatymas veikia. Pakartokite draugų vietos registraciją [Apple Find nuostatose](/config/integrations/integration/apple_find).",
+    "friends_registration": "Automatinė draugų vietos registracija nepavyko. Įrenginių vietos nustatymas tebėra pasiekiamas.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Užregistruoti nauji objektai"
   },
   "device": {

@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Contacts baimena gorde da. Apple Find-ek atzeko planoko izenekin bat egiten du, beraz, baliteke kontaktuen zerrenda automatikoki eguneratzeko denbora pixka bat behar izatea.",
-      "friend_locations_enabled": "Lagunen kokapenak gaituta daude."
+      "contacts_matching_saved": "iCloud Contacts baimena gorde da. Apple Find-ek atzeko planoko izenekin bat egiten du, beraz, baliteke kontaktuen zerrenda automatikoki eguneratzeko denbora pixka bat behar izatea."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Lagunek partekatutako kokapenak",
-        "description": "Saiatu berriro lagunen kokapenerako erregistroa egiten"
+        "description": "Lagunen kokapenerako eskuzko erregistroa aldi baterako eten da.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple-k Kontaktuetarako sarbidea baztertu du. Egiaztatu aplikazioaren pasahitza espezifikoa.",
-      "contacts_unavailable": "Ezin izan dira irakurri iCloud Kontaktuak. Saiatu berriro.",
-      "enrollment_failed": "Ezin izan da Apple Find erregistratzen amaitu. Saiatu berriro."
+      "contacts_unavailable": "Ezin izan dira irakurri iCloud Kontaktuak. Saiatu berriro."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Gailuak",
     "reauth_notification_title": "Hasi saioa berriro Apple Find-en",
     "reauth_notification_message": "Applek berriro saioa hasteko eskatzen dizu. Jarraitu Home Assistant-en saioa hasteko gomendioak.\n\n[Konponketak](/config/repairs)",
-    "friends_registration": "Gailuak aurki daitezke. Saiatu berriro lagunen kokapenerako erregistroa egiten [Apple Find ezarpenetan](/config/integrations/integration/apple_find).",
+    "friends_registration": "Lagunen kokapenerako erregistro automatikoak huts egin du. Gailuen kokapena erabilgarri dago oraindik.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Entitate berriak erregistratu dira"
   },
   "device": {

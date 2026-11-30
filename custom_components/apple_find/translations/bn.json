@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud পরিচিতি অনুমোদন সংরক্ষণ করা হয়েছে. অ্যাপল ব্যাকগ্রাউন্ডে নামের মিল খুঁজে বের করে, তাই পরিচিতি তালিকা স্বয়ংক্রিয়ভাবে আপডেট হতে একটু সময় লাগতে পারে।",
-      "friend_locations_enabled": "বন্ধুদের অবস্থান চালু আছে।"
+      "contacts_matching_saved": "iCloud পরিচিতি অনুমোদন সংরক্ষণ করা হয়েছে. অ্যাপল ব্যাকগ্রাউন্ডে নামের মিল খুঁজে বের করে, তাই পরিচিতি তালিকা স্বয়ংক্রিয়ভাবে আপডেট হতে একটু সময় লাগতে পারে।"
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "বন্ধুদের শেয়ার করা অবস্থান",
-        "description": "বন্ধুদের অবস্থানের জন্য নিবন্ধন আবার চেষ্টা করুন"
+        "description": "বন্ধুদের অবস্থানের জন্য ম্যানুয়াল নিবন্ধন সাময়িকভাবে বন্ধ।\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "অ্যাপল পরিচিতিতে অ্যাক্সেস প্রত্যাখ্যান করেছে। অ্যাপ-নির্দিষ্ট পাসওয়ার্ড চেক করুন।",
-      "contacts_unavailable": "iCloud পরিচিতি পড়া যায়নি. আবার চেষ্টা করুন",
-      "enrollment_failed": "অ্যাপল ফাইন্ড রেজিস্টার করা শেষ করা যায়নি। আবার চেষ্টা করুন"
+      "contacts_unavailable": "iCloud পরিচিতি পড়া যায়নি. আবার চেষ্টা করুন"
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "ডিভাইস",
     "reauth_notification_title": "আবার Apple Find এ সাইন ইন করুন",
     "reauth_notification_message": "Apple আপনাকে আবার সাইন ইন করতে হবে। হোম অ্যাসিস্ট্যান্ট-এ সাইন-ইন প্রম্পটগুলি অনুসরণ করুন।\n\n[Repairs](/config/repairs)",
-    "friends_registration": "ডিভাইসের অবস্থান দেখা যায়। [Apple Find সেটিংস](/config/integrations/integration/apple_find) থেকে বন্ধুদের জন্য নিবন্ধন আবার চেষ্টা করুন।",
+    "friends_registration": "বন্ধুদের অবস্থানের স্বয়ংক্রিয় নিবন্ধন ব্যর্থ হয়েছে। ডিভাইসের অবস্থান দেখা যায়।\n\n[GitHub #14]({issue_url})",
     "registration_completed": "নতুন এনটিটি নিবন্ধিত হয়েছে"
   },
   "device": {

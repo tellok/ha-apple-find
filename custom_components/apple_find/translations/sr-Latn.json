@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Ovlašćenje za iCloud kontakte je sačuvano. Apple Find odgovara imenima u pozadini, tako da može proći malo vremena da se lista kontakata automatski ažurira.",
-      "friend_locations_enabled": "Registracija za lokacije prijatelja je aktivna."
+      "contacts_matching_saved": "Ovlašćenje za iCloud kontakte je sačuvano. Apple Find odgovara imenima u pozadini, tako da može proći malo vremena da se lista kontakata automatski ažurira."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Deljene lokacije prijatelja",
-        "description": "Ponovi registraciju za lokacije prijatelja"
+        "description": "Ručna registracija za lokacije prijatelja je privremeno zaustavljena.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple je odbio pristup Kontaktima. Proverite lozinku za specifičnu aplikaciju.",
-      "contacts_unavailable": "Nije moguće pročitati iCloud kontakte. Pokušajte ponovo.",
-      "enrollment_failed": "Nije moguće završiti registraciju Apple Find-a. Pokušajte ponovo."
+      "contacts_unavailable": "Nije moguće pročitati iCloud kontakte. Pokušajte ponovo."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Uređaji",
     "reauth_notification_title": "Ponovo se prijavite na Apple Find",
     "reauth_notification_message": "Apple zahteva da se ponovo prijavite. Pratite uputstva za prijavljivanje u Home Assistant-u.\n\n[Popravke](/config/repairs)",
-    "friends_registration": "Praćenje uređaja je dostupno. Ponovite registraciju za lokacije prijatelja u [podešavanjima Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Automatska registracija za lokacije prijatelja nije uspela. Praćenje uređaja je i dalje dostupno.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Registrovani su novi entiteti"
   },
   "device": {

@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizacija iCloud kontakata je spremljena. Apple Find pronalazi imena u pozadini, tako da može potrajati neko vrijeme dok se popis kontakata automatski ne ažurira.",
-      "friend_locations_enabled": "Lokacije prijatelja su omogućene."
+      "contacts_matching_saved": "Autorizacija iCloud kontakata je spremljena. Apple Find pronalazi imena u pozadini, tako da može potrajati neko vrijeme dok se popis kontakata automatski ne ažurira."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Dijeljene lokacije prijatelja",
-        "description": "Ponovno pokušajte registraciju za lokacije prijatelja"
+        "description": "Ručna registracija za lokacije prijatelja privremeno je obustavljena.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple je odbio pristup kontaktima. Provjerite zaporku za pristup aplikaciji.",
-      "contacts_unavailable": "Nije moguće pročitati iCloud kontakte. Pokušajte ponovno.",
-      "enrollment_failed": "Nije moguće dovršiti registraciju Apple Finda. Pokušajte ponovno."
+      "contacts_unavailable": "Nije moguće pročitati iCloud kontakte. Pokušajte ponovno."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Uređaji",
     "reauth_notification_title": "Ponovno se prijavite na Apple Find",
     "reauth_notification_message": "Apple zahtijeva da se ponovno prijavite. Slijedite upute za prijavu u Home Assistant.\n\n[Popravci](/config/repairs)",
-    "friends_registration": "Praćenje uređaja je dostupno. Ponovno pokušajte registraciju za lokacije prijatelja u [postavkama Apple Finda](/config/integrations/integration/apple_find).",
+    "friends_registration": "Automatska registracija za prijatelje nije uspjela. Praćenje uređaja i dalje je dostupno.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Registrirani su novi entiteti"
   },
   "device": {

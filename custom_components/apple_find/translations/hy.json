@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Contacts-ի թույլտվությունը պահպանվել է: Apple Find-ը համընկնում է անունների հետին պլանում, ուստի կարող է մի փոքր ժամանակ տևել կոնտակտների ցանկի ավտոմատ թարմացման համար:",
-      "friend_locations_enabled": "Ընկերների տեղադրության գրանցումն ակտիվ է։"
+      "contacts_matching_saved": "iCloud Contacts-ի թույլտվությունը պահպանվել է: Apple Find-ը համընկնում է անունների հետին պլանում, ուստի կարող է մի փոքր ժամանակ տևել կոնտակտների ցանկի ավտոմատ թարմացման համար:"
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Ընկերների համօգտագործվող տեղադրությունները",
-        "description": "Կրկին փորձել ընկերների տեղադրության գրանցումը"
+        "description": "Ընկերների տեղադրության ձեռքով գրանցումը ժամանակավորապես դադարեցված է։\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple-ը մերժեց մուտքը Կոնտակտներ: Ստուգեք հավելվածին հատուկ գաղտնաբառը:",
-      "contacts_unavailable": "Չհաջողվեց կարդալ iCloud կոնտակտները: Նորից փորձեք:",
-      "enrollment_failed": "Չհաջողվեց ավարտել Apple Find-ի գրանցումը: Նորից փորձեք:"
+      "contacts_unavailable": "Չհաջողվեց կարդալ iCloud կոնտակտները: Նորից փորձեք:"
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Սարքեր",
     "reauth_notification_title": "Նորից մուտք գործեք Apple Find",
     "reauth_notification_message": "Apple-ը պահանջում է, որ նորից մուտք գործեք: Հետևեք Home Assistant-ի մուտքի հուշումներին:\n\n[Repairs](/config/repairs)",
-    "friends_registration": "Սարքերի տեղորոշումը հասանելի է։ Կրկին փորձեք ընկերների տեղադրության գրանցումը [Apple Find-ի կարգավորումներում](/config/integrations/integration/apple_find)։",
+    "friends_registration": "Ընկերների տեղադրության ավտոմատ գրանցումը ձախողվեց։ Սարքերի տեղորոշումը դեռ հասանելի է։\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Նոր միավորներ են գրանցվել"
   },
   "device": {

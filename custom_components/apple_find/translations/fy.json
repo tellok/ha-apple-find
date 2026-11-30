@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Kontakten autorisaasje waard bewarre. Apple Find komt oerien mei nammen op 'e eftergrûn, dus it kin in skoft duorje foar de kontaktlist automatysk bywurke.",
-      "friend_locations_enabled": "Freonelokaasjes binne ynskeakele."
+      "contacts_matching_saved": "iCloud Kontakten autorisaasje waard bewarre. Apple Find komt oerien mei nammen op 'e eftergrûn, dus it kin in skoft duorje foar de kontaktlist automatysk bywurke."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Dielde lokaasjes fan freonen",
-        "description": "Besykje de registraasje foar freonen opnij"
+        "description": "Hânmjittige registraasje foar freonelokaasjes is tydlik ûnderbrutsen.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple wegere tagong ta kontakten. Kontrolearje it app-spesifike wachtwurd.",
-      "contacts_unavailable": "Koe iCloud Kontakten net lêze. Besykje opnij.",
-      "enrollment_failed": "Koe it registrearjen fan Apple Find net ôfmeitsje. Besykje opnij."
+      "contacts_unavailable": "Koe iCloud Kontakten net lêze. Besykje opnij."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Apparaten",
     "reauth_notification_title": "Oanmelde by Apple Find wer",
     "reauth_notification_message": "Apple fereasket dat jo opnij oanmelde. Folgje de oanmeldprompts yn Home Assistant.\n\n[Reparaasjes](/config/repairs)",
-    "friends_registration": "It folgjen fan apparaten is beskikber. Besykje de registraasje foar freonen opnij yn de [Apple Find-ynstellingen](/config/integrations/integration/apple_find).",
+    "friends_registration": "Automatyske registraasje foar freonelokaasjes is mislearre. It folgjen fan apparaten bliuwt beskikber.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Nije entiteiten registrearre"
   },
   "device": {

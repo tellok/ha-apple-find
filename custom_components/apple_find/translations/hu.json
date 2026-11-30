@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Az iCloud-névjegyek engedélyezése mentve. Az Apple Find egyezik a nevekkel a háttérben, így eltarthat egy ideig, amíg a névjegyzék automatikusan frissül.",
-      "friend_locations_enabled": "Az ismerősök helyzetének regisztrációja aktív."
+      "contacts_matching_saved": "Az iCloud-névjegyek engedélyezése mentve. Az Apple Find egyezik a nevekkel a háttérben, így eltarthat egy ideig, amíg a névjegyzék automatikusan frissül."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Ismerősök megosztott helyzete",
-        "description": "Az ismerősök helyzetéhez szükséges regisztráció újrapróbálása"
+        "description": "Az ismerősök helyzetének kézi regisztrációja átmenetileg szünetel.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Az Apple megtagadta a hozzáférést a Névjegyekhez. Ellenőrizze az alkalmazásfüggő jelszót.",
-      "contacts_unavailable": "Nem sikerült beolvasni az iCloud névjegyeket. Próbáld újra.",
-      "enrollment_failed": "Nem sikerült befejezni az Apple Find regisztrációját. Próbáld újra."
+      "contacts_unavailable": "Nem sikerült beolvasni az iCloud névjegyeket. Próbáld újra."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Eszközök",
     "reauth_notification_title": "Jelentkezzen be újra az Apple Find szolgáltatásba",
     "reauth_notification_message": "Az Apple újra be kell jelentkeznie. Kövesse a Home Assistant bejelentkezési utasításait.\n\n[Javítások](/config/repairs)",
-    "friends_registration": "Az eszközök követése elérhető. Próbáld újra a regisztrációt az ismerősök helyzetéhez az [Apple Find beállításaiban](/config/integrations/integration/apple_find).",
+    "friends_registration": "Az ismerősök helyzetének automatikus regisztrációja sikertelen. Az eszközök követése továbbra is elérhető.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Új entitások regisztrálva"
   },
   "device": {

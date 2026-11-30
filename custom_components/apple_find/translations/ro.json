@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizarea iCloud Contacts a fost salvată. Apple Find se potrivește cu numele în fundal, așa că poate dura ceva timp până când lista de contacte se actualizează automat.",
-      "friend_locations_enabled": "Înregistrarea pentru locațiile prietenilor este activă."
+      "contacts_matching_saved": "Autorizarea iCloud Contacts a fost salvată. Apple Find se potrivește cu numele în fundal, așa că poate dura ceva timp până când lista de contacte se actualizează automat."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Locații partajate de prieteni",
-        "description": "Reîncearcă înregistrarea pentru locațiile prietenilor"
+        "description": "Înregistrarea manuală pentru locațiile prietenilor este suspendată temporar.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple a respins accesul la Contacte. Verificați parola specifică aplicației.",
-      "contacts_unavailable": "Nu s-a putut citi Contacte iCloud. Încearcă din nou.",
-      "enrollment_failed": "Nu s-a putut termina înregistrarea Apple Find. Încearcă din nou."
+      "contacts_unavailable": "Nu s-a putut citi Contacte iCloud. Încearcă din nou."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Dispozitive",
     "reauth_notification_title": "Conectați-vă la Apple Find din nou",
     "reauth_notification_message": "Apple vă solicită să vă conectați din nou. Urmați instrucțiunile de conectare din Home Assistant.\n\n[Remedieri](/config/repairs)",
-    "friends_registration": "Localizarea dispozitivelor este disponibilă. Reîncearcă înregistrarea pentru locațiile prietenilor în [setările Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Înregistrarea automată pentru locațiile prietenilor a eșuat. Localizarea dispozitivelor rămâne disponibilă.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Entități noi înregistrate"
   },
   "device": {

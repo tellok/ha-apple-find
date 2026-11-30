@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Авторизация контактов iCloud сохранена. Apple Find сопоставляет имена в фоновом режиме, поэтому автоматическое обновление списка контактов может занять некоторое время.",
-      "friend_locations_enabled": "Регистрация для просмотра геопозиций друзей активна."
+      "contacts_matching_saved": "Авторизация контактов iCloud сохранена. Apple Find сопоставляет имена в фоновом режиме, поэтому автоматическое обновление списка контактов может занять некоторое время."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Геопозиции, которыми делятся друзья",
-        "description": "Повторить регистрацию для геопозиции друзей"
+        "description": "Ручная регистрация для просмотра геопозиций друзей временно приостановлена.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple отказала в доступе к контактам. Проверьте пароль приложения.",
-      "contacts_unavailable": "Не удалось прочитать контакты iCloud. Попробуйте еще раз.",
-      "enrollment_failed": "Не удалось завершить регистрацию Apple Find. Попробуйте еще раз."
+      "contacts_unavailable": "Не удалось прочитать контакты iCloud. Попробуйте еще раз."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Устройства",
     "reauth_notification_title": "Войдите в Apple Find снова",
     "reauth_notification_message": "Apple требует, чтобы вы снова вошли в систему. Следуйте инструкциям по входу в Home Assistant.\n\n[Устранение проблем](/config/repairs)",
-    "friends_registration": "Поиск устройств доступен. Повторите регистрацию для просмотра геопозиции друзей в [настройках Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Автоматическая регистрация для просмотра геопозиций друзей не удалась. Поиск устройств по-прежнему доступен.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Зарегистрированы новые сущности"
   },
   "device": {

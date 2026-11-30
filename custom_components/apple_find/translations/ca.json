@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "S'ha desat l'autorització dels contactes d'iCloud. Apple Find coincideix amb els noms en segon pla, de manera que la llista de contactes pot trigar una mica a actualitzar-se automàticament.",
-      "friend_locations_enabled": "La ubicació dels amics està activada."
+      "contacts_matching_saved": "S'ha desat l'autorització dels contactes d'iCloud. Apple Find coincideix amb els noms en segon pla, de manera que la llista de contactes pot trigar una mica a actualitzar-se automàticament."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Ubicacions compartides dels amics",
-        "description": "Torna a provar el registre d’amics"
+        "description": "El registre manual per localitzar amics està suspès temporalment.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple va rebutjar l'accés a Contactes. Comproveu la contrasenya específica de l'aplicació.",
-      "contacts_unavailable": "No s'han pogut llegir els contactes d'iCloud. Torna-ho a provar.",
-      "enrollment_failed": "No s'ha pogut acabar de registrar Apple Find. Torna-ho a provar."
+      "contacts_unavailable": "No s'han pogut llegir els contactes d'iCloud. Torna-ho a provar."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Dispositius",
     "reauth_notification_title": "Torna a iniciar la sessió a Apple Find",
     "reauth_notification_message": "Apple requereix que torneu a iniciar la sessió. Seguiu les instruccions d'inici de sessió a Home Assistant.\n\n[Reparacions](/config/repairs)",
-    "friends_registration": "El seguiment de dispositius està disponible. Torna a provar el registre d’amics a la [configuració d’Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Ha fallat el registre automàtic per localitzar amics. La localització de dispositius continua disponible.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "S’han registrat entitats noves"
   },
   "device": {

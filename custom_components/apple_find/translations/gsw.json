@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "De Zugriff uf d iCloud-Kontäkt isch gspeicheret. Apple Find ordnet d Name im Hintergrund zue. Es cha drum es Wiili duure, bis d Kontaktlischte automatisch aktualisiert wird.",
-      "friend_locations_enabled": "D Standortfreigab vo Fründe isch iigrichtet."
+      "contacts_matching_saved": "De Zugriff uf d iCloud-Kontäkt isch gspeicheret. Apple Find ordnet d Name im Hintergrund zue. Es cha drum es Wiili duure, bis d Kontaktlischte automatisch aktualisiert wird."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Teilti Standört vo Fründe",
-        "description": "Registrierig für Fründesstandort nomal probiere"
+        "description": "D manuelli Registrierig für Fründesstandort isch vorübergehend pausiert.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple hät de Zugriff uf d Kontäkt verweigeret. Prüef s appspezifische Passwort.",
-      "contacts_unavailable": "D iCloud-Kontäkt händ nöd chönne gläse werde. Versuech s nomal.",
-      "enrollment_failed": "Apple Find hät nöd chönne registriert werde. Versuech s nomal."
+      "contacts_unavailable": "D iCloud-Kontäkt händ nöd chönne gläse werde. Versuech s nomal."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Grät",
     "reauth_notification_title": "Mäld di nomal bi Apple Find aa",
     "reauth_notification_message": "Apple verlangt, dass du di nomal aamäldisch. Mach [Reparature](/config/repairs) uf und folg de Schritt zum Aamälde.",
-    "friends_registration": "D Grätortig isch verfüegbar. Probier d Registrierig für Fründesstandort i de [Apple Find-Iistellige](/config/integrations/integration/apple_find) nomal.",
+    "friends_registration": "D automatischi Registrierig für Fründesstandort isch fehlgschlage. D Grätortig bliibt verfüegbar.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Neui Entitäte registriert"
   },
   "device": {

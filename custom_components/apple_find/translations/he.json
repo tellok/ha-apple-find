@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "הרשאת אנשי הקשר של iCloud נשמרה. Apple Find תואם שמות ברקע, כך שיתכן ויחלוף זמן מה עד שרשימת אנשי הקשר תתעדכן אוטומטית.",
-      "friend_locations_enabled": "רישום מיקומי החברים פעיל."
+      "contacts_matching_saved": "הרשאת אנשי הקשר של iCloud נשמרה. Apple Find תואם שמות ברקע, כך שיתכן ויחלוף זמן מה עד שרשימת אנשי הקשר תתעדכן אוטומטית."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "מיקומים שחברים משתפים",
-        "description": "ניסיון נוסף לרישום מיקומי חברים"
+        "description": "הרישום הידני למיקומי חברים מושהה זמנית.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "אפל דחתה גישה לאנשי קשר. בדוק את הסיסמה הספציפית לאפליקציה.",
-      "contacts_unavailable": "לא ניתן היה לקרוא את אנשי הקשר של iCloud. נסה שוב.",
-      "enrollment_failed": "לא ניתן היה לסיים את רישום Apple Find. נסה שוב."
+      "contacts_unavailable": "לא ניתן היה לקרוא את אנשי הקשר של iCloud. נסה שוב."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "התקנים",
     "reauth_notification_title": "היכנס שוב ל-Apple Find",
     "reauth_notification_message": "אפל דורשת ממך להיכנס שוב. עקוב אחר הנחיות הכניסה ב-Home Assistant.\n\n[תיקונים](/config/repairs)",
-    "friends_registration": "איתור המכשירים זמין. אפשר לנסות שוב להירשם למיקומי חברים דרך [הגדרות Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "הרישום האוטומטי למיקומי חברים נכשל. איתור המכשירים עדיין זמין.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "ישויות חדשות נרשמו"
   },
   "device": {

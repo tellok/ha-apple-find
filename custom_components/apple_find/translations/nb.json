@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorisasjonen for iCloud-kontakter ble lagret. Apple Find samsvarer med navn i bakgrunnen, så det kan ta litt tid før kontaktlisten oppdateres automatisk.",
-      "friend_locations_enabled": "Registrering for venners posisjoner er aktiv."
+      "contacts_matching_saved": "Autorisasjonen for iCloud-kontakter ble lagret. Apple Find samsvarer med navn i bakgrunnen, så det kan ta litt tid før kontaktlisten oppdateres automatisk."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Venners delte posisjoner",
-        "description": "Prøv registrering for venners posisjon på nytt"
+        "description": "Manuell registrering for venners posisjoner er midlertidig satt på pause.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple avviste tilgang til kontakter. Sjekk det appspesifikke passordet.",
-      "contacts_unavailable": "Kunne ikke lese iCloud-kontakter. Prøv igjen.",
-      "enrollment_failed": "Kunne ikke fullføre registreringen av Apple Find. Prøv igjen."
+      "contacts_unavailable": "Kunne ikke lese iCloud-kontakter. Prøv igjen."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Enheter",
     "reauth_notification_title": "Logg på Apple Find igjen",
     "reauth_notification_message": "Apple krever at du logger på igjen. Følg påloggingsinstruksjonene i Home Assistant.\n\n[Reparasjoner](/config/repairs)",
-    "friends_registration": "Enhetssporing er tilgjengelig. Prøv registrering for venners posisjon på nytt i [Apple Find-innstillingene](/config/integrations/integration/apple_find).",
+    "friends_registration": "Automatisk registrering for venners posisjoner mislyktes. Enhetssporing er fortsatt tilgjengelig.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Nye entiteter registrert"
   },
   "device": {

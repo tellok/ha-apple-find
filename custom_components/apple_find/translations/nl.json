@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "De autorisatie voor iCloud-contacten is opgeslagen. Apple Find koppelt de namen op de achtergrond. Het kan even duren voordat de contactenlijst automatisch wordt bijgewerkt.",
-      "friend_locations_enabled": "De registratie voor vriendlocaties is actief."
+      "contacts_matching_saved": "De autorisatie voor iCloud-contacten is opgeslagen. Apple Find koppelt de namen op de achtergrond. Het kan even duren voordat de contactenlijst automatisch wordt bijgewerkt."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Gedeelde locaties van vrienden",
-        "description": "Registratie voor vriendlocaties opnieuw proberen"
+        "description": "Handmatige registratie voor vriendlocaties is tijdelijk gepauzeerd.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple heeft de toegang tot je contacten geweigerd. Controleer het app-specifieke wachtwoord.",
-      "contacts_unavailable": "De iCloud-contacten konden niet worden opgehaald. Probeer het opnieuw.",
-      "enrollment_failed": "Apple Find kon niet bij Zoek mijn worden geregistreerd. Probeer het opnieuw."
+      "contacts_unavailable": "De iCloud-contacten konden niet worden opgehaald. Probeer het opnieuw."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Apparaten",
     "reauth_notification_title": "Log opnieuw in bij Apple Find",
     "reauth_notification_message": "Apple vraagt je om opnieuw in te loggen bij Zoek mijn. Open [Reparaties](/config/repairs) en volg de stappen om in te loggen.",
-    "friends_registration": "Apparaten zoeken is beschikbaar. Probeer de registratie voor vriendlocaties opnieuw in de [Apple Find-instellingen](/config/integrations/integration/apple_find).",
+    "friends_registration": "Automatische registratie voor vriendlocaties is mislukt. Apparaten zoeken blijft beschikbaar.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Nieuwe entiteiten geregistreerd"
   },
   "device": {

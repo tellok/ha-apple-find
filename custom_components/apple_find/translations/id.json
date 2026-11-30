@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Otorisasi Kontak iCloud telah disimpan. Apple Find mencocokkan nama di latar belakang, jadi mungkin perlu beberapa saat agar daftar kontak diperbarui secara otomatis.",
-      "friend_locations_enabled": "Pendaftaran lokasi teman aktif."
+      "contacts_matching_saved": "Otorisasi Kontak iCloud telah disimpan. Apple Find mencocokkan nama di latar belakang, jadi mungkin perlu beberapa saat agar daftar kontak diperbarui secara otomatis."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Lokasi yang dibagikan teman",
-        "description": "Coba lagi pendaftaran lokasi teman"
+        "description": "Pendaftaran manual lokasi teman dijeda sementara.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple menolak akses ke Kontak. Periksa kata sandi khusus aplikasi.",
-      "contacts_unavailable": "Tidak dapat membaca Kontak iCloud. Coba lagi.",
-      "enrollment_failed": "Tidak dapat menyelesaikan pendaftaran Apple Find. Coba lagi."
+      "contacts_unavailable": "Tidak dapat membaca Kontak iCloud. Coba lagi."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Perangkat",
     "reauth_notification_title": "Masuk ke Apple Find lagi",
     "reauth_notification_message": "Apple mengharuskan Anda masuk lagi. Ikuti petunjuk masuk di Home Assistant.\n\n[Perbaikan](/config/repairs)",
-    "friends_registration": "Pelacakan perangkat tersedia. Coba lagi pendaftaran lokasi teman di [pengaturan Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Pendaftaran otomatis lokasi teman gagal. Pelacakan perangkat tetap tersedia.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Entitas baru terdaftar"
   },
   "device": {

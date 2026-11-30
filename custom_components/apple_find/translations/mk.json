@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Овластувањето за iCloud Contacts беше зачувано. Apple Find ги совпаѓа имињата во заднина, па може да потрае малку време за автоматско ажурирање на списокот со контакти.",
-      "friend_locations_enabled": "Регистрацијата за локации на пријатели е активна."
+      "contacts_matching_saved": "Овластувањето за iCloud Contacts беше зачувано. Apple Find ги совпаѓа имињата во заднина, па може да потрае малку време за автоматско ажурирање на списокот со контакти."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Споделени локации на пријатели",
-        "description": "Повтори регистрација за локации на пријатели"
+        "description": "Рачната регистрација за локации на пријатели е привремено запрена.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple го одби пристапот до Контакти. Проверете ја лозинката специфична за апликацијата.",
-      "contacts_unavailable": "Не можев да ги прочитам iCloud Contacts. Обидете се повторно.",
-      "enrollment_failed": "Не може да се заврши регистрацијата на Apple Find. Обидете се повторно."
+      "contacts_unavailable": "Не можев да ги прочитам iCloud Contacts. Обидете се повторно."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Уреди",
     "reauth_notification_title": "Најавете се повторно на Apple Find",
     "reauth_notification_message": "Apple бара од вас повторно да се најавите. Следете ги инструкциите за најавување во Home Assistant.\n\n[Поправки](/config/repairs)",
-    "friends_registration": "Следењето уреди е достапно. Повторете ја регистрацијата за пријатели во [поставките на Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Автоматската регистрација за пријатели не успеа. Следењето уреди е сè уште достапно.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Регистрирани се нови ентитети"
   },
   "device": {

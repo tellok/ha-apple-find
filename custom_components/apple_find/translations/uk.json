@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Авторизацію контактів iCloud збережено. Apple Find збігається з іменами у фоновому режимі, тому для автоматичного оновлення списку контактів може знадобитися деякий час.",
-      "friend_locations_enabled": "Реєстрація для перегляду геопозицій друзів активна."
+      "contacts_matching_saved": "Авторизацію контактів iCloud збережено. Apple Find збігається з іменами у фоновому режимі, тому для автоматичного оновлення списку контактів може знадобитися деякий час."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Геопозиції, якими діляться друзі",
-        "description": "Повторити реєстрацію для геопозицій друзів"
+        "description": "Ручну реєстрацію для перегляду геопозицій друзів тимчасово призупинено.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple відхилила доступ до Контактів. Перевірте пароль програми.",
-      "contacts_unavailable": "Не вдалося прочитати контакти iCloud. Спробуйте знову.",
-      "enrollment_failed": "Не вдалося завершити реєстрацію Apple Find. Спробуйте знову."
+      "contacts_unavailable": "Не вдалося прочитати контакти iCloud. Спробуйте знову."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Пристрої",
     "reauth_notification_title": "Знову ввійдіть в Apple Find",
     "reauth_notification_message": "Apple вимагає від вас повторного входу. Дотримуйтесь підказок для входу в Home Assistant.\n\n[Виправлення проблем](/config/repairs)",
-    "friends_registration": "Пошук пристроїв доступний. Повторіть реєстрацію для геопозицій друзів у [налаштуваннях Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Автоматична реєстрація для перегляду геопозицій друзів не вдалася. Пошук пристроїв залишається доступним.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Зареєстровано нові сутності"
   },
   "device": {

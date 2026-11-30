@@ -17,6 +17,7 @@ from .runtime import async_get_runtime
 start_registration_notifications = singleton((DOMAIN, "registration_notifications"))(async_setup_registration_notifications)
 
 NOTIFICATION = "apple_findmy_native_reauth"
+FRIEND_REGISTRATION_ISSUE = "https://github.com/tellok/ha-apple-find/issues/14"
 SECRET = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 
@@ -56,7 +57,7 @@ async def enroll_optional_people(hass, entry, runtime, *, retry=False):
             await runtime.async_entry_changed(entry.entry_id, dict(entry.data), entry.options)
     elif status == "enrollment_failed":
         translations = await async_get_translations(hass, hass.config.language, "common", [DOMAIN])
-        message = translations[f"component.{DOMAIN}.common.friends_registration"]
+        message = translations[f"component.{DOMAIN}.common.friends_registration"].format(issue_url=FRIEND_REGISTRATION_ISSUE)
         persistent_notification.async_create(
             hass, message, title="Apple Find", notification_id=notification_id,
         )

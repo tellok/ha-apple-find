@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud 通訊錄授權已儲存。 Apple Find 在背景符合姓名，因此聯絡人清單可能需要一段時間才能自動更新。",
-      "friend_locations_enabled": "好友位置註冊已生效。"
+      "contacts_matching_saved": "iCloud 通訊錄授權已儲存。 Apple Find 在背景符合姓名，因此聯絡人清單可能需要一段時間才能自動更新。"
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "好友位置共享",
-        "description": "重試好友位置註冊"
+        "description": "好友位置手動註冊已暫停。現有的有效註冊可繼續使用。\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple 拒絕存取通訊錄。檢查應用程式專用密碼。",
-      "contacts_unavailable": "無法讀取 iCloud 通訊錄。再試一次。",
-      "enrollment_failed": "無法完成 Apple Find 註冊。再試一次。"
+      "contacts_unavailable": "無法讀取 iCloud 通訊錄。再試一次。"
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "裝置",
     "reauth_notification_title": "再次登入 Apple Find",
     "reauth_notification_message": "Apple 要求您重新登入。請依照 Home Assistant 中的登入提示操作。\n\n[修復](/config/repairs)",
-    "friends_registration": "裝置定位可用。若要查看好友分享的位置，請在 [Apple Find 設定](/config/integrations/integration/apple_find) 中重試好友註冊。",
+    "friends_registration": "好友位置自動註冊失敗。裝置定位仍可使用。\n\n[GitHub #14]({issue_url})",
     "registration_completed": "新實體註冊完成"
   },
   "device": {

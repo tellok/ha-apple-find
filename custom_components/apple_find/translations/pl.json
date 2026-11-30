@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autoryzacja Kontaktów iCloud została zapisana. Funkcja Apple Find dopasowuje nazwiska w tle, więc automatyczna aktualizacja listy kontaktów może chwilę potrwać.",
-      "friend_locations_enabled": "Rejestracja lokalizacji znajomych jest aktywna."
+      "contacts_matching_saved": "Autoryzacja Kontaktów iCloud została zapisana. Funkcja Apple Find dopasowuje nazwiska w tle, więc automatyczna aktualizacja listy kontaktów może chwilę potrwać."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Lokalizacje udostępniane przez znajomych",
-        "description": "Ponów rejestrację lokalizacji znajomych"
+        "description": "Ręczna rejestracja lokalizacji znajomych jest tymczasowo wstrzymana.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple odrzuciło dostęp do Kontaktów. Sprawdź hasło aplikacji.",
-      "contacts_unavailable": "Nie można odczytać kontaktów iCloud. Spróbuj ponownie.",
-      "enrollment_failed": "Nie można dokończyć rejestracji Apple Find. Spróbuj ponownie."
+      "contacts_unavailable": "Nie można odczytać kontaktów iCloud. Spróbuj ponownie."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Urządzenia",
     "reauth_notification_title": "Zaloguj się ponownie do Apple Find",
     "reauth_notification_message": "Apple wymaga ponownego zalogowania. Postępuj zgodnie z instrukcjami logowania wyświetlanymi w Home Assistant.\n\n[Problemy](/config/repairs)",
-    "friends_registration": "Lokalizowanie urządzeń jest dostępne. Ponów rejestrację lokalizacji znajomych w [ustawieniach Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Automatyczna rejestracja lokalizacji znajomych nie powiodła się. Lokalizowanie urządzeń nadal działa.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Zarejestrowano nowe encje"
   },
   "device": {

@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "L'autorizzazione dei contatti iCloud è stata salvata. Apple Find abbina i nomi in background, quindi potrebbe essere necessario un po' di tempo prima che l'elenco dei contatti si aggiorni automaticamente.",
-      "friend_locations_enabled": "La registrazione per localizzare gli amici è attiva."
+      "contacts_matching_saved": "L'autorizzazione dei contatti iCloud è stata salvata. Apple Find abbina i nomi in background, quindi potrebbe essere necessario un po' di tempo prima che l'elenco dei contatti si aggiorni automaticamente."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Posizioni condivise dagli amici",
-        "description": "Riprova la registrazione per localizzare gli amici"
+        "description": "La registrazione manuale per localizzare gli amici è temporaneamente sospesa.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple ha rifiutato l'accesso ai Contatti. Controlla la password specifica dell'app.",
-      "contacts_unavailable": "Impossibile leggere i contatti di iCloud. Riprova.",
-      "enrollment_failed": "Impossibile completare la registrazione di Apple Find. Riprova."
+      "contacts_unavailable": "Impossibile leggere i contatti di iCloud. Riprova."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Dispositivi",
     "reauth_notification_title": "Accedi di nuovo ad Apple Find",
     "reauth_notification_message": "Apple richiede di accedere nuovamente. Segui le istruzioni di accesso in Home Assistant.\n\n[Riparazioni](/config/repairs)",
-    "friends_registration": "La localizzazione dei dispositivi è disponibile. Riprova la registrazione per localizzare gli amici nelle [impostazioni di Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "La registrazione automatica per localizzare gli amici non è riuscita. La localizzazione dei dispositivi resta disponibile.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Nuove entità registrate"
   },
   "device": {

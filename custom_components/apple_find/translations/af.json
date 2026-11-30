@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud-kontakte-magtiging is gestoor. Apple Find pas by name op die agtergrond, so dit kan 'n rukkie neem vir die kontaklys om outomaties op te dateer.",
-      "friend_locations_enabled": "Vriendeliggings is geaktiveer."
+      "contacts_matching_saved": "iCloud-kontakte-magtiging is gestoor. Apple Find pas by name op die agtergrond, so dit kan 'n rukkie neem vir die kontaklys om outomaties op te dateer."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Gedeelde vriendeliggings",
-        "description": "Probeer vrienderegistrasie weer"
+        "description": "Handmatige vrienderegistrasie is tydelik onderbreek.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple het toegang tot kontakte geweier. Gaan die programspesifieke wagwoord na.",
-      "contacts_unavailable": "Kon nie iCloud-kontakte lees nie. Probeer weer.",
-      "enrollment_failed": "Kon nie Apple Find klaar registreer nie. Probeer weer."
+      "contacts_unavailable": "Kon nie iCloud-kontakte lees nie. Probeer weer."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Toestelle",
     "reauth_notification_title": "Meld weer by Apple Find aan",
     "reauth_notification_message": "Apple vereis dat jy weer aanmeld. Volg die aanmeldaanwysings in Home Assistant.\n\n[Repairs](/config/repairs)",
-    "friends_registration": "Toestelopsporing is beskikbaar. Probeer vrienderegistrasie weer in [Apple Find se instellings](/config/integrations/integration/apple_find).",
+    "friends_registration": "Outomatiese vrienderegistrasie het misluk. Toestelopsporing is steeds beskikbaar.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Nuwe entiteite geregistreer"
   },
   "device": {

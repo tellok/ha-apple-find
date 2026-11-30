@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Cadwyd awdurdodiad Cysylltiadau iCloud. Mae Apple Find yn cyfateb i enwau yn y cefndir, felly gall gymryd ychydig o amser i'r rhestr gyswllt ddiweddaru'n awtomatig.",
-      "friend_locations_enabled": "Mae lleoliadau ffrindiau wedi’u galluogi."
+      "contacts_matching_saved": "Cadwyd awdurdodiad Cysylltiadau iCloud. Mae Apple Find yn cyfateb i enwau yn y cefndir, felly gall gymryd ychydig o amser i'r rhestr gyswllt ddiweddaru'n awtomatig."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Lleoliadau a rennir gan ffrindiau",
-        "description": "Ailgynnig cofrestru ffrindiau"
+        "description": "Mae cofrestru lleoliadau ffrindiau â llaw wedi’i oedi dros dro.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Gwrthododd Apple fynediad i Contacts. Gwiriwch y cyfrinair app-benodol.",
-      "contacts_unavailable": "Methu darllen iCloud Contacts. Ceisiwch eto.",
-      "enrollment_failed": "Methu gorffen cofrestru Apple Find. Ceisiwch eto."
+      "contacts_unavailable": "Methu darllen iCloud Contacts. Ceisiwch eto."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Dyfeisiau",
     "reauth_notification_title": "Mewngofnodwch i Apple Find eto",
     "reauth_notification_message": "Mae Apple yn gofyn i chi fewngofnodi eto. Dilynwch yr awgrymiadau mewngofnodi yn Home Assistant.\n\n[Repairs](/config/repairs)",
-    "friends_registration": "Mae olrhain dyfeisiau ar gael. Rhowch gynnig arall ar gofrestru ffrindiau yng [ngosodiadau Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Methodd cofrestru lleoliadau ffrindiau yn awtomatig. Mae olrhain dyfeisiau ar gael o hyd.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Endidau newydd wedi’u cofrestru"
   },
   "device": {

@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Contacts ავტორიზაცია შენახულია. Apple Find ემთხვევა სახელებს ფონზე, ამიტომ კონტაქტების სიის ავტომატურად განახლებას შეიძლება გარკვეული დრო დასჭირდეს.",
-      "friend_locations_enabled": "მეგობრების მდებარეობის რეგისტრაცია აქტიურია."
+      "contacts_matching_saved": "iCloud Contacts ავტორიზაცია შენახულია. Apple Find ემთხვევა სახელებს ფონზე, ამიტომ კონტაქტების სიის ავტომატურად განახლებას შეიძლება გარკვეული დრო დასჭირდეს."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "მეგობრების გაზიარებული მდებარეობები",
-        "description": "მეგობრების მდებარეობისთვის რეგისტრაციის ხელახლა ცდა"
+        "description": "მეგობრების მდებარეობის ხელით რეგისტრაცია დროებით შეჩერებულია.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple-მა უარყო წვდომა კონტაქტებზე. შეამოწმეთ აპის სპეციფიკური პაროლი.",
-      "contacts_unavailable": "iCloud კონტაქტების წაკითხვა ვერ მოხერხდა. სცადეთ ხელახლა.",
-      "enrollment_failed": "Apple Find-ის რეგისტრაციის დასრულება ვერ მოხერხდა. სცადეთ ხელახლა."
+      "contacts_unavailable": "iCloud კონტაქტების წაკითხვა ვერ მოხერხდა. სცადეთ ხელახლა."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "მოწყობილობები",
     "reauth_notification_title": "ხელახლა შედით Apple Find-ში",
     "reauth_notification_message": "Apple მოგთხოვთ ხელახლა შესვლას. მიჰყევით შესვლის მოთხოვნებს Home Assistant-ში.\n\n[Repairs](/config/repairs)",
-    "friends_registration": "მოწყობილობების პოვნა ხელმისაწვდომია. [Apple Find-ის პარამეტრებში](/config/integrations/integration/apple_find) ხელახლა სცადეთ მეგობრების მდებარეობისთვის რეგისტრაცია.",
+    "friends_registration": "მეგობრების მდებარეობის ავტომატური რეგისტრაცია ვერ მოხერხდა. მოწყობილობების პოვნა კვლავ ხელმისაწვდომია.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "ახალი ობიექტები დარეგისტრირდა"
   },
   "device": {

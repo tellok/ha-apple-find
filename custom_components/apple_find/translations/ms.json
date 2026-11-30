@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Keizinan Kenalan iCloud telah disimpan. Apple Find sepadan dengan nama di latar belakang, jadi ia mungkin mengambil sedikit masa untuk senarai kenalan dikemas kini secara automatik.",
-      "friend_locations_enabled": "Pendaftaran lokasi rakan aktif."
+      "contacts_matching_saved": "Keizinan Kenalan iCloud telah disimpan. Apple Find sepadan dengan nama di latar belakang, jadi ia mungkin mengambil sedikit masa untuk senarai kenalan dikemas kini secara automatik."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Lokasi yang dikongsi oleh rakan",
-        "description": "Cuba semula pendaftaran lokasi rakan"
+        "description": "Pendaftaran manual lokasi rakan dijeda buat sementara waktu.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple menolak akses kepada Kenalan. Semak kata laluan khusus apl.",
-      "contacts_unavailable": "Tidak dapat membaca Kenalan iCloud. Cuba lagi.",
-      "enrollment_failed": "Tidak dapat menyelesaikan pendaftaran Apple Find. Cuba lagi."
+      "contacts_unavailable": "Tidak dapat membaca Kenalan iCloud. Cuba lagi."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Peranti",
     "reauth_notification_title": "Log masuk ke Apple Find sekali lagi",
     "reauth_notification_message": "Apple memerlukan anda untuk log masuk semula. Ikut gesaan log masuk dalam Home Assistant.\n\n[Pembaikan](/config/repairs)",
-    "friends_registration": "Penjejakan peranti tersedia. Cuba semula pendaftaran lokasi rakan dalam [tetapan Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Pendaftaran automatik lokasi rakan gagal. Penjejakan peranti masih tersedia.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Entiti baharu didaftarkan"
   },
   "device": {

@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Se guardó la autorización de Contactos de iCloud. Apple Find busca nombres en segundo plano, por lo que la lista de contactos puede tardar un poco en actualizarse automáticamente.",
-      "friend_locations_enabled": "El registro de ubicaciones de amigos está activo."
+      "contacts_matching_saved": "Se guardó la autorización de Contactos de iCloud. Apple Find busca nombres en segundo plano, por lo que la lista de contactos puede tardar un poco en actualizarse automáticamente."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Ubicaciones compartidas de amigos",
-        "description": "Reintentar el registro para localizar amigos"
+        "description": "El registro manual para localizar amigos está suspendido temporalmente.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple rechazó el acceso a Contactos. Verifique la contraseña específica de la aplicación.",
-      "contacts_unavailable": "No se pudieron leer los contactos de iCloud. Intentar otra vez.",
-      "enrollment_failed": "No se pudo terminar de registrar Apple Find. Intentar otra vez."
+      "contacts_unavailable": "No se pudieron leer los contactos de iCloud. Intentar otra vez."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Dispositivos",
     "reauth_notification_title": "Vuelve a iniciar sesión en Apple Find",
     "reauth_notification_message": "Apple requiere que inicies sesión nuevamente. Siga las instrucciones de inicio de sesión en Home Assistant.\n\n[Reparaciones](/config/repairs)",
-    "friends_registration": "La localización de dispositivos está disponible. Vuelve a intentar el registro para localizar amigos en la [configuración de Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Ha fallado el registro automático para localizar amigos. La localización de dispositivos sigue disponible.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Nuevas entidades registradas"
   },
   "device": {

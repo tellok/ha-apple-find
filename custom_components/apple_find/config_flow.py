@@ -6,7 +6,7 @@ from homeassistant import config_entries
 from homeassistant.core import callback
 
 from . import DEVICES_ID, DOMAIN
-from .authorization import SECRET, AppleAuthorizationFlow, authorization_request, enroll_optional_people, state_path
+from .authorization import FRIEND_REGISTRATION_ISSUE, SECRET, AppleAuthorizationFlow, authorization_request
 from .backend.icloud_contacts import CONF_CONTACTS_PASSWORD
 from .runtime import async_get_runtime
 
@@ -92,16 +92,8 @@ class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
         return self._show_contacts_form("icloud_contacts", errors)
 
     async def async_step_friend_locations(self, user_input=None):
-        from .backend.native_authorization import people_registered
-
-        errors = {}
-        if user_input is None:
-            if await self.hass.async_add_executor_job(people_registered, state_path(self.hass)):
-                return self.async_abort(reason="friend_locations_enabled")
-        else:
-            runtime = await async_get_runtime(self.hass)
-            status = await enroll_optional_people(self.hass, self.config_entry, runtime, retry=True)
-            if status in ("ready", "registered"):
-                return self.async_abort(reason="friend_locations_enabled")
-            errors["base"] = "enrollment_failed"
-        return self.async_show_form(step_id="friend_locations", errors=errors, data_schema=vol.Schema({}))
+        return self.async_show_menu(
+            step_id="friend_locations",
+            menu_options=["init"],
+            description_placeholders={"issue_url": FRIEND_REGISTRATION_ISSUE},
+        )

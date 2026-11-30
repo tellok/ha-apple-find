@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "บันทึกการอนุญาตผู้ติดต่อ iCloud แล้ว Apple Find จะจับคู่ชื่อในพื้นหลัง ดังนั้นอาจใช้เวลาสักครู่เพื่อให้รายชื่อผู้ติดต่ออัปเดตโดยอัตโนมัติ",
-      "friend_locations_enabled": "การลงทะเบียนตำแหน่งของเพื่อนเปิดใช้งานอยู่"
+      "contacts_matching_saved": "บันทึกการอนุญาตผู้ติดต่อ iCloud แล้ว Apple Find จะจับคู่ชื่อในพื้นหลัง ดังนั้นอาจใช้เวลาสักครู่เพื่อให้รายชื่อผู้ติดต่ออัปเดตโดยอัตโนมัติ"
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "ตำแหน่งที่เพื่อนแชร์",
-        "description": "ลองลงทะเบียนตำแหน่งของเพื่อนอีกครั้ง"
+        "description": "ระงับการลงทะเบียนตำแหน่งของเพื่อนด้วยตนเองชั่วคราว\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple ปฏิเสธการเข้าถึงผู้ติดต่อ ตรวจสอบรหัสผ่านเฉพาะแอป",
-      "contacts_unavailable": "ไม่สามารถอ่านรายชื่อ iCloud ได้ ลองอีกครั้ง",
-      "enrollment_failed": "ไม่สามารถลงทะเบียน Apple Find ให้เสร็จสิ้นได้ ลองอีกครั้ง"
+      "contacts_unavailable": "ไม่สามารถอ่านรายชื่อ iCloud ได้ ลองอีกครั้ง"
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "อุปกรณ์",
     "reauth_notification_title": "ลงชื่อเข้าใช้ Apple Find อีกครั้ง",
     "reauth_notification_message": "Apple ต้องการให้คุณลงชื่อเข้าใช้อีกครั้ง ปฏิบัติตามคำแนะนำในการลงชื่อเข้าใช้ใน Home Assistant\n\n[การซ่อมแซม](/config/repairs)",
-    "friends_registration": "การติดตามอุปกรณ์พร้อมใช้งาน ลองลงทะเบียนตำแหน่งของเพื่อนอีกครั้งใน [การตั้งค่า Apple Find](/config/integrations/integration/apple_find)",
+    "friends_registration": "ลงทะเบียนตำแหน่งของเพื่อนโดยอัตโนมัติไม่สำเร็จ การติดตามอุปกรณ์ยังคงใช้งานได้\n\n[GitHub #14]({issue_url})",
     "registration_completed": "ลงทะเบียนเอนทิตีใหม่แล้ว"
   },
   "device": {

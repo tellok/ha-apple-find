@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloudi kontaktide autoriseerimine salvestati. Apple Find otsib taustal nimesid, seega võib kontaktiloendi automaatne värskendamine veidi aega võtta.",
-      "friend_locations_enabled": "Sõprade asukohad on lubatud."
+      "contacts_matching_saved": "iCloudi kontaktide autoriseerimine salvestati. Apple Find otsib taustal nimesid, seega võib kontaktiloendi automaatne värskendamine veidi aega võtta."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Sõprade jagatud asukohad",
-        "description": "Proovi sõprade registreerimist uuesti"
+        "description": "Sõprade asukohtade käsitsi registreerimine on ajutiselt peatatud.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple keeldus juurdepääsust kontaktidele. Kontrollige rakendusepõhist parooli.",
-      "contacts_unavailable": "ICloudi kontakte ei õnnestunud lugeda. Proovi uuesti.",
-      "enrollment_failed": "Apple Findi registreerimist ei saanud lõpetada. Proovi uuesti."
+      "contacts_unavailable": "ICloudi kontakte ei õnnestunud lugeda. Proovi uuesti."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Seadmed",
     "reauth_notification_title": "Logige uuesti sisse teenusesse Apple Find",
     "reauth_notification_message": "Apple nõuab teilt uuesti sisse logimist. Järgige koduabilise sisselogimisviipasid.\n\n[Parandused](/config/repairs)",
-    "friends_registration": "Seadmete jälgimine on saadaval. Proovi sõprade registreerimist uuesti [Apple Find seadetes](/config/integrations/integration/apple_find).",
+    "friends_registration": "Sõprade asukohtade automaatne registreerimine ebaõnnestus. Seadmete jälgimine on endiselt saadaval.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Uued olemid registreeritud"
   },
   "device": {

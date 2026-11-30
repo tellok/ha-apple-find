@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Pooblastilo iCloud Contacts je bilo shranjeno. Apple Find ujema imena v ozadju, zato lahko traja nekaj časa, da se seznam stikov samodejno posodobi.",
-      "friend_locations_enabled": "Registracija za lokacije prijateljev je aktivna."
+      "contacts_matching_saved": "Pooblastilo iCloud Contacts je bilo shranjeno. Apple Find ujema imena v ozadju, zato lahko traja nekaj časa, da se seznam stikov samodejno posodobi."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Lokacije, ki jih delijo prijatelji",
-        "description": "Ponovi registracijo za lokacije prijateljev"
+        "description": "Ročna registracija za lokacije prijateljev je začasno ustavljena.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple je zavrnil dostop do stikov. Preverite geslo za aplikacijo.",
-      "contacts_unavailable": "Stikov iCloud ni bilo mogoče prebrati. poskusi ponovno",
-      "enrollment_failed": "Ni bilo mogoče dokončati registracije Apple Find. poskusi ponovno"
+      "contacts_unavailable": "Stikov iCloud ni bilo mogoče prebrati. poskusi ponovno"
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Naprave",
     "reauth_notification_title": "Znova se prijavite v Apple Find",
     "reauth_notification_message": "Apple zahteva, da se znova prijavite. Sledite pozivom za prijavo v Home Assistant.\n\n[Popravila](/config/repairs)",
-    "friends_registration": "Sledenje napravam je na voljo. Ponovite registracijo za lokacije prijateljev v [nastavitvah Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Samodejna registracija za lokacije prijateljev ni uspela. Sledenje napravam je še vedno na voljo.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Registrirane so nove entitete"
   },
   "device": {

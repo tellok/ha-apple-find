@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Ủy quyền Danh bạ iCloud đã được lưu. Apple Find khớp các tên ở chế độ nền nên có thể mất chút thời gian để danh sách liên hệ tự động cập nhật.",
-      "friend_locations_enabled": "Đăng ký vị trí bạn bè đang hoạt động."
+      "contacts_matching_saved": "Ủy quyền Danh bạ iCloud đã được lưu. Apple Find khớp các tên ở chế độ nền nên có thể mất chút thời gian để danh sách liên hệ tự động cập nhật."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Vị trí bạn bè chia sẻ",
-        "description": "Thử đăng ký lại vị trí bạn bè"
+        "description": "Tạm dừng đăng ký thủ công vị trí bạn bè.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple từ chối quyền truy cập vào Danh bạ. Kiểm tra mật khẩu dành riêng cho ứng dụng.",
-      "contacts_unavailable": "Không thể đọc Danh bạ iCloud. Hãy thử lại.",
-      "enrollment_failed": "Không thể hoàn tất đăng ký Apple Find. Hãy thử lại."
+      "contacts_unavailable": "Không thể đọc Danh bạ iCloud. Hãy thử lại."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Thiết bị",
     "reauth_notification_title": "Đăng nhập lại vào Apple Find",
     "reauth_notification_message": "Apple yêu cầu bạn đăng nhập lại. Làm theo lời nhắc đăng nhập trong Home Assistant.\n\n[Sửa chữa](/config/repairs)",
-    "friends_registration": "Có thể định vị thiết bị. Hãy thử đăng ký lại vị trí bạn bè trong [cài đặt Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Đăng ký tự động vị trí bạn bè không thành công. Bạn vẫn có thể định vị thiết bị.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Đã đăng ký thực thể mới"
   },
   "device": {

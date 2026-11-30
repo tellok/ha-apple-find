@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud連絡先の認証が保存されました。 Apple Find はバックグラウンドで名前を照合するため、連絡先リストが自動的に更新されるまでに少し時間がかかる場合があります。",
-      "friend_locations_enabled": "友達の位置情報の登録は有効です。"
+      "contacts_matching_saved": "iCloud連絡先の認証が保存されました。 Apple Find はバックグラウンドで名前を照合するため、連絡先リストが自動的に更新されるまでに少し時間がかかる場合があります。"
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "友達が共有している位置情報",
-        "description": "友達の位置情報の登録を再試行"
+        "description": "友達の位置情報の手動登録は一時停止中です。\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple は連絡先へのアクセスを拒否しました。アプリ固有のパスワードを確認してください。",
-      "contacts_unavailable": "iCloud 連絡先を読み取れませんでした。もう一度やり直してください。",
-      "enrollment_failed": "Apple Find の登録を完了できませんでした。もう一度やり直してください。"
+      "contacts_unavailable": "iCloud 連絡先を読み取れませんでした。もう一度やり直してください。"
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "デバイス",
     "reauth_notification_title": "Apple Find に再サインイン",
     "reauth_notification_message": "Apple は再度サインインすることを要求します。ホーム アシスタントのサインイン プロンプトに従います。\n\n[修復](/config/repairs)",
-    "friends_registration": "デバイスの位置情報を利用できます。友達の共有位置を表示するには、[Apple Find の設定](/config/integrations/integration/apple_find)で登録を再試行してください。",
+    "friends_registration": "友達の位置情報の自動登録に失敗しました。デバイスの位置情報は引き続き利用できます。\n\n[GitHub #14]({issue_url})",
     "registration_completed": "新しいエンティティが登録されました"
   },
   "device": {

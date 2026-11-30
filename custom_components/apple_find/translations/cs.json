@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizace kontaktů iCloud byla uložena. Apple Find porovnává jména na pozadí, takže může chvíli trvat, než se seznam kontaktů automaticky aktualizuje.",
-      "friend_locations_enabled": "Poloha přátel je povolena."
+      "contacts_matching_saved": "Autorizace kontaktů iCloud byla uložena. Apple Find porovnává jména na pozadí, takže může chvíli trvat, než se seznam kontaktů automaticky aktualizuje."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Sdílená poloha přátel",
-        "description": "Zkusit registraci přátel znovu"
+        "description": "Ruční registrace polohy přátel je dočasně pozastavena.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple odmítl přístup ke kontaktům. Zkontrolujte heslo pro konkrétní aplikaci.",
-      "contacts_unavailable": "Kontakty na iCloudu nelze přečíst. Zkuste to znovu.",
-      "enrollment_failed": "Registraci Apple Find nelze dokončit. Zkuste to znovu."
+      "contacts_unavailable": "Kontakty na iCloudu nelze přečíst. Zkuste to znovu."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Zařízení",
     "reauth_notification_title": "Znovu se přihlaste do Apple Find",
     "reauth_notification_message": "Apple vyžaduje, abyste se znovu přihlásili. Postupujte podle pokynů k přihlášení v Home Assistant.\n\n[Opravy](/config/repairs)",
-    "friends_registration": "Sledování zařízení je dostupné. Zkuste registraci přátel znovu v [nastavení Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Automatická registrace polohy přátel selhala. Sledování zařízení je nadále dostupné.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Nově zaregistrované entity"
   },
   "device": {

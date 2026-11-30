@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Упълномощаването на iCloud Contacts беше запазено. Apple Find съвпада с имена във фонов режим, така че може да отнеме известно време, докато списъкът с контакти се актуализира автоматично.",
-      "friend_locations_enabled": "Местоположенията на приятелите са активирани."
+      "contacts_matching_saved": "Упълномощаването на iCloud Contacts беше запазено. Apple Find съвпада с имена във фонов режим, така че може да отнеме известно време, докато списъкът с контакти се актуализира автоматично."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Споделени местоположения на приятели",
-        "description": "Повторен опит за регистрация на приятели"
+        "description": "Ръчната регистрация за местоположения на приятели е временно спряна.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple отказа достъп до Контакти. Проверете паролата за конкретно приложение.",
-      "contacts_unavailable": "iCloud Contacts не може да се прочете. Опитайте отново.",
-      "enrollment_failed": "Регистрирането на Apple Find не можа да завърши. Опитайте отново."
+      "contacts_unavailable": "iCloud Contacts не може да се прочете. Опитайте отново."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "устройства",
     "reauth_notification_title": "Влезте отново в Apple Find",
     "reauth_notification_message": "Apple изисква да влезете отново. Следвайте подканите за влизане в Home Assistant.\n\n[Ремонти](/config/repairs)",
-    "friends_registration": "Проследяването на устройства е достъпно. Повторете регистрацията за приятели в [настройките на Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Автоматичната регистрация за приятели е неуспешна. Проследяването на устройства остава достъпно.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Регистрирани са нови обекти"
   },
   "device": {

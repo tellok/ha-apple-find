@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Contacts authorization was saved. Apple Find matches names in the background, so it may take a little while for the contact list to update automatically.",
-      "friend_locations_enabled": "Friend location registration is active."
+      "contacts_matching_saved": "iCloud Contacts authorization was saved. Apple Find matches names in the background, so it may take a little while for the contact list to update automatically."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Shared friend locations",
-        "description": "Retry friend registration."
+        "description": "Manual friend registration is temporarily paused. Existing registrations continue to work.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple rejected access to Contacts. Check the app-specific password.",
-      "contacts_unavailable": "Could not read iCloud Contacts. Try again.",
-      "enrollment_failed": "Could not register Apple Find with Find My. Try again."
+      "contacts_unavailable": "Could not read iCloud Contacts. Try again."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Devices",
     "reauth_notification_title": "Apple Find needs you to sign in again",
     "reauth_notification_message": "Apple requires you to sign in again to Find My. Open [Repairs](/config/repairs) and follow the sign-in prompts.",
-    "friends_registration": "Device tracking is available. To enable shared friend locations, retry registration in [Apple Find settings](/config/integrations/integration/apple_find).",
+    "friends_registration": "Automatic friend registration failed. Device tracking remains available.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "New entities registered"
   },
   "device": {

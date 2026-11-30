@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Die Autorisierung für iCloud-Kontakte wurde gespeichert. Apple Find gleicht Namen im Hintergrund ab, daher kann es eine Weile dauern, bis die Kontaktliste automatisch aktualisiert wird.",
-      "friend_locations_enabled": "Die Standortfreigabe von Freunden ist eingerichtet."
+      "contacts_matching_saved": "Die Autorisierung für iCloud-Kontakte wurde gespeichert. Apple Find gleicht Namen im Hintergrund ab, daher kann es eine Weile dauern, bis die Kontaktliste automatisch aktualisiert wird."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Geteilte Standorte von Freunden",
-        "description": "Registrierung für Freundesstandorte erneut versuchen"
+        "description": "Die manuelle Registrierung für Freundesstandorte ist vorübergehend ausgesetzt.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple hat den Zugriff auf Kontakte abgelehnt. Überprüfen Sie das App-spezifische Passwort.",
-      "contacts_unavailable": "iCloud-Kontakte konnten nicht gelesen werden. Versuchen Sie es erneut.",
-      "enrollment_failed": "Die Registrierung von Apple Find konnte nicht abgeschlossen werden. Versuchen Sie es erneut."
+      "contacts_unavailable": "iCloud-Kontakte konnten nicht gelesen werden. Versuchen Sie es erneut."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Geräte",
     "reauth_notification_title": "Erneut bei Apple Find anmelden",
     "reauth_notification_message": "Apple verlangt von Ihnen eine erneute Anmeldung. Befolgen Sie die Anmeldeanweisungen in Home Assistant.\n\n[Reparaturen](/config/repairs)",
-    "friends_registration": "Die Geräteortung ist verfügbar. Wiederhole die Registrierung für Freundesstandorte in den [Apple Find-Einstellungen](/config/integrations/integration/apple_find).",
+    "friends_registration": "Die automatische Registrierung für Freundesstandorte ist fehlgeschlagen. Die Geräteortung bleibt verfügbar.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Neue Entitäten registriert"
   },
   "device": {

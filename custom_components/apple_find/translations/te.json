@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud పరిచయాల ప్రమాణీకరణ సేవ్ చేయబడింది. Apple Find బ్యాక్‌గ్రౌండ్‌లోని పేర్లతో సరిపోలుతుంది, కాబట్టి పరిచయాల జాబితా స్వయంచాలకంగా నవీకరించబడటానికి కొంత సమయం పట్టవచ్చు.",
-      "friend_locations_enabled": "స్నేహితుల స్థానాల నమోదు సక్రియంగా ఉంది."
+      "contacts_matching_saved": "iCloud పరిచయాల ప్రమాణీకరణ సేవ్ చేయబడింది. Apple Find బ్యాక్‌గ్రౌండ్‌లోని పేర్లతో సరిపోలుతుంది, కాబట్టి పరిచయాల జాబితా స్వయంచాలకంగా నవీకరించబడటానికి కొంత సమయం పట్టవచ్చు."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "స్నేహితులు పంచుకున్న స్థానాలు",
-        "description": "స్నేహితుల స్థానాల కోసం నమోదును మళ్లీ ప్రయత్నించండి"
+        "description": "స్నేహితుల స్థానాల కోసం మాన్యువల్ నమోదు తాత్కాలికంగా నిలిపివేయబడింది.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple పరిచయాలకు యాక్సెస్‌ని తిరస్కరించింది. యాప్-నిర్దిష్ట పాస్‌వర్డ్‌ను తనిఖీ చేయండి.",
-      "contacts_unavailable": "iCloud పరిచయాలను చదవడం సాధ్యపడలేదు. మళ్లీ ప్రయత్నించండి.",
-      "enrollment_failed": "Apple Find నమోదు చేయడం పూర్తి కాలేదు. మళ్లీ ప్రయత్నించండి."
+      "contacts_unavailable": "iCloud పరిచయాలను చదవడం సాధ్యపడలేదు. మళ్లీ ప్రయత్నించండి."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "పరికరాలు",
     "reauth_notification_title": "Apple Find మళ్లీ సైన్ ఇన్ చేయండి",
     "reauth_notification_message": "Appleకి మీరు మళ్లీ సైన్ ఇన్ చేయాల్సి ఉంటుంది. హోమ్ అసిస్టెంట్‌లో సైన్-ఇన్ ప్రాంప్ట్‌లను అనుసరించండి.\n\n[ui::panel::config::repairs::caption](/config/repairs)",
-    "friends_registration": "పరికరాల స్థానాలు అందుబాటులో ఉన్నాయి. [Apple Find సెట్టింగ్‌లలో](/config/integrations/integration/apple_find) స్నేహితుల స్థానాల కోసం నమోదును మళ్లీ ప్రయత్నించండి.",
+    "friends_registration": "స్నేహితుల స్థానాల స్వయంచాలక నమోదు విఫలమైంది. పరికరాల స్థానాలు ఇప్పటికీ అందుబాటులో ఉన్నాయి.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "కొత్త ఎంటిటీలు నమోదయ్యాయి"
   },
   "device": {

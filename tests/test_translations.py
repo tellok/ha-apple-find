@@ -46,3 +46,12 @@ def test_options_menu_links_to_separate_contacts_and_location_forms():
     assert set(steps["init"]["menu_options"]) == {"icloud_contacts", "friend_locations"}
     assert set(steps["icloud_contacts"]["data"]) == {"contacts_password"}
     assert "data" not in steps["friend_locations"]
+
+
+@pytest.mark.parametrize("path", sorted(TRANSLATIONS.glob("*.json")), ids=lambda path: path.stem)
+def test_friend_registration_notices_link_to_the_tracking_issue(path):
+    strings = json.loads(path.read_text())
+    page = strings["options"]["step"]["friend_locations"]
+    assert set(page["menu_options"]) == {"init"}
+    for text in (page["description"], strings["common"]["friends_registration"]):
+        assert "]({issue_url})" in text

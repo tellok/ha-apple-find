@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "L'autorisation des contacts iCloud a été enregistrée. Apple Find fait correspondre les noms en arrière-plan, la mise à jour automatique de la liste de contacts peut donc prendre un peu de temps.",
-      "friend_locations_enabled": "La localisation des amis est activée."
+      "contacts_matching_saved": "L'autorisation des contacts iCloud a été enregistrée. Apple Find fait correspondre les noms en arrière-plan, la mise à jour automatique de la liste de contacts peut donc prendre un peu de temps."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Positions partagées par vos amis",
-        "description": "Réessayer l’inscription pour localiser les amis"
+        "description": "L’inscription manuelle pour localiser les amis est temporairement suspendue.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple a refusé l'accès aux contacts. Vérifiez le mot de passe spécifique à l'application.",
-      "contacts_unavailable": "Impossible de lire les contacts iCloud. Essayer à nouveau.",
-      "enrollment_failed": "Impossible de terminer l'enregistrement d'Apple Find. Essayer à nouveau."
+      "contacts_unavailable": "Impossible de lire les contacts iCloud. Essayer à nouveau."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Appareils",
     "reauth_notification_title": "Reconnectez-vous à Apple Find",
     "reauth_notification_message": "Apple vous demande de vous reconnecter. Suivez les invites de connexion dans Home Assistant.\n\n[Corrections](/config/repairs)",
-    "friends_registration": "La localisation des appareils est disponible. Réessayez l’inscription pour localiser les amis dans les [paramètres d’Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "L’inscription automatique pour localiser les amis a échoué. La localisation des appareils reste disponible.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Nouvelles entités enregistrées"
   },
   "device": {

@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud संपर्क प्राधिकरण सहेजा गया था। Apple Find पृष्ठभूमि में नामों से मेल खाता है, इसलिए संपर्क सूची को स्वचालित रूप से अपडेट होने में थोड़ा समय लग सकता है।",
-      "friend_locations_enabled": "मित्रों के स्थान का पंजीकरण सक्रिय है।"
+      "contacts_matching_saved": "iCloud संपर्क प्राधिकरण सहेजा गया था। Apple Find पृष्ठभूमि में नामों से मेल खाता है, इसलिए संपर्क सूची को स्वचालित रूप से अपडेट होने में थोड़ा समय लग सकता है।"
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "मित्रों के साझा स्थान",
-        "description": "मित्रों के स्थान के लिए पंजीकरण फिर आज़माएँ"
+        "description": "मित्रों के स्थान के लिए मैन्युअल पंजीकरण अस्थायी रूप से रोक दिया गया है।\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple ने संपर्कों तक पहुंच अस्वीकार कर दी. ऐप-विशिष्ट पासवर्ड जांचें.",
-      "contacts_unavailable": "iCloud संपर्क नहीं पढ़ सका. पुनः प्रयास करें।",
-      "enrollment_failed": "Apple Find का पंजीकरण पूरा नहीं हो सका। पुनः प्रयास करें।"
+      "contacts_unavailable": "iCloud संपर्क नहीं पढ़ सका. पुनः प्रयास करें।"
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "उपकरण",
     "reauth_notification_title": "Apple Find में फिर से साइन इन करें",
     "reauth_notification_message": "Apple को आपको दोबारा साइन इन करना होगा. होम असिस्टेंट में साइन-इन संकेतों का पालन करें।\n\n[Repairs](/config/repairs)",
-    "friends_registration": "डिवाइस का स्थान उपलब्ध है। [Apple Find सेटिंग](/config/integrations/integration/apple_find) में मित्रों के स्थान के लिए पंजीकरण फिर आज़माएँ।",
+    "friends_registration": "मित्रों के स्थान का स्वचालित पंजीकरण विफल रहा। डिवाइस का स्थान अब भी उपलब्ध है।\n\n[GitHub #14]({issue_url})",
     "registration_completed": "नई इकाइयाँ पंजीकृत हुईं"
   },
   "device": {

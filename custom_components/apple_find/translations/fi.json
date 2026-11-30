@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud-yhteystietojen valtuutus tallennettu. Apple Find etsii nimiä taustalla, joten voi kestää hetken ennen kuin yhteystietoluettelo päivittyy automaattisesti.",
-      "friend_locations_enabled": "Ystävien sijaintien rekisteröinti on voimassa."
+      "contacts_matching_saved": "iCloud-yhteystietojen valtuutus tallennettu. Apple Find etsii nimiä taustalla, joten voi kestää hetken ennen kuin yhteystietoluettelo päivittyy automaattisesti."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Ystävien jakamat sijainnit",
-        "description": "Yritä ystävien sijaintien rekisteröintiä uudelleen"
+        "description": "Ystävien sijaintien manuaalinen rekisteröinti on tilapäisesti keskeytetty.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple esti pääsyn yhteystietoihin. Tarkista sovelluskohtainen salasana.",
-      "contacts_unavailable": "iCloud-yhteystietoja ei voitu lukea. Yritä uudelleen.",
-      "enrollment_failed": "Apple Findin rekisteröintiä ei voitu viimeistellä. Yritä uudelleen."
+      "contacts_unavailable": "iCloud-yhteystietoja ei voitu lukea. Yritä uudelleen."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Laitteet",
     "reauth_notification_title": "Kirjaudu uudelleen Apple Findiin",
     "reauth_notification_message": "Apple vaatii sinua kirjautumaan uudelleen sisään. Noudata Home Assistantin kirjautumiskehotteita.\n\n[Korjaukset](/config/repairs)",
-    "friends_registration": "Laitteiden paikannus on käytettävissä. Yritä ystävien sijaintien rekisteröintiä uudelleen [Apple Findin asetuksissa](/config/integrations/integration/apple_find).",
+    "friends_registration": "Ystävien sijaintien automaattinen rekisteröinti epäonnistui. Laitteiden paikannus on edelleen käytettävissä.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Uusia entiteettejä rekisteröity"
   },
   "device": {

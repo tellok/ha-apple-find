@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Gardouse a autorización de Contactos de iCloud. Apple Find coincide cos nomes en segundo plano, polo que a lista de contactos pode tardar un pouco en actualizarse automaticamente.",
-      "friend_locations_enabled": "O rexistro de localizacións das amizades está activo."
+      "contacts_matching_saved": "Gardouse a autorización de Contactos de iCloud. Apple Find coincide cos nomes en segundo plano, polo que a lista de contactos pode tardar un pouco en actualizarse automaticamente."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Localizacións compartidas das amizades",
-        "description": "Tentar de novo o rexistro para localizar amizades"
+        "description": "O rexistro manual para localizar amizades está suspendido temporalmente.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple rexeitou o acceso a Contactos. Comprobe o contrasinal específico da aplicación.",
-      "contacts_unavailable": "Non se puido ler os contactos de iCloud. Téntao de novo.",
-      "enrollment_failed": "Non se puido rematar de rexistrar Apple Find. Téntao de novo."
+      "contacts_unavailable": "Non se puido ler os contactos de iCloud. Téntao de novo."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Dispositivos",
     "reauth_notification_title": "Inicia sesión de novo en Apple Find",
     "reauth_notification_message": "Apple esixe que inicies sesión de novo. Sigue as indicacións de inicio de sesión en Home Assistant.\n\n[Reparacións](/config/repairs)",
-    "friends_registration": "O seguimento de dispositivos está dispoñible. Tenta de novo o rexistro para localizar amizades na [configuración de Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Fallou o rexistro automático para localizar amizades. A localización de dispositivos segue dispoñible.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Rexistráronse novas entidades"
   },
   "device": {

@@ -49,8 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizacija iCloud kontakata je sačuvana. Apple Find odgovara imenima u pozadini, tako da može proći malo vremena da se lista kontakata automatski ažurira.",
-      "friend_locations_enabled": "Lokacije prijatelja su omogućene."
+      "contacts_matching_saved": "Autorizacija iCloud kontakata je sačuvana. Apple Find odgovara imenima u pozadini, tako da može proći malo vremena da se lista kontakata automatski ažurira."
     },
     "step": {
       "init": {
@@ -69,13 +68,15 @@
       },
       "friend_locations": {
         "title": "Dijeljene lokacije prijatelja",
-        "description": "Ponovi registraciju za prijatelje"
+        "description": "Ručna registracija za lokacije prijatelja je privremeno obustavljena.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
       }
     },
     "error": {
       "contacts_invalid_auth": "Apple je odbio pristup Kontaktima. Provjerite posebnu lozinku za aplikaciju.",
-      "contacts_unavailable": "Nije moguće pročitati iCloud kontakte. Pokušajte ponovo.",
-      "enrollment_failed": "Nije moguće završiti registraciju Apple Finda. Pokušajte ponovo."
+      "contacts_unavailable": "Nije moguće pročitati iCloud kontakte. Pokušajte ponovo."
     }
   },
   "common": {
@@ -83,7 +84,7 @@
     "devices": "Uređaji",
     "reauth_notification_title": "Ponovo se prijavite na Apple Find",
     "reauth_notification_message": "Apple traži da se ponovo prijavite. Slijedite upute za prijavu u Home Assistant-u.\n\n[Popravke](/config/repairs)",
-    "friends_registration": "Praćenje uređaja je dostupno. Ponovite registraciju za prijatelje u [postavkama Apple Find](/config/integrations/integration/apple_find).",
+    "friends_registration": "Automatska registracija za prijatelje nije uspjela. Praćenje uređaja je i dalje dostupno.\n\n[GitHub #14]({issue_url})",
     "registration_completed": "Novi entiteti su registrovani"
   },
   "device": {
