@@ -5,7 +5,6 @@ Locations are loaded from verified snapshots for the corresponding share.
 """
 import json
 import logging
-from pathlib import Path
 
 from homeassistant.components.device_tracker import TrackerEntity, SourceType
 from homeassistant.core import callback
@@ -16,8 +15,9 @@ from homeassistant.helpers.update_coordinator import (
 )
 from homeassistant.util import dt as dt_util, slugify
 
-from . import DEVICES_ID, DOMAIN, workspace_path
+from . import DEVICES_ID, DOMAIN, contact_snapshot_path, workspace_path
 from .groups import CONTACTS, DEVICES, group_id
+from .location_history import async_record_position
 from .protocol import Position
 from .runtime import async_get_runtime
 from .snapshots import SnapshotCoordinator
@@ -143,7 +143,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
         )
         await async_setup_contacts(hass, entry, async_add_entities)
         return
-    path = Path(config["snapshot_path"])
+    path = contact_snapshot_path(hass, config["snapshot_path"])
     if not path.is_absolute():
         raise ValueError("snapshot_path must be absolute")
     targets = {config["target_id"]: config["name"]}
@@ -181,6 +181,17 @@ class SelectedTracker(CoordinatorEntity, TrackerEntity):
             self._attr_name = name
         # This registry key predates the domain rename.
         self._attr_unique_id = "apple_findmy_people:" + target
+        self._archived_position = None
+
+    @callback
+    def _async_write_ha_state(self):
+        super()._async_write_ha_state()
+        position = self._position
+        if (
+            position is not None and self.available and position != self._archived_position
+            and async_record_position(self.hass, self.unique_id, position, self.state)
+        ):
+            self._archived_position = position
 
     @property
     def available(self):

@@ -78,7 +78,9 @@ See the [Changesets and release workflow](.changeset/README.md) for versioned ch
 
 On Home Assistant 2026.11 or later, open **Settings → Marketplace → Add from link** and enter `https://github.com/tellok/ha-apple-find`. Install **Apple Find** and restart Home Assistant when prompted.
 
-The installation includes the integration code, brand assets, CoreADI emulator and library, Apple trust roots, and enrollment resources. On first sign-in, HA provisions a new ADI identity and stores it in `.findmy-people-headless/state` under its configuration directory. This directory also holds the Apple session, registration keys, contact share keys, and location snapshots. Preserve it when updating an existing Apple Find installation.
+The installation includes the integration code, brand assets, CoreADI emulator and library, Apple trust roots, and enrollment resources. On first sign-in, HA provisions a new ADI identity and stores it in `apple_find/state` under its configuration directory. This directory also holds the Apple session, registration keys, contact share keys, and location snapshots. Preserve it across updates and restores.
+
+When updating an existing installation, Apple Find moves the old `.findmy-people-headless` directory to `apple_find` if the new directory does not exist or is empty. The old path disappears after a successful move. If `apple_find` already contains data, Apple Find uses it and skips the move.
 
 To match Find My sharing emails and phone numbers to names, open **Apple Find → Configure → Fill in names from iCloud Contacts** once shared contacts are available. Each submission uses an [Apple app-specific password](docs/icloud-app-specific-password.md) from the same account for a single match. Apple Find saves the matched names and discards the password. To update the names, open the form again and re-enter the password. Display names are editable in HA, and existing entity IDs are retained.
 
@@ -141,3 +143,11 @@ recorder:
 ```
 
 Restart Home Assistant to apply the change. Choose a retention period that fits your available storage. The setting applies to all entities recorded by Recorder, and increasing it cannot recover history that has already been purged. See the [official Home Assistant Recorder configuration documentation](https://www.home-assistant.io/integrations/recorder/#customizing-the-recorder-configuration).
+
+Apple Find publishes tracker updates for Home Assistant Recorder by default. To also keep an independent SQLite archive, open **Settings → Devices & services → Apple Find → Configure → Independent location archive**, turn on **Enable local SQLite archive**, and save a valid retention in days. The form suggests 30 days and accepts any positive whole number of days. Longer retention can accumulate enough location data to exhaust available storage. Apple Find saves validated GPS fixes in `apple_find/state/location-history.sqlite3`, keyed by tracker and Apple's report time. Shortening the retention removes older archived fixes. Turning off the archive stops reads and writes and preserves the file. Recorder has its own retention settings. The archive contains precise locations, so keep it private.
+
+Home Assistant configuration backups include this archive. Apple Find flushes queued fixes before the backup and pauses writes while Home Assistant copies the files. Select Home Assistant settings when restoring the archive.
+
+If the archive database fails, Apple Find logs a warning and disables archive reads and writes until Home Assistant restarts. Live trackers continue to update normally, including updates recorded by Recorder.
+
+[Location History Card](https://github.com/tellok/ha-location-history-card) can fill older portions of a selected range from this archive through Apple Find's authenticated Home Assistant API. The archive starts collecting new fixes after you enable it. Older Recorder data and CSV exports require a separate migration.

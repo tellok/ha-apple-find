@@ -60,7 +60,8 @@
           "friend_locations": "註冊以查看好友位置",
           "friend_locations_completed": "註冊以查看好友位置（已完成）",
           "items": "新增 AirTag 和「尋找」相容配件",
-          "items_configured": "AirTag 和「尋找」相容配件（已設定）"
+          "items_configured": "AirTag 和「尋找」相容配件（已設定）",
+          "location_history": "獨立定位封存"
         }
       },
       "icloud_contacts": {
@@ -123,6 +124,14 @@
         "data": {
           "password": "Apple 帳號密碼"
         }
+      },
+      "location_history": {
+        "title": "獨立定位封存",
+        "description": "Home Assistant 內建的 Recorder 採用全域保留期，無法為 Apple Find 單獨設定。若要單獨保留幾個月甚至幾年的定位軌跡，請啟用獨立封存並設定保留天數。\n\n使用支援此功能的 [ha-location-history-card]({location_history_card_url}) 時，卡片會自動從獨立封存讀取 Recorder 已清除的軌跡，並在地圖上顯示。\n\n預設關閉獨立封存，定位歷史由 Home Assistant 的 Recorder 記錄。開啟後，請設定軌跡保留天數。縮短保留期間會清理較早的封存記錄。保留時間過長時，累積的定位資料可能用盡可用的儲存空間。",
+        "data": {
+          "history_enabled": "啟用獨立 SQLite 封存",
+          "history_keep_days": "保留天數"
+        }
       }
     },
     "error": {
@@ -140,7 +149,8 @@
       "items_unavailable": "Apple Find 無法讀取物品資訊，請重試。",
       "items_recovery_failed": "Apple Find 無法完成所選裝置的 iCloud 鑰匙圈復原。",
       "items_no_keychain_keys": "裝置復原已完成，但 iCloud 鑰匙圈未提供可讀取的「尋找」密鑰。",
-      "items_records_failed": "Apple Find 已取得鑰匙圈密鑰，但無法從 iCloud 讀取配件記錄。"
+      "items_records_failed": "Apple Find 已取得鑰匙圈密鑰，但無法從 iCloud 讀取配件記錄。",
+      "invalid_history_keep_days": "請輸入至少為 1 的整數天數。"
     },
     "progress": {
       "friend_registration": "正在註冊好友位置…"

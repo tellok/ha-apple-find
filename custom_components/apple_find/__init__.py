@@ -1,5 +1,6 @@
 """Native Apple Find My for Home Assistant."""
 
+import asyncio
 import logging
 from pathlib import Path
 from time import monotonic
@@ -7,11 +8,71 @@ from time import monotonic
 DOMAIN = "apple_find"
 FRESH_LOGIN = "discovery_after_login"
 DEVICES_ID = "apple_findmy_native_devices"
+CONF_HISTORY_ENABLED = "history_enabled"
+CONF_HISTORY_KEEP_DAYS = "history_keep_days"
+DEFAULT_HISTORY_KEEP_DAYS = 30
 LOGGER = logging.getLogger(__name__)
+
+_LEGACY_WORKSPACE = ".findmy-people-headless"
+_WORKSPACE_TASK = (DOMAIN, "workspace_setup")
+
+
+def history_config_entry(hass):
+    """Use the account entry to configure the one shared location archive."""
+    entries = hass.config_entries.async_entries(DOMAIN) if hass.config_entries else []
+    return next(
+        (entry for entry in entries if entry.data.get("kind") == "devices"),
+        entries[0] if entries else None,
+    )
+
+
+def history_keep_days(hass) -> int | None:
+    """Return the opted-in retention, or None when the archive is inactive."""
+    entry = history_config_entry(hass)
+    if entry is None or entry.options.get(CONF_HISTORY_ENABLED) is not True:
+        return None
+    days = entry.options.get(CONF_HISTORY_KEEP_DAYS)
+    return days if type(days) is int and days >= 1 else None
 
 
 def workspace_path(hass):
-    return Path(hass.config.path(".findmy-people-headless"))
+    return Path(hass.config.path(DOMAIN))
+
+
+def contact_snapshot_path(hass, configured_path):
+    """Resolve a legacy workspace snapshot while preserving external paths."""
+    path = Path(configured_path)
+    old_workspace = Path(hass.config.path(_LEGACY_WORKSPACE))
+    if path.is_relative_to(old_workspace):
+        return workspace_path(hass) / path.relative_to(old_workspace)
+    return path
+
+
+async def async_prepare_workspace(hass):
+    """Share one off-loop migration across setup and authorization."""
+    from .workspace import prepare_workspace
+
+    task = hass.data.get(_WORKSPACE_TASK)
+    if task is None or (task.done() and (task.cancelled() or task.exception() is not None)):
+        task = hass.data[_WORKSPACE_TASK] = hass.async_add_executor_job(
+            prepare_workspace, workspace_path(hass), Path(hass.config.path(_LEGACY_WORKSPACE)),
+        )
+    try:
+        await asyncio.shield(task)
+    except OSError as error:
+        raise RuntimeError(f"Could not prepare the Apple Find workspace ({type(error).__name__})") from None
+
+
+async def async_setup(hass, config):
+    from .location_history import async_setup_location_history
+
+    try:
+        await async_prepare_workspace(hass)
+    except RuntimeError as error:
+        LOGGER.error("%s", error)
+        return False
+    async_setup_location_history(hass)
+    return True
 
 
 def _platforms(entry):

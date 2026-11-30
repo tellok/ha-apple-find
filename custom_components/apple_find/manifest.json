@@ -4,7 +4,7 @@
   "categories": ["presence_location"],
   "codeowners": ["@tellok"],
   "config_flow": true,
-  "dependencies": [],
+  "dependencies": ["websocket_api"],
   "documentation": "https://github.com/tellok/ha-apple-find",
   "integration_type": "service",
   "iot_class": "cloud_polling",

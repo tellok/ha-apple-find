@@ -60,7 +60,8 @@
           "friend_locations": "Registrarse para ver la ubicación de amigos",
           "friend_locations_completed": "Registrarse para ver la ubicación de amigos (Completado)",
           "items": "Add AirTag and Find My accessories",
-          "items_configured": "AirTag and Find My accessories (Configured)"
+          "items_configured": "AirTag and Find My accessories (Configured)",
+          "location_history": "Archivo independiente de ubicaciones"
         }
       },
       "icloud_contacts": {
@@ -123,6 +124,14 @@
         "data": {
           "password": "Apple Account password"
         }
+      },
+      "location_history": {
+        "title": "Archivo independiente de ubicaciones",
+        "description": "Home Assistant Recorder aplica un plazo global y no permite definir uno solo para Apple Find. Activa este archivo para conservar sus recorridos durante meses o años con un plazo propio.\n\nLas versiones compatibles de [ha-location-history-card]({location_history_card_url}) consultan automáticamente el archivo para mostrar recorridos anteriores al historial disponible en Recorder.\n\nEl archivo local está desactivado de forma predeterminada. Home Assistant Recorder guarda las ubicaciones. Si lo activas, elige cuántos días conservar. Si reduces el periodo, se eliminarán los puntos anteriores. Si conservas los datos durante mucho tiempo, las ubicaciones guardadas pueden agotar el espacio de almacenamiento disponible.",
+        "data": {
+          "history_enabled": "Activar el archivo local SQLite",
+          "history_keep_days": "Días de conservación"
+        }
       }
     },
     "error": {
@@ -140,7 +149,8 @@
       "items_unavailable": "Apple Find could not read the item information. Try again.",
       "items_recovery_failed": "Apple Find could not complete iCloud Keychain recovery for the selected device.",
       "items_no_keychain_keys": "Device recovery completed, but iCloud Keychain returned no readable Find My keys for this device.",
-      "items_records_failed": "Apple Find recovered keys but could not read the accessory records from iCloud."
+      "items_records_failed": "Apple Find recovered keys but could not read the accessory records from iCloud.",
+      "invalid_history_keep_days": "Introduce un número entero de al menos un día."
     },
     "progress": {
       "friend_registration": "Registrando…"

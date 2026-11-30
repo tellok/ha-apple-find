@@ -60,7 +60,8 @@
           "friend_locations": "친구 위치를 보려면 등록",
           "friend_locations_completed": "친구 위치를 보려면 등록 (완료)",
           "items": "Add AirTag and Find My accessories",
-          "items_configured": "AirTag and Find My accessories (Configured)"
+          "items_configured": "AirTag and Find My accessories (Configured)",
+          "location_history": "독립 위치 보관"
         }
       },
       "icloud_contacts": {
@@ -123,6 +124,14 @@
         "data": {
           "password": "Apple Account password"
         }
+      },
+      "location_history": {
+        "title": "독립 위치 보관",
+        "description": "Home Assistant Recorder의 보관 기간은 전체에 적용되므로 Apple Find에만 별도로 설정할 수 없습니다. Apple Find의 이동 경로를 수개월 또는 수년간 보관하려면 이 기능을 켜세요.\n\n호환되는 [ha-location-history-card]({location_history_card_url}) 버전은 이 보관 데이터를 자동으로 조회해 Recorder에 남아 있는 기록보다 오래된 경로를 표시합니다.\n\n로컬 보관은 기본적으로 꺼져 있습니다. Home Assistant Recorder는 위치 업데이트를 저장합니다. 기능을 켤 때 보관 일수를 설정하세요. 기간을 줄이면 오래된 보관 기록이 삭제됩니다. 보관 기간이 길면 위치 데이터가 쌓여 사용 가능한 저장 공간이 부족해질 수 있습니다.",
+        "data": {
+          "history_enabled": "로컬 SQLite 보관 활성화",
+          "history_keep_days": "보관 일수"
+        }
       }
     },
     "error": {
@@ -140,7 +149,8 @@
       "items_unavailable": "Apple Find could not read the item information. Try again.",
       "items_recovery_failed": "Apple Find could not complete iCloud Keychain recovery for the selected device.",
       "items_no_keychain_keys": "Device recovery completed, but iCloud Keychain returned no readable Find My keys for this device.",
-      "items_records_failed": "Apple Find recovered keys but could not read the accessory records from iCloud."
+      "items_records_failed": "Apple Find recovered keys but could not read the accessory records from iCloud.",
+      "invalid_history_keep_days": "1일 이상의 정수를 입력하세요."
     },
     "progress": {
       "friend_registration": "등록 중…"

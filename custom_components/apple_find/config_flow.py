@@ -5,9 +5,24 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.components import persistent_notification
 from homeassistant.core import callback
-from homeassistant.helpers.selector import SelectSelector, SelectSelectorConfig
+from homeassistant.helpers.selector import (
+    BooleanSelector,
+    NumberSelector,
+    NumberSelectorConfig,
+    NumberSelectorMode,
+    SelectSelector,
+    SelectSelectorConfig,
+)
 
-from . import DEVICES_ID, DOMAIN, FRESH_LOGIN
+from . import (
+    CONF_HISTORY_ENABLED,
+    CONF_HISTORY_KEEP_DAYS,
+    DEFAULT_HISTORY_KEEP_DAYS,
+    DEVICES_ID,
+    DOMAIN,
+    FRESH_LOGIN,
+    history_config_entry,
+)
 from .authorization import (
     FRIEND_REGISTRATION_ISSUE,
     ITEM_SETUP_NOTIFICATION,
@@ -24,6 +39,7 @@ from .runtime import async_get_runtime
 PASSWORD_GUIDE_URL = (
     "https://github.com/tellok/ha-apple-find/blob/main/docs/icloud-app-specific-password.md"
 )
+LOCATION_HISTORY_CARD_URL = "https://github.com/tellok/ha-location-history-card"
 
 
 class ContactsForm:
@@ -129,7 +145,42 @@ class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
         if self.config_entry.data.get("kind") == "devices":
             configured = await self.hass.async_add_executor_job(read_items, state_path(self.hass))
             menu.append("items_configured" if configured else "items")
+        if self.config_entry is history_config_entry(self.hass):
+            menu.append("location_history")
         return self.async_show_menu(step_id="init", menu_options=menu)
+
+    async def async_step_location_history(self, user_input=None):
+        options = self.config_entry.options
+        errors = {}
+        if user_input is not None:
+            enabled = user_input[CONF_HISTORY_ENABLED]
+            days = user_input.get(CONF_HISTORY_KEEP_DAYS)
+            valid_days = days is not None and days >= 1 and days % 1 == 0
+            if not enabled or valid_days:
+                new_options = {**options, CONF_HISTORY_ENABLED: enabled}
+                if valid_days:
+                    new_options[CONF_HISTORY_KEEP_DAYS] = int(days)
+                return self.async_create_entry(title="", data=new_options)
+            errors[CONF_HISTORY_KEEP_DAYS] = "invalid_history_keep_days"
+        return self.async_show_form(
+            step_id="location_history",
+            data_schema=self.add_suggested_values_to_schema(
+                vol.Schema({
+                    vol.Required(CONF_HISTORY_ENABLED, default=options.get(CONF_HISTORY_ENABLED) is True):
+                        BooleanSelector(),
+                    vol.Optional(CONF_HISTORY_KEEP_DAYS): NumberSelector(
+                        NumberSelectorConfig(min=1, step=1, mode=NumberSelectorMode.BOX),
+                    ),
+                }),
+                {
+                    CONF_HISTORY_ENABLED: options.get(CONF_HISTORY_ENABLED, False),
+                    CONF_HISTORY_KEEP_DAYS: options.get(CONF_HISTORY_KEEP_DAYS, DEFAULT_HISTORY_KEEP_DAYS),
+                    **(user_input or {}),
+                },
+            ),
+            errors=errors,
+            description_placeholders={"location_history_card_url": LOCATION_HISTORY_CARD_URL},
+        )
 
     async def async_step_icloud_contacts(self, user_input=None):
         errors = {}
