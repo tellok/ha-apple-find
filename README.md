@@ -124,3 +124,18 @@ Starting with 0.6.0, the Home Assistant domain is `apple_find`. Existing install
 3. Extract `apple_find.zip` from the release into `/config/custom_components/apple_find`. Move the old `apple_findmy_people` and, if present, `apple_findmy_native_devices` code directories outside `custom_components`, then start Core. If you use Marketplace, refresh the repository and install the same release there to record the installed version.
 
 The migration preserves config entry IDs, entity IDs, device IDs, and Apple session state. Keep the backup until you verify the installation. To roll back, stop Core, run the script with `--restore`, and reinstall the previous integration code before starting Core.
+
+## FAQ
+
+### Why can I only see the last few days of location history?
+
+Home Assistant's Recorder stores Apple Find tracker history, including the coordinates used by Location History Card. By default, Recorder keeps 10 days of detailed history and automatically purges older records. If your Home Assistant installation sets a shorter retention period, you'll see fewer days.
+
+To keep location history for longer, set `purge_keep_days` in Home Assistant's `configuration.yaml`. This example keeps 30 days. If you already have a `recorder:` section, add or update the setting there.
+
+```yaml
+recorder:
+  purge_keep_days: 30
+```
+
+Restart Home Assistant to apply the change. Choose a retention period that fits your available storage. The setting applies to all entities recorded by Recorder, and increasing it cannot recover history that has already been purged. See the [official Home Assistant Recorder configuration documentation](https://www.home-assistant.io/integrations/recorder/#customizing-the-recorder-configuration).
