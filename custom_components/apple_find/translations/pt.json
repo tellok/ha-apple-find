@@ -58,7 +58,7 @@
           "icloud_contacts": "Mostrar nomes dos Contactos do iCloud",
           "friend_locations": "Registar para ver a localização dos amigos",
           "friend_locations_completed": "Registar para ver a localização dos amigos (Concluído)",
-          "location_history": "Histórico de localizações"
+          "location_history": "Arquivo independente de localizações"
         }
       },
       "icloud_contacts": {
@@ -90,7 +90,7 @@
         }
       },
       "location_history": {
-        "title": "Histórico de localizações",
+        "title": "Arquivo independente de localizações",
         "description": "O arquivo local está desativado por predefinição. O Recorder do Home Assistant guarda as posições. Ao ativar o arquivo, define o número de dias a manter. Reduzir o prazo elimina os registos arquivados mais antigos. Um período de retenção longo pode fazer com que os dados de localização ocupem todo o espaço de armazenamento disponível.",
         "data": {
           "history_enabled": "Ativar arquivo SQLite local",

@@ -58,7 +58,7 @@
           "icloud_contacts": "Namen aus iCloud-Kontakten anzeigen",
           "friend_locations": "Registrierung zum Anzeigen von Freundesstandorten",
           "friend_locations_completed": "Registrierung zum Anzeigen von Freundesstandorten (Abgeschlossen)",
-          "location_history": "Standortverlauf"
+          "location_history": "Separates Standortarchiv"
         }
       },
       "icloud_contacts": {
@@ -90,7 +90,7 @@
         }
       },
       "location_history": {
-        "title": "Standortverlauf",
+        "title": "Separates Standortarchiv",
         "description": "Das lokale Archiv ist standardmäßig deaktiviert. Der Home Assistant Recorder erfasst die Standortupdates. Lege beim Aktivieren die Aufbewahrungsdauer fest. Beim Verkürzen werden ältere Archivdaten gelöscht. Bei langer Aufbewahrung können die Standortdaten den verfügbaren Speicherplatz aufbrauchen.",
         "data": {
           "history_enabled": "Lokales SQLite-Archiv aktivieren",

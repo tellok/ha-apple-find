@@ -58,7 +58,7 @@
           "icloud_contacts": "Afficher les noms des contacts iCloud",
           "friend_locations": "S’inscrire pour voir la position des amis",
           "friend_locations_completed": "S’inscrire pour voir la position des amis (Terminé)",
-          "location_history": "Historique des positions"
+          "location_history": "Archive indépendante des positions"
         }
       },
       "icloud_contacts": {
@@ -90,7 +90,7 @@
         }
       },
       "location_history": {
-        "title": "Historique des positions",
+        "title": "Archive indépendante des positions",
         "description": "L’archive locale est désactivée par défaut. Recorder de Home Assistant enregistre les positions. Si vous activez l’archive, indiquez une durée de conservation. Réduire cette durée supprime les positions archivées plus anciennes. Une longue durée de conservation peut entraîner une accumulation de données de localisation qui sature l’espace de stockage disponible.",
         "data": {
           "history_enabled": "Activer l’archive SQLite locale",

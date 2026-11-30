@@ -58,7 +58,7 @@
           "icloud_contacts": "iCloud കോൺടാക്റ്റുകളിൽ നിന്നുള്ള പേരുകൾ കാണിക്കുക",
           "friend_locations": "സുഹൃത്തുക്കളുടെ സ്ഥാനങ്ങൾ കാണാൻ രജിസ്റ്റർ ചെയ്യുക",
           "friend_locations_completed": "സുഹൃത്തുക്കളുടെ സ്ഥാനങ്ങൾ കാണാൻ രജിസ്റ്റർ ചെയ്യുക (പൂർത്തിയായി)",
-          "location_history": "Location history"
+          "location_history": "Independent location archive"
         }
       },
       "icloud_contacts": {
@@ -90,7 +90,7 @@
         }
       },
       "location_history": {
-        "title": "Location history",
+        "title": "Independent location archive",
         "description": "The local archive is off by default. Home Assistant Recorder still records tracker updates. When enabling the archive, set the number of days to keep. Shortening retention deletes older archived locations. Longer retention can accumulate enough location data to exhaust available storage.",
         "data": {
           "history_enabled": "Enable local SQLite archive",
