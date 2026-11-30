@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Visa namn från iCloud-kontakter",
-        "description": "Visa namn från dina iCloud-kontakter i kontaktlistan. Apple Find matchar varje person med den e-postadress eller telefonnummer de använder för att dela sin plats. Om inget namn hittas visar listan e-postadressen eller telefonnumret. För att aktivera namnmatchning anger du ett appspecifikt lösenord som genererats för samma Apple-konto. Lämna detta fält tomt för att stänga av det.\n\n[Skapa ett appspecifikt lösenord]({password_guide_url})",
+        "description": "Ange ett appspecifikt lösenord från samma Apple-konto för att matcha namn en gång. Endast namnen sparas. Ange lösenordet igen för att uppdatera namnen. Lämna fältet tomt för att hoppa över.\n\n[Skapa ett appspecifikt lösenord]({password_guide_url})",
         "data": {
           "contacts_password": "Appspecifikt lösenord"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Verifieringssessionen löpte ut. Logga in igen."
     },
     "create_entry": {
-      "contacts_matching_saved": "iCloud Contacts-auktorisering sparades. Apple Find matchar namnen i bakgrunden, så det kan ta en stund innan kontaktlistan uppdateras automatiskt."
+      "contacts_matching_saved": "Matchningen av kontaktnamn är klar."
     },
     "abort": {
       "already_configured": "Apple Find är redan konfigurerat.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Contacts-auktorisering sparades. Apple Find matchar namnen i bakgrunden, så det kan ta en stund innan kontaktlistan uppdateras automatiskt."
+      "contacts_matching_saved": "Matchningen av kontaktnamn är klar."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Visa namn från iCloud-kontakter",
-        "description": "Visa namn från dina iCloud-kontakter i kontaktlistan. Apple Find matchar varje person med den e-postadress eller telefonnummer de använder för att dela sin plats. Om inget namn hittas visar listan e-postadressen eller telefonnumret. För att aktivera namnmatchning anger du ett appspecifikt lösenord som genererats för samma Apple-konto. Lämna detta fält tomt för att stänga av det.\n\n[Skapa ett appspecifikt lösenord]({password_guide_url})",
+        "description": "Ange ett appspecifikt lösenord från samma Apple-konto för att matcha namn en gång. Endast namnen sparas. Ange lösenordet igen för att uppdatera namnen. Lämna fältet tomt för att hoppa över.\n\n[Skapa ett appspecifikt lösenord]({password_guide_url})",
         "data": {
           "contacts_password": "Appspecifikt lösenord"
         }

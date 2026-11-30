@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Afișați numele din Contacte iCloud",
-        "description": "Afișați numele din Agenda iCloud în lista de contacte. Apple Find potrivește fiecare persoană după adresa de e-mail sau numărul de telefon pe care îl folosește pentru a-și partaja locația. Dacă nu este găsit niciun nume, lista arată adresa de e-mail sau numărul de telefon. Pentru a activa potrivirea numelor, introduceți o parolă specifică aplicației, generată pentru același cont Apple. Lăsați acest câmp necompletat pentru a-l dezactiva.\n\n[Creați o parolă specifică aplicației]({password_guide_url})",
+        "description": "Introduceți o parolă specifică aplicației din același cont Apple pentru a asocia numele o singură dată. Se salvează doar numele. Reintroduceți parola pentru a le actualiza. Lăsați câmpul gol pentru a omite pasul.\n\n[Creați o parolă specifică aplicației]({password_guide_url})",
         "data": {
           "contacts_password": "Parolă specifică aplicației"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Sesiunea de verificare a expirat. Conectați-vă din nou."
     },
     "create_entry": {
-      "contacts_matching_saved": "Autorizarea iCloud Contacts a fost salvată. Apple Find se potrivește cu numele în fundal, așa că poate dura ceva timp până când lista de contacte se actualizează automat."
+      "contacts_matching_saved": "Asocierea numelor contactelor s-a încheiat."
     },
     "abort": {
       "already_configured": "Apple Find este deja configurat.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizarea iCloud Contacts a fost salvată. Apple Find se potrivește cu numele în fundal, așa că poate dura ceva timp până când lista de contacte se actualizează automat."
+      "contacts_matching_saved": "Asocierea numelor contactelor s-a încheiat."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Afișați numele din Contacte iCloud",
-        "description": "Afișați numele din Agenda iCloud în lista de contacte. Apple Find potrivește fiecare persoană după adresa de e-mail sau numărul de telefon pe care îl folosește pentru a-și partaja locația. Dacă nu este găsit niciun nume, lista arată adresa de e-mail sau numărul de telefon. Pentru a activa potrivirea numelor, introduceți o parolă specifică aplicației, generată pentru același cont Apple. Lăsați acest câmp necompletat pentru a-l dezactiva.\n\n[Creați o parolă specifică aplicației]({password_guide_url})",
+        "description": "Introduceți o parolă specifică aplicației din același cont Apple pentru a asocia numele o singură dată. Se salvează doar numele. Reintroduceți parola pentru a le actualiza. Lăsați câmpul gol pentru a omite pasul.\n\n[Creați o parolă specifică aplicației]({password_guide_url})",
         "data": {
           "contacts_password": "Parolă specifică aplicației"
         }

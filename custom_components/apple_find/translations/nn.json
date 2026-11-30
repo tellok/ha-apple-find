@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Fyll inn namn frå iCloud-kontaktar",
-        "description": "Vis namna frå iCloud-kontaktane dine i kontaktlista til Apple Find i Home Assistant. Apple Find slår opp kvar kontakt ved hjelp av e-postadressa eller telefonnummeret dei deler posisjonen sin med. Dersom det ikkje finst noko namn, blir e-postadressa eller telefonnummeret vist. Skriv inn eit appspesifikt passord for den same Apple-kontoen for å slå på funksjonen. La feltet stå tomt for å slå han av.\n\n[Slik opprettar du eit appspesifikt passord]({password_guide_url})",
+        "description": "Skriv inn eit appspesifikt passord frå same Apple-konto for å kople kontaktnamn éin gong. Berre namna blir lagra. Skriv inn passordet på nytt for å oppdatere namna. Lat feltet stå tomt for å hoppe over.\n\n[Slik opprettar du eit appspesifikt passord]({password_guide_url})",
         "data": {
           "contacts_password": "Appspesifikt passord for iCloud-kontaktar"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Økta for stadfesting har gått ut. Logg inn igjen."
     },
     "create_entry": {
-      "contacts_matching_saved": "Tilgangen til iCloud-kontaktane er lagra. Apple Find koplar namna til kontaktane i bakgrunnen, så det kan ta litt tid før kontaktlista blir oppdatert automatisk."
+      "contacts_matching_saved": "Koplinga av kontaktnamn er ferdig."
     },
     "abort": {
       "already_configured": "Apple Find er allereie konfigurert.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Tilgangen til iCloud-kontaktane er lagra. Apple Find koplar namna til kontaktane i bakgrunnen, så det kan ta litt tid før kontaktlista blir oppdatert automatisk."
+      "contacts_matching_saved": "Koplinga av kontaktnamn er ferdig."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Fyll inn namn frå iCloud-kontaktar",
-        "description": "Vis namna frå iCloud-kontaktane dine i kontaktlista til Apple Find i Home Assistant. Apple Find slår opp kvar kontakt ved hjelp av e-postadressa eller telefonnummeret dei deler posisjonen sin med. Dersom det ikkje finst noko namn, blir e-postadressa eller telefonnummeret vist. Skriv inn eit appspesifikt passord for den same Apple-kontoen for å slå på funksjonen. La feltet stå tomt for å slå han av.\n\n[Slik opprettar du eit appspesifikt passord]({password_guide_url})",
+        "description": "Skriv inn eit appspesifikt passord frå same Apple-konto for å kople kontaktnamn éin gong. Berre namna blir lagra. Skriv inn passordet på nytt for å oppdatere namna. Lat feltet stå tomt for å hoppe over.\n\n[Slik opprettar du eit appspesifikt passord]({password_guide_url})",
         "data": {
           "contacts_password": "Appspesifikt passord for iCloud-kontaktar"
         }

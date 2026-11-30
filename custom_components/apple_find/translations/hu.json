@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Nevek megjelenítése az iCloud Névjegyekből",
-        "description": "Az iCloud-névjegyekből származó nevek megjelenítése a névjegyzékben. Az Apple Find minden egyes személyt a tartózkodási helyük megosztásához használt e-mail cím vagy telefonszám alapján egyeztet. Ha nem található név, a lista megjeleníti az e-mail címet vagy telefonszámot. A névegyeztetés bekapcsolásához adjon meg egy alkalmazásspecifikus jelszót, amelyet ugyanahhoz az Apple-fiókhoz generáltak. Hagyja üresen ezt a mezőt a kikapcsoláshoz.\n\n[Hozzon létre egy alkalmazásspecifikus jelszót]({password_guide_url})",
+        "description": "Add meg ugyanannak az Apple-fióknak az alkalmazásspecifikus jelszavát a nevek egyszeri egyeztetéséhez. Csak a nevek lesznek mentve. Frissítéshez add meg ismét a jelszót. A kihagyáshoz hagyd üresen a mezőt.\n\n[Hozzon létre egy alkalmazásspecifikus jelszót]({password_guide_url})",
         "data": {
           "contacts_password": "Alkalmazásspecifikus jelszó"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Az ellenőrző munkamenet lejárt. Jelentkezzen be újra."
     },
     "create_entry": {
-      "contacts_matching_saved": "Az iCloud-névjegyek engedélyezése mentve. Az Apple Find egyezik a nevekkel a háttérben, így eltarthat egy ideig, amíg a névjegyzék automatikusan frissül."
+      "contacts_matching_saved": "A kontaktnevek egyeztetése befejeződött."
     },
     "abort": {
       "already_configured": "Az Apple Find már konfigurálva van.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Az iCloud-névjegyek engedélyezése mentve. Az Apple Find egyezik a nevekkel a háttérben, így eltarthat egy ideig, amíg a névjegyzék automatikusan frissül."
+      "contacts_matching_saved": "A kontaktnevek egyeztetése befejeződött."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Nevek megjelenítése az iCloud Névjegyekből",
-        "description": "Az iCloud-névjegyekből származó nevek megjelenítése a névjegyzékben. Az Apple Find minden egyes személyt a tartózkodási helyük megosztásához használt e-mail cím vagy telefonszám alapján egyeztet. Ha nem található név, a lista megjeleníti az e-mail címet vagy telefonszámot. A névegyeztetés bekapcsolásához adjon meg egy alkalmazásspecifikus jelszót, amelyet ugyanahhoz az Apple-fiókhoz generáltak. Hagyja üresen ezt a mezőt a kikapcsoláshoz.\n\n[Hozzon létre egy alkalmazásspecifikus jelszót]({password_guide_url})",
+        "description": "Add meg ugyanannak az Apple-fióknak az alkalmazásspecifikus jelszavát a nevek egyszeri egyeztetéséhez. Csak a nevek lesznek mentve. Frissítéshez add meg ismét a jelszót. A kihagyáshoz hagyd üresen a mezőt.\n\n[Hozzon létre egy alkalmazásspecifikus jelszót]({password_guide_url})",
         "data": {
           "contacts_password": "Alkalmazásspecifikus jelszó"
         }

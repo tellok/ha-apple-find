@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "iCloudの連絡先の名前を表示",
-        "description": "iCloudの連絡先に保存されている名前を一覧に表示します。Apple Findは、相手が位置情報の共有に使っているメールアドレスや電話番号で連絡先を照合します。名前が見つからない場合は、メールアドレスまたは電話番号が表示されます。この機能を有効にするには、同じApple Accountで発行したアプリ用パスワードを入力してください。無効にするには、空欄のままにしてください。\n\n[アプリ用パスワードを作成する]({password_guide_url})",
+        "description": "同じApple Accountのアプリ用パスワードを入力すると、連絡先の名前を1回だけ照合します。一致した名前だけが保存されます。更新するときはパスワードを再入力してください。空欄のまま送信するとスキップできます。\n\n[アプリ用パスワードを作成する]({password_guide_url})",
         "data": {
           "contacts_password": "アプリ用パスワード"
         }
@@ -38,7 +38,7 @@
       "session_expired": "検証セッションの有効期限が切れました。再度サインインします。"
     },
     "create_entry": {
-      "contacts_matching_saved": "iCloud連絡先の認証が保存されました。 Apple Find はバックグラウンドで名前を照合するため、連絡先リストが自動的に更新されるまでに少し時間がかかる場合があります。"
+      "contacts_matching_saved": "連絡先の名前の照合が完了しました。"
     },
     "abort": {
       "already_configured": "Apple Find はすでに設定されています。",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud連絡先の認証が保存されました。 Apple Find はバックグラウンドで名前を照合するため、連絡先リストが自動的に更新されるまでに少し時間がかかる場合があります。"
+      "contacts_matching_saved": "連絡先の名前の照合が完了しました。"
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "iCloudの連絡先の名前を表示",
-        "description": "iCloudの連絡先に保存されている名前を一覧に表示します。Apple Findは、相手が位置情報の共有に使っているメールアドレスや電話番号で連絡先を照合します。名前が見つからない場合は、メールアドレスまたは電話番号が表示されます。この機能を有効にするには、同じApple Accountで発行したアプリ用パスワードを入力してください。無効にするには、空欄のままにしてください。\n\n[アプリ用パスワードを作成する]({password_guide_url})",
+        "description": "同じApple Accountのアプリ用パスワードを入力すると、連絡先の名前を1回だけ照合します。一致した名前だけが保存されます。更新するときはパスワードを再入力してください。空欄のまま送信するとスキップできます。\n\n[アプリ用パスワードを作成する]({password_guide_url})",
         "data": {
           "contacts_password": "アプリ用パスワード"
         }

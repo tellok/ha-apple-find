@@ -21,11 +21,46 @@ def _platforms(entry):
     return [Platform.DEVICE_TRACKER]
 
 
+async def _async_remove_legacy_contacts_password(hass, entry):
+    from homeassistant.helpers import device_registry as dr
+
+    from .backend.icloud_contacts import CONF_CONTACT_NAMES, CONF_CONTACTS_PASSWORD
+    from .backend.native_authorization import account_dsid
+
+    if CONF_CONTACTS_PASSWORD not in entry.options:
+        return
+
+    dsid = None
+    if entry.data.get("kind") == "devices" and CONF_CONTACT_NAMES not in entry.options:
+        try:
+            dsid = await hass.async_add_executor_job(account_dsid, workspace_path(hass) / "state")
+        except OSError:
+            LOGGER.debug("Apple Find could not read the account ID while migrating contact names")
+
+    options = dict(entry.options)
+    options.pop(CONF_CONTACTS_PASSWORD, None)
+    if dsid and CONF_CONTACT_NAMES not in options:
+        registry = dr.async_get(hass)
+        # Preserve the contact names the previous release already displayed.
+        names = {
+            target: device.name
+            for device in dr.async_entries_for_config_entry(registry, entry.entry_id)
+            if device.name
+            for domain, target in device.identifiers
+            if domain == DOMAIN and target.startswith("contact:")
+        }
+        if names:
+            options[CONF_CONTACT_NAMES] = {"dsid": dsid, "names": names}
+    hass.config_entries.async_update_entry(entry, options=options)
+
+
 async def async_setup_entry(hass, entry):
     from homeassistant.exceptions import ConfigEntryNotReady
 
     from .authorization import enroll_optional_people, setup_authorization_monitor, start_registration_notifications
     from .runtime import async_get_runtime
+
+    await _async_remove_legacy_contacts_password(hass, entry)
 
     started = monotonic()
     kind = "account" if entry.data.get("kind") == "devices" else "manual contact"

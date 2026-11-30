@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Tampilkan nama dari Kontak iCloud",
-        "description": "Tampilkan nama dari Kontak iCloud Anda di daftar kontak. Apple Find mencocokkan setiap orang berdasarkan alamat email atau nomor telepon yang mereka gunakan untuk berbagi lokasi. Jika tidak ada nama yang ditemukan, daftar akan menampilkan alamat email atau nomor telepon. Untuk mengaktifkan pencocokan nama, masukkan kata sandi khusus aplikasi yang dibuat untuk Akun Apple yang sama. Biarkan bidang ini kosong untuk mematikannya.\n\n[Buat kata sandi khusus aplikasi]({password_guide_url})",
+        "description": "Masukkan kata sandi khusus aplikasi dari Akun Apple yang sama untuk mencocokkan nama satu kali. Hanya nama yang disimpan. Masukkan kembali kata sandi untuk memperbarui nama. Kosongkan kolom untuk melewati langkah ini.\n\n[Buat kata sandi khusus aplikasi]({password_guide_url})",
         "data": {
           "contacts_password": "Kata sandi khusus aplikasi"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Sesi verifikasi telah berakhir. Masuk lagi."
     },
     "create_entry": {
-      "contacts_matching_saved": "Otorisasi Kontak iCloud telah disimpan. Apple Find mencocokkan nama di latar belakang, jadi mungkin perlu beberapa saat agar daftar kontak diperbarui secara otomatis."
+      "contacts_matching_saved": "Pencocokan nama kontak selesai."
     },
     "abort": {
       "already_configured": "Apple Find sudah dikonfigurasi.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Otorisasi Kontak iCloud telah disimpan. Apple Find mencocokkan nama di latar belakang, jadi mungkin perlu beberapa saat agar daftar kontak diperbarui secara otomatis."
+      "contacts_matching_saved": "Pencocokan nama kontak selesai."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Tampilkan nama dari Kontak iCloud",
-        "description": "Tampilkan nama dari Kontak iCloud Anda di daftar kontak. Apple Find mencocokkan setiap orang berdasarkan alamat email atau nomor telepon yang mereka gunakan untuk berbagi lokasi. Jika tidak ada nama yang ditemukan, daftar akan menampilkan alamat email atau nomor telepon. Untuk mengaktifkan pencocokan nama, masukkan kata sandi khusus aplikasi yang dibuat untuk Akun Apple yang sama. Biarkan bidang ini kosong untuk mematikannya.\n\n[Buat kata sandi khusus aplikasi]({password_guide_url})",
+        "description": "Masukkan kata sandi khusus aplikasi dari Akun Apple yang sama untuk mencocokkan nama satu kali. Hanya nama yang disimpan. Masukkan kembali kata sandi untuk memperbarui nama. Kosongkan kolom untuk melewati langkah ini.\n\n[Buat kata sandi khusus aplikasi]({password_guide_url})",
         "data": {
           "contacts_password": "Kata sandi khusus aplikasi"
         }

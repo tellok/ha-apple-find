@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Namen aus iCloud-Kontakten anzeigen",
-        "description": "Zeigen Sie in der Kontaktliste die Namen aus Ihren iCloud-Kontakten an. Apple Find ordnet jede Person anhand der E-Mail-Adresse oder Telefonnummer zu, mit der sie ihren Standort teilt. Wenn kein Name gefunden wird, bleibt die E-Mail-Adresse oder Telefonnummer sichtbar. Geben Sie zum Aktivieren ein anwendungsspezifisches Passwort für denselben Apple Account ein. Lassen Sie das Feld leer, um die Funktion zu deaktivieren.\n\n[Anwendungsspezifisches Passwort erstellen]({password_guide_url})",
+        "description": "Gib ein anwendungsspezifisches Passwort für denselben Apple Account ein, um die Kontaktnamen einmalig abzugleichen. Nur die Namen werden gespeichert. Gib das Passwort zum Aktualisieren erneut ein. Lass das Feld zum Überspringen leer.\n\n[Anwendungsspezifisches Passwort erstellen]({password_guide_url})",
         "data": {
           "contacts_password": "Anwendungsspezifisches Passwort"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Die Verifizierungssitzung ist abgelaufen. Melden Sie sich erneut an."
     },
     "create_entry": {
-      "contacts_matching_saved": "Die Autorisierung für iCloud-Kontakte wurde gespeichert. Apple Find gleicht Namen im Hintergrund ab, daher kann es eine Weile dauern, bis die Kontaktliste automatisch aktualisiert wird."
+      "contacts_matching_saved": "Der Abgleich der Kontaktnamen ist abgeschlossen."
     },
     "abort": {
       "already_configured": "Apple Find ist bereits konfiguriert.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Die Autorisierung für iCloud-Kontakte wurde gespeichert. Apple Find gleicht Namen im Hintergrund ab, daher kann es eine Weile dauern, bis die Kontaktliste automatisch aktualisiert wird."
+      "contacts_matching_saved": "Der Abgleich der Kontaktnamen ist abgeschlossen."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Namen aus iCloud-Kontakten anzeigen",
-        "description": "Zeigen Sie in der Kontaktliste die Namen aus Ihren iCloud-Kontakten an. Apple Find ordnet jede Person anhand der E-Mail-Adresse oder Telefonnummer zu, mit der sie ihren Standort teilt. Wenn kein Name gefunden wird, bleibt die E-Mail-Adresse oder Telefonnummer sichtbar. Geben Sie zum Aktivieren ein anwendungsspezifisches Passwort für denselben Apple Account ein. Lassen Sie das Feld leer, um die Funktion zu deaktivieren.\n\n[Anwendungsspezifisches Passwort erstellen]({password_guide_url})",
+        "description": "Gib ein anwendungsspezifisches Passwort für denselben Apple Account ein, um die Kontaktnamen einmalig abzugleichen. Nur die Namen werden gespeichert. Gib das Passwort zum Aktualisieren erneut ein. Lass das Feld zum Überspringen leer.\n\n[Anwendungsspezifisches Passwort erstellen]({password_guide_url})",
         "data": {
           "contacts_password": "Anwendungsspezifisches Passwort"
         }

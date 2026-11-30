@@ -19,7 +19,6 @@ LOGGER = logging.getLogger(__name__)
 PEOPLE_POLL_SECONDS = 15
 DEVICE_POLL_SECONDS = 15
 CONTACT_DISCOVERY_SECONDS = 300
-ADDRESS_BOOK_REFRESH_SECONDS = 1800
 
 
 class NativeRuntime:
@@ -39,6 +38,7 @@ class NativeRuntime:
         self.own_device = None
         self.contact_position_ttl = 300
         self.contact_generation = None
+        self.contact_dsid = None
         self.collectors = {}
         self.authorization_tasks = set()
 
@@ -120,30 +120,31 @@ class NativeRuntime:
         await self._call(self._entry_changed, entry_id, data, options)
 
     async def _entry_changed(self, entry_id, data, options):
-        from .backend.icloud_contacts import CONF_CONTACTS_PASSWORD
+        from .backend.icloud_contacts import CONF_CONTACT_NAMES
         from .backend.native_authorization import people_registered
 
         async with self.entry_lock:
             previous = self.entries.get(entry_id)
+            names = (options or {}).get(CONF_CONTACT_NAMES)
             if data is None:
                 self.entries.pop(entry_id, None)
             else:
-                self.entries[entry_id] = {**data, CONF_CONTACTS_PASSWORD: (options or {}).get(CONF_CONTACTS_PASSWORD)}
+                self.entries[entry_id] = {**data, CONF_CONTACT_NAMES: names}
 
             changed_entry = data if data is not None else previous
-            if changed_entry is not None and changed_entry.get("kind") != "devices":
+            if changed_entry is not None and (
+                changed_entry.get("kind") != "devices" or names != (previous or {}).get(CONF_CONTACT_NAMES)
+            ):
                 self._snapshot_changed()
 
             if self.provider is None:
                 LOGGER.debug("Waiting for Apple authorization before starting collectors")
                 return
 
-            device_entry = next((entry for entry in self.entries.values() if entry.get("kind") == "devices"), None)
-            devices = device_entry is not None
+            devices = any(entry.get("kind") == "devices" for entry in self.entries.values())
             friends = people_registered(self.state)
-            settings = (device_entry.get(CONF_CONTACTS_PASSWORD), self.hass.config.country) if devices and friends else None
-            await self._set_collector("contacts", settings, lambda: self._discover_contacts(*settings))
-            if not settings:
+            await self._set_collector("contacts", devices and friends, self._discover_contacts)
+            if not (devices and friends):
                 self.contacts = ()
                 self.own_device = None
             if friends:
@@ -192,42 +193,67 @@ class NativeRuntime:
 
     async def _contacts(self):
         from .backend.apple_probe import account_generation
+        from .backend.icloud_contacts import CONF_CONTACT_NAMES
 
         if self.contact_generation != account_generation():
             return (), None, self.contact_position_ttl
-        return self.contacts, self.own_device, self.contact_position_ttl
+        saved = next(
+            (entry.get(CONF_CONTACT_NAMES) for entry in self.entries.values() if entry.get("kind") == "devices"),
+            None,
+        )
+        contacts = self.contacts
+        if self.contact_dsid is not None and saved and saved["dsid"] == self.contact_dsid:
+            names = saved["names"]
+            contacts = tuple(
+                replace(contact, name=names[contact.target]) if contact.target in names else contact
+                for contact in contacts
+            )
+        return contacts, self.own_device, self.contact_position_ttl
 
-    async def async_validate_contacts_password(self, password):
-        """Validate the app-specific password using the same read as discovery."""
-        _, error = await self._call(self._read_address_book, password, self.hass.config.country)
-        LOGGER.debug("iCloud Contacts authorization check: %s", error or "accepted")
-        return error
+    async def async_match_contact_names(self, password):
+        """Return names for current Find My shares after a single address book read."""
+        return await self._call(self._match_contact_names, password, self.hass.config.country)
 
-    async def _read_address_book(self, password, region):
+    async def _match_contact_names(self, password, region):
         from aiohttp import ClientError
         from defusedxml.common import DefusedXmlException
         from xml.etree.ElementTree import ParseError
 
-        from .backend.icloud_contacts import ContactsAuthError, fetch_index
+        from .backend.apple_probe import account_generation
+        from .backend.icloud_contacts import ContactsAuthError, fetch_index, match_name
+        from .backend.native_authorization import account_dsid
 
-        try:
-            return await fetch_index(self.state / "account.json", password, region), None
-        except ContactsAuthError:
-            return None, "contacts_invalid_auth"
-        except (ClientError, DefusedXmlException, OSError, ParseError, ValueError, KeyError, TypeError) as error:
-            LOGGER.debug("iCloud Contacts address book request failed (%s)", type(error).__name__)
+        generation = account_generation()
+        if self.provider is None or generation is None:
             return None, "contacts_unavailable"
 
-    async def _discover_contacts(self, password, region):
+        try:
+            dsid = account_dsid(self.state)
+            contacts, _, _ = await self.native_people.discover_contacts(self.provider)
+            if dsid is None or generation != account_generation():
+                return None, "contacts_unavailable"
+            index = await fetch_index(self.state / "account.json", password, region)
+        except ContactsAuthError:
+            return None, "contacts_invalid_auth"
+        except (ClientError, DefusedXmlException, OSError, ParseError, ValueError, KeyError, TypeError, RuntimeError) as error:
+            LOGGER.debug("iCloud Contacts name matching failed (%s)", type(error).__name__)
+            return None, "contacts_unavailable"
+        if generation != account_generation():
+            return None, "contacts_unavailable"
+        names = {
+            contact.target: name
+            for contact in contacts
+            if (name := match_name(contact.handles, index, region))
+        }
+        return {"dsid": dsid, "names": names}, None
+
+    async def _discover_contacts(self):
         from aiohttp import ClientError
 
         from .backend.apple_probe import account_generation, mark_reauth
-        from .backend.icloud_contacts import match_name
+        from .backend.native_authorization import account_dsid
         from .backend.native_people import AppleRequestError
 
-        address_book = {}
-        address_book_generation = None
-        next_refresh = 0
         last_failure = None
         while True:
             generation = account_generation()
@@ -235,6 +261,7 @@ class NativeRuntime:
             started = monotonic()
             failure = None
             try:
+                dsid = self.contact_dsid if generation == self.contact_generation else account_dsid(self.state)
                 contacts, own_device, position_ttl = await self.native_people.discover_contacts(self.provider)
             except AppleRequestError as error:
                 if error.status == 401:
@@ -247,29 +274,10 @@ class NativeRuntime:
             else:
                 if last_failure is not None:
                     LOGGER.info("Find My contact discovery recovered")
-                if generation != address_book_generation:
-                    address_book, next_refresh = {}, 0
-                    address_book_generation = generation
-                if password and monotonic() >= next_refresh:
-                    index, error = await self._read_address_book(password, region)
-                    if error:
-                        LOGGER.warning("iCloud Contacts could not refresh (%s)", error)
-                    else:
-                        address_book = index
-                        LOGGER.debug("iCloud Contacts address book refreshed")
-                    next_refresh = monotonic() + ADDRESS_BOOK_REFRESH_SECONDS
-                matched = 0
-                if address_book:
-                    names = [match_name(contact.handles, address_book, region) for contact in contacts]
-                    matched = sum(bool(name) for name in names)
-                    contacts = tuple(
-                        replace(contact, name=name or contact.name)
-                        for contact, name in zip(contacts, names, strict=True)
-                    )
                 LOGGER.debug(
-                    "Find My contact discovery completed (contacts: %d, names matched: %d, "
+                    "Find My contact discovery completed (contacts: %d, "
                     "own location device selected: %s, position TTL: %ss, elapsed: %.2fs)",
-                    len(contacts), matched, own_device is not None, position_ttl, monotonic() - started,
+                    len(contacts), own_device is not None, position_ttl, monotonic() - started,
                 )
                 async with self.entry_lock:
                     if generation == account_generation():
@@ -280,6 +288,7 @@ class NativeRuntime:
                         self.own_device = own_device
                         self.contact_position_ttl = position_ttl
                         self.contact_generation = generation
+                        self.contact_dsid = dsid
                         if changed:
                             self._snapshot_changed()
                         await self._sync_people()

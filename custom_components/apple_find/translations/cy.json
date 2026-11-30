@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Dangos enwau o iCloud Contacts",
-        "description": "Dangoswch enwau o'ch Cysylltiadau iCloud yn y rhestr gyswllt. Mae Apple Find yn cyfateb i bob person yn ôl y cyfeiriad e-bost neu'r rhif ffôn y maent yn ei ddefnyddio i rannu eu lleoliad. Os na cheir enw, mae'r rhestr yn dangos y cyfeiriad e-bost neu'r rhif ffôn. I droi paru enwau ymlaen, rhowch gyfrinair app-benodol a gynhyrchir ar gyfer yr un Cyfrif Apple. Gadewch y maes hwn yn wag i'w ddiffodd.\n\n[Creu cyfrinair app-benodol]({password_guide_url})",
+        "description": "Rhowch gyfrinair ap o’r un cyfrif Apple i baru enwau cysylltiadau unwaith. Dim ond yr enwau sy’n cael eu cadw. Rhowch y cyfrinair eto i ddiweddaru’r enwau. Gadewch y maes yn wag i hepgor.\n\n[Creu cyfrinair app-benodol]({password_guide_url})",
         "data": {
           "contacts_password": "Cyfrinair ap-benodol"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Daeth y sesiwn ddilysu i ben. Mewngofnodwch eto."
     },
     "create_entry": {
-      "contacts_matching_saved": "Cadwyd awdurdodiad Cysylltiadau iCloud. Mae Apple Find yn cyfateb i enwau yn y cefndir, felly gall gymryd ychydig o amser i'r rhestr gyswllt ddiweddaru'n awtomatig."
+      "contacts_matching_saved": "Mae paru enwau cysylltiadau wedi gorffen."
     },
     "abort": {
       "already_configured": "Mae Apple Find eisoes wedi'i ffurfweddu.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Cadwyd awdurdodiad Cysylltiadau iCloud. Mae Apple Find yn cyfateb i enwau yn y cefndir, felly gall gymryd ychydig o amser i'r rhestr gyswllt ddiweddaru'n awtomatig."
+      "contacts_matching_saved": "Mae paru enwau cysylltiadau wedi gorffen."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Dangos enwau o iCloud Contacts",
-        "description": "Dangoswch enwau o'ch Cysylltiadau iCloud yn y rhestr gyswllt. Mae Apple Find yn cyfateb i bob person yn ôl y cyfeiriad e-bost neu'r rhif ffôn y maent yn ei ddefnyddio i rannu eu lleoliad. Os na cheir enw, mae'r rhestr yn dangos y cyfeiriad e-bost neu'r rhif ffôn. I droi paru enwau ymlaen, rhowch gyfrinair app-benodol a gynhyrchir ar gyfer yr un Cyfrif Apple. Gadewch y maes hwn yn wag i'w ddiffodd.\n\n[Creu cyfrinair app-benodol]({password_guide_url})",
+        "description": "Rhowch gyfrinair ap o’r un cyfrif Apple i baru enwau cysylltiadau unwaith. Dim ond yr enwau sy’n cael eu cadw. Rhowch y cyfrinair eto i ddiweddaru’r enwau. Gadewch y maes yn wag i hepgor.\n\n[Creu cyfrinair app-benodol]({password_guide_url})",
         "data": {
           "contacts_password": "Cyfrinair ap-benodol"
         }

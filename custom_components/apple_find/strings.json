@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Fill in names from iCloud Contacts",
-        "description": "Show the names saved in your iCloud Contacts in the Apple Find contact list in Home Assistant. Apple Find looks up each contact by their sharing email address or phone number. If no name is found, it keeps showing the email address or phone number. To enable this, enter an app-specific password from the same Apple Account. Leave the field blank to turn it off.\n\n[How to create an app-specific password]({password_guide_url})",
+        "description": "Enter an app-specific password from the same Apple Account to match current Find My shares by email or phone number. Apple Find reads iCloud Contacts once and saves only the matched names. Re-enter the password to update names later. Leave the field blank to skip.\n\n[How to create an app-specific password]({password_guide_url})",
         "data": {
           "contacts_password": "iCloud Contacts app-specific password"
         }
@@ -38,7 +38,7 @@
       "session_expired": "The verification session expired. Sign in again."
     },
     "create_entry": {
-      "contacts_matching_saved": "iCloud Contacts authorization was saved. Apple Find matches names in the background, so it may take a little while for the contact list to update automatically."
+      "contacts_matching_saved": "iCloud Contacts name matching is complete."
     },
     "abort": {
       "already_configured": "Apple Find is already configured.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Contacts authorization was saved. Apple Find matches names in the background, so it may take a little while for the contact list to update automatically."
+      "contacts_matching_saved": "iCloud Contacts name matching is complete."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Fill in names from iCloud Contacts",
-        "description": "Show the names saved in your iCloud Contacts in the Apple Find contact list in Home Assistant. Apple Find looks up each contact by their sharing email address or phone number. If no name is found, it keeps showing the email address or phone number. To enable this, enter an app-specific password from the same Apple Account. Leave the field blank to turn it off.\n\n[How to create an app-specific password]({password_guide_url})",
+        "description": "Enter an app-specific password from the same Apple Account to match current Find My shares by email or phone number. Apple Find reads iCloud Contacts once and saves only the matched names. Re-enter the password to update names later. Leave the field blank to skip.\n\n[How to create an app-specific password]({password_guide_url})",
         "data": {
           "contacts_password": "iCloud Contacts app-specific password"
         }

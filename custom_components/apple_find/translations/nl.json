@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Namen uit iCloud-contacten invullen",
-        "description": "Toon de namen uit je iCloud-contacten in de contactenlijst van Apple Find in Home Assistant. Apple Find zoekt elk contact op aan de hand van het e-mailadres of telefoonnummer waarmee diegene een locatie deelt. Als er geen naam wordt gevonden, blijft het e-mailadres of telefoonnummer zichtbaar. Voer een app-specifiek wachtwoord voor dezelfde Apple Account in om deze functie in te schakelen. Laat het veld leeg om de functie uit te schakelen.\n\n[Een app-specifiek wachtwoord aanmaken]({password_guide_url})",
+        "description": "Voer een app-specifiek wachtwoord van hetzelfde Apple Account in om contactnamen eenmalig te koppelen. Alleen de namen worden opgeslagen. Voer het wachtwoord opnieuw in om de namen bij te werken. Laat het veld leeg om deze stap over te slaan.\n\n[Een app-specifiek wachtwoord aanmaken]({password_guide_url})",
         "data": {
           "contacts_password": "App-specifiek wachtwoord voor iCloud-contacten"
         }
@@ -38,7 +38,7 @@
       "session_expired": "De verificatiesessie is verlopen. Log opnieuw in."
     },
     "create_entry": {
-      "contacts_matching_saved": "De autorisatie voor iCloud-contacten is opgeslagen. Apple Find koppelt de namen op de achtergrond. Het kan even duren voordat de contactenlijst automatisch wordt bijgewerkt."
+      "contacts_matching_saved": "Het koppelen van contactnamen is voltooid."
     },
     "abort": {
       "already_configured": "Apple Find is al geconfigureerd.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "De autorisatie voor iCloud-contacten is opgeslagen. Apple Find koppelt de namen op de achtergrond. Het kan even duren voordat de contactenlijst automatisch wordt bijgewerkt."
+      "contacts_matching_saved": "Het koppelen van contactnamen is voltooid."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Namen uit iCloud-contacten invullen",
-        "description": "Toon de namen uit je iCloud-contacten in de contactenlijst van Apple Find in Home Assistant. Apple Find zoekt elk contact op aan de hand van het e-mailadres of telefoonnummer waarmee diegene een locatie deelt. Als er geen naam wordt gevonden, blijft het e-mailadres of telefoonnummer zichtbaar. Voer een app-specifiek wachtwoord voor dezelfde Apple Account in om deze functie in te schakelen. Laat het veld leeg om de functie uit te schakelen.\n\n[Een app-specifiek wachtwoord aanmaken]({password_guide_url})",
+        "description": "Voer een app-specifiek wachtwoord van hetzelfde Apple Account in om contactnamen eenmalig te koppelen. Alleen de namen worden opgeslagen. Voer het wachtwoord opnieuw in om de namen bij te werken. Laat het veld leeg om deze stap over te slaan.\n\n[Een app-specifiek wachtwoord aanmaken]({password_guide_url})",
         "data": {
           "contacts_password": "App-specifiek wachtwoord voor iCloud-contacten"
         }

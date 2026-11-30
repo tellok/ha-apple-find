@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "iCloud Kişilerindeki adları göster",
-        "description": "Kişi listesinde iCloud Kişilerinizdeki adları gösterin. Apple Find, her kişiyi konumunu paylaşmak için kullandıkları e-posta adresine veya telefon numarasına göre eşleştirir. İsim bulunamazsa listede e-posta adresi veya telefon numarası gösterilir. Ad eşleştirmeyi açmak için aynı Apple Hesabı için oluşturulan uygulamaya özel parolayı girin. Kapatmak için bu alanı boş bırakın.\n\n[Uygulamaya özel bir şifre oluşturun]({password_guide_url})",
+        "description": "Kişi adlarını bir kez eşleştirmek için aynı Apple Hesabına ait uygulamaya özel parolayı girin. Yalnızca adlar kaydedilir. Güncellemek için parolayı yeniden girin. Atlamak için alanı boş bırakın.\n\n[Uygulamaya özel bir şifre oluşturun]({password_guide_url})",
         "data": {
           "contacts_password": "Uygulamaya özel şifre"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Doğrulama oturumunun süresi doldu. Tekrar oturum açın."
     },
     "create_entry": {
-      "contacts_matching_saved": "iCloud Kişiler yetkilendirmesi kaydedildi. Apple Find, arka planda adları eşleştirdiğinden kişi listesinin otomatik olarak güncellenmesi biraz zaman alabilir."
+      "contacts_matching_saved": "Kişi adlarının eşleştirilmesi tamamlandı."
     },
     "abort": {
       "already_configured": "Apple Find zaten yapılandırılmıştır.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Kişiler yetkilendirmesi kaydedildi. Apple Find, arka planda adları eşleştirdiğinden kişi listesinin otomatik olarak güncellenmesi biraz zaman alabilir."
+      "contacts_matching_saved": "Kişi adlarının eşleştirilmesi tamamlandı."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "iCloud Kişilerindeki adları göster",
-        "description": "Kişi listesinde iCloud Kişilerinizdeki adları gösterin. Apple Find, her kişiyi konumunu paylaşmak için kullandıkları e-posta adresine veya telefon numarasına göre eşleştirir. İsim bulunamazsa listede e-posta adresi veya telefon numarası gösterilir. Ad eşleştirmeyi açmak için aynı Apple Hesabı için oluşturulan uygulamaya özel parolayı girin. Kapatmak için bu alanı boş bırakın.\n\n[Uygulamaya özel bir şifre oluşturun]({password_guide_url})",
+        "description": "Kişi adlarını bir kez eşleştirmek için aynı Apple Hesabına ait uygulamaya özel parolayı girin. Yalnızca adlar kaydedilir. Güncellemek için parolayı yeniden girin. Atlamak için alanı boş bırakın.\n\n[Uygulamaya özel bir şifre oluşturun]({password_guide_url})",
         "data": {
           "contacts_password": "Uygulamaya özel şifre"
         }

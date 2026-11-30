@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Mostrar nombres de Contactos de iCloud",
-        "description": "Muestra en la lista los nombres de tus Contactos de iCloud. Apple Find busca a cada persona por la dirección de correo electrónico o el número de teléfono que usa para compartir su ubicación. Si no encuentra ningún nombre, la lista muestra la dirección de correo o el número de teléfono. Para activar esta función, ingresa una contraseña específica para apps generada para la misma cuenta de Apple. Deja el campo vacío para desactivarla.\n\n[Crear una contraseña específica para apps]({password_guide_url})",
+        "description": "Ingresa una contraseña específica para apps de la misma cuenta de Apple para buscar coincidencias una vez. Solo se guardan los nombres. Vuelve a ingresar la contraseña para actualizarlos. Deja el campo vacío para omitir este paso.\n\n[Crear una contraseña específica para apps]({password_guide_url})",
         "data": {
           "contacts_password": "Contraseña específica para apps"
         }
@@ -38,7 +38,7 @@
       "session_expired": "La sesión de verificación expiró. Inicia sesión nuevamente."
     },
     "create_entry": {
-      "contacts_matching_saved": "Se guardó la autorización de Contactos de iCloud. Apple Find busca nombres en segundo plano, por lo que la lista de contactos puede tardar un poco en actualizarse automáticamente."
+      "contacts_matching_saved": "Se completó la búsqueda de nombres de contactos."
     },
     "abort": {
       "already_configured": "Apple Find ya está configurado.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Se guardó la autorización de Contactos de iCloud. Apple Find busca nombres en segundo plano, por lo que la lista de contactos puede tardar un poco en actualizarse automáticamente."
+      "contacts_matching_saved": "Se completó la búsqueda de nombres de contactos."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Mostrar nombres de Contactos de iCloud",
-        "description": "Muestra en la lista los nombres de tus Contactos de iCloud. Apple Find busca a cada persona por la dirección de correo electrónico o el número de teléfono que usa para compartir su ubicación. Si no encuentra ningún nombre, la lista muestra la dirección de correo o el número de teléfono. Para activar esta función, ingresa una contraseña específica para apps generada para la misma cuenta de Apple. Deja el campo vacío para desactivarla.\n\n[Crear una contraseña específica para apps]({password_guide_url})",
+        "description": "Ingresa una contraseña específica para apps de la misma cuenta de Apple para buscar coincidencias una vez. Solo se guardan los nombres. Vuelve a ingresar la contraseña para actualizarlos. Deja el campo vacío para omitir este paso.\n\n[Crear una contraseña específica para apps]({password_guide_url})",
         "data": {
           "contacts_password": "Contraseña específica para apps"
         }

@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Mostrar nomes dos Contactos do iCloud",
-        "description": "Mostre os nomes dos seus contactos do iCloud na lista de contactos. O Apple Find combina cada pessoa pelo endereço de e-mail ou número de telefone que utiliza para partilhar a sua localização. Se não for encontrado nenhum nome, a lista mostra o endereço de e-mail ou o número de telefone. Para ativar a correspondência de nomes, introduza uma palavra-passe específica da aplicação gerada para a mesma conta Apple. Deixe este campo em branco para o desligar.\n\n[Crie uma palavra-passe específica do aplicativo]({password_guide_url})",
+        "description": "Introduza uma palavra-passe específica da aplicação da mesma Conta Apple para associar os nomes uma vez. Só são guardados os nomes. Volte a introduzir a palavra-passe para os atualizar. Deixe o campo vazio para saltar este passo.\n\n[Crie uma palavra-passe específica do aplicativo]({password_guide_url})",
         "data": {
           "contacts_password": "Palavra-passe específica do aplicativo"
         }
@@ -38,7 +38,7 @@
       "session_expired": "A sessão de verificação expirou. Faça login novamente."
     },
     "create_entry": {
-      "contacts_matching_saved": "A autorização dos Contactos do iCloud foi guardada. O Apple Find corresponde aos nomes em segundo plano, pelo que pode demorar um pouco até que a lista de contactos seja atualizada automaticamente."
+      "contacts_matching_saved": "A associação dos nomes dos contactos foi concluída."
     },
     "abort": {
       "already_configured": "O Apple Find já está configurado.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "A autorização dos Contactos do iCloud foi guardada. O Apple Find corresponde aos nomes em segundo plano, pelo que pode demorar um pouco até que a lista de contactos seja atualizada automaticamente."
+      "contacts_matching_saved": "A associação dos nomes dos contactos foi concluída."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Mostrar nomes dos Contactos do iCloud",
-        "description": "Mostre os nomes dos seus contactos do iCloud na lista de contactos. O Apple Find combina cada pessoa pelo endereço de e-mail ou número de telefone que utiliza para partilhar a sua localização. Se não for encontrado nenhum nome, a lista mostra o endereço de e-mail ou o número de telefone. Para ativar a correspondência de nomes, introduza uma palavra-passe específica da aplicação gerada para a mesma conta Apple. Deixe este campo em branco para o desligar.\n\n[Crie uma palavra-passe específica do aplicativo]({password_guide_url})",
+        "description": "Introduza uma palavra-passe específica da aplicação da mesma Conta Apple para associar os nomes uma vez. Só são guardados os nomes. Volte a introduzir a palavra-passe para os atualizar. Deixe o campo vazio para saltar este passo.\n\n[Crie uma palavra-passe específica do aplicativo]({password_guide_url})",
         "data": {
           "contacts_password": "Palavra-passe específica do aplicativo"
         }

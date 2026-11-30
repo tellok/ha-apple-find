@@ -12,6 +12,7 @@ import vobject
 from vobject.base import ParseError
 
 CONF_CONTACTS_PASSWORD = "contacts_password"
+CONF_CONTACT_NAMES = "contact_names"
 MAX_RESPONSE = 8 * 1024 * 1024
 ADDRESS_DATA = "{urn:ietf:params:xml:ns:carddav}address-data"
 QUERY = """<c:addressbook-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:carddav">

@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Taispeáin ainmneacha ó iCloud Teagmhálacha",
-        "description": "Taispeáin ainmneacha ó do Teagmhálacha iCloud sa liosta teagmhála. Meaitseálann Apple Find gach duine leis an seoladh ríomhphoist nó leis an uimhir theileafóin a úsáideann siad chun a suíomh a roinnt. Mura bhfuarthas aon ainm, taispeánann an liosta an seoladh ríomhphoist nó an uimhir theileafóin. Chun meaitseáil ainmneacha a chur ar siúl, cuir isteach pasfhocal a bhaineann go sonrach leis an aip a ghintear don Chuntas Apple céanna. Fág bán an réimse seo chun é a chasadh as.\n\n[Cruthaigh pasfhocal a bhaineann go sonrach leis an aip]({password_guide_url})",
+        "description": "Cuir isteach pasfhocal a bhaineann go sonrach leis an aip ón gcuntas Apple céanna chun ainmneacha a mheaitseáil uair amháin. Ní shábháiltear ach na hainmneacha. Cuir an pasfhocal isteach arís chun iad a nuashonrú. Fág bán é chun scipeáil.\n\n[Cruthaigh pasfhocal a bhaineann go sonrach leis an aip]({password_guide_url})",
         "data": {
           "contacts_password": "Pasfhocal a bhaineann go sonrach leis an bhfeidhmchlár"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Chuaigh an seisiún fíoraithe in éag. Sínigh isteach arís."
     },
     "create_entry": {
-      "contacts_matching_saved": "Sábháladh údarú Teagmhálacha iCloud. Meaitseálann Apple Find ainmneacha sa chúlra, mar sin seans go dtógfaidh sé tamall beag ar an liosta teagmhála a nuashonrú go huathoibríoch."
+      "contacts_matching_saved": "Tá meaitseáil na n-ainmneacha críochnaithe."
     },
     "abort": {
       "already_configured": "Tá Apple Find cumraithe cheana féin.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Sábháladh údarú Teagmhálacha iCloud. Meaitseálann Apple Find ainmneacha sa chúlra, mar sin seans go dtógfaidh sé tamall beag ar an liosta teagmhála a nuashonrú go huathoibríoch."
+      "contacts_matching_saved": "Tá meaitseáil na n-ainmneacha críochnaithe."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Taispeáin ainmneacha ó iCloud Teagmhálacha",
-        "description": "Taispeáin ainmneacha ó do Teagmhálacha iCloud sa liosta teagmhála. Meaitseálann Apple Find gach duine leis an seoladh ríomhphoist nó leis an uimhir theileafóin a úsáideann siad chun a suíomh a roinnt. Mura bhfuarthas aon ainm, taispeánann an liosta an seoladh ríomhphoist nó an uimhir theileafóin. Chun meaitseáil ainmneacha a chur ar siúl, cuir isteach pasfhocal a bhaineann go sonrach leis an aip a ghintear don Chuntas Apple céanna. Fág bán an réimse seo chun é a chasadh as.\n\n[Cruthaigh pasfhocal a bhaineann go sonrach leis an aip]({password_guide_url})",
+        "description": "Cuir isteach pasfhocal a bhaineann go sonrach leis an aip ón gcuntas Apple céanna chun ainmneacha a mheaitseáil uair amháin. Ní shábháiltear ach na hainmneacha. Cuir an pasfhocal isteach arís chun iad a nuashonrú. Fág bán é chun scipeáil.\n\n[Cruthaigh pasfhocal a bhaineann go sonrach leis an aip]({password_guide_url})",
         "data": {
           "contacts_password": "Pasfhocal a bhaineann go sonrach leis an bhfeidhmchlár"
         }
