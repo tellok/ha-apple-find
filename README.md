@@ -90,6 +90,8 @@ Open a tracked device in **Apple Find → Devices** to use its **Play Sound** bu
 
 In **Settings → Devices & services → Apple Find**, open the integration's menu and select **Enable debug logging**. Reproduce the problem, then select **Disable debug logging** to download the log. For missing or stale locations, leave it enabled for at least five minutes so the log can include a contact discovery cycle.
 
+For a recording of the menu actions and instructions for sharing a redacted log, see the [illustrated debug logging guide (Chinese)](docx/debug-logging.md).
+
 The following DEBUG messages trace a contact update from the push receiver to the HA tracker.
 
 | Event | What to check |
