@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Wys name vanaf iCloud-kontakte",
-        "description": "Wys name van jou iCloud-kontakte in die kontaklys. Apple Find pas by elke persoon deur die e-posadres of telefoonnommer wat hulle gebruik om hul ligging te deel. As geen naam gevind word nie, wys die lys die e-posadres of telefoonnommer. Om naampassing aan te skakel, voer 'n programspesifieke wagwoord in wat vir dieselfde Apple-rekening gegenereer is. Laat hierdie veld leeg om dit af te skakel.\n\n[Skep 'n programspesifieke wagwoord]({password_guide_url})",
+        "description": "Voer ’n programspesifieke wagwoord vir dieselfde Apple-rekening in om kontakname een keer te pas. Slegs die name word gestoor. Voer die wagwoord weer in om name op te dateer. Laat leeg om oor te slaan.\n\n[Skep 'n programspesifieke wagwoord]({password_guide_url})",
         "data": {
           "contacts_password": "Programspesifieke wagwoord"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Die verifikasiesessie het verstryk. Meld weer aan."
     },
     "create_entry": {
-      "contacts_matching_saved": "iCloud-kontakte-magtiging is gestoor. Apple Find pas by name op die agtergrond, so dit kan 'n rukkie neem vir die kontaklys om outomaties op te dateer."
+      "contacts_matching_saved": "Kontakname is gepas."
     },
     "abort": {
       "already_configured": "Apple Find is reeds opgestel.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud-kontakte-magtiging is gestoor. Apple Find pas by name op die agtergrond, so dit kan 'n rukkie neem vir die kontaklys om outomaties op te dateer."
+      "contacts_matching_saved": "Kontakname is gepas."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Wys name vanaf iCloud-kontakte",
-        "description": "Wys name van jou iCloud-kontakte in die kontaklys. Apple Find pas by elke persoon deur die e-posadres of telefoonnommer wat hulle gebruik om hul ligging te deel. As geen naam gevind word nie, wys die lys die e-posadres of telefoonnommer. Om naampassing aan te skakel, voer 'n programspesifieke wagwoord in wat vir dieselfde Apple-rekening gegenereer is. Laat hierdie veld leeg om dit af te skakel.\n\n[Skep 'n programspesifieke wagwoord]({password_guide_url})",
+        "description": "Voer ’n programspesifieke wagwoord vir dieselfde Apple-rekening in om kontakname een keer te pas. Slegs die name word gestoor. Voer die wagwoord weer in om name op te dateer. Laat leeg om oor te slaan.\n\n[Skep 'n programspesifieke wagwoord]({password_guide_url})",
         "data": {
           "contacts_password": "Programspesifieke wagwoord"
         }

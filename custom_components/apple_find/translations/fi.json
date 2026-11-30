@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Näytä nimet iCloud-yhteystiedoista",
-        "description": "Näytä iCloud-yhteystiedoissasi olevat nimet yhteystietoluettelossa. Apple Find etsii jokaista henkilöä sen sähköpostiosoitteen tai puhelinnumeron perusteella, jota he käyttävät sijaintinsa jakamiseen. Jos nimeä ei löydy, luettelossa näkyy sähköpostiosoite tai puhelinnumero. Ota nimien vastaavuus käyttöön kirjoittamalla samalle Apple-tilille luotu sovelluskohtainen salasana. Jätä tämä kenttä tyhjäksi poistaaksesi sen käytöstä.\n\n[Luo sovelluskohtainen salasana]({password_guide_url})",
+        "description": "Anna saman Apple-tilin appikohtainen salasana, jotta yhteystietojen nimet yhdistetään kerran. Vain nimet tallennetaan. Päivitä nimet antamalla salasana uudelleen. Jätä kenttä tyhjäksi, jos haluat ohittaa vaiheen.\n\n[Luo sovelluskohtainen salasana]({password_guide_url})",
         "data": {
           "contacts_password": "Sovelluskohtainen salasana"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Vahvistusistunto vanheni. Kirjaudu uudelleen sisään."
     },
     "create_entry": {
-      "contacts_matching_saved": "iCloud-yhteystietojen valtuutus tallennettu. Apple Find etsii nimiä taustalla, joten voi kestää hetken ennen kuin yhteystietoluettelo päivittyy automaattisesti."
+      "contacts_matching_saved": "Yhteystietojen nimien yhdistäminen on valmis."
     },
     "abort": {
       "already_configured": "Apple Find on jo määritetty.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud-yhteystietojen valtuutus tallennettu. Apple Find etsii nimiä taustalla, joten voi kestää hetken ennen kuin yhteystietoluettelo päivittyy automaattisesti."
+      "contacts_matching_saved": "Yhteystietojen nimien yhdistäminen on valmis."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Näytä nimet iCloud-yhteystiedoista",
-        "description": "Näytä iCloud-yhteystiedoissasi olevat nimet yhteystietoluettelossa. Apple Find etsii jokaista henkilöä sen sähköpostiosoitteen tai puhelinnumeron perusteella, jota he käyttävät sijaintinsa jakamiseen. Jos nimeä ei löydy, luettelossa näkyy sähköpostiosoite tai puhelinnumero. Ota nimien vastaavuus käyttöön kirjoittamalla samalle Apple-tilille luotu sovelluskohtainen salasana. Jätä tämä kenttä tyhjäksi poistaaksesi sen käytöstä.\n\n[Luo sovelluskohtainen salasana]({password_guide_url})",
+        "description": "Anna saman Apple-tilin appikohtainen salasana, jotta yhteystietojen nimet yhdistetään kerran. Vain nimet tallennetaan. Päivitä nimet antamalla salasana uudelleen. Jätä kenttä tyhjäksi, jos haluat ohittaa vaiheen.\n\n[Luo sovelluskohtainen salasana]({password_guide_url})",
         "data": {
           "contacts_password": "Sovelluskohtainen salasana"
         }

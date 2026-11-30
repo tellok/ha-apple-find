@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Weist Nimm vun iCloud Kontakter",
-        "description": "Weist Nimm vun Ärem iCloud Kontakter an der Kontaktlëscht. Apple Find entsprécht all Persoun duerch d'E-Mailadress oder d'Telefonsnummer déi se benotze fir hir Positioun ze deelen. Wann keen Numm fonnt gëtt, weist d'Lëscht d'E-Mailadress oder d'Telefonsnummer. Fir den Numm Matching auszeschalten, gitt en appspezifesche Passwuert fir deeselwechten Apple Kont generéiert. Loosst dëst Feld eidel fir et auszeschalten.\n\n[Erstellt en appspezifesche Passwuert]({password_guide_url})",
+        "description": "Gëff en appspezifescht Passwuert vum selwechten Apple-Kont an, fir d’Nimm eemol ofzegläichen. Nëmmen d’Nimm gi gespäichert. Gëff d’Passwuert nach eng Kéier an, fir d’Nimm ze aktualiséieren. Looss d’Feld eidel fir ze iwwersprangen.\n\n[Erstellt en appspezifesche Passwuert]({password_guide_url})",
         "data": {
           "contacts_password": "App-spezifesch Passwuert"
         }
@@ -38,7 +38,7 @@
       "session_expired": "D'Verifizéierungssitzung ass ofgelaf. Mellt Iech nach eng Kéier un."
     },
     "create_entry": {
-      "contacts_matching_saved": "iCloud Kontakter Autorisatioun gouf gespäichert. Apple Find entsprécht Nimm am Hannergrond, sou datt et e bëssen Zäit dauert bis d'Kontaktlëscht automatesch aktualiséiert gëtt."
+      "contacts_matching_saved": "Den Ofgläich vun de Kontaktnimm ass ofgeschloss."
     },
     "abort": {
       "already_configured": "Apple Find ass scho konfiguréiert.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Kontakter Autorisatioun gouf gespäichert. Apple Find entsprécht Nimm am Hannergrond, sou datt et e bëssen Zäit dauert bis d'Kontaktlëscht automatesch aktualiséiert gëtt."
+      "contacts_matching_saved": "Den Ofgläich vun de Kontaktnimm ass ofgeschloss."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Weist Nimm vun iCloud Kontakter",
-        "description": "Weist Nimm vun Ärem iCloud Kontakter an der Kontaktlëscht. Apple Find entsprécht all Persoun duerch d'E-Mailadress oder d'Telefonsnummer déi se benotze fir hir Positioun ze deelen. Wann keen Numm fonnt gëtt, weist d'Lëscht d'E-Mailadress oder d'Telefonsnummer. Fir den Numm Matching auszeschalten, gitt en appspezifesche Passwuert fir deeselwechten Apple Kont generéiert. Loosst dëst Feld eidel fir et auszeschalten.\n\n[Erstellt en appspezifesche Passwuert]({password_guide_url})",
+        "description": "Gëff en appspezifescht Passwuert vum selwechten Apple-Kont an, fir d’Nimm eemol ofzegläichen. Nëmmen d’Nimm gi gespäichert. Gëff d’Passwuert nach eng Kéier an, fir d’Nimm ze aktualiséieren. Looss d’Feld eidel fir ze iwwersprangen.\n\n[Erstellt en appspezifesche Passwuert]({password_guide_url})",
         "data": {
           "contacts_password": "App-spezifesch Passwuert"
         }

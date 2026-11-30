@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Zobraziť mená z kontaktov iCloud",
-        "description": "Zobraziť mená z vašich kontaktov iCloud v zozname kontaktov. Aplikácia Apple Find priraďuje každej osobe e-mailovú adresu alebo telefónne číslo, ktoré používa na zdieľanie svojej polohy. Ak sa nenájde žiadne meno, v zozname sa zobrazí e-mailová adresa alebo telefónne číslo. Ak chcete zapnúť porovnávanie mien, zadajte heslo pre konkrétnu aplikáciu vygenerované pre rovnaký účet Apple. Ak chcete túto funkciu vypnúť, nechajte toto pole prázdne.\n\n[Vytvorte heslo pre konkrétnu aplikáciu]({password_guide_url})",
+        "description": "Zadajte heslo pre aplikáciu z rovnakého účtu Apple na jednorazové priradenie mien. Uložia sa iba mená. Ak ich chcete aktualizovať, zadajte heslo znova. Ak chcete krok preskočiť, nechajte pole prázdne.\n\n[Vytvorte heslo pre konkrétnu aplikáciu]({password_guide_url})",
         "data": {
           "contacts_password": "Heslo pre konkrétnu aplikáciu"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Platnosť overovacej relácie vypršala. Prihláste sa znova."
     },
     "create_entry": {
-      "contacts_matching_saved": "Autorizácia kontaktov iCloud bola uložená. Aplikácia Apple Find zhoduje mená na pozadí, takže môže chvíľu trvať, kým sa zoznam kontaktov automaticky aktualizuje."
+      "contacts_matching_saved": "Priradenie mien kontaktov je dokončené."
     },
     "abort": {
       "already_configured": "Apple Find je už nakonfigurovaný.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizácia kontaktov iCloud bola uložená. Aplikácia Apple Find zhoduje mená na pozadí, takže môže chvíľu trvať, kým sa zoznam kontaktov automaticky aktualizuje."
+      "contacts_matching_saved": "Priradenie mien kontaktov je dokončené."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Zobraziť mená z kontaktov iCloud",
-        "description": "Zobraziť mená z vašich kontaktov iCloud v zozname kontaktov. Aplikácia Apple Find priraďuje každej osobe e-mailovú adresu alebo telefónne číslo, ktoré používa na zdieľanie svojej polohy. Ak sa nenájde žiadne meno, v zozname sa zobrazí e-mailová adresa alebo telefónne číslo. Ak chcete zapnúť porovnávanie mien, zadajte heslo pre konkrétnu aplikáciu vygenerované pre rovnaký účet Apple. Ak chcete túto funkciu vypnúť, nechajte toto pole prázdne.\n\n[Vytvorte heslo pre konkrétnu aplikáciu]({password_guide_url})",
+        "description": "Zadajte heslo pre aplikáciu z rovnakého účtu Apple na jednorazové priradenie mien. Uložia sa iba mená. Ak ich chcete aktualizovať, zadajte heslo znova. Ak chcete krok preskočiť, nechajte pole prázdne.\n\n[Vytvorte heslo pre konkrétnu aplikáciu]({password_guide_url})",
         "data": {
           "contacts_password": "Heslo pre konkrétnu aplikáciu"
         }

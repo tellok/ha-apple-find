@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Tunjukkan nama daripada Kenalan iCloud",
-        "description": "Tunjukkan nama daripada Kenalan iCloud anda dalam senarai kenalan. Apple Find memadankan setiap orang dengan alamat e-mel atau nombor telefon yang mereka gunakan untuk berkongsi lokasi mereka. Jika tiada nama ditemui, senarai menunjukkan alamat e-mel atau nombor telefon. Untuk menghidupkan padanan nama, masukkan kata laluan khusus apl yang dijana untuk Akaun Apple yang sama. Biarkan medan ini kosong untuk mematikannya.\n\n[Buat kata laluan khusus apl]({password_guide_url})",
+        "description": "Masukkan kata laluan khusus apl daripada Akaun Apple yang sama untuk memadankan nama sekali. Hanya nama disimpan. Masukkan kata laluan semula untuk mengemas kini nama. Biarkan kosong untuk melangkau.\n\n[Buat kata laluan khusus apl]({password_guide_url})",
         "data": {
           "contacts_password": "Kata laluan khusus apl"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Sesi pengesahan telah tamat tempoh. Log masuk semula."
     },
     "create_entry": {
-      "contacts_matching_saved": "Keizinan Kenalan iCloud telah disimpan. Apple Find sepadan dengan nama di latar belakang, jadi ia mungkin mengambil sedikit masa untuk senarai kenalan dikemas kini secara automatik."
+      "contacts_matching_saved": "Pemadanan nama kenalan selesai."
     },
     "abort": {
       "already_configured": "Apple Find sudah dikonfigurasikan.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Keizinan Kenalan iCloud telah disimpan. Apple Find sepadan dengan nama di latar belakang, jadi ia mungkin mengambil sedikit masa untuk senarai kenalan dikemas kini secara automatik."
+      "contacts_matching_saved": "Pemadanan nama kenalan selesai."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Tunjukkan nama daripada Kenalan iCloud",
-        "description": "Tunjukkan nama daripada Kenalan iCloud anda dalam senarai kenalan. Apple Find memadankan setiap orang dengan alamat e-mel atau nombor telefon yang mereka gunakan untuk berkongsi lokasi mereka. Jika tiada nama ditemui, senarai menunjukkan alamat e-mel atau nombor telefon. Untuk menghidupkan padanan nama, masukkan kata laluan khusus apl yang dijana untuk Akaun Apple yang sama. Biarkan medan ini kosong untuk mematikannya.\n\n[Buat kata laluan khusus apl]({password_guide_url})",
+        "description": "Masukkan kata laluan khusus apl daripada Akaun Apple yang sama untuk memadankan nama sekali. Hanya nama disimpan. Masukkan kata laluan semula untuk mengemas kini nama. Biarkan kosong untuk melangkau.\n\n[Buat kata laluan khusus apl]({password_guide_url})",
         "data": {
           "contacts_password": "Kata laluan khusus apl"
         }

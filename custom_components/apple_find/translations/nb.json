@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Vis navn fra iCloud-kontakter",
-        "description": "Vis navn fra iCloud-kontaktene dine i kontaktlisten. Apple Find matcher hver person med e-postadressen eller telefonnummeret de bruker for å dele posisjonen sin. Hvis det ikke finnes noe navn, viser listen e-postadressen eller telefonnummeret. For å slå på navnetilpasning, skriv inn et appspesifikt passord generert for den samme Apple-kontoen. La dette feltet stå tomt for å slå det av.\n\n[Opprett et appspesifikt passord]({password_guide_url})",
+        "description": "Skriv inn et appspesifikt passord fra samme Apple-konto for å samsvare kontaktnavn én gang. Bare navnene lagres. Skriv inn passordet på nytt for å oppdatere navnene. La feltet stå tomt for å hoppe over.\n\n[Opprett et appspesifikt passord]({password_guide_url})",
         "data": {
           "contacts_password": "Appspesifikt passord"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Bekreftelsesøkten utløp. Logg på igjen."
     },
     "create_entry": {
-      "contacts_matching_saved": "Autorisasjonen for iCloud-kontakter ble lagret. Apple Find samsvarer med navn i bakgrunnen, så det kan ta litt tid før kontaktlisten oppdateres automatisk."
+      "contacts_matching_saved": "Samsvar av kontaktnavn er fullført."
     },
     "abort": {
       "already_configured": "Apple Find er allerede konfigurert.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorisasjonen for iCloud-kontakter ble lagret. Apple Find samsvarer med navn i bakgrunnen, så det kan ta litt tid før kontaktlisten oppdateres automatisk."
+      "contacts_matching_saved": "Samsvar av kontaktnavn er fullført."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Vis navn fra iCloud-kontakter",
-        "description": "Vis navn fra iCloud-kontaktene dine i kontaktlisten. Apple Find matcher hver person med e-postadressen eller telefonnummeret de bruker for å dele posisjonen sin. Hvis det ikke finnes noe navn, viser listen e-postadressen eller telefonnummeret. For å slå på navnetilpasning, skriv inn et appspesifikt passord generert for den samme Apple-kontoen. La dette feltet stå tomt for å slå det av.\n\n[Opprett et appspesifikt passord]({password_guide_url})",
+        "description": "Skriv inn et appspesifikt passord fra samme Apple-konto for å samsvare kontaktnavn én gang. Bare navnene lagres. Skriv inn passordet på nytt for å oppdatere navnene. La feltet stå tomt for å hoppe over.\n\n[Opprett et appspesifikt passord]({password_guide_url})",
         "data": {
           "contacts_password": "Appspesifikt passord"
         }

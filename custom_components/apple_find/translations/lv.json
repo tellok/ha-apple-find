@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Rādīt vārdus no iCloud kontaktpersonām",
-        "description": "Rādīt vārdus no jūsu iCloud Contacts kontaktpersonu sarakstā. Apple Find saskaņo katru personu pēc e-pasta adreses vai tālruņa numura, ko viņi izmanto, lai kopīgotu savu atrašanās vietu. Ja vārds netiek atrasts, sarakstā tiek parādīta e-pasta adrese vai tālruņa numurs. Lai ieslēgtu vārda saskaņošanu, ievadiet tam pašam Apple kontam ģenerētu lietotnes paroli. Lai to izslēgtu, atstājiet šo lauku tukšu.\n\n[Izveidojiet lietotnes paroli]({password_guide_url})",
+        "description": "Ievadiet tā paša Apple konta lietotnei paredzēto paroli vienreizējai vārdu salīdzināšanai. Tiek saglabāti tikai vārdi. Lai tos atjauninātu, ievadiet paroli vēlreiz. Atstājiet lauku tukšu, lai izlaistu šo darbību.\n\n[Izveidojiet lietotnes paroli]({password_guide_url})",
         "data": {
           "contacts_password": "Lietotnei noteikta parole"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Verifikācijas sesija beidzās. Pierakstieties vēlreiz."
     },
     "create_entry": {
-      "contacts_matching_saved": "iCloud Contacts autorizācija tika saglabāta. Apple Find saskaņo vārdus fonā, tāpēc var paiet kāds laiks, līdz kontaktpersonu saraksts tiks automātiski atjaunināts."
+      "contacts_matching_saved": "Kontaktpersonu vārdu salīdzināšana ir pabeigta."
     },
     "abort": {
       "already_configured": "Apple Find jau ir konfigurēts.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Contacts autorizācija tika saglabāta. Apple Find saskaņo vārdus fonā, tāpēc var paiet kāds laiks, līdz kontaktpersonu saraksts tiks automātiski atjaunināts."
+      "contacts_matching_saved": "Kontaktpersonu vārdu salīdzināšana ir pabeigta."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Rādīt vārdus no iCloud kontaktpersonām",
-        "description": "Rādīt vārdus no jūsu iCloud Contacts kontaktpersonu sarakstā. Apple Find saskaņo katru personu pēc e-pasta adreses vai tālruņa numura, ko viņi izmanto, lai kopīgotu savu atrašanās vietu. Ja vārds netiek atrasts, sarakstā tiek parādīta e-pasta adrese vai tālruņa numurs. Lai ieslēgtu vārda saskaņošanu, ievadiet tam pašam Apple kontam ģenerētu lietotnes paroli. Lai to izslēgtu, atstājiet šo lauku tukšu.\n\n[Izveidojiet lietotnes paroli]({password_guide_url})",
+        "description": "Ievadiet tā paša Apple konta lietotnei paredzēto paroli vienreizējai vārdu salīdzināšanai. Tiek saglabāti tikai vārdi. Lai tos atjauninātu, ievadiet paroli vēlreiz. Atstājiet lauku tukšu, lai izlaistu šo darbību.\n\n[Izveidojiet lietotnes paroli]({password_guide_url})",
         "data": {
           "contacts_password": "Lietotnei noteikta parole"
         }

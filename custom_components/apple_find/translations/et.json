@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Kuva nimed iCloudi kontaktidest",
-        "description": "Kuvage kontaktiloendis oma iCloudi kontaktide nimesid. Apple Find tuvastab iga inimese e-posti aadressi või telefoninumbri järgi, mida nad oma asukoha jagamiseks kasutavad. Kui nime ei leita, kuvatakse loendis e-posti aadress või telefoninumber. Nime sobitamise sisselülitamiseks sisestage sama Apple'i konto jaoks loodud rakendusepõhine parool. Selle väljalülitamiseks jätke see väli tühjaks.\n\n[Looge rakendusepõhine parool]({password_guide_url})",
+        "description": "Sisesta sama Apple’i konto rakendusepõhine parool, et kontaktinimed ühekordselt sobitada. Salvestatakse ainult nimed. Uuendamiseks sisesta parool uuesti. Vahelejätmiseks jäta väli tühjaks.\n\n[Looge rakendusepõhine parool]({password_guide_url})",
         "data": {
           "contacts_password": "Rakendusepõhine parool"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Kinnitusseanss aegus. Logige uuesti sisse."
     },
     "create_entry": {
-      "contacts_matching_saved": "iCloudi kontaktide autoriseerimine salvestati. Apple Find otsib taustal nimesid, seega võib kontaktiloendi automaatne värskendamine veidi aega võtta."
+      "contacts_matching_saved": "Kontaktinimede sobitamine on lõppenud."
     },
     "abort": {
       "already_configured": "Apple Find on juba konfigureeritud.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloudi kontaktide autoriseerimine salvestati. Apple Find otsib taustal nimesid, seega võib kontaktiloendi automaatne värskendamine veidi aega võtta."
+      "contacts_matching_saved": "Kontaktinimede sobitamine on lõppenud."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Kuva nimed iCloudi kontaktidest",
-        "description": "Kuvage kontaktiloendis oma iCloudi kontaktide nimesid. Apple Find tuvastab iga inimese e-posti aadressi või telefoninumbri järgi, mida nad oma asukoha jagamiseks kasutavad. Kui nime ei leita, kuvatakse loendis e-posti aadress või telefoninumber. Nime sobitamise sisselülitamiseks sisestage sama Apple'i konto jaoks loodud rakendusepõhine parool. Selle väljalülitamiseks jätke see väli tühjaks.\n\n[Looge rakendusepõhine parool]({password_guide_url})",
+        "description": "Sisesta sama Apple’i konto rakendusepõhine parool, et kontaktinimed ühekordselt sobitada. Salvestatakse ainult nimed. Uuendamiseks sisesta parool uuesti. Vahelejätmiseks jäta väli tühjaks.\n\n[Looge rakendusepõhine parool]({password_guide_url})",
         "data": {
           "contacts_password": "Rakendusepõhine parool"
         }

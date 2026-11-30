@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Sýna nöfn úr iCloud tengiliðum",
-        "description": "Sýndu nöfn úr iCloud tengiliðunum þínum á tengiliðalistanum. Apple Find passar við hvern einstakling með netfanginu eða símanúmerinu sem þeir nota til að deila staðsetningu sinni. Ef ekkert nafn finnst sýnir listinn netfangið eða símanúmerið. Til að kveikja á nafnasamsvörun skaltu slá inn app-sérstakt lykilorð sem er búið til fyrir sama Apple reikning. Skildu þennan reit eftir auðan til að slökkva á honum.\n\n[Búðu til forritssérstakt lykilorð]({password_guide_url})",
+        "description": "Sláðu inn forritasértækt lykilorð frá sama Apple-reikningi til að para nöfn einu sinni. Aðeins nöfnin eru vistuð. Sláðu lykilorðið inn aftur til að uppfæra nöfnin. Skildu reitinn eftir auðan til að sleppa þessu.\n\n[Búðu til forritssérstakt lykilorð]({password_guide_url})",
         "data": {
           "contacts_password": "Appsértækt lykilorð"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Staðfestingarlotan rann út. Skráðu þig inn aftur."
     },
     "create_entry": {
-      "contacts_matching_saved": "iCloud tengiliðaheimild var vistuð. Apple Find passar við nöfn í bakgrunni, svo það gæti tekið smá stund fyrir tengiliðalistann að uppfærast sjálfkrafa."
+      "contacts_matching_saved": "Pörun nafna tengiliða er lokið."
     },
     "abort": {
       "already_configured": "Apple Find er þegar stillt.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud tengiliðaheimild var vistuð. Apple Find passar við nöfn í bakgrunni, svo það gæti tekið smá stund fyrir tengiliðalistann að uppfærast sjálfkrafa."
+      "contacts_matching_saved": "Pörun nafna tengiliða er lokið."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Sýna nöfn úr iCloud tengiliðum",
-        "description": "Sýndu nöfn úr iCloud tengiliðunum þínum á tengiliðalistanum. Apple Find passar við hvern einstakling með netfanginu eða símanúmerinu sem þeir nota til að deila staðsetningu sinni. Ef ekkert nafn finnst sýnir listinn netfangið eða símanúmerið. Til að kveikja á nafnasamsvörun skaltu slá inn app-sérstakt lykilorð sem er búið til fyrir sama Apple reikning. Skildu þennan reit eftir auðan til að slökkva á honum.\n\n[Búðu til forritssérstakt lykilorð]({password_guide_url})",
+        "description": "Sláðu inn forritasértækt lykilorð frá sama Apple-reikningi til að para nöfn einu sinni. Aðeins nöfnin eru vistuð. Sláðu lykilorðið inn aftur til að uppfæra nöfnin. Skildu reitinn eftir auðan til að sleppa þessu.\n\n[Búðu til forritssérstakt lykilorð]({password_guide_url})",
         "data": {
           "contacts_password": "Appsértækt lykilorð"
         }

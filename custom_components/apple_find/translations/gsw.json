@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Name us de iCloud-Kontäkt übernäh",
-        "description": "Zeigt d Name us dine iCloud-Kontäkt i de Kontaktlischte vo Apple Find i Home Assistant. Apple Find suecht jede Kontakt über d E-Mail-Adrässe oder d Telefonnummere, wo die Person zum Teile vom Standort brucht. Wänn kei Name gfunde wird, zeigt Apple Find wiiterhin d E-Mail-Adrässe oder d Telefonnummere. Zum Ischalte bruchsch es appspezifischs Passwort vom gliiche Apple-Account. Zum Usschalte lahsch s Fäld läär.\n\n[Es appspezifischs Passwort erstelle]({password_guide_url})",
+        "description": "Gib es appspezifischs Passwort vom gliiche Apple Account ii, zum d Kontaktnäme eimal abzgliiche. Nur d Näme werde gspeicheret. Gib s Passwort zum Aktualisiere nomal ii. Lah s Feld leer zum Überspringe.\n\n[Es appspezifischs Passwort erstelle]({password_guide_url})",
         "data": {
           "contacts_password": "Appspezifischs Passwort für iCloud-Kontäkt"
         }
@@ -38,7 +38,7 @@
       "session_expired": "D Bestätigungssitzig isch abgloffe. Mäld di nomal aa."
     },
     "create_entry": {
-      "contacts_matching_saved": "De Zugriff uf d iCloud-Kontäkt isch gspeicheret. Apple Find ordnet d Name im Hintergrund zue. Es cha drum es Wiili duure, bis d Kontaktlischte automatisch aktualisiert wird."
+      "contacts_matching_saved": "De Abgliich vo de Kontaktnäme isch fertig."
     },
     "abort": {
       "already_configured": "Apple Find isch scho igrichtet.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "De Zugriff uf d iCloud-Kontäkt isch gspeicheret. Apple Find ordnet d Name im Hintergrund zue. Es cha drum es Wiili duure, bis d Kontaktlischte automatisch aktualisiert wird."
+      "contacts_matching_saved": "De Abgliich vo de Kontaktnäme isch fertig."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Name us de iCloud-Kontäkt übernäh",
-        "description": "Zeigt d Name us dine iCloud-Kontäkt i de Kontaktlischte vo Apple Find i Home Assistant. Apple Find suecht jede Kontakt über d E-Mail-Adrässe oder d Telefonnummere, wo die Person zum Teile vom Standort brucht. Wänn kei Name gfunde wird, zeigt Apple Find wiiterhin d E-Mail-Adrässe oder d Telefonnummere. Zum Ischalte bruchsch es appspezifischs Passwort vom gliiche Apple-Account. Zum Usschalte lahsch s Fäld läär.\n\n[Es appspezifischs Passwort erstelle]({password_guide_url})",
+        "description": "Gib es appspezifischs Passwort vom gliiche Apple Account ii, zum d Kontaktnäme eimal abzgliiche. Nur d Näme werde gspeicheret. Gib s Passwort zum Aktualisiere nomal ii. Lah s Feld leer zum Überspringe.\n\n[Es appspezifischs Passwort erstelle]({password_guide_url})",
         "data": {
           "contacts_password": "Appspezifischs Passwort für iCloud-Kontäkt"
         }

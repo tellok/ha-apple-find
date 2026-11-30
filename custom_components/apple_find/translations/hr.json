@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Prikaži imena iz iCloud kontakata",
-        "description": "Prikažite imena iz vaših iCloud kontakata na popisu kontakata. Apple Find spaja svaku osobu prema adresi e-pošte ili telefonskom broju koju koriste za dijeljenje svoje lokacije. Ako nije pronađeno ime, popis prikazuje adresu e-pošte ili broj telefona. Da biste uključili podudaranje imena, unesite lozinku za aplikaciju generiranu za isti Apple račun. Ostavite ovo polje prazno da biste ga isključili.\n\n[Izradite zaporku za aplikaciju]({password_guide_url})",
+        "description": "Unesite lozinku za aplikaciju s istog Apple računa za jednokratno uparivanje imena. Spremaju se samo imena. Za ažuriranje ponovo unesite lozinku. Ostavite polje prazno za preskakanje.\n\n[Izradite zaporku za aplikaciju]({password_guide_url})",
         "data": {
           "contacts_password": "Zaporka za aplikaciju"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Sesija provjere je istekla. Prijavite se ponovo."
     },
     "create_entry": {
-      "contacts_matching_saved": "Autorizacija iCloud kontakata je spremljena. Apple Find pronalazi imena u pozadini, tako da može potrajati neko vrijeme dok se popis kontakata automatski ne ažurira."
+      "contacts_matching_saved": "Uparivanje imena kontakata je dovršeno."
     },
     "abort": {
       "already_configured": "Apple Find je već konfiguriran.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizacija iCloud kontakata je spremljena. Apple Find pronalazi imena u pozadini, tako da može potrajati neko vrijeme dok se popis kontakata automatski ne ažurira."
+      "contacts_matching_saved": "Uparivanje imena kontakata je dovršeno."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Prikaži imena iz iCloud kontakata",
-        "description": "Prikažite imena iz vaših iCloud kontakata na popisu kontakata. Apple Find spaja svaku osobu prema adresi e-pošte ili telefonskom broju koju koriste za dijeljenje svoje lokacije. Ako nije pronađeno ime, popis prikazuje adresu e-pošte ili broj telefona. Da biste uključili podudaranje imena, unesite lozinku za aplikaciju generiranu za isti Apple račun. Ostavite ovo polje prazno da biste ga isključili.\n\n[Izradite zaporku za aplikaciju]({password_guide_url})",
+        "description": "Unesite lozinku za aplikaciju s istog Apple računa za jednokratno uparivanje imena. Spremaju se samo imena. Za ažuriranje ponovo unesite lozinku. Ostavite polje prazno za preskakanje.\n\n[Izradite zaporku za aplikaciju]({password_guide_url})",
         "data": {
           "contacts_password": "Zaporka za aplikaciju"
         }

@@ -7,7 +7,7 @@ from homeassistant.core import callback
 
 from . import DEVICES_ID, DOMAIN
 from .authorization import FRIEND_REGISTRATION_ISSUE, SECRET, AppleAuthorizationFlow, authorization_request, state_path
-from .backend.icloud_contacts import CONF_CONTACTS_PASSWORD
+from .backend.icloud_contacts import CONF_CONTACT_NAMES, CONF_CONTACTS_PASSWORD
 from .runtime import async_get_runtime
 
 PASSWORD_GUIDE_URL = (
@@ -16,24 +16,33 @@ PASSWORD_GUIDE_URL = (
 
 
 class ContactsForm:
+    async def _people_registered(self):
+        from .backend.native_authorization import people_registered
+
+        return await self.hass.async_add_executor_job(people_registered, state_path(self.hass))
+
     async def _contacts_form_result(self, user_input):
         password = user_input.get(CONF_CONTACTS_PASSWORD, "").strip()
         if not password:
             return {}, {}
         try:
             runtime = await async_get_runtime(self.hass)
-            error = await runtime.async_validate_contacts_password(password)
+            matches, error = await runtime.async_match_contact_names(password)
         except RuntimeError:
-            error = "contacts_unavailable"
+            return {}, {"base": "contacts_unavailable"}
         if error:
             return {}, {"base": error}
-        return {CONF_CONTACTS_PASSWORD: password}, {}
+        return {CONF_CONTACT_NAMES: matches}, {}
 
-    def _show_contacts_form(self, step_id, errors):
+    def _show_contacts_form(self, errors, user_input):
+        schema = vol.Schema({vol.Optional(CONF_CONTACTS_PASSWORD): SECRET})
+        if errors:
+            # Refill the password field only in the failed form for this flow.
+            schema = self.add_suggested_values_to_schema(schema, user_input)
         return self.async_show_form(
-            step_id=step_id,
+            step_id="icloud_contacts",
             errors=errors,
-            data_schema=vol.Schema({vol.Optional(CONF_CONTACTS_PASSWORD): SECRET}),
+            data_schema=schema,
             description_placeholders={"password_guide_url": PASSWORD_GUIDE_URL},
         )
 
@@ -51,6 +60,8 @@ class FindMyConfigFlow(AppleAuthorizationFlow, ContactsForm, config_entries.Conf
 
     async def _authorized_setup(self):
         self._abort_if_unique_id_configured()
+        if not await self._people_registered():
+            return await self.async_step_icloud_contacts({})
         return await self.async_step_icloud_contacts()
 
     async def async_step_icloud_contacts(self, user_input=None):
@@ -65,7 +76,7 @@ class FindMyConfigFlow(AppleAuthorizationFlow, ContactsForm, config_entries.Conf
                     options=options,
                     description="contacts_matching_saved" if options else None,
                 )
-        return self._show_contacts_form("icloud_contacts", errors)
+        return self._show_contacts_form(errors, user_input)
 
     @staticmethod
     @callback
@@ -75,10 +86,7 @@ class FindMyConfigFlow(AppleAuthorizationFlow, ContactsForm, config_entries.Conf
 
 class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
     async def _friend_location_step(self):
-        from .backend.native_authorization import people_registered
-
-        registered = await self.hass.async_add_executor_job(people_registered, state_path(self.hass))
-        return "friend_locations_completed" if registered else "friend_locations"
+        return "friend_locations_completed" if await self._people_registered() else "friend_locations"
 
     async def async_step_init(self, user_input=None):
         return self.async_show_menu(step_id="init", menu_options=["icloud_contacts", await self._friend_location_step()])
@@ -95,7 +103,7 @@ class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
                     return self.async_create_entry(title="", data=current)
                 self.hass.config_entries.async_update_entry(entry, options={**current, **options})
                 return self.async_abort(reason="contacts_matching_saved")
-        return self._show_contacts_form("icloud_contacts", errors)
+        return self._show_contacts_form(errors, user_input)
 
     async def async_step_friend_locations(self, user_input=None):
         return self.async_show_menu(

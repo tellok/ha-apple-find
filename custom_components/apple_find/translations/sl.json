@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Pokaži imena iz stikov iCloud",
-        "description": "Pokažite imena iz svojih iCloud Contacts na seznamu stikov. Apple Find vsako osebo ujema z e-poštnim naslovom ali telefonsko številko, ki jo uporablja za skupno rabo svoje lokacije. Če ni mogoče najti imena, je na seznamu prikazan e-poštni naslov ali telefonska številka. Če želite vklopiti ujemanje imen, vnesite geslo za aplikacijo, ustvarjeno za isti račun Apple. Če ga želite izklopiti, pustite to polje prazno.\n\n[Ustvarite geslo za aplikacijo]({password_guide_url})",
+        "description": "Za enkratno ujemanje imen vnesite geslo za aplikacijo iz istega računa Apple. Shranijo se samo imena. Za posodobitev imena znova vnesite geslo. Za preskok pustite polje prazno.\n\n[Ustvarite geslo za aplikacijo]({password_guide_url})",
         "data": {
           "contacts_password": "Geslo za določeno aplikacijo"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Seja preverjanja je potekla. Ponovno se prijavite."
     },
     "create_entry": {
-      "contacts_matching_saved": "Pooblastilo iCloud Contacts je bilo shranjeno. Apple Find ujema imena v ozadju, zato lahko traja nekaj časa, da se seznam stikov samodejno posodobi."
+      "contacts_matching_saved": "Ujemanje imen stikov je končano."
     },
     "abort": {
       "already_configured": "Apple Find je že konfiguriran.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Pooblastilo iCloud Contacts je bilo shranjeno. Apple Find ujema imena v ozadju, zato lahko traja nekaj časa, da se seznam stikov samodejno posodobi."
+      "contacts_matching_saved": "Ujemanje imen stikov je končano."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Pokaži imena iz stikov iCloud",
-        "description": "Pokažite imena iz svojih iCloud Contacts na seznamu stikov. Apple Find vsako osebo ujema z e-poštnim naslovom ali telefonsko številko, ki jo uporablja za skupno rabo svoje lokacije. Če ni mogoče najti imena, je na seznamu prikazan e-poštni naslov ali telefonska številka. Če želite vklopiti ujemanje imen, vnesite geslo za aplikacijo, ustvarjeno za isti račun Apple. Če ga želite izklopiti, pustite to polje prazno.\n\n[Ustvarite geslo za aplikacijo]({password_guide_url})",
+        "description": "Za enkratno ujemanje imen vnesite geslo za aplikacijo iz istega računa Apple. Shranijo se samo imena. Za posodobitev imena znova vnesite geslo. Za preskok pustite polje prazno.\n\n[Ustvarite geslo za aplikacijo]({password_guide_url})",
         "data": {
           "contacts_password": "Geslo za določeno aplikacijo"
         }

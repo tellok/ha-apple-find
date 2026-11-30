@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Zobrazit jména z Kontaktů na iCloudu",
-        "description": "Zobrazit jména z vašich kontaktů na iCloudu v seznamu kontaktů. Apple Find porovná každou osobu podle e-mailové adresy nebo telefonního čísla, které používá ke sdílení své polohy. Pokud není nalezeno žádné jméno, zobrazí se v seznamu e-mailová adresa nebo telefonní číslo. Chcete-li zapnout shodu jmen, zadejte heslo pro konkrétní aplikaci vygenerované pro stejný účet Apple. Chcete-li jej vypnout, nechte toto pole prázdné.\n\n[Vytvořte heslo pro konkrétní aplikaci]({password_guide_url})",
+        "description": "Zadejte heslo pro aplikaci ze stejného účtu Apple pro jednorázové přiřazení jmen. Uloží se pouze jména. Chcete-li je aktualizovat, zadejte heslo znovu. Prázdné pole tento krok přeskočí.\n\n[Vytvořte heslo pro konkrétní aplikaci]({password_guide_url})",
         "data": {
           "contacts_password": "Heslo pro konkrétní aplikaci"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Platnost ověřovací relace vypršela. Znovu se přihlaste."
     },
     "create_entry": {
-      "contacts_matching_saved": "Autorizace kontaktů iCloud byla uložena. Apple Find porovnává jména na pozadí, takže může chvíli trvat, než se seznam kontaktů automaticky aktualizuje."
+      "contacts_matching_saved": "Přiřazení jmen kontaktů bylo dokončeno."
     },
     "abort": {
       "already_configured": "Apple Find je již nakonfigurován.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizace kontaktů iCloud byla uložena. Apple Find porovnává jména na pozadí, takže může chvíli trvat, než se seznam kontaktů automaticky aktualizuje."
+      "contacts_matching_saved": "Přiřazení jmen kontaktů bylo dokončeno."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Zobrazit jména z Kontaktů na iCloudu",
-        "description": "Zobrazit jména z vašich kontaktů na iCloudu v seznamu kontaktů. Apple Find porovná každou osobu podle e-mailové adresy nebo telefonního čísla, které používá ke sdílení své polohy. Pokud není nalezeno žádné jméno, zobrazí se v seznamu e-mailová adresa nebo telefonní číslo. Chcete-li zapnout shodu jmen, zadejte heslo pro konkrétní aplikaci vygenerované pro stejný účet Apple. Chcete-li jej vypnout, nechte toto pole prázdné.\n\n[Vytvořte heslo pro konkrétní aplikaci]({password_guide_url})",
+        "description": "Zadejte heslo pro aplikaci ze stejného účtu Apple pro jednorázové přiřazení jmen. Uloží se pouze jména. Chcete-li je aktualizovat, zadejte heslo znovu. Prázdné pole tento krok přeskočí.\n\n[Vytvořte heslo pro konkrétní aplikaci]({password_guide_url})",
         "data": {
           "contacts_password": "Heslo pro konkrétní aplikaci"
         }

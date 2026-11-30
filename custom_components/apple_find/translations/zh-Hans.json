@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "从 iCloud 通讯录填充联系人姓名",
-        "description": "在 Home Assistant 的 Apple Find 联系人列表中显示你保存在 iCloud 通讯录里的姓名。Apple Find 通过共享邮箱或手机号查找对应的联系人，找不到姓名时继续显示邮箱或手机号。要启用此功能，请输入同一 Apple 账户生成的 App 专用密码。留空可关闭。\n\n[如何创建 App 专用密码]({password_guide_url}#中文指南)",
+        "description": "输入同一 Apple 账户的 App 专用密码，按共享邮箱或手机号匹配当前「查找」联系人。每次提交只读取一次 iCloud 通讯录，只保留匹配到的姓名。之后要更新姓名时，请重新输入密码。留空提交可跳过本次匹配。\n\n[如何创建 App 专用密码]({password_guide_url}#中文指南)",
         "data": {
           "contacts_password": "iCloud 通讯录 App 专用密码"
         }
@@ -38,7 +38,7 @@
       "session_expired": "验证会话已过期，请重新登录。"
     },
     "create_entry": {
-      "contacts_matching_saved": "已保存 iCloud 通讯录授权。Apple Find 会在后台匹配联系人姓名，列表可能需要稍等一会儿才会自动更新。"
+      "contacts_matching_saved": "iCloud 通讯录姓名匹配已完成。"
     },
     "abort": {
       "already_configured": "Apple Find 已配置。",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "已保存 iCloud 通讯录授权。Apple Find 会在后台匹配联系人姓名，列表可能需要稍等一会儿才会自动更新。"
+      "contacts_matching_saved": "iCloud 通讯录姓名匹配已完成。"
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "从 iCloud 通讯录填充联系人姓名",
-        "description": "在 Home Assistant 的 Apple Find 联系人列表中显示你保存在 iCloud 通讯录里的姓名。Apple Find 通过共享邮箱或手机号查找对应的联系人，找不到姓名时继续显示邮箱或手机号。要启用此功能，请输入同一 Apple 账户生成的 App 专用密码。留空可关闭。\n\n[如何创建 App 专用密码]({password_guide_url}#中文指南)",
+        "description": "输入同一 Apple 账户的 App 专用密码，按共享邮箱或手机号匹配当前「查找」联系人。每次提交只读取一次 iCloud 通讯录，只保留匹配到的姓名。之后要更新姓名时，请重新输入密码。留空提交可跳过本次匹配。\n\n[如何创建 App 专用密码]({password_guide_url}#中文指南)",
         "data": {
           "contacts_password": "iCloud 通讯录 App 专用密码"
         }

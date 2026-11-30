@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Toan nammen fan iCloud Kontakten",
-        "description": "Lit nammen sjen fan jo iCloud-kontakten yn 'e kontaktlist. Apple Find komt oerien mei elke persoan troch it e-mailadres of telefoannûmer dat se brûke om har lokaasje te dielen. As gjin namme wurdt fûn, toant de list it e-mailadres of telefoannûmer. Om nammen oerienkomst yn te skeakeljen, fier in app-spesifyk wachtwurd yn dat is oanmakke foar itselde Apple-akkount. Lit dit fjild leech litte om it út te skeakeljen.\n\n[Meitsje in app-spesifyk wachtwurd]({password_guide_url})",
+        "description": "Fier in app-spesifyk wachtwurd fan itselde Apple-akkount yn om nammen ien kear te keppeljen. Allinnich de nammen wurde bewarre. Fier it wachtwurd opnij yn om se by te wurkjen. Lit leech om oer te slaan.\n\n[Meitsje in app-spesifyk wachtwurd]({password_guide_url})",
         "data": {
           "contacts_password": "App-spesifike wachtwurd"
         }
@@ -38,7 +38,7 @@
       "session_expired": "De ferifikaasje sesje ferrûn. Oanmelde wer."
     },
     "create_entry": {
-      "contacts_matching_saved": "iCloud Kontakten autorisaasje waard bewarre. Apple Find komt oerien mei nammen op 'e eftergrûn, dus it kin in skoft duorje foar de kontaktlist automatysk bywurke."
+      "contacts_matching_saved": "It keppeljen fan kontaktnammen is klear."
     },
     "abort": {
       "already_configured": "Apple Find is al ynsteld.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "iCloud Kontakten autorisaasje waard bewarre. Apple Find komt oerien mei nammen op 'e eftergrûn, dus it kin in skoft duorje foar de kontaktlist automatysk bywurke."
+      "contacts_matching_saved": "It keppeljen fan kontaktnammen is klear."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Toan nammen fan iCloud Kontakten",
-        "description": "Lit nammen sjen fan jo iCloud-kontakten yn 'e kontaktlist. Apple Find komt oerien mei elke persoan troch it e-mailadres of telefoannûmer dat se brûke om har lokaasje te dielen. As gjin namme wurdt fûn, toant de list it e-mailadres of telefoannûmer. Om nammen oerienkomst yn te skeakeljen, fier in app-spesifyk wachtwurd yn dat is oanmakke foar itselde Apple-akkount. Lit dit fjild leech litte om it út te skeakeljen.\n\n[Meitsje in app-spesifyk wachtwurd]({password_guide_url})",
+        "description": "Fier in app-spesifyk wachtwurd fan itselde Apple-akkount yn om nammen ien kear te keppeljen. Allinnich de nammen wurde bewarre. Fier it wachtwurd opnij yn om se by te wurkjen. Lit leech om oer te slaan.\n\n[Meitsje in app-spesifyk wachtwurd]({password_guide_url})",
         "data": {
           "contacts_password": "App-spesifike wachtwurd"
         }

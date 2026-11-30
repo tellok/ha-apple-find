@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Vis navne fra iCloud-kontakter",
-        "description": "Vis navne fra dine iCloud-kontakter på kontaktlisten. Apple Find matcher hver person med den e-mailadresse eller telefonnummer, de bruger til at dele deres placering. Hvis der ikke findes noget navn, viser listen e-mailadressen eller telefonnummeret. For at aktivere navnematchning skal du indtaste en app-specifik adgangskode, der er genereret til den samme Apple-konto. Lad dette felt stå tomt for at slå det fra.\n\n[Opret en app-specifik adgangskode]({password_guide_url})",
+        "description": "Indtast en app-specifik adgangskode fra den samme Apple-konto for at matche navne én gang. Kun navnene gemmes. Indtast adgangskoden igen for at opdatere navnene. Lad feltet stå tomt for at springe over.\n\n[Opret en app-specifik adgangskode]({password_guide_url})",
         "data": {
           "contacts_password": "App-specifik adgangskode"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Bekræftelsessessionen udløb. Log ind igen."
     },
     "create_entry": {
-      "contacts_matching_saved": "Godkendelsen af ​​iCloud-kontakter blev gemt. Apple Find matcher navne i baggrunden, så det kan tage lidt tid, før kontaktlisten opdateres automatisk."
+      "contacts_matching_saved": "Matchning af kontaktnavne er fuldført."
     },
     "abort": {
       "already_configured": "Apple Find er allerede konfigureret.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Godkendelsen af ​​iCloud-kontakter blev gemt. Apple Find matcher navne i baggrunden, så det kan tage lidt tid, før kontaktlisten opdateres automatisk."
+      "contacts_matching_saved": "Matchning af kontaktnavne er fuldført."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Vis navne fra iCloud-kontakter",
-        "description": "Vis navne fra dine iCloud-kontakter på kontaktlisten. Apple Find matcher hver person med den e-mailadresse eller telefonnummer, de bruger til at dele deres placering. Hvis der ikke findes noget navn, viser listen e-mailadressen eller telefonnummeret. For at aktivere navnematchning skal du indtaste en app-specifik adgangskode, der er genereret til den samme Apple-konto. Lad dette felt stå tomt for at slå det fra.\n\n[Opret en app-specifik adgangskode]({password_guide_url})",
+        "description": "Indtast en app-specifik adgangskode fra den samme Apple-konto for at matche navne én gang. Kun navnene gemmes. Indtast adgangskoden igen for at opdatere navnene. Lad feltet stå tomt for at springe over.\n\n[Opret en app-specifik adgangskode]({password_guide_url})",
         "data": {
           "contacts_password": "App-specifik adgangskode"
         }

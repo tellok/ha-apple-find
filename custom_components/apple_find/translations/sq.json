@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Shfaq emrat nga iCloud Contacts",
-        "description": "Shfaqni emrat nga Kontaktet tuaja iCloud në listën e kontakteve. Apple Find përputhet me çdo person me adresën e emailit ose numrin e telefonit që përdorin për të ndarë vendndodhjen e tyre. Nëse nuk gjendet asnjë emër, lista tregon adresën e emailit ose numrin e telefonit. Për të aktivizuar përputhjen e emrit, futni një fjalëkalim specifik të aplikacionit të krijuar për të njëjtën llogari Apple. Lëreni këtë fushë bosh për ta fikur.\n\n[Krijo një fjalëkalim specifik për aplikacionin]({password_guide_url})",
+        "description": "Futni një fjalëkalim specifik për aplikacionin nga e njëjta llogari Apple për të përputhur emrat një herë. Ruhen vetëm emrat. Futeni përsëri fjalëkalimin për t’i përditësuar. Lëreni fushën bosh për ta kapërcyer.\n\n[Krijo një fjalëkalim specifik për aplikacionin]({password_guide_url})",
         "data": {
           "contacts_password": "Fjalëkalim specifik për aplikacionin"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Seanca e verifikimit skadoi. Hyni përsëri."
     },
     "create_entry": {
-      "contacts_matching_saved": "Autorizimi i iCloud Contacts u ruajt. Apple Find përputhet me emrat në sfond, kështu që mund të duhet pak kohë që lista e kontakteve të përditësohet automatikisht."
+      "contacts_matching_saved": "Përputhja e emrave të kontakteve përfundoi."
     },
     "abort": {
       "already_configured": "Apple Find është konfiguruar tashmë.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autorizimi i iCloud Contacts u ruajt. Apple Find përputhet me emrat në sfond, kështu që mund të duhet pak kohë që lista e kontakteve të përditësohet automatikisht."
+      "contacts_matching_saved": "Përputhja e emrave të kontakteve përfundoi."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Shfaq emrat nga iCloud Contacts",
-        "description": "Shfaqni emrat nga Kontaktet tuaja iCloud në listën e kontakteve. Apple Find përputhet me çdo person me adresën e emailit ose numrin e telefonit që përdorin për të ndarë vendndodhjen e tyre. Nëse nuk gjendet asnjë emër, lista tregon adresën e emailit ose numrin e telefonit. Për të aktivizuar përputhjen e emrit, futni një fjalëkalim specifik të aplikacionit të krijuar për të njëjtën llogari Apple. Lëreni këtë fushë bosh për ta fikur.\n\n[Krijo një fjalëkalim specifik për aplikacionin]({password_guide_url})",
+        "description": "Futni një fjalëkalim specifik për aplikacionin nga e njëjta llogari Apple për të përputhur emrat një herë. Ruhen vetëm emrat. Futeni përsëri fjalëkalimin për t’i përditësuar. Lëreni fushën bosh për ta kapërcyer.\n\n[Krijo një fjalëkalim specifik për aplikacionin]({password_guide_url})",
         "data": {
           "contacts_password": "Fjalëkalim specifik për aplikacionin"
         }

@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Mostra els noms dels contactes d'iCloud",
-        "description": "Mostra els noms dels teus contactes d'iCloud a la llista de contactes. Apple Find coincideix amb cada persona per l'adreça de correu electrònic o el número de telèfon que utilitzen per compartir la seva ubicació. Si no es troba cap nom, la llista mostra l'adreça de correu electrònic o el número de telèfon. Per activar la concordança de noms, introduïu una contrasenya específica de l'aplicació generada per al mateix compte d'Apple. Deixeu aquest camp en blanc per desactivar-lo.\n\n[Creeu una contrasenya específica de l'aplicació]({password_guide_url})",
+        "description": "Introduïu una contrasenya específica de l’aplicació del mateix compte d’Apple per fer coincidir els noms una vegada. Només es desen els noms. Torneu a introduir la contrasenya per actualitzar-los. Deixeu el camp buit per ometre aquest pas.\n\n[Creeu una contrasenya específica de l'aplicació]({password_guide_url})",
         "data": {
           "contacts_password": "Contrasenya específica de l'aplicació"
         }
@@ -38,7 +38,7 @@
       "session_expired": "La sessió de verificació ha caducat. Torna a iniciar la sessió."
     },
     "create_entry": {
-      "contacts_matching_saved": "S'ha desat l'autorització dels contactes d'iCloud. Apple Find coincideix amb els noms en segon pla, de manera que la llista de contactes pot trigar una mica a actualitzar-se automàticament."
+      "contacts_matching_saved": "S’ha completat la coincidència de noms."
     },
     "abort": {
       "already_configured": "Apple Find ja està configurat.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "S'ha desat l'autorització dels contactes d'iCloud. Apple Find coincideix amb els noms en segon pla, de manera que la llista de contactes pot trigar una mica a actualitzar-se automàticament."
+      "contacts_matching_saved": "S’ha completat la coincidència de noms."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Mostra els noms dels contactes d'iCloud",
-        "description": "Mostra els noms dels teus contactes d'iCloud a la llista de contactes. Apple Find coincideix amb cada persona per l'adreça de correu electrònic o el número de telèfon que utilitzen per compartir la seva ubicació. Si no es troba cap nom, la llista mostra l'adreça de correu electrònic o el número de telèfon. Per activar la concordança de noms, introduïu una contrasenya específica de l'aplicació generada per al mateix compte d'Apple. Deixeu aquest camp en blanc per desactivar-lo.\n\n[Creeu una contrasenya específica de l'aplicació]({password_guide_url})",
+        "description": "Introduïu una contrasenya específica de l’aplicació del mateix compte d’Apple per fer coincidir els noms una vegada. Només es desen els noms. Torneu a introduir la contrasenya per actualitzar-los. Deixeu el camp buit per ometre aquest pas.\n\n[Creeu una contrasenya específica de l'aplicació]({password_guide_url})",
         "data": {
           "contacts_password": "Contrasenya específica de l'aplicació"
         }

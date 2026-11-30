@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Pokaż nazwy z Kontaktów iCloud",
-        "description": "Pokaż nazwiska z kontaktów iCloud na liście kontaktów. Apple Find dopasowuje każdą osobę na podstawie adresu e-mail lub numeru telefonu, którego używają do udostępniania swojej lokalizacji. Jeśli nie zostanie znalezione żadne nazwisko, na liście pojawi się adres e-mail lub numer telefonu. Aby włączyć dopasowywanie nazw, wprowadź hasło aplikacji wygenerowane dla tego samego konta Apple. Pozostaw to pole puste, aby je wyłączyć.\n\n[Utwórz hasło specyficzne dla aplikacji]({password_guide_url})",
+        "description": "Wpisz hasło aplikacji z tego samego konta Apple, aby jednorazowo dopasować nazwy kontaktów. Zapisywane są tylko nazwy. Aby je zaktualizować, wpisz hasło ponownie. Pozostaw pole puste, aby pominąć ten krok.\n\n[Utwórz hasło specyficzne dla aplikacji]({password_guide_url})",
         "data": {
           "contacts_password": "Hasło specyficzne dla aplikacji"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Sesja weryfikacyjna wygasła. Zaloguj się ponownie."
     },
     "create_entry": {
-      "contacts_matching_saved": "Autoryzacja Kontaktów iCloud została zapisana. Funkcja Apple Find dopasowuje nazwiska w tle, więc automatyczna aktualizacja listy kontaktów może chwilę potrwać."
+      "contacts_matching_saved": "Dopasowywanie nazw kontaktów zostało zakończone."
     },
     "abort": {
       "already_configured": "Usługa Apple Find jest już skonfigurowana.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Autoryzacja Kontaktów iCloud została zapisana. Funkcja Apple Find dopasowuje nazwiska w tle, więc automatyczna aktualizacja listy kontaktów może chwilę potrwać."
+      "contacts_matching_saved": "Dopasowywanie nazw kontaktów zostało zakończone."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Pokaż nazwy z Kontaktów iCloud",
-        "description": "Pokaż nazwiska z kontaktów iCloud na liście kontaktów. Apple Find dopasowuje każdą osobę na podstawie adresu e-mail lub numeru telefonu, którego używają do udostępniania swojej lokalizacji. Jeśli nie zostanie znalezione żadne nazwisko, na liście pojawi się adres e-mail lub numer telefonu. Aby włączyć dopasowywanie nazw, wprowadź hasło aplikacji wygenerowane dla tego samego konta Apple. Pozostaw to pole puste, aby je wyłączyć.\n\n[Utwórz hasło specyficzne dla aplikacji]({password_guide_url})",
+        "description": "Wpisz hasło aplikacji z tego samego konta Apple, aby jednorazowo dopasować nazwy kontaktów. Zapisywane są tylko nazwy. Aby je zaktualizować, wpisz hasło ponownie. Pozostaw pole puste, aby pominąć ten krok.\n\n[Utwórz hasło specyficzne dla aplikacji]({password_guide_url})",
         "data": {
           "contacts_password": "Hasło specyficzne dla aplikacji"
         }

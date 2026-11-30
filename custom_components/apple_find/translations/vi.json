@@ -3,7 +3,7 @@
     "step": {
       "icloud_contacts": {
         "title": "Hiển thị tên từ Danh bạ iCloud",
-        "description": "Hiển thị tên từ Danh bạ iCloud của bạn trong danh sách liên hệ. Apple Find khớp từng người theo địa chỉ email hoặc số điện thoại họ sử dụng để chia sẻ vị trí của mình. Nếu không tìm thấy tên, danh sách sẽ hiển thị địa chỉ email hoặc số điện thoại. Để bật tính năng khớp tên, hãy nhập mật khẩu dành riêng cho ứng dụng được tạo cho cùng một Tài khoản Apple. Để trống trường này để tắt nó.\n\n[Tạo mật khẩu dành riêng cho ứng dụng]({password_guide_url})",
+        "description": "Nhập mật khẩu dành riêng cho ứng dụng từ cùng một Tài khoản Apple để đối chiếu tên một lần. Chỉ lưu các tên khớp. Nhập lại mật khẩu để cập nhật tên. Để trống trường này nếu muốn bỏ qua.\n\n[Tạo mật khẩu dành riêng cho ứng dụng]({password_guide_url})",
         "data": {
           "contacts_password": "Mật khẩu dành riêng cho ứng dụng"
         }
@@ -38,7 +38,7 @@
       "session_expired": "Phiên xác minh đã hết hạn. Đăng nhập lại."
     },
     "create_entry": {
-      "contacts_matching_saved": "Ủy quyền Danh bạ iCloud đã được lưu. Apple Find khớp các tên ở chế độ nền nên có thể mất chút thời gian để danh sách liên hệ tự động cập nhật."
+      "contacts_matching_saved": "Đã hoàn tất đối chiếu tên liên hệ."
     },
     "abort": {
       "already_configured": "Apple Find đã được định cấu hình.",
@@ -49,7 +49,7 @@
   },
   "options": {
     "abort": {
-      "contacts_matching_saved": "Ủy quyền Danh bạ iCloud đã được lưu. Apple Find khớp các tên ở chế độ nền nên có thể mất chút thời gian để danh sách liên hệ tự động cập nhật."
+      "contacts_matching_saved": "Đã hoàn tất đối chiếu tên liên hệ."
     },
     "step": {
       "init": {
@@ -62,7 +62,7 @@
       },
       "icloud_contacts": {
         "title": "Hiển thị tên từ Danh bạ iCloud",
-        "description": "Hiển thị tên từ Danh bạ iCloud của bạn trong danh sách liên hệ. Apple Find khớp từng người theo địa chỉ email hoặc số điện thoại họ sử dụng để chia sẻ vị trí của mình. Nếu không tìm thấy tên, danh sách sẽ hiển thị địa chỉ email hoặc số điện thoại. Để bật tính năng khớp tên, hãy nhập mật khẩu dành riêng cho ứng dụng được tạo cho cùng một Tài khoản Apple. Để trống trường này để tắt nó.\n\n[Tạo mật khẩu dành riêng cho ứng dụng]({password_guide_url})",
+        "description": "Nhập mật khẩu dành riêng cho ứng dụng từ cùng một Tài khoản Apple để đối chiếu tên một lần. Chỉ lưu các tên khớp. Nhập lại mật khẩu để cập nhật tên. Để trống trường này nếu muốn bỏ qua.\n\n[Tạo mật khẩu dành riêng cho ứng dụng]({password_guide_url})",
         "data": {
           "contacts_password": "Mật khẩu dành riêng cho ứng dụng"
         }
