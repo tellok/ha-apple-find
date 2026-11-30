@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "הרשמה להצגת מיקומי חברים",
-        "description": "הרישום הידני למיקומי חברים מושהה זמנית.\n\n[הצגת פרטים ועדכונים על בעיית הרישום ב־GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple דוחה כעת בקשות רישום חדשות. הרישום הידני למיקומי חברים מושהה זמנית.\n\n[הצגת פרטים ועדכונים על בעיית הרישום ב־GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "הרשמה להצגת מיקומי חברים (הושלם)",
-        "description": "רישום מיקומי החברים פעיל.\n\n[הצגת פרטים ועדכונים על בעיית הרישום ב־GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "רישום מיקומי החברים פעיל.\n\n[הצגת פרטים ועדכונים על בעיית הרישום ב־GitHub]({issue_url})"
       }
     },
     "error": {

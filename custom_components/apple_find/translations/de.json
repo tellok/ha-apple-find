@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registrierung zum Anzeigen von Freundesstandorten",
-        "description": "Die manuelle Registrierung für Freundesstandorte ist vorübergehend ausgesetzt.\n\n[Details und Neuigkeiten zum Registrierungsproblem auf GitHub ansehen]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple lehnt neue Registrierungen derzeit ab. Die manuelle Registrierung für Freundesstandorte ist vorübergehend ausgesetzt.\n\n[Details und Neuigkeiten zum Registrierungsproblem auf GitHub ansehen]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registrierung zum Anzeigen von Freundesstandorten (Abgeschlossen)",
-        "description": "Die Standortfreigabe von Freunden ist eingerichtet.\n\n[Details und Neuigkeiten zum Registrierungsproblem auf GitHub ansehen]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Die Standortfreigabe von Freunden ist eingerichtet.\n\n[Details und Neuigkeiten zum Registrierungsproblem auf GitHub ansehen]({issue_url})"
       }
     },
     "error": {

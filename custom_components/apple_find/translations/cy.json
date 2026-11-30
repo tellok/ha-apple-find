@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Cofrestru i weld lleoliadau ffrindiau",
-        "description": "Mae cofrestru lleoliadau ffrindiau â llaw wedi’i oedi dros dro.\n\n[Gweld manylion a diweddariadau am y broblem gofrestru ar GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Mae Apple yn gwrthod cofrestriadau newydd ar hyn o bryd. Mae cofrestru lleoliadau ffrindiau â llaw wedi’i oedi dros dro.\n\n[Gweld manylion a diweddariadau am y broblem gofrestru ar GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Cofrestru i weld lleoliadau ffrindiau (Wedi’i gwblhau)",
-        "description": "Mae lleoliadau ffrindiau wedi’u galluogi.\n\n[Gweld manylion a diweddariadau am y broblem gofrestru ar GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Mae lleoliadau ffrindiau wedi’u galluogi.\n\n[Gweld manylion a diweddariadau am y broblem gofrestru ar GitHub]({issue_url})"
       }
     },
     "error": {

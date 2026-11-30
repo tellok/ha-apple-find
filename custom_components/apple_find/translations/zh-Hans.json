@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "注册以查看好友位置",
-        "description": "好友位置手动注册已暂时关闭。已有的有效注册可继续使用。\n\n[在 GitHub 上查看好友注册问题的详情和最新进展]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple 目前拒绝新的好友位置注册请求。好友位置手动注册已暂时关闭。已有的有效注册可继续使用。\n\n[在 GitHub 上查看好友注册问题的详情和最新进展]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "注册以查看好友位置（已完成）",
-        "description": "好友位置注册已生效。\n\n[在 GitHub 上查看好友注册问题的详情和最新进展]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "好友位置注册已生效。\n\n[在 GitHub 上查看好友注册问题的详情和最新进展]({issue_url})"
       }
     },
     "error": {

@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registriere, zum d Standört vo Fründe z gseh",
-        "description": "D manuelli Registrierig für Fründesstandort isch vorübergehend pausiert.\n\n[Details und Neuigkeite zum Registrierigsproblem uf GitHub aluege]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple lehnt neui Registrierige im Momänt ab. D manuelli Registrierig für Fründesstandort isch vorübergehend pausiert.\n\n[Details und Neuigkeite zum Registrierigsproblem uf GitHub aluege]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registriere, zum d Standört vo Fründe z gseh (Abgschlosse)",
-        "description": "D Standortfreigab vo Fründe isch iigrichtet.\n\n[Details und Neuigkeite zum Registrierigsproblem uf GitHub aluege]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "D Standortfreigab vo Fründe isch iigrichtet.\n\n[Details und Neuigkeite zum Registrierigsproblem uf GitHub aluege]({issue_url})"
       }
     },
     "error": {

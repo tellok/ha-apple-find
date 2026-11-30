@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registrearje om lokaasjes fan freonen te sjen",
-        "description": "Hânmjittige registraasje foar freonelokaasjes is tydlik ûnderbrutsen.\n\n[Besjoch details en nijs oer it registraasjeprobleem op GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple wiist nije registraasjes op it stuit ôf. Hânmjittige registraasje foar freonelokaasjes is tydlik ûnderbrutsen.\n\n[Besjoch details en nijs oer it registraasjeprobleem op GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registrearje om lokaasjes fan freonen te sjen (Foltôge)",
-        "description": "Freonelokaasjes binne ynskeakele.\n\n[Besjoch details en nijs oer it registraasjeprobleem op GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Freonelokaasjes binne ynskeakele.\n\n[Besjoch details en nijs oer it registraasjeprobleem op GitHub]({issue_url})"
       }
     },
     "error": {

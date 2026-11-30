@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Daftar untuk melihat lokasi teman",
-        "description": "Pendaftaran manual lokasi teman dijeda sementara.\n\n[Lihat detail dan perkembangan masalah pendaftaran di GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple saat ini menolak pendaftaran baru. Pendaftaran manual lokasi teman dijeda sementara.\n\n[Lihat detail dan perkembangan masalah pendaftaran di GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Daftar untuk melihat lokasi teman (Selesai)",
-        "description": "Pendaftaran lokasi teman aktif.\n\n[Lihat detail dan perkembangan masalah pendaftaran di GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Pendaftaran lokasi teman aktif.\n\n[Lihat detail dan perkembangan masalah pendaftaran di GitHub]({issue_url})"
       }
     },
     "error": {

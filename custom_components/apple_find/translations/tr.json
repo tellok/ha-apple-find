@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Arkadaşların konumlarını görmek için kaydol",
-        "description": "Arkadaş konumları için elle kayıt geçici olarak duraklatıldı.\n\n[Kayıt sorununun ayrıntılarını ve güncel durumunu GitHub’da görün]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple şu anda yeni kayıtları reddediyor. Arkadaş konumları için elle kayıt geçici olarak duraklatıldı.\n\n[Kayıt sorununun ayrıntılarını ve güncel durumunu GitHub’da görün]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Arkadaşların konumlarını görmek için kaydol (Tamamlandı)",
-        "description": "Arkadaş konumları için kayıt etkin.\n\n[Kayıt sorununun ayrıntılarını ve güncel durumunu GitHub’da görün]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Arkadaş konumları için kayıt etkin.\n\n[Kayıt sorununun ayrıntılarını ve güncel durumunu GitHub’da görün]({issue_url})"
       }
     },
     "error": {

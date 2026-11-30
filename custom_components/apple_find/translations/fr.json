@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "S’inscrire pour voir la position des amis",
-        "description": "L’inscription manuelle pour localiser les amis est temporairement suspendue.\n\n[Consulter les détails et l’avancement du problème d’inscription sur GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple refuse actuellement les nouvelles inscriptions. L’inscription manuelle pour localiser les amis est temporairement suspendue.\n\n[Consulter les détails et l’avancement du problème d’inscription sur GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "S’inscrire pour voir la position des amis (Terminé)",
-        "description": "La localisation des amis est activée.\n\n[Consulter les détails et l’avancement du problème d’inscription sur GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "La localisation des amis est activée.\n\n[Consulter les détails et l’avancement du problème d’inscription sur GitHub]({issue_url})"
       }
     },
     "error": {

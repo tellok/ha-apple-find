@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registrácia na zobrazenie polohy priateľov",
-        "description": "Manuálna registrácia polohy priateľov je dočasne pozastavená.\n\n[Zobraziť podrobnosti a novinky o probléme s registráciou na GitHube]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple momentálne odmieta nové registrácie. Manuálna registrácia polohy priateľov je dočasne pozastavená.\n\n[Zobraziť podrobnosti a novinky o probléme s registráciou na GitHube]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registrácia na zobrazenie polohy priateľov (Dokončené)",
-        "description": "Registrácia polohy priateľov je aktívna.\n\n[Zobraziť podrobnosti a novinky o probléme s registráciou na GitHube]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Registrácia polohy priateľov je aktívna.\n\n[Zobraziť podrobnosti a novinky o probléme s registráciou na GitHube]({issue_url})"
       }
     },
     "error": {

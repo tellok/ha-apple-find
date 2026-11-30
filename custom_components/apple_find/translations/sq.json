@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Regjistrohu për të parë vendndodhjet e miqve",
-        "description": "Regjistrimi manual për vendndodhjet e miqve është pezulluar përkohësisht.\n\n[Shihni hollësitë dhe të rejat për problemin e regjistrimit në GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple aktualisht refuzon regjistrimet e reja. Regjistrimi manual për vendndodhjet e miqve është pezulluar përkohësisht.\n\n[Shihni hollësitë dhe të rejat për problemin e regjistrimit në GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Regjistrohu për të parë vendndodhjet e miqve (Përfunduar)",
-        "description": "Regjistrimi për vendndodhjet e miqve është aktiv.\n\n[Shihni hollësitë dhe të rejat për problemin e regjistrimit në GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Regjistrimi për vendndodhjet e miqve është aktiv.\n\n[Shihni hollësitë dhe të rejat për problemin e regjistrimit në GitHub]({issue_url})"
       }
     },
     "error": {

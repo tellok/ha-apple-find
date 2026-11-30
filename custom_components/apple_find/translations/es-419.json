@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registrarse para ver la ubicación de amigos",
-        "description": "El registro manual para localizar amigos está suspendido temporalmente.\n\n[Ver los detalles y las novedades del problema de registro en GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple rechaza actualmente los nuevos registros. El registro manual para localizar amigos está suspendido temporalmente.\n\n[Ver los detalles y las novedades del problema de registro en GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registrarse para ver la ubicación de amigos (Completado)",
-        "description": "El registro de ubicaciones de amigos está activo.\n\n[Ver los detalles y las novedades del problema de registro en GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "El registro de ubicaciones de amigos está activo.\n\n[Ver los detalles y las novedades del problema de registro en GitHub]({issue_url})"
       }
     },
     "error": {

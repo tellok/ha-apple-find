@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registriĝi por vidi la lokojn de amikoj",
-        "description": "Mana registrado por lokoj de amikoj estas provizore paŭzita.\n\n[Vidu detalojn kaj novaĵojn pri la registra problemo ĉe GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple nuntempe malakceptas novajn registriĝojn. Mana registrado por lokoj de amikoj estas provizore paŭzita.\n\n[Vidu detalojn kaj novaĵojn pri la registra problemo ĉe GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registriĝi por vidi la lokojn de amikoj (Finita)",
-        "description": "Amikaj lokoj estas ebligitaj.\n\n[Vidu detalojn kaj novaĵojn pri la registra problemo ĉe GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Amikaj lokoj estas ebligitaj.\n\n[Vidu detalojn kaj novaĵojn pri la registra problemo ĉe GitHub]({issue_url})"
       }
     },
     "error": {

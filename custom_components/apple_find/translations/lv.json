@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Reģistrēties, lai redzētu draugu atrašanās vietas",
-        "description": "Draugu atrašanās vietas manuālā reģistrācija ir īslaicīgi apturēta.\n\n[Skatīt reģistrācijas problēmas aprakstu un jaunāko informāciju vietnē GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple pašlaik noraida jaunus reģistrācijas pieprasījumus. Draugu atrašanās vietas manuālā reģistrācija ir īslaicīgi apturēta.\n\n[Skatīt reģistrācijas problēmas aprakstu un jaunāko informāciju vietnē GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Reģistrēties, lai redzētu draugu atrašanās vietas (Pabeigts)",
-        "description": "Draugu atrašanās vietas reģistrācija ir aktīva.\n\n[Skatīt reģistrācijas problēmas aprakstu un jaunāko informāciju vietnē GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Draugu atrašanās vietas reģistrācija ir aktīva.\n\n[Skatīt reģistrācijas problēmas aprakstu un jaunāko informāciju vietnē GitHub]({issue_url})"
       }
     },
     "error": {

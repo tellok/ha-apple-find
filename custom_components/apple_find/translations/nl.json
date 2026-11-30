@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registreren om locaties van vrienden te bekijken",
-        "description": "Handmatige registratie voor vriendlocaties is tijdelijk gepauzeerd.\n\n[Bekijk de details en voortgang van het registratieprobleem op GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple weigert momenteel nieuwe registraties. Handmatige registratie voor vriendlocaties is tijdelijk gepauzeerd.\n\n[Bekijk de details en voortgang van het registratieprobleem op GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registreren om locaties van vrienden te bekijken (Voltooid)",
-        "description": "De registratie voor vriendlocaties is actief.\n\n[Bekijk de details en voortgang van het registratieprobleem op GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "De registratie voor vriendlocaties is actief.\n\n[Bekijk de details en voortgang van het registratieprobleem op GitHub]({issue_url})"
       }
     },
     "error": {

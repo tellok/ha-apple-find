@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Cláraigh chun suíomhanna cairde a fheiceáil",
-        "description": "Tá clárú láimhe do shuíomhanna cairde ar sos go sealadach.\n\n[Féach ar shonraí agus ar nuashonruithe faoin bhfadhb chlárúcháin ar GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Diúltaíonn Apple do chlárúcháin nua faoi láthair. Tá clárú láimhe do shuíomhanna cairde ar sos go sealadach.\n\n[Féach ar shonraí agus ar nuashonruithe faoin bhfadhb chlárúcháin ar GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Cláraigh chun suíomhanna cairde a fheiceáil (Críochnaithe)",
-        "description": "Tá suíomhanna cairde cumasaithe.\n\n[Féach ar shonraí agus ar nuashonruithe faoin bhfadhb chlárúcháin ar GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Tá suíomhanna cairde cumasaithe.\n\n[Féach ar shonraí agus ar nuashonruithe faoin bhfadhb chlárúcháin ar GitHub]({issue_url})"
       }
     },
     "error": {

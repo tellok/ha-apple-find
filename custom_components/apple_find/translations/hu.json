@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Regisztráció az ismerősök helyzetének megtekintéséhez",
-        "description": "Az ismerősök helyzetének kézi regisztrációja átmenetileg szünetel.\n\n[A regisztrációs probléma részletei és fejleményei a GitHubon]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Az Apple jelenleg elutasítja az új regisztrációkat. Az ismerősök helyzetének kézi regisztrációja átmenetileg szünetel.\n\n[A regisztrációs probléma részletei és fejleményei a GitHubon]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Regisztráció az ismerősök helyzetének megtekintéséhez (Kész)",
-        "description": "Az ismerősök helyzetének regisztrációja aktív.\n\n[A regisztrációs probléma részletei és fejleményei a GitHubon]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Az ismerősök helyzetének regisztrációja aktív.\n\n[A regisztrációs probléma részletei és fejleményei a GitHubon]({issue_url})"
       }
     },
     "error": {

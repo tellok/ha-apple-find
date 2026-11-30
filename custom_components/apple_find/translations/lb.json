@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registréiere fir d'Standuerter vu Frënn ze gesinn",
-        "description": "Déi manuell Registréierung fir d'Standuerter vu Frënn ass temporär ausgesat.\n\n[Detailer an Neiegkeeten zum Registréierungsproblem op GitHub kucken]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple refuséiert de Moment nei Registréierungen. Déi manuell Registréierung fir d'Standuerter vu Frënn ass temporär ausgesat.\n\n[Detailer an Neiegkeeten zum Registréierungsproblem op GitHub kucken]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registréiere fir d'Standuerter vu Frënn ze gesinn (Ofgeschloss)",
-        "description": "D'Registréierung fir Frënn ass aktiv.\n\n[Detailer an Neiegkeeten zum Registréierungsproblem op GitHub kucken]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "D'Registréierung fir Frënn ass aktiv.\n\n[Detailer an Neiegkeeten zum Registréierungsproblem op GitHub kucken]({issue_url})"
       }
     },
     "error": {

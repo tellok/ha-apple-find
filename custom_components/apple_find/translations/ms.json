@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Daftar untuk melihat lokasi rakan",
-        "description": "Pendaftaran manual lokasi rakan dijeda buat sementara waktu.\n\n[Lihat butiran dan perkembangan isu pendaftaran di GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple kini menolak pendaftaran baharu. Pendaftaran manual lokasi rakan dijeda buat sementara waktu.\n\n[Lihat butiran dan perkembangan isu pendaftaran di GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Daftar untuk melihat lokasi rakan (Selesai)",
-        "description": "Pendaftaran lokasi rakan aktif.\n\n[Lihat butiran dan perkembangan isu pendaftaran di GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Pendaftaran lokasi rakan aktif.\n\n[Lihat butiran dan perkembangan isu pendaftaran di GitHub]({issue_url})"
       }
     },
     "error": {

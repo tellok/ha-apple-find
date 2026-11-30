@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Đăng ký để xem vị trí bạn bè",
-        "description": "Tạm dừng đăng ký thủ công vị trí bạn bè.\n\n[Xem chi tiết và tiến độ xử lý vấn đề đăng ký trên GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple hiện từ chối các yêu cầu đăng ký mới. Tạm dừng đăng ký thủ công vị trí bạn bè.\n\n[Xem chi tiết và tiến độ xử lý vấn đề đăng ký trên GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Đăng ký để xem vị trí bạn bè (Hoàn tất)",
-        "description": "Đăng ký vị trí bạn bè đang hoạt động.\n\n[Xem chi tiết và tiến độ xử lý vấn đề đăng ký trên GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Đăng ký vị trí bạn bè đang hoạt động.\n\n[Xem chi tiết và tiến độ xử lý vấn đề đăng ký trên GitHub]({issue_url})"
       }
     },
     "error": {

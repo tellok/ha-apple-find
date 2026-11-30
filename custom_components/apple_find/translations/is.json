@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Skráning til að sjá staðsetningu vina",
-        "description": "Handvirk skráning fyrir staðsetningu vina er tímabundið í bið.\n\n[Sjá nánari upplýsingar og fréttir af skráningarvandanum á GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple hafnar nýjum skráningum eins og stendur. Handvirk skráning fyrir staðsetningu vina er tímabundið í bið.\n\n[Sjá nánari upplýsingar og fréttir af skráningarvandanum á GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Skráning til að sjá staðsetningu vina (Lokið)",
-        "description": "Skráning fyrir staðsetningu vina er virk.\n\n[Sjá nánari upplýsingar og fréttir af skráningarvandanum á GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Skráning fyrir staðsetningu vina er virk.\n\n[Sjá nánari upplýsingar og fréttir af skráningarvandanum á GitHub]({issue_url})"
       }
     },
     "error": {

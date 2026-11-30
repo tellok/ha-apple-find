@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Rekisteröidy katsomaan ystävien sijainteja",
-        "description": "Ystävien sijaintien manuaalinen rekisteröinti on tilapäisesti keskeytetty.\n\n[Katso rekisteröintiongelman tiedot ja uusin tilanne GitHubista]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple hylkää tällä hetkellä uudet rekisteröinnit. Ystävien sijaintien manuaalinen rekisteröinti on tilapäisesti keskeytetty.\n\n[Katso rekisteröintiongelman tiedot ja uusin tilanne GitHubista]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Rekisteröidy katsomaan ystävien sijainteja (Valmis)",
-        "description": "Ystävien sijaintien rekisteröinti on voimassa.\n\n[Katso rekisteröintiongelman tiedot ja uusin tilanne GitHubista]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Ystävien sijaintien rekisteröinti on voimassa.\n\n[Katso rekisteröintiongelman tiedot ja uusin tilanne GitHubista]({issue_url})"
       }
     },
     "error": {

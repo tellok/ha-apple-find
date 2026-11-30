@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registruotis norint matyti draugų vietą",
-        "description": "Rankinė draugų vietos registracija laikinai sustabdyta.\n\n[Peržiūrėti registracijos problemos informaciją ir naujienas „GitHub“]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Šiuo metu „Apple“ atmeta naujas registracijos užklausas. Rankinė draugų vietos registracija laikinai sustabdyta.\n\n[Peržiūrėti registracijos problemos informaciją ir naujienas „GitHub“]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registruotis norint matyti draugų vietą (Baigta)",
-        "description": "Draugų vietos registracija aktyvi.\n\n[Peržiūrėti registracijos problemos informaciją ir naujienas „GitHub“]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Draugų vietos registracija aktyvi.\n\n[Peržiūrėti registracijos problemos informaciją ir naujienas „GitHub“]({issue_url})"
       }
     },
     "error": {

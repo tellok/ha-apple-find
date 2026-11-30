@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registra’t per veure la ubicació dels amics",
-        "description": "El registre manual per localitzar amics està suspès temporalment.\n\n[Consulta els detalls i les novetats del problema de registre a GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple rebutja actualment els registres nous. El registre manual per localitzar amics està suspès temporalment.\n\n[Consulta els detalls i les novetats del problema de registre a GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registra’t per veure la ubicació dels amics (Completat)",
-        "description": "La ubicació dels amics està activada.\n\n[Consulta els detalls i les novetats del problema de registre a GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "La ubicació dels amics està activada.\n\n[Consulta els detalls i les novetats del problema de registre a GitHub]({issue_url})"
       }
     },
     "error": {

@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registar para ver a localização dos amigos",
-        "description": "O registo manual para localizar amigos está temporariamente suspenso.\n\n[Ver detalhes e novidades sobre o problema de registo no GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "A Apple está a recusar novos registos. O registo manual para localizar amigos está temporariamente suspenso.\n\n[Ver detalhes e novidades sobre o problema de registo no GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registar para ver a localização dos amigos (Concluído)",
-        "description": "O registo para localizar amigos está ativo.\n\n[Ver detalhes e novidades sobre o problema de registo no GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "O registo para localizar amigos está ativo.\n\n[Ver detalhes e novidades sobre o problema de registo no GitHub]({issue_url})"
       }
     },
     "error": {

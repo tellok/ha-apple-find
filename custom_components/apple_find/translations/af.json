@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registreer om vriende se liggings te sien",
-        "description": "Handmatige vrienderegistrasie is tydelik onderbreek.\n\n[Bekyk besonderhede en opdaterings oor die registrasieprobleem op GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple weier tans nuwe registrasies. Handmatige vrienderegistrasie is tydelik onderbreek.\n\n[Bekyk besonderhede en opdaterings oor die registrasieprobleem op GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registreer om vriende se liggings te sien (Voltooi)",
-        "description": "Vriendeliggings is geaktiveer.\n\n[Bekyk besonderhede en opdaterings oor die registrasieprobleem op GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Vriendeliggings is geaktiveer.\n\n[Bekyk besonderhede en opdaterings oor die registrasieprobleem op GitHub]({issue_url})"
       }
     },
     "error": {

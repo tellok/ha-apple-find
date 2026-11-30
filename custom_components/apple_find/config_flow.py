@@ -100,7 +100,7 @@ class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
     async def async_step_friend_locations(self, user_input=None):
         return self.async_show_menu(
             step_id=await self._friend_location_step(),
-            menu_options=["init"],
+            menu_options=[],
             description_placeholders={"issue_url": FRIEND_REGISTRATION_ISSUE},
         )
 

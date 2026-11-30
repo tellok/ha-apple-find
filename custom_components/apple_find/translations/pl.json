@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Zarejestruj się, aby zobaczyć lokalizacje znajomych",
-        "description": "Ręczna rejestracja lokalizacji znajomych jest tymczasowo wstrzymana.\n\n[Zobacz szczegóły problemu z rejestracją i postępy prac na GitHubie]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple obecnie odrzuca nowe rejestracje. Ręczna rejestracja lokalizacji znajomych jest tymczasowo wstrzymana.\n\n[Zobacz szczegóły problemu z rejestracją i postępy prac na GitHubie]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Zarejestruj się, aby zobaczyć lokalizacje znajomych (Ukończono)",
-        "description": "Rejestracja lokalizacji znajomych jest aktywna.\n\n[Zobacz szczegóły problemu z rejestracją i postępy prac na GitHubie]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Rejestracja lokalizacji znajomych jest aktywna.\n\n[Zobacz szczegóły problemu z rejestracją i postępy prac na GitHubie]({issue_url})"
       }
     },
     "error": {

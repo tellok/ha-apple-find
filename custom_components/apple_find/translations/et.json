@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registreeru sõprade asukohtade vaatamiseks",
-        "description": "Sõprade asukohtade käsitsi registreerimine on ajutiselt peatatud.\n\n[Vaata registreerimisprobleemi üksikasju ja värskendusi GitHubis]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple lükkab praegu uued registreerimistaotlused tagasi. Sõprade asukohtade käsitsi registreerimine on ajutiselt peatatud.\n\n[Vaata registreerimisprobleemi üksikasju ja värskendusi GitHubis]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registreeru sõprade asukohtade vaatamiseks (Lõpetatud)",
-        "description": "Sõprade asukohad on lubatud.\n\n[Vaata registreerimisprobleemi üksikasju ja värskendusi GitHubis]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Sõprade asukohad on lubatud.\n\n[Vaata registreerimisprobleemi üksikasju ja värskendusi GitHubis]({issue_url})"
       }
     },
     "error": {

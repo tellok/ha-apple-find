@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "친구 위치를 보려면 등록",
-        "description": "친구 위치 수동 등록이 일시 중지되었습니다.\n\n[GitHub에서 등록 문제의 상세 내용과 진행 상황 보기]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "현재 Apple은 친구 위치를 확인하기 위한 신규 등록을 거부하고 있습니다. 친구 위치 수동 등록이 일시 중지되었습니다.\n\n[GitHub에서 등록 문제의 상세 내용과 진행 상황 보기]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "친구 위치를 보려면 등록 (완료)",
-        "description": "친구 위치 등록이 활성화되어 있습니다.\n\n[GitHub에서 등록 문제의 상세 내용과 진행 상황 보기]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "친구 위치 등록이 활성화되어 있습니다.\n\n[GitHub에서 등록 문제의 상세 내용과 진행 상황 보기]({issue_url})"
       }
     },
     "error": {

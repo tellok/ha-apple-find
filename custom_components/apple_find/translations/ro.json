@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Înregistrare pentru a vedea locațiile prietenilor",
-        "description": "Înregistrarea manuală pentru locațiile prietenilor este suspendată temporar.\n\n[Vezi detalii și noutăți despre problema de înregistrare pe GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple respinge momentan înregistrările noi. Înregistrarea manuală pentru locațiile prietenilor este suspendată temporar.\n\n[Vezi detalii și noutăți despre problema de înregistrare pe GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Înregistrare pentru a vedea locațiile prietenilor (Finalizat)",
-        "description": "Înregistrarea pentru locațiile prietenilor este activă.\n\n[Vezi detalii și noutăți despre problema de înregistrare pe GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Înregistrarea pentru locațiile prietenilor este activă.\n\n[Vezi detalii și noutăți despre problema de înregistrare pe GitHub]({issue_url})"
       }
     },
     "error": {

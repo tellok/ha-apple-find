@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Register to see friends’ locations",
-        "description": "Manual friend registration is temporarily paused. Existing registrations continue to work.\n\n[View registration issue details and updates on GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple currently rejects new friend location registrations. Manual friend registration is temporarily paused. Existing registrations continue to work.\n\n[View registration issue details and updates on GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Register to see friends’ locations (Completed)",
-        "description": "Friend location registration is active.\n\n[View registration issue details and updates on GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Friend location registration is active.\n\n[View registration issue details and updates on GitHub]({issue_url})"
       }
     },
     "error": {

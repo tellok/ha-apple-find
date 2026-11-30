@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Erregistratu lagunen kokapena ikusteko",
-        "description": "Lagunen kokapenerako eskuzko erregistroa aldi baterako eten da.\n\n[Ikusi erregistro-arazoaren xehetasunak eta berriak GitHuben]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple-k erregistro berriak baztertzen ditu une honetan. Lagunen kokapenerako eskuzko erregistroa aldi baterako eten da.\n\n[Ikusi erregistro-arazoaren xehetasunak eta berriak GitHuben]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Erregistratu lagunen kokapena ikusteko (Osatuta)",
-        "description": "Lagunen kokapenak gaituta daude.\n\n[Ikusi erregistro-arazoaren xehetasunak eta berriak GitHuben]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Lagunen kokapenak gaituta daude.\n\n[Ikusi erregistro-arazoaren xehetasunak eta berriak GitHuben]({issue_url})"
       }
     },
     "error": {

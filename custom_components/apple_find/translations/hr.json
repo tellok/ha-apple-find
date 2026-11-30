@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registracija za prikaz lokacija prijatelja",
-        "description": "Ručna registracija za lokacije prijatelja privremeno je obustavljena.\n\n[Pogledajte pojedinosti i novosti o problemu s registracijom na GitHubu]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple trenutačno odbija nove registracije. Ručna registracija za lokacije prijatelja privremeno je obustavljena.\n\n[Pogledajte pojedinosti i novosti o problemu s registracijom na GitHubu]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registracija za prikaz lokacija prijatelja (Dovršeno)",
-        "description": "Lokacije prijatelja su omogućene.\n\n[Pogledajte pojedinosti i novosti o problemu s registracijom na GitHubu]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Lokacije prijatelja su omogućene.\n\n[Pogledajte pojedinosti i novosti o problemu s registracijom na GitHubu]({issue_url})"
       }
     },
     "error": {

@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Rexistrarse para ver a localización das amizades",
-        "description": "O rexistro manual para localizar amizades está suspendido temporalmente.\n\n[Ver os detalles e as novidades do problema de rexistro en GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple rexeita actualmente os novos rexistros. O rexistro manual para localizar amizades está suspendido temporalmente.\n\n[Ver os detalles e as novidades do problema de rexistro en GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Rexistrarse para ver a localización das amizades (Completado)",
-        "description": "O rexistro de localizacións das amizades está activo.\n\n[Ver os detalles e as novidades do problema de rexistro en GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "O rexistro de localizacións das amizades está activo.\n\n[Ver os detalles e as novidades do problema de rexistro en GitHub]({issue_url})"
       }
     },
     "error": {

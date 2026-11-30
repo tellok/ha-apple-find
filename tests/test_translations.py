@@ -54,7 +54,7 @@ def test_friend_registration_notices_link_to_the_tracking_issue(path):
     steps = strings["options"]["step"]
     for key in ("friend_locations", "friend_locations_completed"):
         assert steps["init"]["menu_options"][key] == steps[key]["title"]
-        assert set(steps[key]["menu_options"]) == {"init"}
+        assert "menu_options" not in steps[key]
         assert "]({issue_url})" in steps[key]["description"]
     assert steps["friend_locations_completed"]["title"] != steps["friend_locations"]["title"]
     assert "]({issue_url})" in strings["common"]["friends_registration"]

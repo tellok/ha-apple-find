@@ -69,17 +69,11 @@
       },
       "friend_locations": {
         "title": "Registrera för att se vänners platser",
-        "description": "Manuell registrering för vänners platser är tillfälligt pausad.\n\n[Se detaljer och uppdateringar om registreringsproblemet på GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Apple avvisar för närvarande nya registreringar. Manuell registrering för vänners platser är tillfälligt pausad.\n\n[Se detaljer och uppdateringar om registreringsproblemet på GitHub]({issue_url})"
       },
       "friend_locations_completed": {
         "title": "Registrera för att se vänners platser (Klart)",
-        "description": "Registreringen för vänners platser är aktiv.\n\n[Se detaljer och uppdateringar om registreringsproblemet på GitHub]({issue_url})",
-        "menu_options": {
-          "init": "← Apple Find"
-        }
+        "description": "Registreringen för vänners platser är aktiv.\n\n[Se detaljer och uppdateringar om registreringsproblemet på GitHub]({issue_url})"
       }
     },
     "error": {
