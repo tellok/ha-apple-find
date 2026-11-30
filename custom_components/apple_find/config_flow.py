@@ -14,6 +14,7 @@ from .runtime import async_get_runtime
 PASSWORD_GUIDE_URL = (
     "https://github.com/tellok/ha-apple-find/blob/main/docs/icloud-app-specific-password.md"
 )
+LOCATION_HISTORY_CARD_URL = "https://github.com/tellok/ha-location-history-card"
 
 
 class ContactsForm:
@@ -133,6 +134,7 @@ class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
                 },
             ),
             errors=errors,
+            description_placeholders={"location_history_card_url": LOCATION_HISTORY_CARD_URL},
         )
 
     async def async_step_icloud_contacts(self, user_input=None):

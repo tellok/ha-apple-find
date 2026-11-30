@@ -91,7 +91,7 @@
       },
       "location_history": {
         "title": "位置情報の独立アーカイブ",
-        "description": "Home Assistant の Recorder では保存期間が全体に適用され、Apple Find だけに設定できません。数か月から数年分の移動履歴を個別の期間で保存するには、このアーカイブを有効にしてください。\n\n対応バージョンの [ha-location-history-card](https://github.com/tellok/ha-location-history-card) はこのアーカイブを自動で参照し、Recorder に残っている履歴より古い移動経路を表示します。\n\nローカルアーカイブは既定で無効です。Home Assistant の Recorder は位置の更新を記録します。有効にする場合は保存日数を指定してください。期間を短くすると古い記録が削除されます。保存期間を長くすると、蓄積された位置データで空きストレージがいっぱいになることがあります。",
+        "description": "Home Assistant の Recorder では保存期間が全体に適用され、Apple Find だけに設定できません。数か月から数年分の移動履歴を個別の期間で保存するには、このアーカイブを有効にしてください。\n\n対応バージョンの [ha-location-history-card]({location_history_card_url}) はこのアーカイブを自動で参照し、Recorder に残っている履歴より古い移動経路を表示します。\n\nローカルアーカイブは既定で無効です。Home Assistant の Recorder は位置の更新を記録します。有効にする場合は保存日数を指定してください。期間を短くすると古い記録が削除されます。保存期間を長くすると、蓄積された位置データで空きストレージがいっぱいになることがあります。",
         "data": {
           "history_enabled": "ローカル SQLite アーカイブを有効にする",
           "history_keep_days": "保存日数"

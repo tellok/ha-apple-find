@@ -91,7 +91,7 @@
       },
       "location_history": {
         "title": "独立定位归档",
-        "description": "Home Assistant 自带的 Recorder 使用全局保留期，无法为 Apple Find 单独设置。要单独保留几个月甚至几年的定位轨迹，请开启独立归档并设置保留天数。\n\n使用支持此功能的 [ha-location-history-card](https://github.com/tellok/ha-location-history-card) 时，卡片会自动从独立归档读取 Recorder 已清理的轨迹，并在地图上展示。\n\n默认关闭独立归档，定位历史由 Home Assistant 的 Recorder 记录。开启后，请设置轨迹保留天数。缩短保留期会清理较早的归档记录。保留时间过长时，累积的定位数据可能写满可用存储空间。",
+        "description": "Home Assistant 自带的 Recorder 使用全局保留期，无法为 Apple Find 单独设置。要单独保留几个月甚至几年的定位轨迹，请开启独立归档并设置保留天数。\n\n使用支持此功能的 [ha-location-history-card]({location_history_card_url}) 时，卡片会自动从独立归档读取 Recorder 已清理的轨迹，并在地图上展示。\n\n默认关闭独立归档，定位历史由 Home Assistant 的 Recorder 记录。开启后，请设置轨迹保留天数。缩短保留期会清理较早的归档记录。保留时间过长时，累积的定位数据可能写满可用存储空间。",
         "data": {
           "history_enabled": "启用独立 SQLite 归档",
           "history_keep_days": "保留天数"
