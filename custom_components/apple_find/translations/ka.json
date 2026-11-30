@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "სახელების ჩვენება iCloud Contacts-დან",
-          "friend_locations": "მეგობრების გაზიარებული მდებარეობები"
+          "friend_locations": "რეგისტრაცია მეგობრების მდებარეობის სანახავად",
+          "friend_locations_completed": "რეგისტრაცია მეგობრების მდებარეობის სანახავად (დასრულებულია)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "მეგობრების გაზიარებული მდებარეობები",
+        "title": "რეგისტრაცია მეგობრების მდებარეობის სანახავად",
         "description": "მეგობრების მდებარეობის ხელით რეგისტრაცია დროებით შეჩერებულია.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "რეგისტრაცია მეგობრების მდებარეობის სანახავად (დასრულებულია)",
+        "description": "მეგობრების მდებარეობის რეგისტრაცია აქტიურია.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

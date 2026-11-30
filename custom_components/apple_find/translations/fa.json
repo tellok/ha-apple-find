@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "نمایش نام ها از مخاطبین iCloud",
-          "friend_locations": "موقعیت‌های اشتراکی دوستان"
+          "friend_locations": "ثبت‌نام برای مشاهده موقعیت دوستان",
+          "friend_locations_completed": "ثبت‌نام برای مشاهده موقعیت دوستان (تکمیل شده)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "موقعیت‌های اشتراکی دوستان",
+        "title": "ثبت‌نام برای مشاهده موقعیت دوستان",
         "description": "ثبت دستی موقعیت دوستان موقتاً متوقف شده است.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "ثبت‌نام برای مشاهده موقعیت دوستان (تکمیل شده)",
+        "description": "ثبت موقعیت دوستان فعال است.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

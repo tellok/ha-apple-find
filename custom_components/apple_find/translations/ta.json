@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "iCloud தொடர்புகளிலிருந்து பெயர்களைக் காட்டு",
-          "friend_locations": "நண்பர்கள் பகிர்ந்த இருப்பிடங்கள்"
+          "friend_locations": "நண்பர்களின் இருப்பிடங்களைப் பார்க்கப் பதிவு செய்யவும்",
+          "friend_locations_completed": "நண்பர்களின் இருப்பிடங்களைப் பார்க்கப் பதிவு செய்யவும் (முடிந்தது)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "நண்பர்கள் பகிர்ந்த இருப்பிடங்கள்",
+        "title": "நண்பர்களின் இருப்பிடங்களைப் பார்க்கப் பதிவு செய்யவும்",
         "description": "நண்பர்களின் இருப்பிடத்திற்கான கைமுறைப் பதிவு தற்காலிகமாக நிறுத்தப்பட்டுள்ளது.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "நண்பர்களின் இருப்பிடங்களைப் பார்க்கப் பதிவு செய்யவும் (முடிந்தது)",
+        "description": "நண்பர்களின் இருப்பிடத்திற்கான பதிவு செயல்பாட்டில் உள்ளது.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

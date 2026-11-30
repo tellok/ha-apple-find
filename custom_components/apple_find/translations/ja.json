@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "iCloudの連絡先の名前を表示",
-          "friend_locations": "友達が共有している位置情報"
+          "friend_locations": "友達の位置情報を表示するための登録",
+          "friend_locations_completed": "友達の位置情報を表示するための登録（完了）"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "友達が共有している位置情報",
+        "title": "友達の位置情報を表示するための登録",
         "description": "友達の位置情報の手動登録は一時停止中です。\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "友達の位置情報を表示するための登録（完了）",
+        "description": "友達の位置情報の登録は有効です。\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

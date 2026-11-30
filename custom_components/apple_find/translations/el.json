@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Εμφάνιση ονομάτων από τις Επαφές iCloud",
-          "friend_locations": "Κοινοποιημένες τοποθεσίες φίλων"
+          "friend_locations": "Εγγραφή για προβολή τοποθεσιών φίλων",
+          "friend_locations_completed": "Εγγραφή για προβολή τοποθεσιών φίλων (Ολοκληρώθηκε)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Κοινοποιημένες τοποθεσίες φίλων",
+        "title": "Εγγραφή για προβολή τοποθεσιών φίλων",
         "description": "Η μη αυτόματη εγγραφή για τοποθεσίες φίλων έχει ανασταλεί προσωρινά.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Εγγραφή για προβολή τοποθεσιών φίλων (Ολοκληρώθηκε)",
+        "description": "Οι τοποθεσίες φίλων είναι ενεργοποιημένες.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

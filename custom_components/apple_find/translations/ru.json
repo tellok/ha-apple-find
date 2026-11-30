@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Показать имена из контактов iCloud",
-          "friend_locations": "Геопозиции, которыми делятся друзья"
+          "friend_locations": "Регистрация для просмотра геопозиций друзей",
+          "friend_locations_completed": "Регистрация для просмотра геопозиций друзей (Завершено)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Геопозиции, которыми делятся друзья",
+        "title": "Регистрация для просмотра геопозиций друзей",
         "description": "Ручная регистрация для просмотра геопозиций друзей временно приостановлена.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Регистрация для просмотра геопозиций друзей (Завершено)",
+        "description": "Регистрация для просмотра геопозиций друзей активна.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

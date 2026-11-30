@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Visa namn från iCloud-kontakter",
-          "friend_locations": "Vänners delade platser"
+          "friend_locations": "Registrera för att se vänners platser",
+          "friend_locations_completed": "Registrera för att se vänners platser (Klart)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Vänners delade platser",
+        "title": "Registrera för att se vänners platser",
         "description": "Manuell registrering för vänners platser är tillfälligt pausad.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Registrera för att se vänners platser (Klart)",
+        "description": "Registreringen för vänners platser är aktiv.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

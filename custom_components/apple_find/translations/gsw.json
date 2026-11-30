@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Name us de iCloud-Kontäkt übernäh",
-          "friend_locations": "Teilti Standört vo Fründe"
+          "friend_locations": "Registriere, zum d Standört vo Fründe z gseh",
+          "friend_locations_completed": "Registriere, zum d Standört vo Fründe z gseh (Abgschlosse)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Teilti Standört vo Fründe",
+        "title": "Registriere, zum d Standört vo Fründe z gseh",
         "description": "D manuelli Registrierig für Fründesstandort isch vorübergehend pausiert.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Registriere, zum d Standört vo Fründe z gseh (Abgschlosse)",
+        "description": "D Standortfreigab vo Fründe isch iigrichtet.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

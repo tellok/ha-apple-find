@@ -6,7 +6,7 @@ from homeassistant import config_entries
 from homeassistant.core import callback
 
 from . import DEVICES_ID, DOMAIN
-from .authorization import FRIEND_REGISTRATION_ISSUE, SECRET, AppleAuthorizationFlow, authorization_request
+from .authorization import FRIEND_REGISTRATION_ISSUE, SECRET, AppleAuthorizationFlow, authorization_request, state_path
 from .backend.icloud_contacts import CONF_CONTACTS_PASSWORD
 from .runtime import async_get_runtime
 
@@ -74,8 +74,14 @@ class FindMyConfigFlow(AppleAuthorizationFlow, ContactsForm, config_entries.Conf
 
 
 class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
+    async def _friend_location_step(self):
+        from .backend.native_authorization import people_registered
+
+        registered = await self.hass.async_add_executor_job(people_registered, state_path(self.hass))
+        return "friend_locations_completed" if registered else "friend_locations"
+
     async def async_step_init(self, user_input=None):
-        return self.async_show_menu(step_id="init", menu_options=["icloud_contacts", "friend_locations"])
+        return self.async_show_menu(step_id="init", menu_options=["icloud_contacts", await self._friend_location_step()])
 
     async def async_step_icloud_contacts(self, user_input=None):
         errors = {}
@@ -93,7 +99,10 @@ class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
 
     async def async_step_friend_locations(self, user_input=None):
         return self.async_show_menu(
-            step_id="friend_locations",
+            step_id=await self._friend_location_step(),
             menu_options=["init"],
             description_placeholders={"issue_url": FRIEND_REGISTRATION_ISSUE},
         )
+
+    async def async_step_friend_locations_completed(self, user_input=None):
+        return await self.async_step_friend_locations(user_input)

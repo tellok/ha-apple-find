@@ -43,7 +43,7 @@ def test_locale_covers_english_keys_and_placeholders(path):
 
 def test_options_menu_links_to_separate_contacts_and_location_forms():
     steps = json.loads((COMPONENT / "strings.json").read_text())["options"]["step"]
-    assert set(steps["init"]["menu_options"]) == {"icloud_contacts", "friend_locations"}
+    assert set(steps["init"]["menu_options"]) == {"icloud_contacts", "friend_locations", "friend_locations_completed"}
     assert set(steps["icloud_contacts"]["data"]) == {"contacts_password"}
     assert "data" not in steps["friend_locations"]
 
@@ -51,7 +51,10 @@ def test_options_menu_links_to_separate_contacts_and_location_forms():
 @pytest.mark.parametrize("path", sorted(TRANSLATIONS.glob("*.json")), ids=lambda path: path.stem)
 def test_friend_registration_notices_link_to_the_tracking_issue(path):
     strings = json.loads(path.read_text())
-    page = strings["options"]["step"]["friend_locations"]
-    assert set(page["menu_options"]) == {"init"}
-    for text in (page["description"], strings["common"]["friends_registration"]):
-        assert "]({issue_url})" in text
+    steps = strings["options"]["step"]
+    for key in ("friend_locations", "friend_locations_completed"):
+        assert steps["init"]["menu_options"][key] == steps[key]["title"]
+        assert set(steps[key]["menu_options"]) == {"init"}
+        assert "]({issue_url})" in steps[key]["description"]
+    assert steps["friend_locations_completed"]["title"] != steps["friend_locations"]["title"]
+    assert "]({issue_url})" in strings["common"]["friends_registration"]

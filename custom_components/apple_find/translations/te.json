@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "iCloud పరిచయాల నుండి పేర్లను చూపించు",
-          "friend_locations": "స్నేహితులు పంచుకున్న స్థానాలు"
+          "friend_locations": "స్నేహితుల స్థానాలను చూడటానికి నమోదు చేసుకోండి",
+          "friend_locations_completed": "స్నేహితుల స్థానాలను చూడటానికి నమోదు చేసుకోండి (పూర్తయింది)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "స్నేహితులు పంచుకున్న స్థానాలు",
+        "title": "స్నేహితుల స్థానాలను చూడటానికి నమోదు చేసుకోండి",
         "description": "స్నేహితుల స్థానాల కోసం మాన్యువల్ నమోదు తాత్కాలికంగా నిలిపివేయబడింది.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "స్నేహితుల స్థానాలను చూడటానికి నమోదు చేసుకోండి (పూర్తయింది)",
+        "description": "స్నేహితుల స్థానాల నమోదు సక్రియంగా ఉంది.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Kuva nimed iCloudi kontaktidest",
-          "friend_locations": "Sõprade jagatud asukohad"
+          "friend_locations": "Registreeru sõprade asukohtade vaatamiseks",
+          "friend_locations_completed": "Registreeru sõprade asukohtade vaatamiseks (Lõpetatud)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Sõprade jagatud asukohad",
+        "title": "Registreeru sõprade asukohtade vaatamiseks",
         "description": "Sõprade asukohtade käsitsi registreerimine on ajutiselt peatatud.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Registreeru sõprade asukohtade vaatamiseks (Lõpetatud)",
+        "description": "Sõprade asukohad on lubatud.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

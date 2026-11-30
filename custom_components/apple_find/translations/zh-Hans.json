@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "从 iCloud 通讯录填充联系人姓名",
-          "friend_locations": "好友位置共享"
+          "friend_locations": "注册以查看好友位置",
+          "friend_locations_completed": "注册以查看好友位置（已完成）"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "好友位置共享",
+        "title": "注册以查看好友位置",
         "description": "好友位置手动注册已暂时关闭。已有的有效注册可继续使用。\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "注册以查看好友位置（已完成）",
+        "description": "好友位置注册已生效。\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Ցույց տալ անունները iCloud Կոնտակտներից",
-          "friend_locations": "Ընկերների համօգտագործվող տեղադրությունները"
+          "friend_locations": "Գրանցվել՝ ընկերների տեղադրությունները տեսնելու համար",
+          "friend_locations_completed": "Գրանցվել՝ ընկերների տեղադրությունները տեսնելու համար (Ավարտված է)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Ընկերների համօգտագործվող տեղադրությունները",
+        "title": "Գրանցվել՝ ընկերների տեղադրությունները տեսնելու համար",
         "description": "Ընկերների տեղադրության ձեռքով գրանցումը ժամանակավորապես դադարեցված է։\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Գրանցվել՝ ընկերների տեղադրությունները տեսնելու համար (Ավարտված է)",
+        "description": "Ընկերների տեղադրության գրանցումն ակտիվ է։\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

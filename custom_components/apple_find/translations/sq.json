@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Shfaq emrat nga iCloud Contacts",
-          "friend_locations": "Vendndodhjet e ndara nga miqtë"
+          "friend_locations": "Regjistrohu për të parë vendndodhjet e miqve",
+          "friend_locations_completed": "Regjistrohu për të parë vendndodhjet e miqve (Përfunduar)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Vendndodhjet e ndara nga miqtë",
+        "title": "Regjistrohu për të parë vendndodhjet e miqve",
         "description": "Regjistrimi manual për vendndodhjet e miqve është pezulluar përkohësisht.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Regjistrohu për të parë vendndodhjet e miqve (Përfunduar)",
+        "description": "Regjistrimi për vendndodhjet e miqve është aktiv.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

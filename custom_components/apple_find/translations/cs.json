@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Zobrazit jména z Kontaktů na iCloudu",
-          "friend_locations": "Sdílená poloha přátel"
+          "friend_locations": "Registrace pro zobrazení polohy přátel",
+          "friend_locations_completed": "Registrace pro zobrazení polohy přátel (Dokončeno)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Sdílená poloha přátel",
+        "title": "Registrace pro zobrazení polohy přátel",
         "description": "Ruční registrace polohy přátel je dočasně pozastavena.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Registrace pro zobrazení polohy přátel (Dokončeno)",
+        "description": "Poloha přátel je povolena.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

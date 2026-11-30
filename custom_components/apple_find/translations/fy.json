@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Toan nammen fan iCloud Kontakten",
-          "friend_locations": "Dielde lokaasjes fan freonen"
+          "friend_locations": "Registrearje om lokaasjes fan freonen te sjen",
+          "friend_locations_completed": "Registrearje om lokaasjes fan freonen te sjen (Foltôge)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Dielde lokaasjes fan freonen",
+        "title": "Registrearje om lokaasjes fan freonen te sjen",
         "description": "Hânmjittige registraasje foar freonelokaasjes is tydlik ûnderbrutsen.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Registrearje om lokaasjes fan freonen te sjen (Foltôge)",
+        "description": "Freonelokaasjes binne ynskeakele.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "iCloud পরিচিতি থেকে নাম দেখান",
-          "friend_locations": "বন্ধুদের শেয়ার করা অবস্থান"
+          "friend_locations": "বন্ধুদের অবস্থান দেখতে নিবন্ধন করুন",
+          "friend_locations_completed": "বন্ধুদের অবস্থান দেখতে নিবন্ধন করুন (সম্পন্ন)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "বন্ধুদের শেয়ার করা অবস্থান",
+        "title": "বন্ধুদের অবস্থান দেখতে নিবন্ধন করুন",
         "description": "বন্ধুদের অবস্থানের জন্য ম্যানুয়াল নিবন্ধন সাময়িকভাবে বন্ধ।\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "বন্ধুদের অবস্থান দেখতে নিবন্ধন করুন (সম্পন্ন)",
+        "description": "বন্ধুদের অবস্থান চালু আছে।\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

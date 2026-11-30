@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "iCloud رابطوں سے نام دکھائیں۔",
-          "friend_locations": "دوستوں کے اشتراک کردہ مقامات"
+          "friend_locations": "دوستوں کے مقامات دیکھنے کے لیے رجسٹر کریں",
+          "friend_locations_completed": "دوستوں کے مقامات دیکھنے کے لیے رجسٹر کریں (مکمل)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "دوستوں کے اشتراک کردہ مقامات",
+        "title": "دوستوں کے مقامات دیکھنے کے لیے رجسٹر کریں",
         "description": "دوستوں کے مقامات کے لیے دستی رجسٹریشن عارضی طور پر روک دی گئی ہے۔\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "دوستوں کے مقامات دیکھنے کے لیے رجسٹر کریں (مکمل)",
+        "description": "دوستوں کے مقامات کی رجسٹریشن فعال ہے۔\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

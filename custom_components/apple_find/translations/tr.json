@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "iCloud Kişilerindeki adları göster",
-          "friend_locations": "Arkadaşların paylaştığı konumlar"
+          "friend_locations": "Arkadaşların konumlarını görmek için kaydol",
+          "friend_locations_completed": "Arkadaşların konumlarını görmek için kaydol (Tamamlandı)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Arkadaşların paylaştığı konumlar",
+        "title": "Arkadaşların konumlarını görmek için kaydol",
         "description": "Arkadaş konumları için elle kayıt geçici olarak duraklatıldı.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Arkadaşların konumlarını görmek için kaydol (Tamamlandı)",
+        "description": "Arkadaş konumları için kayıt etkin.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

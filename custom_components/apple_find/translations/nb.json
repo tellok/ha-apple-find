@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Vis navn fra iCloud-kontakter",
-          "friend_locations": "Venners delte posisjoner"
+          "friend_locations": "Registrer deg for å se venners posisjoner",
+          "friend_locations_completed": "Registrer deg for å se venners posisjoner (Fullført)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Venners delte posisjoner",
+        "title": "Registrer deg for å se venners posisjoner",
         "description": "Manuell registrering for venners posisjoner er midlertidig satt på pause.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Registrer deg for å se venners posisjoner (Fullført)",
+        "description": "Registrering for venners posisjoner er aktiv.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

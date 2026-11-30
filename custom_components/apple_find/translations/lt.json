@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Rodyti vardus iš „iCloud Contacts“.",
-          "friend_locations": "Draugų bendrinamos vietos"
+          "friend_locations": "Registruotis norint matyti draugų vietą",
+          "friend_locations_completed": "Registruotis norint matyti draugų vietą (Baigta)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Draugų bendrinamos vietos",
+        "title": "Registruotis norint matyti draugų vietą",
         "description": "Rankinė draugų vietos registracija laikinai sustabdyta.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Registruotis norint matyti draugų vietą (Baigta)",
+        "description": "Draugų vietos registracija aktyvi.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

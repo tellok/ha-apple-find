@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Mostrar nombres de Contactos de iCloud",
-          "friend_locations": "Ubicaciones compartidas de amigos"
+          "friend_locations": "Registrarse para ver la ubicación de amigos",
+          "friend_locations_completed": "Registrarse para ver la ubicación de amigos (Completado)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Ubicaciones compartidas de amigos",
+        "title": "Registrarse para ver la ubicación de amigos",
         "description": "El registro manual para localizar amigos está suspendido temporalmente.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Registrarse para ver la ubicación de amigos (Completado)",
+        "description": "El registro de ubicaciones de amigos está activo.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

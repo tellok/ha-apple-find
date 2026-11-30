@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Wys name vanaf iCloud-kontakte",
-          "friend_locations": "Gedeelde vriendeliggings"
+          "friend_locations": "Registreer om vriende se liggings te sien",
+          "friend_locations_completed": "Registreer om vriende se liggings te sien (Voltooi)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Gedeelde vriendeliggings",
+        "title": "Registreer om vriende se liggings te sien",
         "description": "Handmatige vrienderegistrasie is tydelik onderbreek.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Registreer om vriende se liggings te sien (Voltooi)",
+        "description": "Vriendeliggings is geaktiveer.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

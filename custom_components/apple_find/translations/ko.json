@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "iCloud 연락처의 이름 표시",
-          "friend_locations": "친구가 공유한 위치"
+          "friend_locations": "친구 위치를 보려면 등록",
+          "friend_locations_completed": "친구 위치를 보려면 등록 (완료)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "친구가 공유한 위치",
+        "title": "친구 위치를 보려면 등록",
         "description": "친구 위치 수동 등록이 일시 중지되었습니다.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "친구 위치를 보려면 등록 (완료)",
+        "description": "친구 위치 등록이 활성화되어 있습니다.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "הצג שמות מאנשי קשר של iCloud",
-          "friend_locations": "מיקומים שחברים משתפים"
+          "friend_locations": "הרשמה להצגת מיקומי חברים",
+          "friend_locations_completed": "הרשמה להצגת מיקומי חברים (הושלם)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "מיקומים שחברים משתפים",
+        "title": "הרשמה להצגת מיקומי חברים",
         "description": "הרישום הידני למיקומי חברים מושהה זמנית.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "הרשמה להצגת מיקומי חברים (הושלם)",
+        "description": "רישום מיקומי החברים פעיל.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

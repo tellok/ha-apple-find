@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Prikaži imena iz iCloud kontakata",
-          "friend_locations": "Dijeljene lokacije prijatelja"
+          "friend_locations": "Registracija za prikaz lokacija prijatelja",
+          "friend_locations_completed": "Registracija za prikaz lokacija prijatelja (Završeno)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Dijeljene lokacije prijatelja",
+        "title": "Registracija za prikaz lokacija prijatelja",
         "description": "Ručna registracija za lokacije prijatelja je privremeno obustavljena.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Registracija za prikaz lokacija prijatelja (Završeno)",
+        "description": "Lokacije prijatelja su omogućene.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

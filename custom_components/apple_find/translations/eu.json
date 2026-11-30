@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Erakutsi iCloud Kontaktuen izenak",
-          "friend_locations": "Lagunek partekatutako kokapenak"
+          "friend_locations": "Erregistratu lagunen kokapena ikusteko",
+          "friend_locations_completed": "Erregistratu lagunen kokapena ikusteko (Osatuta)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Lagunek partekatutako kokapenak",
+        "title": "Erregistratu lagunen kokapena ikusteko",
         "description": "Lagunen kokapenerako eskuzko erregistroa aldi baterako eten da.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Erregistratu lagunen kokapena ikusteko (Osatuta)",
+        "description": "Lagunen kokapenak gaituta daude.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

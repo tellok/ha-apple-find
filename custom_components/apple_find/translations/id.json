@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Tampilkan nama dari Kontak iCloud",
-          "friend_locations": "Lokasi yang dibagikan teman"
+          "friend_locations": "Daftar untuk melihat lokasi teman",
+          "friend_locations_completed": "Daftar untuk melihat lokasi teman (Selesai)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Lokasi yang dibagikan teman",
+        "title": "Daftar untuk melihat lokasi teman",
         "description": "Pendaftaran manual lokasi teman dijeda sementara.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Daftar untuk melihat lokasi teman (Selesai)",
+        "description": "Pendaftaran lokasi teman aktif.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Montru nomojn de iCloud Kontaktoj",
-          "friend_locations": "Kunhavitaj lokoj de amikoj"
+          "friend_locations": "Registriĝi por vidi la lokojn de amikoj",
+          "friend_locations_completed": "Registriĝi por vidi la lokojn de amikoj (Finita)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Kunhavitaj lokoj de amikoj",
+        "title": "Registriĝi por vidi la lokojn de amikoj",
         "description": "Mana registrado por lokoj de amikoj estas provizore paŭzita.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Registriĝi por vidi la lokojn de amikoj (Finita)",
+        "description": "Amikaj lokoj estas ebligitaj.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

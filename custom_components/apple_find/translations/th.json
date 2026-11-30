@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "แสดงชื่อจากรายชื่อ iCloud",
-          "friend_locations": "ตำแหน่งที่เพื่อนแชร์"
+          "friend_locations": "ลงทะเบียนเพื่อดูตำแหน่งของเพื่อน",
+          "friend_locations_completed": "ลงทะเบียนเพื่อดูตำแหน่งของเพื่อน (เสร็จแล้ว)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "ตำแหน่งที่เพื่อนแชร์",
+        "title": "ลงทะเบียนเพื่อดูตำแหน่งของเพื่อน",
         "description": "ระงับการลงทะเบียนตำแหน่งของเพื่อนด้วยตนเองชั่วคราว\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "ลงทะเบียนเพื่อดูตำแหน่งของเพื่อน (เสร็จแล้ว)",
+        "description": "การลงทะเบียนตำแหน่งของเพื่อนเปิดใช้งานอยู่\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

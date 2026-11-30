@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "Namen aus iCloud-Kontakten anzeigen",
-          "friend_locations": "Geteilte Standorte von Freunden"
+          "friend_locations": "Registrierung zum Anzeigen von Freundesstandorten",
+          "friend_locations_completed": "Registrierung zum Anzeigen von Freundesstandorten (Abgeschlossen)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "Geteilte Standorte von Freunden",
+        "title": "Registrierung zum Anzeigen von Freundesstandorten",
         "description": "Die manuelle Registrierung für Freundesstandorte ist vorübergehend ausgesetzt.\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "Registrierung zum Anzeigen von Freundesstandorten (Abgeschlossen)",
+        "description": "Die Standortfreigabe von Freunden ist eingerichtet.\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }

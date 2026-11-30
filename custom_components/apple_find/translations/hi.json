@@ -56,7 +56,8 @@
         "title": "Apple Find",
         "menu_options": {
           "icloud_contacts": "iCloud संपर्कों से नाम दिखाएँ",
-          "friend_locations": "मित्रों के साझा स्थान"
+          "friend_locations": "मित्रों के स्थान देखने के लिए पंजीकरण करें",
+          "friend_locations_completed": "मित्रों के स्थान देखने के लिए पंजीकरण करें (पूर्ण)"
         }
       },
       "icloud_contacts": {
@@ -67,8 +68,15 @@
         }
       },
       "friend_locations": {
-        "title": "मित्रों के साझा स्थान",
+        "title": "मित्रों के स्थान देखने के लिए पंजीकरण करें",
         "description": "मित्रों के स्थान के लिए मैन्युअल पंजीकरण अस्थायी रूप से रोक दिया गया है।\n\n[GitHub #14]({issue_url})",
+        "menu_options": {
+          "init": "← Apple Find"
+        }
+      },
+      "friend_locations_completed": {
+        "title": "मित्रों के स्थान देखने के लिए पंजीकरण करें (पूर्ण)",
+        "description": "मित्रों के स्थान का पंजीकरण सक्रिय है।\n\n[GitHub #14]({issue_url})",
         "menu_options": {
           "init": "← Apple Find"
         }
