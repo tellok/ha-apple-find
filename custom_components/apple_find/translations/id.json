@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Daftar untuk melihat lokasi teman",
-        "description": "Apple saat ini menolak pendaftaran baru. Pendaftaran manual lokasi teman dijeda sementara.\n\n[Lihat detail dan perkembangan masalah pendaftaran di GitHub]({issue_url})"
+        "description": "Anda dapat menemukan perangkat sendiri dan perangkat dalam grup keluarga. Lokasi yang dibagikan teman untuk sementara tidak tersedia.\n\nUntuk mengetahui penyebab dan perkembangan terbaru, lihat [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "Daftar untuk melihat lokasi teman (Selesai)",
-        "description": "Pendaftaran lokasi teman aktif.\n\n[Lihat detail dan perkembangan masalah pendaftaran di GitHub]({issue_url})"
+        "description": "Pendaftaran lokasi teman aktif.\n\nUntuk mengetahui penyebab dan perkembangan terbaru, lihat [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Perangkat",
     "reauth_notification_title": "Masuk ke Apple Find lagi",
     "reauth_notification_message": "Apple mengharuskan Anda masuk lagi. Ikuti petunjuk masuk di Home Assistant.\n\n[Perbaikan](/config/repairs)",
-    "friends_registration": "Pendaftaran otomatis lokasi teman gagal. Pelacakan perangkat tetap tersedia.\n\n[Lihat detail dan perkembangan masalah pendaftaran di GitHub]({issue_url})",
+    "friends_registration": "Anda dapat menemukan perangkat sendiri dan perangkat dalam grup keluarga. Lokasi yang dibagikan teman untuk sementara tidak tersedia.\n\nUntuk mengetahui penyebab dan perkembangan terbaru, lihat [GitHub #14]({issue_url}).",
     "registration_completed": "Entitas baru terdaftar"
   },
   "device": {

@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Rexistrarse para ver a localización das amizades",
-        "description": "Apple rexeita actualmente os novos rexistros. O rexistro manual para localizar amizades está suspendido temporalmente.\n\n[Ver os detalles e as novidades do problema de rexistro en GitHub]({issue_url})"
+        "description": "Podes localizar os teus dispositivos e os do grupo familiar. As localizacións compartidas polas amizades non están dispoñibles temporalmente.\n\nPara coñecer o motivo e as últimas novidades, consulta [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "Rexistrarse para ver a localización das amizades (Completado)",
-        "description": "O rexistro de localizacións das amizades está activo.\n\n[Ver os detalles e as novidades do problema de rexistro en GitHub]({issue_url})"
+        "description": "O rexistro de localizacións das amizades está activo.\n\nPara coñecer o motivo e as últimas novidades, consulta [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Dispositivos",
     "reauth_notification_title": "Inicia sesión de novo en Apple Find",
     "reauth_notification_message": "Apple esixe que inicies sesión de novo. Sigue as indicacións de inicio de sesión en Home Assistant.\n\n[Reparacións](/config/repairs)",
-    "friends_registration": "Fallou o rexistro automático para localizar amizades. A localización de dispositivos segue dispoñible.\n\n[Ver os detalles e as novidades do problema de rexistro en GitHub]({issue_url})",
+    "friends_registration": "Podes localizar os teus dispositivos e os do grupo familiar. As localizacións compartidas polas amizades non están dispoñibles temporalmente.\n\nPara coñecer o motivo e as últimas novidades, consulta [GitHub #14]({issue_url}).",
     "registration_completed": "Rexistráronse novas entidades"
   },
   "device": {

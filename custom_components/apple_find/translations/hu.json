@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Regisztráció az ismerősök helyzetének megtekintéséhez",
-        "description": "Az Apple jelenleg elutasítja az új regisztrációkat. Az ismerősök helyzetének kézi regisztrációja átmenetileg szünetel.\n\n[A regisztrációs probléma részletei és fejleményei a GitHubon]({issue_url})"
+        "description": "A saját eszközeid és a családi csoport eszközei megkereshetők. Az ismerősök által megosztott helyzetek átmenetileg nem érhetők el.\n\nAz ok és a legfrissebb hírek itt olvashatók: [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "Regisztráció az ismerősök helyzetének megtekintéséhez (Kész)",
-        "description": "Az ismerősök helyzetének regisztrációja aktív.\n\n[A regisztrációs probléma részletei és fejleményei a GitHubon]({issue_url})"
+        "description": "Az ismerősök helyzetének regisztrációja aktív.\n\nAz ok és a legfrissebb hírek itt olvashatók: [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Eszközök",
     "reauth_notification_title": "Jelentkezzen be újra az Apple Find szolgáltatásba",
     "reauth_notification_message": "Az Apple újra be kell jelentkeznie. Kövesse a Home Assistant bejelentkezési utasításait.\n\n[Javítások](/config/repairs)",
-    "friends_registration": "Az ismerősök helyzetének automatikus regisztrációja sikertelen. Az eszközök követése továbbra is elérhető.\n\n[A regisztrációs probléma részletei és fejleményei a GitHubon]({issue_url})",
+    "friends_registration": "A saját eszközeid és a családi csoport eszközei megkereshetők. Az ismerősök által megosztott helyzetek átmenetileg nem érhetők el.\n\nAz ok és a legfrissebb hírek itt olvashatók: [GitHub #14]({issue_url}).",
     "registration_completed": "Új entitások regisztrálva"
   },
   "device": {

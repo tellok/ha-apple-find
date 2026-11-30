@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Skráning til að sjá staðsetningu vina",
-        "description": "Apple hafnar nýjum skráningum eins og stendur. Handvirk skráning fyrir staðsetningu vina er tímabundið í bið.\n\n[Sjá nánari upplýsingar og fréttir af skráningarvandanum á GitHub]({issue_url})"
+        "description": "Þú getur fundið þín eigin tæki og tæki í fjölskylduhópnum. Staðsetningar sem vinir deila eru tímabundið óaðgengilegar.\n\nSjá [GitHub #14]({issue_url}) fyrir skýringar og nýjustu upplýsingar."
       },
       "friend_locations_completed": {
         "title": "Skráning til að sjá staðsetningu vina (Lokið)",
-        "description": "Skráning fyrir staðsetningu vina er virk.\n\n[Sjá nánari upplýsingar og fréttir af skráningarvandanum á GitHub]({issue_url})"
+        "description": "Skráning fyrir staðsetningu vina er virk.\n\nSjá [GitHub #14]({issue_url}) fyrir skýringar og nýjustu upplýsingar."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Tæki",
     "reauth_notification_title": "Skráðu þig aftur inn á Apple Find",
     "reauth_notification_message": "Apple krefst þess að þú skráir þig inn aftur. Fylgdu innskráningarleiðbeiningunum í Home Assistant.\n\n[Lagfæringar](/config/repairs)",
-    "friends_registration": "Sjálfvirk skráning fyrir staðsetningu vina mistókst. Staðsetning tækja er áfram tiltæk.\n\n[Sjá nánari upplýsingar og fréttir af skráningarvandanum á GitHub]({issue_url})",
+    "friends_registration": "Þú getur fundið þín eigin tæki og tæki í fjölskylduhópnum. Staðsetningar sem vinir deila eru tímabundið óaðgengilegar.\n\nSjá [GitHub #14]({issue_url}) fyrir skýringar og nýjustu upplýsingar.",
     "registration_completed": "Nýjar einingar skráðar"
   },
   "device": {

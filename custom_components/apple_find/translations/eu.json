@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Erregistratu lagunen kokapena ikusteko",
-        "description": "Apple-k erregistro berriak baztertzen ditu une honetan. Lagunen kokapenerako eskuzko erregistroa aldi baterako eten da.\n\n[Ikusi erregistro-arazoaren xehetasunak eta berriak GitHuben]({issue_url})"
+        "description": "Zure gailuak eta familia-taldekoak koka ditzakezu. Lagunek partekatutako kokapenak ez daude erabilgarri oraingoz.\n\nArrazoia eta azken berriak ikusteko, kontsultatu [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "Erregistratu lagunen kokapena ikusteko (Osatuta)",
-        "description": "Lagunen kokapenak gaituta daude.\n\n[Ikusi erregistro-arazoaren xehetasunak eta berriak GitHuben]({issue_url})"
+        "description": "Lagunen kokapenak gaituta daude.\n\nArrazoia eta azken berriak ikusteko, kontsultatu [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Gailuak",
     "reauth_notification_title": "Hasi saioa berriro Apple Find-en",
     "reauth_notification_message": "Applek berriro saioa hasteko eskatzen dizu. Jarraitu Home Assistant-en saioa hasteko gomendioak.\n\n[Konponketak](/config/repairs)",
-    "friends_registration": "Lagunen kokapenerako erregistro automatikoak huts egin du. Gailuen kokapena erabilgarri dago oraindik.\n\n[Ikusi erregistro-arazoaren xehetasunak eta berriak GitHuben]({issue_url})",
+    "friends_registration": "Zure gailuak eta familia-taldekoak koka ditzakezu. Lagunek partekatutako kokapenak ez daude erabilgarri oraingoz.\n\nArrazoia eta azken berriak ikusteko, kontsultatu [GitHub #14]({issue_url}).",
     "registration_completed": "Entitate berriak erregistratu dira"
   },
   "device": {

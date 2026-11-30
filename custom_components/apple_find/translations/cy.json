@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Cofrestru i weld lleoliadau ffrindiau",
-        "description": "Mae Apple yn gwrthod cofrestriadau newydd ar hyn o bryd. Mae cofrestru lleoliadau ffrindiau â llaw wedi’i oedi dros dro.\n\n[Gweld manylion a diweddariadau am y broblem gofrestru ar GitHub]({issue_url})"
+        "description": "Gallwch ddod o hyd i'ch dyfeisiau eich hun a dyfeisiau eich grŵp teulu. Nid yw lleoliadau a rennir gan ffrindiau ar gael ar hyn o bryd.\n\nGweler [GitHub #14]({issue_url}) am y rheswm a'r newyddion diweddaraf."
       },
       "friend_locations_completed": {
         "title": "Cofrestru i weld lleoliadau ffrindiau (Wedi’i gwblhau)",
-        "description": "Mae lleoliadau ffrindiau wedi’u galluogi.\n\n[Gweld manylion a diweddariadau am y broblem gofrestru ar GitHub]({issue_url})"
+        "description": "Mae lleoliadau ffrindiau wedi’u galluogi.\n\nGweler [GitHub #14]({issue_url}) am y rheswm a'r newyddion diweddaraf."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Dyfeisiau",
     "reauth_notification_title": "Mewngofnodwch i Apple Find eto",
     "reauth_notification_message": "Mae Apple yn gofyn i chi fewngofnodi eto. Dilynwch yr awgrymiadau mewngofnodi yn Home Assistant.\n\n[Repairs](/config/repairs)",
-    "friends_registration": "Methodd cofrestru lleoliadau ffrindiau yn awtomatig. Mae olrhain dyfeisiau ar gael o hyd.\n\n[Gweld manylion a diweddariadau am y broblem gofrestru ar GitHub]({issue_url})",
+    "friends_registration": "Gallwch ddod o hyd i'ch dyfeisiau eich hun a dyfeisiau eich grŵp teulu. Nid yw lleoliadau a rennir gan ffrindiau ar gael ar hyn o bryd.\n\nGweler [GitHub #14]({issue_url}) am y rheswm a'r newyddion diweddaraf.",
     "registration_completed": "Endidau newydd wedi’u cofrestru"
   },
   "device": {

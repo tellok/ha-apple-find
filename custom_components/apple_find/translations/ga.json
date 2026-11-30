@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Cláraigh chun suíomhanna cairde a fheiceáil",
-        "description": "Diúltaíonn Apple do chlárúcháin nua faoi láthair. Tá clárú láimhe do shuíomhanna cairde ar sos go sealadach.\n\n[Féach ar shonraí agus ar nuashonruithe faoin bhfadhb chlárúcháin ar GitHub]({issue_url})"
+        "description": "Is féidir leat do ghléasanna féin agus gléasanna do ghrúpa teaghlaigh a aimsiú. Níl suíomhanna a roinneann cairde ar fáil faoi láthair.\n\nFéach [GitHub #14]({issue_url}) don chúis agus don nuacht is déanaí."
       },
       "friend_locations_completed": {
         "title": "Cláraigh chun suíomhanna cairde a fheiceáil (Críochnaithe)",
-        "description": "Tá suíomhanna cairde cumasaithe.\n\n[Féach ar shonraí agus ar nuashonruithe faoin bhfadhb chlárúcháin ar GitHub]({issue_url})"
+        "description": "Tá suíomhanna cairde cumasaithe.\n\nFéach [GitHub #14]({issue_url}) don chúis agus don nuacht is déanaí."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Gléasanna",
     "reauth_notification_title": "Sínigh isteach arís in Apple Find",
     "reauth_notification_message": "Éilíonn Apple ort síniú isteach arís. Lean na leideanna síniú isteach in Home Assistant.\n\n[Deisiúcháin](/config/repairs)",
-    "friends_registration": "Theip ar chlárú uathoibríoch do shuíomhanna cairde. Tá rianú gléasanna ar fáil fós.\n\n[Féach ar shonraí agus ar nuashonruithe faoin bhfadhb chlárúcháin ar GitHub]({issue_url})",
+    "friends_registration": "Is féidir leat do ghléasanna féin agus gléasanna do ghrúpa teaghlaigh a aimsiú. Níl suíomhanna a roinneann cairde ar fáil faoi láthair.\n\nFéach [GitHub #14]({issue_url}) don chúis agus don nuacht is déanaí.",
     "registration_completed": "Aonáin nua cláraithe"
   },
   "device": {

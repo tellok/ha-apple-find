@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Rekisteröidy katsomaan ystävien sijainteja",
-        "description": "Apple hylkää tällä hetkellä uudet rekisteröinnit. Ystävien sijaintien manuaalinen rekisteröinti on tilapäisesti keskeytetty.\n\n[Katso rekisteröintiongelman tiedot ja uusin tilanne GitHubista]({issue_url})"
+        "description": "Voit paikantaa omat laitteesi ja perheryhmäsi laitteet. Ystävien jakamat sijainnit eivät ole tällä hetkellä saatavilla.\n\nKatso syy ja viimeisimmät tiedot: [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "Rekisteröidy katsomaan ystävien sijainteja (Valmis)",
-        "description": "Ystävien sijaintien rekisteröinti on voimassa.\n\n[Katso rekisteröintiongelman tiedot ja uusin tilanne GitHubista]({issue_url})"
+        "description": "Ystävien sijaintien rekisteröinti on voimassa.\n\nKatso syy ja viimeisimmät tiedot: [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Laitteet",
     "reauth_notification_title": "Kirjaudu uudelleen Apple Findiin",
     "reauth_notification_message": "Apple vaatii sinua kirjautumaan uudelleen sisään. Noudata Home Assistantin kirjautumiskehotteita.\n\n[Korjaukset](/config/repairs)",
-    "friends_registration": "Ystävien sijaintien automaattinen rekisteröinti epäonnistui. Laitteiden paikannus on edelleen käytettävissä.\n\n[Katso rekisteröintiongelman tiedot ja uusin tilanne GitHubista]({issue_url})",
+    "friends_registration": "Voit paikantaa omat laitteesi ja perheryhmäsi laitteet. Ystävien jakamat sijainnit eivät ole tällä hetkellä saatavilla.\n\nKatso syy ja viimeisimmät tiedot: [GitHub #14]({issue_url}).",
     "registration_completed": "Uusia entiteettejä rekisteröity"
   },
   "device": {

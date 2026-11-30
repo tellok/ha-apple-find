@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Register to see friends’ locations",
-        "description": "Apple currently rejects new friend location registrations. Manual friend registration is temporarily paused. Existing registrations continue to work.\n\n[View registration issue details and updates on GitHub]({issue_url})"
+        "description": "You can track your own devices and devices in your Family Sharing group. Shared locations from friends are temporarily unavailable.\n\nFor details and the latest updates, see [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "Register to see friends’ locations (Completed)",
-        "description": "Friend location registration is active.\n\n[View registration issue details and updates on GitHub]({issue_url})"
+        "description": "Friend location registration is active.\n\nFor details and the latest updates, see [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Devices",
     "reauth_notification_title": "Apple Find needs you to sign in again",
     "reauth_notification_message": "Apple requires you to sign in again to Find My. Open [Repairs](/config/repairs) and follow the sign-in prompts.",
-    "friends_registration": "Automatic friend registration failed. Device tracking remains available.\n\n[View registration issue details and updates on GitHub]({issue_url})",
+    "friends_registration": "You can track your own devices and devices in your Family Sharing group. Shared locations from friends are temporarily unavailable.\n\nFor details and the latest updates, see [GitHub #14]({issue_url}).",
     "registration_completed": "New entities registered"
   },
   "device": {

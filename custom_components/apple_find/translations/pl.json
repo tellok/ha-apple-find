@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Zarejestruj się, aby zobaczyć lokalizacje znajomych",
-        "description": "Apple obecnie odrzuca nowe rejestracje. Ręczna rejestracja lokalizacji znajomych jest tymczasowo wstrzymana.\n\n[Zobacz szczegóły problemu z rejestracją i postępy prac na GitHubie]({issue_url})"
+        "description": "Możesz lokalizować swoje urządzenia oraz urządzenia grupy rodzinnej. Lokalizacje udostępniane przez znajomych są tymczasowo niedostępne.\n\nPrzyczynę i najnowsze informacje znajdziesz w [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "Zarejestruj się, aby zobaczyć lokalizacje znajomych (Ukończono)",
-        "description": "Rejestracja lokalizacji znajomych jest aktywna.\n\n[Zobacz szczegóły problemu z rejestracją i postępy prac na GitHubie]({issue_url})"
+        "description": "Rejestracja lokalizacji znajomych jest aktywna.\n\nPrzyczynę i najnowsze informacje znajdziesz w [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Urządzenia",
     "reauth_notification_title": "Zaloguj się ponownie do Apple Find",
     "reauth_notification_message": "Apple wymaga ponownego zalogowania. Postępuj zgodnie z instrukcjami logowania wyświetlanymi w Home Assistant.\n\n[Problemy](/config/repairs)",
-    "friends_registration": "Automatyczna rejestracja lokalizacji znajomych nie powiodła się. Lokalizowanie urządzeń nadal działa.\n\n[Zobacz szczegóły problemu z rejestracją i postępy prac na GitHubie]({issue_url})",
+    "friends_registration": "Możesz lokalizować swoje urządzenia oraz urządzenia grupy rodzinnej. Lokalizacje udostępniane przez znajomych są tymczasowo niedostępne.\n\nPrzyczynę i najnowsze informacje znajdziesz w [GitHub #14]({issue_url}).",
     "registration_completed": "Zarejestrowano nowe encje"
   },
   "device": {

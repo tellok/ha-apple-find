@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Înregistrare pentru a vedea locațiile prietenilor",
-        "description": "Apple respinge momentan înregistrările noi. Înregistrarea manuală pentru locațiile prietenilor este suspendată temporar.\n\n[Vezi detalii și noutăți despre problema de înregistrare pe GitHub]({issue_url})"
+        "description": "Poți localiza dispozitivele tale și pe cele din grupul familial. Locațiile partajate de prieteni sunt temporar indisponibile.\n\nPentru motiv și ultimele noutăți, consultă [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "Înregistrare pentru a vedea locațiile prietenilor (Finalizat)",
-        "description": "Înregistrarea pentru locațiile prietenilor este activă.\n\n[Vezi detalii și noutăți despre problema de înregistrare pe GitHub]({issue_url})"
+        "description": "Înregistrarea pentru locațiile prietenilor este activă.\n\nPentru motiv și ultimele noutăți, consultă [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Dispozitive",
     "reauth_notification_title": "Conectați-vă la Apple Find din nou",
     "reauth_notification_message": "Apple vă solicită să vă conectați din nou. Urmați instrucțiunile de conectare din Home Assistant.\n\n[Remedieri](/config/repairs)",
-    "friends_registration": "Înregistrarea automată pentru locațiile prietenilor a eșuat. Localizarea dispozitivelor rămâne disponibilă.\n\n[Vezi detalii și noutăți despre problema de înregistrare pe GitHub]({issue_url})",
+    "friends_registration": "Poți localiza dispozitivele tale și pe cele din grupul familial. Locațiile partajate de prieteni sunt temporar indisponibile.\n\nPentru motiv și ultimele noutăți, consultă [GitHub #14]({issue_url}).",
     "registration_completed": "Entități noi înregistrate"
   },
   "device": {

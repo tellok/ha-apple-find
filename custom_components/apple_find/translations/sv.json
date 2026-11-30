@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Registrera för att se vänners platser",
-        "description": "Apple avvisar för närvarande nya registreringar. Manuell registrering för vänners platser är tillfälligt pausad.\n\n[Se detaljer och uppdateringar om registreringsproblemet på GitHub]({issue_url})"
+        "description": "Du kan hitta dina egna enheter och enheterna i din familjegrupp. Platser som vänner delar är tillfälligt otillgängliga.\n\nSe [GitHub #14]({issue_url}) för orsaken och de senaste uppdateringarna."
       },
       "friend_locations_completed": {
         "title": "Registrera för att se vänners platser (Klart)",
-        "description": "Registreringen för vänners platser är aktiv.\n\n[Se detaljer och uppdateringar om registreringsproblemet på GitHub]({issue_url})"
+        "description": "Registreringen för vänners platser är aktiv.\n\nSe [GitHub #14]({issue_url}) för orsaken och de senaste uppdateringarna."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Enheter",
     "reauth_notification_title": "Logga in på Apple Find igen",
     "reauth_notification_message": "Apple kräver att du loggar in igen. Följ inloggningsanvisningarna i Home Assistant.\n\n[Lagningar](/config/repairs)",
-    "friends_registration": "Automatisk registrering för vänners platser misslyckades. Enhetsspårning är fortfarande tillgänglig.\n\n[Se detaljer och uppdateringar om registreringsproblemet på GitHub]({issue_url})",
+    "friends_registration": "Du kan hitta dina egna enheter och enheterna i din familjegrupp. Platser som vänner delar är tillfälligt otillgängliga.\n\nSe [GitHub #14]({issue_url}) för orsaken och de senaste uppdateringarna.",
     "registration_completed": "Nya entiteter har registrerats"
   },
   "device": {

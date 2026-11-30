@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Đăng ký để xem vị trí bạn bè",
-        "description": "Apple hiện từ chối các yêu cầu đăng ký mới. Tạm dừng đăng ký thủ công vị trí bạn bè.\n\n[Xem chi tiết và tiến độ xử lý vấn đề đăng ký trên GitHub]({issue_url})"
+        "description": "Bạn có thể định vị thiết bị của mình và các thiết bị trong nhóm gia đình. Vị trí do bạn bè chia sẻ hiện tạm thời không xem được.\n\nĐể biết nguyên nhân và tiến độ mới nhất, xem [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "Đăng ký để xem vị trí bạn bè (Hoàn tất)",
-        "description": "Đăng ký vị trí bạn bè đang hoạt động.\n\n[Xem chi tiết và tiến độ xử lý vấn đề đăng ký trên GitHub]({issue_url})"
+        "description": "Đăng ký vị trí bạn bè đang hoạt động.\n\nĐể biết nguyên nhân và tiến độ mới nhất, xem [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Thiết bị",
     "reauth_notification_title": "Đăng nhập lại vào Apple Find",
     "reauth_notification_message": "Apple yêu cầu bạn đăng nhập lại. Làm theo lời nhắc đăng nhập trong Home Assistant.\n\n[Sửa chữa](/config/repairs)",
-    "friends_registration": "Đăng ký tự động vị trí bạn bè không thành công. Bạn vẫn có thể định vị thiết bị.\n\n[Xem chi tiết và tiến độ xử lý vấn đề đăng ký trên GitHub]({issue_url})",
+    "friends_registration": "Bạn có thể định vị thiết bị của mình và các thiết bị trong nhóm gia đình. Vị trí do bạn bè chia sẻ hiện tạm thời không xem được.\n\nĐể biết nguyên nhân và tiến độ mới nhất, xem [GitHub #14]({issue_url}).",
     "registration_completed": "Đã đăng ký thực thể mới"
   },
   "device": {

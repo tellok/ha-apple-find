@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Registreer om vriende se liggings te sien",
-        "description": "Apple weier tans nuwe registrasies. Handmatige vrienderegistrasie is tydelik onderbreek.\n\n[Bekyk besonderhede en opdaterings oor die registrasieprobleem op GitHub]({issue_url})"
+        "description": "Jy kan jou eie toestelle en dié in jou gesinsgroep opspoor. Gedeelde liggings van vriende is tydelik onbeskikbaar.\n\nSien [GitHub #14]({issue_url}) vir besonderhede en die jongste nuus."
       },
       "friend_locations_completed": {
         "title": "Registreer om vriende se liggings te sien (Voltooi)",
-        "description": "Vriendeliggings is geaktiveer.\n\n[Bekyk besonderhede en opdaterings oor die registrasieprobleem op GitHub]({issue_url})"
+        "description": "Vriendeliggings is geaktiveer.\n\nSien [GitHub #14]({issue_url}) vir besonderhede en die jongste nuus."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Toestelle",
     "reauth_notification_title": "Meld weer by Apple Find aan",
     "reauth_notification_message": "Apple vereis dat jy weer aanmeld. Volg die aanmeldaanwysings in Home Assistant.\n\n[Repairs](/config/repairs)",
-    "friends_registration": "Outomatiese vrienderegistrasie het misluk. Toestelopsporing is steeds beskikbaar.\n\n[Bekyk besonderhede en opdaterings oor die registrasieprobleem op GitHub]({issue_url})",
+    "friends_registration": "Jy kan jou eie toestelle en dié in jou gesinsgroep opspoor. Gedeelde liggings van vriende is tydelik onbeskikbaar.\n\nSien [GitHub #14]({issue_url}) vir besonderhede en die jongste nuus.",
     "registration_completed": "Nuwe entiteite geregistreer"
   },
   "device": {

@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "S’inscrire pour voir la position des amis",
-        "description": "Apple refuse actuellement les nouvelles inscriptions. L’inscription manuelle pour localiser les amis est temporairement suspendue.\n\n[Consulter les détails et l’avancement du problème d’inscription sur GitHub]({issue_url})"
+        "description": "Vous pouvez localiser vos appareils et ceux de votre groupe familial. Les positions partagées par vos amis sont temporairement indisponibles.\n\nPour connaître la cause et suivre les dernières avancées, consultez [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "S’inscrire pour voir la position des amis (Terminé)",
-        "description": "La localisation des amis est activée.\n\n[Consulter les détails et l’avancement du problème d’inscription sur GitHub]({issue_url})"
+        "description": "La localisation des amis est activée.\n\nPour connaître la cause et suivre les dernières avancées, consultez [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Appareils",
     "reauth_notification_title": "Reconnectez-vous à Apple Find",
     "reauth_notification_message": "Apple vous demande de vous reconnecter. Suivez les invites de connexion dans Home Assistant.\n\n[Corrections](/config/repairs)",
-    "friends_registration": "L’inscription automatique pour localiser les amis a échoué. La localisation des appareils reste disponible.\n\n[Consulter les détails et l’avancement du problème d’inscription sur GitHub]({issue_url})",
+    "friends_registration": "Vous pouvez localiser vos appareils et ceux de votre groupe familial. Les positions partagées par vos amis sont temporairement indisponibles.\n\nPour connaître la cause et suivre les dernières avancées, consultez [GitHub #14]({issue_url}).",
     "registration_completed": "Nouvelles entités enregistrées"
   },
   "device": {

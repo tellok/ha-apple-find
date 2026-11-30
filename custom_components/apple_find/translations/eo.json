@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Registriĝi por vidi la lokojn de amikoj",
-        "description": "Apple nuntempe malakceptas novajn registriĝojn. Mana registrado por lokoj de amikoj estas provizore paŭzita.\n\n[Vidu detalojn kaj novaĵojn pri la registra problemo ĉe GitHub]({issue_url})"
+        "description": "Vi povas trovi viajn aparatojn kaj tiujn de via familia grupo. Lokoj dividitaj de amikoj estas provizore neatingeblaj.\n\nPri la kialo kaj la lastaj novaĵoj vidu [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "Registriĝi por vidi la lokojn de amikoj (Finita)",
-        "description": "Amikaj lokoj estas ebligitaj.\n\n[Vidu detalojn kaj novaĵojn pri la registra problemo ĉe GitHub]({issue_url})"
+        "description": "Amikaj lokoj estas ebligitaj.\n\nPri la kialo kaj la lastaj novaĵoj vidu [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Aparatoj",
     "reauth_notification_title": "Ensalutu al Apple Find denove",
     "reauth_notification_message": "Apple postulas vin ensaluti denove. Sekvu la ensalutilojn en Hejma Asistanto.\n\n[Repairs](/config/repairs)",
-    "friends_registration": "Aŭtomata registrado por lokoj de amikoj malsukcesis. Spurado de aparatoj restas disponebla.\n\n[Vidu detalojn kaj novaĵojn pri la registra problemo ĉe GitHub]({issue_url})",
+    "friends_registration": "Vi povas trovi viajn aparatojn kaj tiujn de via familia grupo. Lokoj dividitaj de amikoj estas provizore neatingeblaj.\n\nPri la kialo kaj la lastaj novaĵoj vidu [GitHub #14]({issue_url}).",
     "registration_completed": "Novaj entoj registritaj"
   },
   "device": {

@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "友達の位置情報を表示するための登録",
-        "description": "現在、Apple は友達の位置情報を取得するための新規登録を拒否しています。友達の位置情報の手動登録は一時停止中です。\n\n[登録に関する問題の詳細と最新状況を GitHub で確認]({issue_url})"
+        "description": "自分のデバイスとファミリー共有グループのデバイスは引き続き探せます。友達が共有している位置情報は現在確認できません。\n\n原因と最新の状況は [GitHub #14]({issue_url}) をご覧ください。"
       },
       "friend_locations_completed": {
         "title": "友達の位置情報を表示するための登録（完了）",
-        "description": "友達の位置情報の登録は有効です。\n\n[登録に関する問題の詳細と最新状況を GitHub で確認]({issue_url})"
+        "description": "友達の位置情報の登録は有効です。\n\n原因と最新の状況は [GitHub #14]({issue_url}) をご覧ください。"
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "デバイス",
     "reauth_notification_title": "Apple Find に再サインイン",
     "reauth_notification_message": "Apple は再度サインインすることを要求します。ホーム アシスタントのサインイン プロンプトに従います。\n\n[修復](/config/repairs)",
-    "friends_registration": "友達の位置情報の自動登録に失敗しました。デバイスの位置情報は引き続き利用できます。\n\n[登録に関する問題の詳細と最新状況を GitHub で確認]({issue_url})",
+    "friends_registration": "自分のデバイスとファミリー共有グループのデバイスは引き続き探せます。友達が共有している位置情報は現在確認できません。\n\n原因と最新の状況は [GitHub #14]({issue_url}) をご覧ください。",
     "registration_completed": "新しいエンティティが登録されました"
   },
   "device": {

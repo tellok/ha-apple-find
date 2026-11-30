@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Registrer deg for å sjå posisjonane til vener",
-        "description": "Apple avviser for tida nye registreringar. Manuell registrering for veneposisjonar er mellombels sett på pause.\n\n[Sjå detaljar og oppdateringar om registreringsproblemet på GitHub]({issue_url})"
+        "description": "Du kan finne dine eigne einingar og einingane i familiegruppa. Posisjonar som vener deler, er mellombels utilgjengelege.\n\nSjå [GitHub #14]({issue_url}) for årsaka og siste nytt."
       },
       "friend_locations_completed": {
         "title": "Registrer deg for å sjå posisjonane til vener (Fullført)",
-        "description": "Registrering for veneposisjonar er aktiv.\n\n[Sjå detaljar og oppdateringar om registreringsproblemet på GitHub]({issue_url})"
+        "description": "Registrering for veneposisjonar er aktiv.\n\nSjå [GitHub #14]({issue_url}) for årsaka og siste nytt."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Einingar",
     "reauth_notification_title": "Logg inn på Apple Find igjen",
     "reauth_notification_message": "Apple krev at du loggar inn på nytt. Opne [Reparasjonar](/config/repairs) og følg stega for å logge inn.",
-    "friends_registration": "Automatisk registrering for veneposisjonar mislukkast. Einingssporing er framleis tilgjengeleg.\n\n[Sjå detaljar og oppdateringar om registreringsproblemet på GitHub]({issue_url})",
+    "friends_registration": "Du kan finne dine eigne einingar og einingane i familiegruppa. Posisjonar som vener deler, er mellombels utilgjengelege.\n\nSjå [GitHub #14]({issue_url}) for årsaka og siste nytt.",
     "registration_completed": "Nye entitetar registrerte"
   },
   "device": {

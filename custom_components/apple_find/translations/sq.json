@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Regjistrohu për të parë vendndodhjet e miqve",
-        "description": "Apple aktualisht refuzon regjistrimet e reja. Regjistrimi manual për vendndodhjet e miqve është pezulluar përkohësisht.\n\n[Shihni hollësitë dhe të rejat për problemin e regjistrimit në GitHub]({issue_url})"
+        "description": "Mund të gjeni pajisjet tuaja dhe pajisjet e grupit familjar. Vendndodhjet që ndajnë miqtë nuk janë përkohësisht të disponueshme.\n\nPër arsyen dhe zhvillimet e fundit, shihni [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "Regjistrohu për të parë vendndodhjet e miqve (Përfunduar)",
-        "description": "Regjistrimi për vendndodhjet e miqve është aktiv.\n\n[Shihni hollësitë dhe të rejat për problemin e regjistrimit në GitHub]({issue_url})"
+        "description": "Regjistrimi për vendndodhjet e miqve është aktiv.\n\nPër arsyen dhe zhvillimet e fundit, shihni [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Pajisjet",
     "reauth_notification_title": "Hyni përsëri në Apple Find",
     "reauth_notification_message": "Apple kërkon që ju të identifikoheni përsëri. Ndiqni kërkesat e identifikimit në Home Assistant.\n\n[Riparime](/config/repairs)",
-    "friends_registration": "Regjistrimi automatik për vendndodhjet e miqve dështoi. Gjurmimi i pajisjeve mbetet i disponueshëm.\n\n[Shihni hollësitë dhe të rejat për problemin e regjistrimit në GitHub]({issue_url})",
+    "friends_registration": "Mund të gjeni pajisjet tuaja dhe pajisjet e grupit familjar. Vendndodhjet që ndajnë miqtë nuk janë përkohësisht të disponueshme.\n\nPër arsyen dhe zhvillimet e fundit, shihni [GitHub #14]({issue_url}).",
     "registration_completed": "U regjistruan entitete të reja"
   },
   "device": {

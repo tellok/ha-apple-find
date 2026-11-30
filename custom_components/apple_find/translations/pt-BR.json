@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Registrar para ver a localização dos amigos",
-        "description": "No momento, a Apple recusa novos registros. O registro manual para localizar amigos está temporariamente suspenso.\n\n[Ver detalhes e atualizações sobre o problema de registro no GitHub]({issue_url})"
+        "description": "Você pode localizar seus dispositivos e os do seu grupo familiar. As localizações compartilhadas por amigos estão temporariamente indisponíveis.\n\nPara saber o motivo e acompanhar as novidades, consulte [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "Registrar para ver a localização dos amigos (Concluído)",
-        "description": "O registro para localizar amigos está ativo.\n\n[Ver detalhes e atualizações sobre o problema de registro no GitHub]({issue_url})"
+        "description": "O registro para localizar amigos está ativo.\n\nPara saber o motivo e acompanhar as novidades, consulte [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Dispositivos",
     "reauth_notification_title": "Faça login no Apple Find novamente",
     "reauth_notification_message": "A Apple exige que você faça login novamente. Siga as instruções de login no Home Assistant.\n\n[Reparos](/config/repairs)",
-    "friends_registration": "O registro automático para localizar amigos falhou. A localização de dispositivos continua disponível.\n\n[Ver detalhes e atualizações sobre o problema de registro no GitHub]({issue_url})",
+    "friends_registration": "Você pode localizar seus dispositivos e os do seu grupo familiar. As localizações compartilhadas por amigos estão temporariamente indisponíveis.\n\nPara saber o motivo e acompanhar as novidades, consulte [GitHub #14]({issue_url}).",
     "registration_completed": "Novas entidades registradas"
   },
   "device": {

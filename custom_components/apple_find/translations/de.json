@@ -69,11 +69,11 @@
       },
       "friend_locations": {
         "title": "Registrierung zum Anzeigen von Freundesstandorten",
-        "description": "Apple lehnt neue Registrierungen derzeit ab. Die manuelle Registrierung für Freundesstandorte ist vorübergehend ausgesetzt.\n\n[Details und Neuigkeiten zum Registrierungsproblem auf GitHub ansehen]({issue_url})"
+        "description": "Du kannst deine eigenen Geräte und die Geräte deiner Familiengruppe orten. Von Freunden geteilte Standorte sind vorübergehend nicht verfügbar.\n\nDen Grund und den aktuellen Stand findest du unter [GitHub #14]({issue_url})."
       },
       "friend_locations_completed": {
         "title": "Registrierung zum Anzeigen von Freundesstandorten (Abgeschlossen)",
-        "description": "Die Standortfreigabe von Freunden ist eingerichtet.\n\n[Details und Neuigkeiten zum Registrierungsproblem auf GitHub ansehen]({issue_url})"
+        "description": "Die Standortfreigabe von Freunden ist eingerichtet.\n\nDen Grund und den aktuellen Stand findest du unter [GitHub #14]({issue_url})."
       }
     },
     "error": {
@@ -86,7 +86,7 @@
     "devices": "Geräte",
     "reauth_notification_title": "Erneut bei Apple Find anmelden",
     "reauth_notification_message": "Apple verlangt von Ihnen eine erneute Anmeldung. Befolgen Sie die Anmeldeanweisungen in Home Assistant.\n\n[Reparaturen](/config/repairs)",
-    "friends_registration": "Die automatische Registrierung für Freundesstandorte ist fehlgeschlagen. Die Geräteortung bleibt verfügbar.\n\n[Details und Neuigkeiten zum Registrierungsproblem auf GitHub ansehen]({issue_url})",
+    "friends_registration": "Du kannst deine eigenen Geräte und die Geräte deiner Familiengruppe orten. Von Freunden geteilte Standorte sind vorübergehend nicht verfügbar.\n\nDen Grund und den aktuellen Stand findest du unter [GitHub #14]({issue_url}).",
     "registration_completed": "Neue Entitäten registriert"
   },
   "device": {
