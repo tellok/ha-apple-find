@@ -1,12 +1,15 @@
 {
   "unit": "ha-apple-find",
-  "base": "49fa8d078ec52f738b2e17250e889e6902bf21f4",
-  "old": "0.7.5",
-  "new": "0.7.6",
-  "bump": "patch",
-  "tag": "v0.7.6",
+  "base": "369cfcd5f216e5047229ff754b7e47beb37aec53",
+  "old": "0.7.6",
+  "new": "0.8.0",
+  "bump": "minor",
+  "tag": "v0.8.0",
   "asset": "apple_find.zip",
   "changesets": {
-    ".changeset/retry-apple-verification.md": "f0a2c7395f68e41f1f18f54f277321e5e08a882d"
+    ".changeset/bright-places-wait.md": "1330f4a8a9bdd4adbcdca2fd5770e8334e74ccc3",
+    ".changeset/fiery-ants-greet.md": "087a38d412d815028c80f59d6e02c3e897035bb7",
+    ".changeset/find-my-items.md": "fce21b0092ca18fb9da386749acf549b30fe9852",
+    ".changeset/restore-friend-registration.md": "65ed6ed5a661206f4dca80a3af06ab3309b20336"
   }
 }

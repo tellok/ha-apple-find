@@ -1,5 +1,22 @@
 # ha-apple-find
 
+## 0.8.0
+
+### Minor Changes
+
+- b8459d3: Offer an opt-in SQLite archive for validated tracker fixes and an authenticated history query for compatible dashboards. The archive is off by default. Enable it and set its retention in the integration options, where the suggested value is 30 days.
+
+  Use `apple_find` as the private workspace and atomically move the legacy directory into place on upgrade when the destination is empty.
+
+  Keep live trackers and Home Assistant backup hooks working when the archive database fails.
+
+- be112d1: Add AirTag and compatible Find My accessory tracking with batched report queries, accessory attributes, and an optional authorization flow. Summarize automatic discovery once after sign-in and show manual setup results in the configuration dialog.
+
+### Patch Changes
+
+- 331bd5a: Match iCloud Contacts names once per submission. Keep the app-specific password in the current dialog for retries, clear it after success or dismissal, and remove passwords stored by earlier versions.
+- 9c1e369: Restore one background attempt to register an APNs receiver when a saved receiver is missing or fails. Report background registration results once in Home Assistant and show manual retry results in the configuration dialog.
+
 ## 0.7.6
 
 ### Patch Changes
