@@ -332,6 +332,7 @@ class PeopleClient:
         save_private(output, {"schema_version": 1, "positions": [{
             "target_id": target_id, "latitude": best.latitude, "longitude": best.longitude,
             "accuracy": best.accuracy, "timestamp": best.timestamp.isoformat(), "floor": best.floor,
+            **best.altitude_attributes,
         }]})
         if on_snapshot_changed is not None:
             on_snapshot_changed(output)

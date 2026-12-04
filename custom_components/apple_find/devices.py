@@ -23,6 +23,7 @@ class NativeDevice:
     play_sound: bool
     discovery_key: str | None = None
     attributes: dict = field(default_factory=dict)
+    battery_level: int | None = None
 
     def device_info(self, target):
         return DeviceInfo(identifiers={(DOMAIN, target)}, name=self.name, manufacturer="Apple")
@@ -61,8 +62,12 @@ class DevicesCoordinator(SnapshotCoordinator):
                     position = Position.from_snapshot(report, target_id=target, now=now, max_age=self.max_age)
                 except (TypeError, ValueError, KeyError):
                     rejected += 1
-            devices[target] = NativeDevice(row["name"], position, row.get("play_sound") is True,
-                                           row.get("discovery_key"), row.get("attributes", {}) if self.items else {})
+            battery = row.get("battery_level")
+            devices[target] = NativeDevice(
+                row["name"], position, row.get("play_sound") is True, row.get("discovery_key"),
+                attributes=row.get("attributes", {}) if self.items else {},
+                battery_level=battery if type(battery) is int and 0 <= battery <= 100 else None,
+            )
         LOGGER.debug("Apple Find device snapshot read (devices: %d, with usable location: %d, "
                      "rejected locations: %d)", len(devices),
                      sum(device.position is not None for device in devices.values()), rejected)

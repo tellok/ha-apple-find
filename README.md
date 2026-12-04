@@ -90,6 +90,8 @@ To locate your own AirTags and compatible Apple Find My accessories, open **Appl
 
 Open a tracked device in **Apple Find → Devices** to use its **Play Sound** button. The button appears when Apple advertises the sound capability. Home Assistant checks the device's current Apple identifier and sends the native command when the button is pressed.
 
+The device page also shows a **Battery** sensor when Apple reports its charge level. When a location report includes a valid altitude, the `device_tracker` entity exposes `altitude` and `vertical_accuracy` in meters.
+
 ## Troubleshooting and logs
 
 In **Settings → Devices & services → Apple Find**, open the integration's menu and select **Enable debug logging**. Reproduce the problem, then select **Disable debug logging** to download the log. For missing or stale locations, leave it enabled for at least five minutes so the log can include a contact discovery cycle.

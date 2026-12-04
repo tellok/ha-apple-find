@@ -84,7 +84,22 @@ def test_invalid_snapshot_rejected(change):
 
 
 def test_valid_snapshot():
-    assert Position.from_snapshot(SNAPSHOT, target_id="selected-friend", now=NOW, max_age=300).accuracy == 20
+    position = Position.from_snapshot(SNAPSHOT, target_id="selected-friend", now=NOW, max_age=300)
+    assert position.accuracy == 20
+    assert position.altitude_attributes == {}
+
+
+@pytest.mark.parametrize(("altitude", "accuracy"), [
+    (0, 0), (100, -1), (100, None), (None, 4), (100, float("inf")), (100, True),
+    (float("nan"), 4), (float("inf"), 4), (False, 4), ("100", 4),
+])
+def test_invalid_altitude_does_not_discard_horizontal_fix(altitude, accuracy):
+    position = Position.from_snapshot(
+        SNAPSHOT | {"altitude": altitude, "vertical_accuracy": accuracy},
+        target_id="selected-friend", now=NOW, max_age=300,
+    )
+    assert position.latitude == 25
+    assert position.altitude is None and position.vertical_accuracy is None
 
 
 def test_people_report_preserves_apple_epoch_and_rejects_stale_values():
@@ -97,9 +112,10 @@ def test_people_report_preserves_apple_epoch_and_rejects_stale_values():
     assert (position.latitude, position.longitude, position.accuracy, position.timestamp) == (25.0, 121.0, 20.0, NOW)
     report["locationTs"] = int(NOW.timestamp() * 1000)
     assert position_from_report(report, target_id="selected-friend", now=NOW, max_age=300) == position
-    report["plaintext"].update(timestamp=(NOW - epoch).total_seconds(), floor=8)
+    report["plaintext"].update(timestamp=(NOW - epoch).total_seconds(), floor=8, altitude=-14.5, verticalAccuracy=7)
     report["locationTs"] += 1000
     actual = position_from_report(report, target_id="selected-friend", now=NOW, max_age=300)
     assert actual.timestamp == NOW and actual.floor == 8
+    assert actual.altitude_attributes == {"altitude": -14.5, "vertical_accuracy": 7}
     with pytest.raises(ValueError, match="stale"):
         position_from_report(report, target_id="selected-friend", now=NOW + timedelta(minutes=6), max_age=300)
