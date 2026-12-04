@@ -1,5 +1,11 @@
 # ha-apple-find
 
+## 0.9.0
+
+### Minor Changes
+
+- 2126742: Add a battery percentage sensor for devices that report a charge level. Expose altitude and vertical accuracy in meters on trackers when the location report includes a valid altitude.
+
 ## 0.8.0
 
 ### Minor Changes
