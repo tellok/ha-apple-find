@@ -79,7 +79,7 @@ def _platforms(entry):
     from homeassistant.const import Platform
 
     if entry.data.get("kind") == "devices":
-        return [Platform.DEVICE_TRACKER, Platform.BUTTON]
+        return [Platform.DEVICE_TRACKER, Platform.BUTTON, Platform.SENSOR]
     return [Platform.DEVICE_TRACKER]
 
 

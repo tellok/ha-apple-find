@@ -40,6 +40,9 @@ def device_snapshot(devices, previous, now):
         sound = supports_sound(device)
         name = device.get("name") or device.get("deviceDisplayName") or catalog.get(target, {}).get("name") or "Apple device"
         catalog[target] = {"target_id": target, "name": name, "play_sound": sound}
+        battery = device.get("batteryLevel")
+        if device.get("batteryStatus") != "Unknown" and type(battery) in (int, float) and 0 <= battery <= 1:
+            catalog[target]["battery_level"] = round(battery * 100)
         location = device.get("location")
         if not device.get("locationEnabled") or not isinstance(location, dict) or location.get("isOld"):
             continue
@@ -54,10 +57,14 @@ def device_snapshot(devices, previous, now):
             floor = location.get("floorLevel")
             if type(floor) is int:
                 position["floor"] = floor
-            Position.from_snapshot(position, target_id=target, now=now, max_age=MAX_AGE)
+            verified = Position.from_snapshot(
+                {**position, "altitude": location.get("altitude"),
+                 "vertical_accuracy": location.get("verticalAccuracy")},
+                target_id=target, now=now, max_age=MAX_AGE,
+            )
         except (KeyError, ValueError, TypeError, OSError, OverflowError):
             continue
-        catalog[target]["position"] = position
+        catalog[target]["position"] = position | verified.altitude_attributes
         if device.get("fmlyShare") is False and (discovery_key := device_discovery_key(device.get("deviceDiscoveryId"))):
             catalog[target]["discovery_key"] = discovery_key
     return {"schema_version": 1, "devices": list(catalog.values())}

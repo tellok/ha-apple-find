@@ -225,7 +225,7 @@ class SelectedTracker(CoordinatorEntity, TrackerEntity):
         position = self._position
         if position is None:
             return {}
-        attributes = {"last_seen": position.timestamp.isoformat()}
+        attributes = {"last_seen": position.timestamp.isoformat(), **position.altitude_attributes}
         if position.floor is not None:
             attributes["floor"] = position.floor
         return attributes

@@ -285,6 +285,7 @@ def test_older_report_within_apple_ttl_is_shown_while_refresh_remains_due(monkey
     report = {"plaintext": {
         "timestamp": (timestamp - epoch).total_seconds(),
         "latitude": 10, "longitude": 20, "accuracy": 15,
+        "altitude": 48.5, "verticalAccuracy": 9.25,
     }}
     client = native.PeopleClient.__new__(native.PeopleClient)
     client.target = "friend@example.invalid"
@@ -300,3 +301,4 @@ def test_older_report_within_apple_ttl_is_shown_while_refresh_remains_due(monkey
     assert asyncio.run(client.position({}, path, max_age=expires)) is False
     location, = json.loads(path.read_text())["positions"]
     assert native.datetime.fromisoformat(location["timestamp"]) == timestamp
+    assert location["altitude"] == 48.5 and location["vertical_accuracy"] == 9.25

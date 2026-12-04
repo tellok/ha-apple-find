@@ -105,6 +105,15 @@ class Position:
     accuracy: float
     timestamp: datetime
     floor: int | None = None
+    altitude: float | None = None
+    vertical_accuracy: float | None = None
+
+    @property
+    def altitude_attributes(self) -> dict[str, float]:
+        """Return the valid altitude and its estimated uncertainty in meters."""
+        if self.altitude is None or self.vertical_accuracy is None:
+            return {}
+        return {"altitude": self.altitude, "vertical_accuracy": self.vertical_accuracy}
 
     @classmethod
     def from_snapshot(cls, value: dict, *, target_id: str, now: datetime, max_age: int):
@@ -128,7 +137,14 @@ class Position:
         floor = value.get("floor")
         if floor is not None and type(floor) is not int:
             raise ValueError("Invalid location floor")
-        return cls(target_id, lat, lon, accuracy, timestamp, floor)
+        altitude = value.get("altitude")
+        vertical_accuracy = value.get("vertical_accuracy")
+        if not (
+            type(altitude) in (int, float) and -math.inf < altitude < math.inf
+            and type(vertical_accuracy) in (int, float) and 0 < vertical_accuracy < math.inf
+        ):
+            altitude = vertical_accuracy = None
+        return cls(target_id, lat, lon, accuracy, timestamp, floor, altitude, vertical_accuracy)
 
 
 def position_from_report(report: dict, *, target_id: str, now: datetime, max_age: int) -> Position:
@@ -156,6 +172,7 @@ def position_from_report(report: dict, *, target_id: str, now: datetime, max_age
         {"target_id": target_id, "latitude": coordinate.get("latitude"),
          "longitude": coordinate.get("longitude"),
          "accuracy": plain.get("horizontalAccuracy", plain.get("accuracy")),
-         "timestamp": timestamp.isoformat(), "floor": plain.get("floor")},
+         "timestamp": timestamp.isoformat(), "floor": plain.get("floor"),
+         "altitude": plain.get("altitude"), "vertical_accuracy": plain.get("verticalAccuracy")},
         target_id=target_id, now=now, max_age=max_age,
     )

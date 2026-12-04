@@ -1,6 +1,8 @@
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pytest
+
 
 def test_discovery_is_stable_and_missing_locations_become_unavailable(monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -8,19 +10,46 @@ def test_discovery_is_stable_and_missing_locations_become_unavailable(monkeypatc
 
     now = datetime(2026, 11, 16, tzinfo=timezone.utc)
     location = {"timeStamp": now.timestamp() * 1000, "latitude": 20.0,
-                "longitude": 110.0, "horizontalAccuracy": 10.0}
+                "longitude": 110.0, "horizontalAccuracy": 10.0,
+                "altitude": 0.0, "verticalAccuracy": 6.5}
     phone = {"id": "phone-id", "name": "iPhone", "locationEnabled": True, "location": location}
     tablet = {"id": "tablet-id", "name": "iPad", "locationEnabled": True, "location": None}
 
     first = device_snapshot([phone, tablet], [], now)["devices"]
     assert len(first) == 2 and "position" in first[0] and "position" not in first[1]
+    assert first[0]["position"]["altitude"] == 0.0
+    assert first[0]["position"]["vertical_accuracy"] == 6.5
 
-    second = device_snapshot([phone, phone, tablet | {"location": location}], first, now)["devices"]
+    tablet_with_location = tablet | {"location": location | {"verticalAccuracy": 0.0}}
+    second = device_snapshot([phone, phone, tablet_with_location], first, now)["devices"]
     assert len(second) == 2 and second[0]["target_id"] == first[0]["target_id"]
+    assert "altitude" not in second[1]["position"] and "vertical_accuracy" not in second[1]["position"]
 
     later = device_snapshot([phone, tablet], second, now + timedelta(minutes=16))["devices"]
     assert [device["target_id"] for device in later] == [device["target_id"] for device in second]
     assert all("position" not in device for device in later)
+
+
+@pytest.mark.parametrize("battery_update", [
+    {}, {"batteryLevel": 0.0, "batteryStatus": "Unknown"}, {"batteryLevel": True},
+    {"batteryLevel": -1}, {"batteryLevel": 1.01}, {"batteryLevel": float("nan")},
+])
+def test_device_battery_is_independent_of_location_and_clears_when_unreported(battery_update):
+    from custom_components.apple_find.backend.native_devices import device_snapshot
+
+    now = datetime(2026, 11, 16, tzinfo=timezone.utc)
+    phone = {"id": "phone-id", "name": "iPhone", "locationEnabled": False}
+    charged = phone | {"batteryLevel": 0.674, "batteryStatus": "NotCharging"}
+    first = device_snapshot([charged], [], now)["devices"]
+    assert first[0]["battery_level"] == 67
+    assert "position" not in first[0]
+
+    depleted = phone | {"batteryLevel": 0, "batteryStatus": "NotCharging"}
+    second = device_snapshot([depleted], first, now)["devices"]
+    assert second[0]["battery_level"] == 0
+
+    unavailable, = device_snapshot([phone | battery_update], second, now)["devices"]
+    assert "battery_level" not in unavailable
 
 
 def test_sound_capability_survives_a_missing_location():
@@ -37,8 +66,6 @@ def test_device_poll_diagnostics_distinguish_new_and_repeated_reports(monkeypatc
     import asyncio
     import json
     from unittest.mock import AsyncMock
-
-    import pytest
 
     from custom_components.apple_find.backend import native_devices
 
