@@ -61,7 +61,8 @@
           "friend_locations_completed": "స్నేహితుల స్థానాలను చూడటానికి నమోదు చేసుకోండి (పూర్తయింది)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "పని ప్రదేశాలు"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "పని ప్రదేశాలు",
+        "data": {
+          "work_zones": "పని ప్రదేశాలు"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "ధ్వనిని ప్లే చేయండి"
+      },
+      "refresh_data": {
+        "name": "డేటాను రిఫ్రెష్ చేయండి"
       }
     },
     "device_tracker": {
       "me": {
         "name": "నేను"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "అభ్యర్థనల మధ్య వ్యవధి"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "సౌండ్ ప్లే చేయాలన్న అభ్యర్థనను Apple స్వీకరించిందో లేదో నిర్ధారించలేకపోయింది."
+    },
+    "refresh_unavailable": {
+      "message": "ప్రస్తుతం రిఫ్రెష్ చేయలేరు. తర్వాత మళ్లీ ప్రయత్నించండి."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple ఇంకా కొత్త స్థానాన్ని పంపలేదు."
     }
   }
 }

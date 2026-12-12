@@ -2,7 +2,7 @@
 
 The native Find My app can request continuing location updates for a friend who shares their location. The researchers who studied the online People service showed a request with a `live` mode. Their paper describes the sharing phone taking a fresh fix and the viewer receiving silent pushes. The published material does not identify the APNs topic for those fixes or specify a current macOS renewal interval or end-of-session message. [Research presentation, “Normal location sharing”](https://objectivebythesea.org/v6/talks/OBTS_v6_jClassen_aHeinrich.pdf#page=56) · [NDSS paper, §V-D](https://ndss-symposium.org/wp-content/uploads/2025-124-paper.pdf#page=8)
 
-In this integration, each contact check selects the friend, requests reports in `shallow` mode, and closes its client. A SearchParty notification queues an early check of the configured shares. The position published to HA comes from the subsequent fetch response. The integration currently has no per-contact live session. [People collector](../custom_components/apple_find/backend/native_people.py) · [Request construction](../custom_components/apple_find/protocol.py) · [Push handling](../custom_components/apple_find/backend/people_keys.py)
+HA groups due accepted shares into a `shallow` request. A SearchParty hint can advance that check. An FMIP notification containing an authenticated report updates the matching tracker directly. The manual refresh button uses the same shallow request and waits for a new source timestamp. These paths leave Live mode off. [HA location updates](../custom_components/apple_find/backend/location_updates.py) · [Request construction](../custom_components/apple_find/protocol.py)
 
 ## Open-source comparisons
 

@@ -61,7 +61,8 @@
           "friend_locations_completed": "Cláraigh chun suíomhanna cairde a fheiceáil (Críochnaithe)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Criosanna oibre"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Criosanna oibre",
+        "data": {
+          "work_zones": "Criosanna oibre"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Seinn fuaim"
+      },
+      "refresh_data": {
+        "name": "Athnuaigh sonraí"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Mise"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Eatramh idir iarratais"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Níorbh fhéidir a dhearbhú an bhfuair Apple an t-iarratas chun fuaim a sheinm."
+    },
+    "refresh_unavailable": {
+      "message": "Níl athnuachan ar fáil. Bain triail eile as ar ball."
+    },
+    "refresh_no_new_location": {
+      "message": "Níor sheol Apple suíomh níos déanaí fós."
     }
   }
 }

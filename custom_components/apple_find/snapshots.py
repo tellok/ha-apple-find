@@ -1,6 +1,6 @@
 """Refresh Home Assistant entities when the background collector publishes data."""
 
-from datetime import timedelta
+from datetime import datetime, timezone
 
 from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dispatcher_send
@@ -49,18 +49,18 @@ class SnapshotCoordinator(DataUpdateCoordinator):
             self._refresh_task = None
 
     @callback
-    def async_schedule_position_expiry(self, positions, max_age):
+    def async_schedule_deadlines(self, deadlines):
         if self._cancel_expiry is not None:
             self._cancel_expiry()
             self._cancel_expiry = None
-        oldest = min((position.timestamp for position in positions if position is not None), default=None)
-        if oldest is not None:
-            expires = oldest + timedelta(seconds=max_age, microseconds=1)
+        now = datetime.now(timezone.utc)
+        if (expires := min((when for when in deadlines if when > now), default=None)) is not None:
             self._cancel_expiry = async_track_point_in_utc_time(self.hass, self._positions_expired, expires)
 
     @callback
     def _positions_expired(self, _now):
         self._cancel_expiry = None
+        self.async_update_listeners()  # last_seen can become stale while the coordinates stay the same.
         self.async_snapshot_changed()
 
     @callback
@@ -72,3 +72,20 @@ class SnapshotCoordinator(DataUpdateCoordinator):
         if self._cancel_expiry is not None:
             self._cancel_expiry()
             self._cancel_expiry = None
+
+    @callback
+    def async_discover(self, entry, async_add_entities, build_entity, *, subentry_id):
+        registered = set()
+
+        @callback
+        def discover():
+            entities = []
+            for target, device in (self.data or {}).items():
+                if target not in registered and (entity := build_entity(target, device)) is not None:
+                    registered.add(target)
+                    entities.append(entity)
+            if entities:
+                async_add_entities(entities, config_subentry_id=subentry_id)
+
+        entry.async_on_unload(self.async_add_listener(discover))
+        discover()

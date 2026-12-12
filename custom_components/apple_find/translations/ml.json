@@ -61,7 +61,8 @@
           "friend_locations_completed": "സുഹൃത്തുക്കളുടെ സ്ഥാനങ്ങൾ കാണാൻ രജിസ്റ്റർ ചെയ്യുക (പൂർത്തിയായി)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "ജോലിസ്ഥല മേഖലകൾ"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "ജോലിസ്ഥല മേഖലകൾ",
+        "data": {
+          "work_zones": "ജോലിസ്ഥല മേഖലകൾ"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "ഒരു ശബ്ദം പ്ലേ ചെയ്യുക"
+      },
+      "refresh_data": {
+        "name": "ഡാറ്റ പുതുക്കുക"
       }
     },
     "device_tracker": {
       "me": {
         "name": "ഞാൻ"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "അഭ്യർഥനകൾക്കിടയിലെ ഇടവേള"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "ശബ്‌ദം പ്ലേ ചെയ്യാനുള്ള അഭ്യർത്ഥന ആപ്പിളിന് ലഭിച്ചോ എന്ന് സ്ഥിരീകരിക്കാൻ കഴിഞ്ഞില്ല."
+    },
+    "refresh_unavailable": {
+      "message": "ഇപ്പോൾ പുതുക്കാനാവില്ല. പിന്നീട് വീണ്ടും ശ്രമിക്കുക."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple ഇതുവരെ പുതിയ സ്ഥാനം നൽകിയിട്ടില്ല."
     }
   }
 }

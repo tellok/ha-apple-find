@@ -61,7 +61,8 @@
           "friend_locations_completed": "ثبت‌نام برای مشاهده موقعیت دوستان (تکمیل شده)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "محدوده‌های محل کار"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "محدوده‌های محل کار",
+        "data": {
+          "work_zones": "محدوده‌های محل کار"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "یک صدا پخش کنید"
+      },
+      "refresh_data": {
+        "name": "تازه‌سازی داده‌ها"
       }
     },
     "device_tracker": {
       "me": {
         "name": "من"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "فاصلهٔ بین درخواست‌ها"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "نمی‌توان تأیید کرد که آیا اپل درخواست پخش صدا را دریافت کرده است."
+    },
+    "refresh_unavailable": {
+      "message": "تازه‌سازی در دسترس نیست. کمی بعد دوباره تلاش کنید."
+    },
+    "refresh_no_new_location": {
+      "message": "اپل هنوز موقعیت جدیدتری برنگردانده است."
     }
   }
 }

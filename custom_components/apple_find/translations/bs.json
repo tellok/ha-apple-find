@@ -61,7 +61,8 @@
           "friend_locations_completed": "Registracija za prikaz lokacija prijatelja (Završeno)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Radne zone"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Radne zone",
+        "data": {
+          "work_zones": "Radne zone"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Pusti zvuk"
+      },
+      "refresh_data": {
+        "name": "Osvježi podatke"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Ja"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Interval provjere"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Nije moguće potvrditi da li je Apple primio zahtjev za reprodukciju zvuka."
+    },
+    "refresh_unavailable": {
+      "message": "Osvježavanje nije dostupno. Pokušajte ponovo kasnije."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple još nije vratio noviju lokaciju."
     }
   }
 }

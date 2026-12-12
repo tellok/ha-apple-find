@@ -61,7 +61,8 @@
           "friend_locations_completed": "मित्रों के स्थान देखने के लिए पंजीकरण करें (पूर्ण)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "कार्यस्थल क्षेत्र"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "कार्यस्थल क्षेत्र",
+        "data": {
+          "work_zones": "कार्यस्थल क्षेत्र"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "कोई ध्वनि बजाओ"
+      },
+      "refresh_data": {
+        "name": "डेटा रीफ़्रेश करें"
       }
     },
     "device_tracker": {
       "me": {
         "name": "मैं"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "अनुरोधों का अंतराल"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "इसकी पुष्टि नहीं हो सकी कि Apple को ध्वनि चलाने का अनुरोध प्राप्त हुआ है या नहीं।"
+    },
+    "refresh_unavailable": {
+      "message": "अभी रीफ़्रेश नहीं किया जा सकता। बाद में फिर प्रयास करें।"
+    },
+    "refresh_no_new_location": {
+      "message": "Apple ने अभी तक नया स्थान नहीं भेजा है।"
     }
   }
 }

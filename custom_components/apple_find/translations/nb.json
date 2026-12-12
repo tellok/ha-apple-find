@@ -61,7 +61,8 @@
           "friend_locations_completed": "Registrer deg for å se venners posisjoner (Fullført)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Arbeidssoner"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Arbeidssoner",
+        "data": {
+          "work_zones": "Arbeidssoner"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Spill av en lyd"
+      },
+      "refresh_data": {
+        "name": "Oppdater data"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Meg"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Spørreintervall"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Kunne ikke bekrefte om Apple mottok forespørselen om å spille av en lyd."
+    },
+    "refresh_unavailable": {
+      "message": "Oppdatering er ikke tilgjengelig. Prøv igjen senere."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple har ennå ikke returnert en nyere posisjon."
     }
   }
 }

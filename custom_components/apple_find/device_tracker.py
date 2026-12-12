@@ -3,6 +3,7 @@
 HA's Recorder can retain position attributes whenever the tracker state updates.
 Locations are loaded from verified snapshots for the corresponding share.
 """
+from datetime import timedelta
 import json
 import logging
 
@@ -18,6 +19,7 @@ from homeassistant.util import dt as dt_util, slugify
 from . import DEVICES_ID, DOMAIN, contact_snapshot_path, workspace_path
 from .groups import CONTACTS, DEVICES, group_id
 from .location_history import async_record_position
+from .polling import retention_seconds
 from .protocol import Position
 from .runtime import async_get_runtime
 from .snapshots import SnapshotCoordinator
@@ -45,12 +47,9 @@ def read_positions(path, targets, max_age):
     return positions
 
 
-async def async_setup_contacts(hass, entry, async_add_entities):
+async def async_prepare_contacts(hass, entry):
     runtime = await async_get_runtime(hass)
-    subentry_id = group_id(entry, CONTACTS)
-    registry = dr.async_get(hass)
     directory = workspace_path(hass) / "state" / "contacts"
-    registered = set()
 
     def read_contacts(contacts, max_age):
         data = {}
@@ -58,7 +57,8 @@ async def async_setup_contacts(hass, entry, async_add_entities):
         for contact in contacts:
             target_id = "friend:" + contact.handles[0]
             try:
-                position = read_positions(directory / contact.snapshot_name, {target_id}, max_age).get(target_id)
+                limit = retention_seconds(entry, contact.target, max_age)
+                position = read_positions(directory / contact.snapshot_name, {target_id}, limit).get(target_id)
             except FileNotFoundError:
                 missing += 1
                 position = None
@@ -80,10 +80,10 @@ async def async_setup_contacts(hass, entry, async_add_entities):
         )
         devices = entry.runtime_data
         matches = [
-            device.position for device in (devices.data or {}).values()
+            (key, device.position) for key, device in (devices.data or {}).items()
             if own_device and devices.last_update_success and device.discovery_key == own_device
         ]
-        own_position = matches[0] if len(matches) == 1 else None
+        own_target, own_position = matches[0] if len(matches) == 1 else (None, None)
         previous = coordinator.data or {}
         located = {target: position for target, (_, position, _) in data.items() if position is not None}
         LOGGER.debug(
@@ -93,8 +93,12 @@ async def async_setup_contacts(hass, entry, async_add_entities):
                                          for target, position in located.items()),
             missing, rejected, max_age, own_position is not None,
         )
-        coordinator.async_schedule_position_expiry(located.values(), max_age)
-        data[OWN_LOCATION] = (None, own_position, None)
+        coordinator.max_age = max_age
+        coordinator.async_schedule_deadlines(
+            position.timestamp + timedelta(seconds=limit, microseconds=1)
+            for target, position in located.items() for limit in (max_age, retention_seconds(entry, target, max_age))
+        )
+        data[OWN_LOCATION] = (None, own_position, own_target)
         return data
 
     coordinator = SnapshotCoordinator(
@@ -103,6 +107,16 @@ async def async_setup_contacts(hass, entry, async_add_entities):
     )
     entry.async_on_unload(entry.runtime_data.async_add_listener(coordinator.async_snapshot_changed))
 
+    await coordinator.async_refresh()
+    return coordinator
+
+
+def async_setup_contacts(hass, entry, async_add_entities):
+    coordinator = entry.runtime_data.contacts
+    subentry_id = group_id(entry, CONTACTS)
+    registry = dr.async_get(hass)
+    registered = set()
+
     @callback
     def discover():
         entities = []
@@ -110,7 +124,7 @@ async def async_setup_contacts(hass, entry, async_add_entities):
             if target not in registered:
                 registered.add(target)
                 tracker = OwnLocationTracker if target == OWN_LOCATION else SharedContactTracker
-                entities.append(tracker(coordinator, target, name, handle))
+                entities.append(tracker(coordinator, target, name, None if target == OWN_LOCATION else handle))
             elif name:
                 device = registry.async_get_device_by_identifier((DOMAIN, target), entry.entry_id)
                 if device is not None and device.name != name:
@@ -119,7 +133,6 @@ async def async_setup_contacts(hass, entry, async_add_entities):
             LOGGER.debug("Registering %d Apple Find contact trackers", len(entities))
             async_add_entities(entities, config_subentry_id=subentry_id)
 
-    await coordinator.async_refresh()
     entry.async_on_unload(coordinator.async_add_listener(discover))
     discover()
 
@@ -141,7 +154,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
             entry, async_add_entities, lambda target, item: NativeDeviceTracker(items, target, item),
             subentry_id=group_id(entry, ITEMS),
         )
-        await async_setup_contacts(hass, entry, async_add_entities)
+        async_setup_contacts(hass, entry, async_add_entities)
         return
     path = contact_snapshot_path(hass, config["snapshot_path"])
     if not path.is_absolute():
@@ -152,7 +165,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
     async def update():
         try:
-            result = await hass.async_add_executor_job(read_positions, path, targets, config["max_age"])
+            result = await hass.async_add_executor_job(read_positions, path, targets, retention_seconds(entry, config["target_id"], config["max_age"]))
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
             # Avoid leaking file content or coordinates in logs.
             LOGGER.debug("Apple Find selected contact snapshot could not be read (%s)", type(error).__name__)
@@ -162,13 +175,19 @@ async def async_setup_entry(hass, entry, async_add_entities):
             raise UpdateFailed("Location timestamp moved backwards")
         LOGGER.debug("Apple Find selected contact snapshot read (with location: %d, changed: %s)",
                      len(result), result != previous)
-        coordinator.async_schedule_position_expiry(result.values(), config["max_age"])
+        coordinator.max_age = config["max_age"]
+        coordinator.async_schedule_deadlines(
+            position.timestamp + timedelta(seconds=limit, microseconds=1)
+            for target, position in result.items()
+            for limit in (coordinator.max_age, retention_seconds(entry, target, coordinator.max_age))
+        )
         return result
 
     coordinator = SnapshotCoordinator(
         hass, LOGGER, name="Apple Find My selected targets", update_method=update, config_entry=entry,
         accepts_snapshot=lambda changed: changed == path,
     )
+    entry.runtime_data = coordinator
     await coordinator.async_refresh()
     async_add_entities([SelectedTracker(coordinator, target, name) for target, name in targets.items()])
 
@@ -182,6 +201,9 @@ class SelectedTracker(CoordinatorEntity, TrackerEntity):
         # This registry key predates the domain rename.
         self._attr_unique_id = "apple_findmy_people:" + target
         self._archived_position = None
+        if target.startswith("friend:"):
+            from .controls import contact_device_info
+            self._attr_device_info = contact_device_info(target, name)
 
     @callback
     def _async_write_ha_state(self):
@@ -226,6 +248,8 @@ class SelectedTracker(CoordinatorEntity, TrackerEntity):
         if position is None:
             return {}
         attributes = {"last_seen": position.timestamp.isoformat(), **position.altitude_attributes}
+        if self.target != OWN_LOCATION and not getattr(self.coordinator, "items", False):
+            attributes["position_stale"] = (dt_util.utcnow() - position.timestamp).total_seconds() > self.coordinator.max_age
         if position.floor is not None:
             attributes["floor"] = position.floor
         return attributes

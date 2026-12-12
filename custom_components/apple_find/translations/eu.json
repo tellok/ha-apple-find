@@ -61,7 +61,8 @@
           "friend_locations_completed": "Erregistratu lagunen kokapena ikusteko (Osatuta)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Laneko eremuak"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Laneko eremuak",
+        "data": {
+          "work_zones": "Laneko eremuak"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Soinu bat erreproduzitu"
+      },
+      "refresh_data": {
+        "name": "Freskatu datuak"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Ni"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Kontsulten arteko tartea"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Ezin izan da baieztatu Applek soinu bat erreproduzitzeko eskaera jaso duen ala ez."
+    },
+    "refresh_unavailable": {
+      "message": "Ezin dira datuak freskatu. Saiatu berriro geroago."
+    },
+    "refresh_no_new_location": {
+      "message": "Applek ez du oraindik kokapen berriagorik bidali."
     }
   }
 }

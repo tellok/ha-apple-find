@@ -7,6 +7,8 @@ from homeassistant.components import persistent_notification
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     BooleanSelector,
+    EntitySelector,
+    EntitySelectorConfig,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -34,6 +36,7 @@ from .authorization import (
 )
 from .backend.icloud_contacts import CONF_CONTACT_NAMES, CONF_CONTACTS_PASSWORD
 from .registration_notifications import exclude_manual_discovery
+from .polling import CONF_WORK_ZONES
 from .runtime import async_get_runtime
 
 PASSWORD_GUIDE_URL = (
@@ -146,8 +149,17 @@ class AppleFindOptionsFlow(ContactsForm, config_entries.OptionsFlow):
             configured = await self.hass.async_add_executor_job(read_items, state_path(self.hass))
             menu.append("items_configured" if configured else "items")
         if self.config_entry is history_config_entry(self.hass):
-            menu.append("location_history")
+            menu.extend(("work_zones", "location_history"))
         return self.async_show_menu(step_id="init", menu_options=menu)
+
+    async def async_step_work_zones(self, user_input=None):
+        options = self.config_entry.options
+        if user_input is not None:
+            return self.async_create_entry(title="", data={**options, CONF_WORK_ZONES: user_input.get(CONF_WORK_ZONES, [])})
+        default = ["zone.work"] if self.hass.states.get("zone.work") else []
+        schema = vol.Schema({vol.Optional(CONF_WORK_ZONES): EntitySelector(EntitySelectorConfig(domain="zone", multiple=True))})
+        return self.async_show_form(step_id="work_zones", data_schema=self.add_suggested_values_to_schema(
+            schema, {CONF_WORK_ZONES: options.get(CONF_WORK_ZONES, default)}))
 
     async def async_step_location_history(self, user_input=None):
         options = self.config_entry.options

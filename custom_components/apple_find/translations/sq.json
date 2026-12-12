@@ -61,7 +61,8 @@
           "friend_locations_completed": "Regjistrohu për të parë vendndodhjet e miqve (Përfunduar)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Zonat e punës"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Zonat e punës",
+        "data": {
+          "work_zones": "Zonat e punës"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Luaj një tingull"
+      },
+      "refresh_data": {
+        "name": "Rifresko të dhënat"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Unë"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Intervali i kërkesave"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Nuk mund të konfirmohej nëse Apple mori kërkesën për të luajtur një tingull."
+    },
+    "refresh_unavailable": {
+      "message": "Rifreskimi nuk është i disponueshëm. Provoni përsëri më vonë."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple nuk ka kthyer ende një vendndodhje më të re."
     }
   }
 }

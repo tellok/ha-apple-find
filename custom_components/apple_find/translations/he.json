@@ -61,7 +61,8 @@
           "friend_locations_completed": "הרשמה להצגת מיקומי חברים (הושלם)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "אזורי עבודה"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "אזורי עבודה",
+        "data": {
+          "work_zones": "אזורי עבודה"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "השמעת צליל"
+      },
+      "refresh_data": {
+        "name": "רענון נתונים"
       }
     },
     "device_tracker": {
       "me": {
         "name": "אני"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "מרווח בין שאילתות"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "לא ניתן לאשר אם אפל קיבלה את הבקשה להשמיע צליל."
+    },
+    "refresh_unavailable": {
+      "message": "הרענון אינו זמין. אפשר לנסות שוב מאוחר יותר."
+    },
+    "refresh_no_new_location": {
+      "message": "עדיין לא התקבל מיקום עדכני יותר מ־Apple."
     }
   }
 }

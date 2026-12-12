@@ -61,7 +61,8 @@
           "friend_locations_completed": "Registrearje om lokaasjes fan freonen te sjen (Foltôge)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Wurksônes"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Wurksônes",
+        "data": {
+          "work_zones": "Wurksônes"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Spielje in lûd"
+      },
+      "refresh_data": {
+        "name": "Gegevens ferfarskje"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Ik"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Ynterfal tusken oanfragen"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Koe net befestigje oft Apple it fersyk krige om in lûd te spyljen."
+    },
+    "refresh_unavailable": {
+      "message": "Ferfarskjen is net beskikber. Besykje it letter nochris."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple hat noch gjin nijere lokaasje trochjûn."
     }
   }
 }

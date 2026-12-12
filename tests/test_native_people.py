@@ -1,7 +1,10 @@
 """Synthetic tests; do not import native frameworks or read account state."""
 import asyncio
 from argparse import Namespace
+import base64
+import hashlib
 import json
+import logging
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -90,25 +93,83 @@ def test_application_ack_rejects_unselected_sender(monkeypatch):
         asyncio.run(receiver.acknowledge_verified({"sP": "mailto:other@example.com"}, {"identities": []}, "com.apple.private.alloy.fmd"))
 
 
-def test_receiver_signals_searchparty_topic_and_queues_selected_key(monkeypatch, tmp_path):
+@pytest.mark.parametrize(("key", "stage", "mode", "intent"), [
+    (None, "distribute_keys", "proactive", "distributeKeys"),
+    ({"advertised": b"private-advertised-id"}, "fetch_location", "shallow", "startLocationUpdates"),
+])
+def test_people_gateway_log_records_mode_and_body_status(monkeypatch, tmp_path, caplog, key, stage, mode, intent):
+    native = module(monkeypatch)
+    from custom_components.apple_find.backend import environment
+
+    monkeypatch.setattr(environment, "environment", environment.Environment.for_core(tmp_path))
+    monkeypatch.setattr(native, "NATIVE", tmp_path)
+    client = native.PeopleClient.__new__(native.PeopleClient)
+    client.settings = {"config": {"com.apple.Dataclass.SearchParty": {
+        "findmyservice_gateway_url": "https://test.icloud.com",
+    }}}
+    client.selected, client.dsid = "private-share-id", "private-dsid"
+    client.tokens = {"searchPartyToken": "private-account-token"}
+    client.push = {"device_id": "private-device-id", "token": "YQ=="}
+
+    async def post(*args, **kwargs):
+        request = kwargs["json"]["fetch"][0]
+        assert (request["mode"], request["intent"]) == (mode, intent)
+        return native.HttpResponse(200, b'{"statusCode":"206","message":"private-detail"}')
+
+    async def headers():
+        return {}
+
+    client.http, client.headers = SimpleNamespace(post=post), headers
+    with caplog.at_level(logging.DEBUG, logger="custom_components.apple_find"):
+        with pytest.raises(native.AppleRequestError) as exc:
+            asyncio.run(client.fetch(key))
+    assert exc.value.status == 206
+    record, = [json.loads(row.message) for row in caplog.records
+               if row.levelno == logging.DEBUG and row.name == "custom_components.apple_find.backend"]
+    assert (record["stage"], record["mode"], record["intent"], record["http_status"],
+            record["status_code"], record["accepted"]) == (stage, mode, intent, 200, 206, False)
+    assert "private-" not in caplog.text
+
+
+def test_receiver_logs_filter_and_distinguishes_notification_routes(monkeypatch, tmp_path, caplog):
     module(monkeypatch)
+    from custom_components.apple_find.backend import environment
     import ids_receiver
     import plistlib
 
+    monkeypatch.setattr(environment, "environment", environment.Environment.for_core(tmp_path))
     monkeypatch.setattr(ids_receiver, "PRIVATE", tmp_path)
-    (tmp_path / "apns-identity.json").write_text('{"token":"YQ=="}')
+    token = b"private-push-token"
+    (tmp_path / "apns-identity.json").write_text(json.dumps({"token": base64.b64encode(token).decode()}))
     (tmp_path / "ids-registration.json").write_text("{}")
     events = []
+    writes = []
+
+    def searchparty_hint(received_at, payload_size):
+        assert received_at.utcoffset().total_seconds() == 0
+        events.append(("hint", payload_size))
+
     receiver = ids_receiver.Receiver(None, "mailto:target@example.invalid", "mailto:me@example.invalid",
-                                     on_searchparty_notification=lambda: events.append("hint"))
+                                     on_searchparty_notification=searchparty_hint)
     receiver.selected_push_tokens = {b"sender-push-token"}
     topics = {name: digest for digest, name in ids_receiver.TOPICS_BY_HASH.items()}
     topic = topics["com.apple.private.alloy.fmd"]
+    lookup_reply = {"c": 97, "U": b"private-request-id", "b": b"private-directory-data"}
+    reply_bytes = plistlib.dumps(lookup_reply, fmt=plistlib.FMT_BINARY)
     payload = {"c": 242, "E": "pair-ec", "sP": "tel:+12345678901", "t": b"sender-push-token"}
+    large_payload = b'{"private-field":"' + b"x" * 8192 + b'"}'
+    ids_payload = plistlib.dumps({"c": 10})
+    key_delivery_payload = plistlib.dumps(payload)
+    unknown_payload = b"unrelated-private-payload"
+    unknown_hash = b"\x12" * 20
+    native_hash = hashlib.sha1(b"com.apple.mobileme.fmip").digest()
     frames = iter([
-        (0x0A, [(2, topics["com.apple.private.ids"]), (3, plistlib.dumps({"c": 10})), (4, b"msg1")]),
-        (0x0A, [(2, topics["com.apple.icloud.searchparty"]), (3, b"opaque"), (4, b"msg2")]),
-        (0x0A, [(2, topic), (3, plistlib.dumps(payload)), (4, b"msg3")]),
+        (0x0A, [(2, topics["com.apple.private.ids"]), (3, ids_payload), (4, b"msg1")]),
+        (0x0A, [(2, topics["com.apple.icloud.searchparty"]), (3, b"opaque\x00\xff"), (4, b"msg2")]),
+        (0x0A, [(2, topic), (3, key_delivery_payload), (4, b"msg3")]),
+        (0x0A, [(2, topic), (3, reply_bytes), (4, b"msg4")]),
+        (0x0A, [(2, unknown_hash), (3, unknown_payload), (4, b"msg5")]),
+        (0x0A, [(2, native_hash), (3, large_payload), (4, b"msg6")]),
     ])
 
     async def read_frame(_):
@@ -118,19 +179,58 @@ def test_receiver_signals_searchparty_topic_and_queues_selected_key(monkeypatch,
         return result
 
     async def drain():
-        events.append("ack")
+        events.append(writes[-1][0])
 
-    receiver.writer = SimpleNamespace(write=lambda _: None, drain=drain)
+    async def wait_closed():
+        pass
+
+    async def connect(*args, **kwargs):
+        return None, SimpleNamespace(write=writes.append, drain=drain, close=lambda: None, wait_closed=wait_closed)
+
+    async def run():
+        future = asyncio.get_running_loop().create_future()
+        receiver.pending[lookup_reply["U"]] = future
+        await receiver.start()
+        try:
+            with pytest.raises(asyncio.CancelledError):
+                await receiver.task
+            assert future.result() == lookup_reply
+        finally:
+            await receiver.close()
+
+    monkeypatch.setattr(ids_receiver, "connect", connect)
     monkeypatch.setattr(ids_receiver, "read_frame", read_frame)
-    with pytest.raises(asyncio.CancelledError):
-        asyncio.run(receiver.read_loop())
+    with caplog.at_level(logging.DEBUG, logger="custom_components.apple_find"):
+        asyncio.run(run())
     assert receiver.notifications.get_nowait() == (topic, payload)
     assert receiver.notifications.empty()
-    assert events == ["ack", "ack", "hint", "ack"]
-    assert receiver.counters["undecoded_notifications"] == 0
+    assert events == [9, 11, 11, ("hint", len(b"opaque\x00\xff")), 11, 11, 11, 11]
+    assert writes[1] == ids_receiver.frame(9, [(1, token), *[(2, digest) for digest in topics.values()]])
+    assert receiver.counters["undecoded_notifications"] == 2
     assert receiver.counters["selected_sender"] == 0
     assert receiver.counters["selected_token"] == 1
     assert receiver.unsolicited == {"com.apple.private.ids:10": 1, "com.apple.private.alloy.fmd:242": 1}
+
+    filter_record, *notifications = [json.loads(row.message) for row in caplog.records
+                                     if row.levelno == logging.DEBUG and row.name == "custom_components.apple_find.backend"]
+    assert filter_record["stage"] == "apns_filter" and filter_record["result"] == "sent"
+    assert filter_record["topics"] == list(topics) and filter_record["ids_service_topics"] == ids_receiver.TOPICS
+    assert filter_record["sent_at"].endswith("+00:00")
+    assert [row["result"] for row in notifications] == [
+        "unsolicited", "searchparty", "key_delivery_queued", "ids_reply", "undecodable", "undecodable",
+    ]
+    reply_record, unknown_record, native_record = notifications[3:]
+    assert reply_record["topic_hash"] == topic.hex() and reply_record["in_filter"]
+    assert reply_record["ids_command"] == 97
+    assert reply_record["payload_bytes"] == len(reply_bytes) and reply_record["payload_format"] == "binary_plist"
+    assert unknown_record["topic"] == "unknown" and unknown_record["topic_hash"] == unknown_hash.hex()
+    assert native_record["topic"] == "com.apple.mobileme.fmip" and native_record["in_filter"]
+    assert native_record["payload_format"] == "json" and native_record["payload_bytes"] == len(large_payload)
+    assert all(row["stage"] == "apns_notification" and row["received_at"].endswith("+00:00") for row in notifications)
+    assert all("message_id" not in row and "payload_base64" not in row for row in notifications)
+    for private in (token, reply_bytes, key_delivery_payload, unknown_payload, large_payload):
+        assert base64.b64encode(private).decode() not in caplog.text
+    assert "private-" not in caplog.text and "tel:+12345678901" not in caplog.text
 
 
 def test_courier_disconnect_interrupts_key_wait(monkeypatch):

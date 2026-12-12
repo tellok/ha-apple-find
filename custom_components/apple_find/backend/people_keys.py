@@ -12,7 +12,7 @@ from cryptography.exceptions import InvalidSignature
 from . import native_people as people
 from .apple_probe import PROXY, VerifiedHttpSession, account_generation, mark_reauth, save_private
 from .environment import log_diagnostic
-from .ids_receiver import CourierDisconnected, Receiver, TOPICS_BY_HASH
+from .ids_receiver import CourierDisconnected, Receiver, SEARCHPARTY_TOPIC, TOPICS_BY_HASH
 from .ids_register import message_identity
 from .location_pipeline import decrypt_selected_message, selected_key
 
@@ -27,7 +27,7 @@ async def run_household(settings, targets):
 async def request_keys(receiver, targets, bindings, generation):
     topic = "com.apple.private.alloy.fmd"
     while generation == account_generation():
-        for target in targets:
+        for target in list(targets):
             if generation != account_generation():
                 return
             args = target.args
@@ -95,7 +95,8 @@ async def handle_delivery(receiver, bindings, topic, packet, generation):
         target.refresh_requested = True
         accepted.append((uri, directory))
     if accepted:
-        log_diagnostic(json.dumps({"stage": "key_delivery", "result": "verified", "share_count": len(accepted)}))
+        log_diagnostic(json.dumps({"stage": "key_delivery", "result": "verified",
+                                   "topic": topic, "share_count": len(accepted)}))
         uri, directory = accepted[0]
         try:
             await receiver.acknowledge_verified(packet, directory, topic, target_uri=uri)
@@ -106,19 +107,27 @@ async def handle_delivery(receiver, bindings, topic, packet, generation):
     return bool(accepted)
 
 
-async def watch_keys(targets, wake):
+async def watch_keys(targets, wake, *, updates=None, devices_only=False):
     bindings = {}
     previous_generation = None
     outage_started = None
 
-    def searchparty_notification():
-        # The topic is account-wide. Only recheck shares already configured here.
+    def searchparty_notification(received_at, payload_size):
         wake.set()
+        if updates is not None and generation == account_generation():
+            updates.people.hint(updates.shares)
         newly_requested = sum(not target.refresh_requested for target in targets)
         for target in targets:
             target.refresh_requested = True
-        log_diagnostic(json.dumps({"stage": "people_poll", "result": "searchparty_hint",
-                                   "newly_requested": newly_requested, "already_pending": len(targets) - newly_requested}))
+        log_diagnostic(json.dumps({
+            "stage": "people_poll",
+            "result": "searchparty_hint",
+            "topic": SEARCHPARTY_TOPIC,
+            "received_at": received_at.isoformat(timespec="milliseconds"),
+            "payload_bytes": payload_size,
+            "newly_requested": newly_requested,
+            "already_pending": len(targets) - newly_requested,
+        }))
 
     while True:
         generation = account_generation()
@@ -132,14 +141,29 @@ async def watch_keys(targets, wake):
         try:
             account = json.loads((people.NATIVE / "account.json").read_text())["account"]["username"]
             self_uri = f"mailto:{account.lower()}"
-            receiver = Receiver(http, None, self_uri, on_searchparty_notification=searchparty_notification)
+            receiver = (Receiver(http, None, self_uri, devices_only=True) if devices_only else
+                        Receiver(http, None, self_uri, on_searchparty_notification=searchparty_notification))
+            if updates is not None:
+                receiver.on_fmip = lambda topic, packet: updates.notification(topic, packet, generation)
             await receiver.start()
-            await receiver.lookup_selected("com.apple.private.alloy.fmd", self_lookup=True)
+            if updates is not None and generation == account_generation():
+                updates.connection(receiver.push, generation, people_ready=not devices_only)
+            if not devices_only:
+                try:
+                    await receiver.lookup_selected("com.apple.private.alloy.fmd", self_lookup=True)
+                except CourierDisconnected:
+                    raise
+                except (ClientError, OSError, ValueError, KeyError, RuntimeError, TimeoutError) as error:
+                    if updates is None:
+                        raise
+                    # Each missing share key has its own directory lookup. Keep
+                    # the connected courier available for both location topics.
+                    log_diagnostic(json.dumps({"stage": "ids_self_lookup", "error_type": type(error).__name__}))
+                requests = asyncio.create_task(request_keys(receiver, targets, bindings, generation))
             if outage_started is None:
                 log_diagnostic(json.dumps({"stage": "people_key_receiver", "result": "connected"}), level=logging.INFO)
-            requests = asyncio.create_task(request_keys(receiver, targets, bindings, generation))
             while generation == account_generation():
-                if requests.done():
+                if requests is not None and requests.done():
                     await requests
                     break
                 try:
@@ -147,8 +171,13 @@ async def watch_keys(targets, wake):
                 except TimeoutError:
                     pass  # An idle receive window also confirms the connection stayed open.
                 else:
+                    for handle in tuple(bindings):
+                        if bindings[handle][0] not in targets:
+                            del bindings[handle]
                     if await handle_delivery(receiver, bindings, TOPICS_BY_HASH.get(hash_), packet, generation):
                         wake.set()
+                        if updates is not None:
+                            updates.people.hint(key for key, share in updates.shares.items() if share.refresh_requested)
                 if outage_started is not None:
                     log_diagnostic(json.dumps({"stage": "people_key_receiver", "result": "recovered",
                                                "outage_seconds": round(monotonic() - outage_started, 1)}),
@@ -163,6 +192,8 @@ async def watch_keys(targets, wake):
             log_diagnostic(json.dumps({"stage": stage, "result": "retrying", "error_type": type(error).__name__,
                                        "retry_seconds": 30}), level=level)
         finally:
+            if updates is not None:
+                updates.connection(None, generation)
             if requests is not None:
                 requests.cancel()
                 await asyncio.gather(requests, return_exceptions=True)

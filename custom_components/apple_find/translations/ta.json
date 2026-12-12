@@ -61,7 +61,8 @@
           "friend_locations_completed": "நண்பர்களின் இருப்பிடங்களைப் பார்க்கப் பதிவு செய்யவும் (முடிந்தது)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "பணியிடப் பகுதிகள்"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "பணியிடப் பகுதிகள்",
+        "data": {
+          "work_zones": "பணியிடப் பகுதிகள்"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "ஒலியை இயக்கவும்"
+      },
+      "refresh_data": {
+        "name": "தரவைப் புதுப்பி"
       }
     },
     "device_tracker": {
       "me": {
         "name": "நான்"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "கோரிக்கைகளுக்கு இடையிலான நேரம்"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "ஒலியை இயக்குவதற்கான கோரிக்கையை ஆப்பிள் பெற்றதா என்பதை உறுதிப்படுத்த முடியவில்லை."
+    },
+    "refresh_unavailable": {
+      "message": "தற்போது புதுப்பிக்க முடியவில்லை. பிறகு மீண்டும் முயலவும்."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple இன்னும் புதிய இருப்பிடத்தை வழங்கவில்லை."
     }
   }
 }

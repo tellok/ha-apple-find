@@ -61,7 +61,8 @@
           "friend_locations_completed": "Đăng ký để xem vị trí bạn bè (Hoàn tất)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Vùng làm việc"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Vùng làm việc",
+        "data": {
+          "work_zones": "Vùng làm việc"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Phát một âm thanh"
+      },
+      "refresh_data": {
+        "name": "Làm mới dữ liệu"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Tôi"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Khoảng thời gian truy vấn"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Không thể xác nhận liệu Apple có nhận được yêu cầu phát âm thanh hay không."
+    },
+    "refresh_unavailable": {
+      "message": "Chưa thể làm mới. Hãy thử lại sau."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple chưa trả về vị trí mới hơn."
     }
   }
 }

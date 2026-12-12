@@ -43,6 +43,8 @@ def device_snapshot(devices, previous, now):
         battery = device.get("batteryLevel")
         if device.get("batteryStatus") != "Unknown" and type(battery) in (int, float) and 0 <= battery <= 1:
             catalog[target]["battery_level"] = round(battery * 100)
+        if device.get("fmlyShare") is False and (discovery_key := device_discovery_key(device.get("deviceDiscoveryId"))):
+            catalog[target]["discovery_key"] = discovery_key
         location = device.get("location")
         if not device.get("locationEnabled") or not isinstance(location, dict) or location.get("isOld"):
             continue
@@ -65,8 +67,6 @@ def device_snapshot(devices, previous, now):
         except (KeyError, ValueError, TypeError, OSError, OverflowError):
             continue
         catalog[target]["position"] = position | verified.altitude_attributes
-        if device.get("fmlyShare") is False and (discovery_key := device_discovery_key(device.get("deviceDiscoveryId"))):
-            catalog[target]["discovery_key"] = discovery_key
     return {"schema_version": 1, "devices": list(catalog.values())}
 
 
@@ -160,6 +160,58 @@ async def _init_client(http, credentials, *, locate):
 async def fetch_devices(provider, http):
     credentials = await _device_credentials(provider, http)
     return (await _init_client(http, credentials, locate=True))["content"]
+
+
+class DeviceSession:
+    """Keep the native refresh context and raw device IDs on the collector loop."""
+
+    def __init__(self):
+        self.identity = None
+        self.context = None
+        self.identifiers = {}
+
+    async def read(self, provider, http, generation, token, *, target=None, selection=None, taps=()):
+        credentials = await _device_credentials(provider, http)
+        if generation != account_generation():
+            raise RuntimeError("Apple account changed")
+        identity = (generation, token)
+        if identity != self.identity:
+            if not self.identity or generation != self.identity[0]:
+                self.identifiers.clear()
+            self.context = None
+            self.identity = identity
+        context = dict(credentials[3], shouldLocate=target is not None, push=bool(token))
+        if token:
+            context["apsToken"] = token
+            context.pop("selectedDevice", None)
+        selected = target or selection
+        if selected is not None:
+            if selected not in self.identifiers:
+                raise ValueError("Device no longer listed")
+            context["selectedDevice"] = self.identifiers[selected]
+        route = "refreshClient" if self.context is not None else "initClient"
+        body = {"clientContext": context, "serverContext": self.context or {}}
+        if taps and route == "refreshClient":
+            body["tapContext"] = list(taps)
+        try:
+            payload = await _request(http, credentials, route, body)
+        except AppleRequestError:
+            self.context = None
+            raise
+        if generation != account_generation():
+            raise RuntimeError("Apple account changed")
+        devices = payload.get("content", [] if route == "refreshClient" else None)
+        if not isinstance(devices, list):
+            raise ValueError("Invalid native Devices response")
+        if isinstance(payload.get("serverContext"), dict):
+            self.context = payload["serverContext"]
+        ids = {device_target(d["id"]): d["id"] for d in devices if isinstance(d, dict)
+               and isinstance(d.get("id"), str) and d["id"]}
+        if route == "initClient" and selected is None:
+            self.identifiers = ids
+        else:
+            self.identifiers.update(ids)
+        return devices
 
 
 class SoundTargetUnavailable(RuntimeError):

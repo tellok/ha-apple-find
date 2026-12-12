@@ -61,7 +61,8 @@
           "friend_locations_completed": "Registra’t per veure la ubicació dels amics (Completat)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Zones de feina"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Zones de feina",
+        "data": {
+          "work_zones": "Zones de feina"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Reprodueix un so"
+      },
+      "refresh_data": {
+        "name": "Actualitza les dades"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Jo"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Interval de consulta"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "No s'ha pogut confirmar si Apple va rebre la sol·licitud per reproduir un so."
+    },
+    "refresh_unavailable": {
+      "message": "No es poden actualitzar les dades. Torna-ho a provar més tard."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple encara no ha retornat cap ubicació més recent."
     }
   }
 }

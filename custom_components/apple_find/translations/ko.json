@@ -61,7 +61,8 @@
           "friend_locations_completed": "친구 위치를 보려면 등록 (완료)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "독립 위치 보관"
+          "location_history": "독립 위치 보관",
+          "work_zones": "직장 구역"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "로컬 SQLite 보관 활성화",
           "history_keep_days": "보관 일수"
         }
+      },
+      "work_zones": {
+        "title": "직장 구역",
+        "data": {
+          "work_zones": "직장 구역"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "소리 재생"
+      },
+      "refresh_data": {
+        "name": "데이터 새로 고침"
       }
     },
     "device_tracker": {
       "me": {
         "name": "나"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "조회 간격"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Apple이 사운드 재생 요청을 받았는지 확인할 수 없습니다."
+    },
+    "refresh_unavailable": {
+      "message": "지금은 새로 고칠 수 없습니다. 나중에 다시 시도하세요."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple에서 아직 새로운 위치를 보내지 않았습니다."
     }
   }
 }

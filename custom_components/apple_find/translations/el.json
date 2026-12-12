@@ -61,7 +61,8 @@
           "friend_locations_completed": "Εγγραφή για προβολή τοποθεσιών φίλων (Ολοκληρώθηκε)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Ζώνες εργασίας"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Ζώνες εργασίας",
+        "data": {
+          "work_zones": "Ζώνες εργασίας"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Παίξτε έναν ήχο"
+      },
+      "refresh_data": {
+        "name": "Ανανέωση δεδομένων"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Εγώ"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Διάστημα ερωτημάτων"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Δεν ήταν δυνατή η επιβεβαίωση εάν η Apple έλαβε το αίτημα για αναπαραγωγή ήχου."
+    },
+    "refresh_unavailable": {
+      "message": "Η ανανέωση δεν είναι διαθέσιμη. Δοκιμάστε ξανά αργότερα."
+    },
+    "refresh_no_new_location": {
+      "message": "Η Apple δεν έχει επιστρέψει ακόμα νεότερη τοποθεσία."
     }
   }
 }

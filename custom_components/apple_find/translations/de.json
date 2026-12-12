@@ -61,7 +61,8 @@
           "friend_locations_completed": "Registrierung zum Anzeigen von Freundesstandorten (Abgeschlossen)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Separates Standortarchiv"
+          "location_history": "Separates Standortarchiv",
+          "work_zones": "Arbeitszonen"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Lokales SQLite-Archiv aktivieren",
           "history_keep_days": "Aufbewahrung in Tagen"
         }
+      },
+      "work_zones": {
+        "title": "Arbeitszonen",
+        "data": {
+          "work_zones": "Arbeitszonen"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Ton abspielen"
+      },
+      "refresh_data": {
+        "name": "Daten aktualisieren"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Ich"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Abfrageintervall"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Es konnte nicht bestätigt werden, ob Apple die Anfrage zum Abspielen eines Sounds erhalten hat."
+    },
+    "refresh_unavailable": {
+      "message": "Aktualisierung derzeit nicht verfügbar. Versuche es später erneut."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple hat noch keinen neueren Standort geliefert."
     }
   }
 }

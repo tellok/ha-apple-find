@@ -61,7 +61,8 @@
           "friend_locations_completed": "Registruotis norint matyti draugų vietą (Baigta)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Darbo zonos"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Darbo zonos",
+        "data": {
+          "work_zones": "Darbo zonos"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Leisti garsą"
+      },
+      "refresh_data": {
+        "name": "Atnaujinti duomenis"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Aš"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Užklausų intervalas"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Nepavyko patvirtinti, ar „Apple“ gavo užklausą leisti garsą."
+    },
+    "refresh_unavailable": {
+      "message": "Atnaujinti nepavyksta. Bandykite vėliau."
+    },
+    "refresh_no_new_location": {
+      "message": "„Apple“ dar nepateikė naujesnės vietos."
     }
   }
 }

@@ -1,15 +1,16 @@
 """Shared Home Assistant discovery for native devices."""
 
+from datetime import timedelta
 from dataclasses import dataclass, field
 import json
 import logging
 
-from homeassistant.core import callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import UpdateFailed
 from homeassistant.util import dt as dt_util
 
 from . import DOMAIN, workspace_path
+from .polling import retention_seconds
 from .protocol import Position
 from .snapshots import SnapshotCoordinator
 
@@ -31,6 +32,7 @@ class NativeDevice:
 
 class DevicesCoordinator(SnapshotCoordinator):
     def __init__(self, hass, entry, *, items=False):
+        self.entry = entry
         self.items = items
         self.path = workspace_path(hass) / "state" / ("native-items.json" if items else "native-devices.json")
         self.max_age = 7 * 24 * 60 * 60 if items else 900
@@ -46,7 +48,7 @@ class DevicesCoordinator(SnapshotCoordinator):
             raise
         if snapshot.get("schema_version") != 1:
             raise ValueError("Unsupported device snapshot")
-        if self.items:
+        if self.items or "dsid" in snapshot:
             from .backend.native_authorization import account_dsid
 
             if str(snapshot["dsid"]) != account_dsid(self.path.parent):
@@ -59,7 +61,8 @@ class DevicesCoordinator(SnapshotCoordinator):
             position = None
             if isinstance(report := row.get("position"), dict):
                 try:
-                    position = Position.from_snapshot(report, target_id=target, now=now, max_age=self.max_age)
+                    limit = self.max_age if self.items else retention_seconds(self.entry, target, self.max_age)
+                    position = Position.from_snapshot(report, target_id=target, now=now, max_age=limit)
                 except (TypeError, ValueError, KeyError):
                     rejected += 1
             battery = row.get("battery_level")
@@ -76,26 +79,12 @@ class DevicesCoordinator(SnapshotCoordinator):
     async def _async_update_data(self):
         try:
             devices = await self.hass.async_add_executor_job(self.read_snapshot)
-            self.async_schedule_position_expiry((device.position for device in devices.values()), self.max_age)
+            self.async_schedule_deadlines(
+                device.position.timestamp + timedelta(seconds=limit, microseconds=1)
+                for key, device in devices.items() if device.position
+                for limit in ((self.max_age,) if self.items else (self.max_age, retention_seconds(self.entry, key, self.max_age)))
+            )
             return devices
         except (OSError, ValueError, KeyError, TypeError) as error:
             LOGGER.debug("Apple Find device snapshot could not be read (%s)", type(error).__name__)
             raise UpdateFailed("Native device snapshot unavailable") from None
-
-    @callback
-    def async_discover(self, entry, async_add_entities, build_entity, *, subentry_id):
-        registered = set()
-
-        @callback
-        def discover():
-            entities = []
-            for target, device in (self.data or {}).items():
-                if target not in registered and (entity := build_entity(target, device)) is not None:
-                    registered.add(target)
-                    entities.append(entity)
-            if entities:
-                LOGGER.debug("Registering %d Apple Find device entities", len(entities))
-                async_add_entities(entities, config_subentry_id=subentry_id)
-
-        entry.async_on_unload(self.async_add_listener(discover))
-        discover()

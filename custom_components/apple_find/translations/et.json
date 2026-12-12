@@ -61,7 +61,8 @@
           "friend_locations_completed": "Registreeru sõprade asukohtade vaatamiseks (Lõpetatud)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Töökohatsoonid"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Töökohatsoonid",
+        "data": {
+          "work_zones": "Töökohatsoonid"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Esitage heli"
+      },
+      "refresh_data": {
+        "name": "Värskenda andmeid"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Mina"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Päringute vahemik"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Ei saanud kinnitada, kas Apple sai heli esitamise taotluse kätte."
+    },
+    "refresh_unavailable": {
+      "message": "Värskendamine pole saadaval. Proovi hiljem uuesti."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple pole veel uuemat asukohta saatnud."
     }
   }
 }

@@ -61,7 +61,8 @@
           "friend_locations_completed": "বন্ধুদের অবস্থান দেখতে নিবন্ধন করুন (সম্পন্ন)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "কর্মস্থলের অঞ্চল"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "কর্মস্থলের অঞ্চল",
+        "data": {
+          "work_zones": "কর্মস্থলের অঞ্চল"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "একটি শব্দ বাজান"
+      },
+      "refresh_data": {
+        "name": "তথ্য হালনাগাদ করুন"
       }
     },
     "device_tracker": {
       "me": {
         "name": "আমি"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "অনুসন্ধানের বিরতি"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "অ্যাপল একটি শব্দ বাজানোর অনুরোধ পেয়েছে কিনা তা নিশ্চিত করা যায়নি।"
+    },
+    "refresh_unavailable": {
+      "message": "এখন হালনাগাদ করা যাচ্ছে না। পরে আবার চেষ্টা করুন।"
+    },
+    "refresh_no_new_location": {
+      "message": "Apple এখনও নতুন অবস্থান ফেরত দেয়নি।"
     }
   }
 }
