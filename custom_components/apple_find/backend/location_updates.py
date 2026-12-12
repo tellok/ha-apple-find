@@ -1,0 +1,452 @@
+"""Drive HA's location collectors, manual refreshes and both FMIP push routes."""
+
+import asyncio
+import base64
+from collections import deque
+from datetime import datetime, timezone
+import json
+import logging
+from time import monotonic
+
+from aiohttp import ClientError
+
+from ..polling import BATCH_WINDOW, PollSchedule
+from ..protocol import Position
+from . import native_devices as devices, native_people as people
+from .apple_probe import PROXY, VerifiedHttpSession, account_generation, mark_reauth, save_private
+from .environment import log_diagnostic
+from .ids_receiver import DEVICE_FMIP_TOPIC, PEOPLE_FMIP_TOPIC
+from .native_authorization import account_dsid
+
+LOGGER = logging.getLogger(__name__)
+CATALOG = "device:catalog"
+# Seconds after a manual request. A passive read often sees the previous result
+# until the selected phone has had time to produce and upload a new fix.
+READBACK_SECONDS = (12, 30, 60)
+REQUEST_ERRORS = (ClientError, OSError, ValueError, KeyError, TypeError, RuntimeError, TimeoutError)
+
+
+class RefreshError(RuntimeError):
+    """The error key is safe to display to the user."""
+
+
+class LocationUpdates:
+    def __init__(self, provider, snapshot_changed, discovery_outcome):
+        self.provider = provider
+        self.snapshot_changed = snapshot_changed
+        self.discovery_outcome = discovery_outcome
+        self.devices = PollSchedule()
+        self.people = PollSchedule()
+        self.locks = {self.devices: asyncio.Lock(), self.people: asyncio.Lock()}
+        self.shares = {}
+        self.manual = {}
+        self.signals = {}
+        self.taps = []
+        self.seen_taps = deque(maxlen=128)
+        self.device_push_retry = 0.0
+        self.next_token_refresh = 0.0
+        self.token = None
+        self.session = devices.DeviceSession()
+        self.rows = {}
+        self.generation = account_generation()
+
+    def configure(self, intervals, zones):
+        for plan in self.locks:
+            plan.configure(intervals, zones)
+
+    def connection(self, identity, generation, *, people_ready=True):
+        if generation != account_generation():
+            return
+        token = None
+        if identity:
+            account = json.loads((people.NATIVE / "account.json").read_text())
+            if account["ids"]["devid"].casefold() == identity["device_id"].casefold():
+                token = base64.b64decode(identity["token"], validate=True).hex().upper()
+        if token != self.token:
+            self.device_push_retry = 0.0
+            self.token = token
+            self.taps.clear()
+            self.seen_taps.clear()
+            self.session.context = None
+            if token:
+                # Register the current receiver with the device service immediately.
+                self.devices.hint(self.devices.targets)
+        for plan, valid in ((self.devices, bool(token) and monotonic() >= self.device_push_retry), (self.people, bool(identity and people_ready))):
+            plan.connected = valid
+            plan.wake.set()
+
+    def account_changed(self):
+        generation = account_generation()
+        if generation == self.generation:
+            return
+        self.generation = generation
+        self.next_token_refresh = 0.0
+        self.rows.clear()
+        self.session = devices.DeviceSession()
+        self.connection(None, generation)
+        self.shares.clear()
+        self.people.sync(())
+        self.devices.sync((CATALOG,))
+        for plan in self.locks:
+            plan.retry_at = 0
+        for event in self.signals.values():
+            event.set()
+
+    def set_shares(self, shares):
+        # The courier iterates a live view of this dictionary across discoveries.
+        for target in self.shares.keys() - shares.keys():
+            if event := self.signals.get(target):
+                event.set()
+        self.shares.clear()
+        self.shares.update(shares)
+        self.people.sync(self.shares)
+        for target in self.shares:
+            self.people.targets[target].push_supported = self._share_key(target) is not None
+
+    def _share_key(self, target):
+        share = self.shares.get(target)
+        if not share:
+            return None
+        try:
+            key = people.read_share_key(share.args.target)
+        except (OSError, ValueError, TypeError):
+            return None
+        if (key and share.args.relationship_id and key.get("fm_id") == share.args.relationship_id
+                and isinstance(key.get("advertised"), bytes) and isinstance(key.get("private_key"), bytes)):
+            return key
+        return None
+
+    def _publish_people(self, packages, keys):
+        received = set()
+        if not isinstance(packages, list):
+            return received
+        advertised = {p["id"] for p in packages if isinstance(p, dict) and isinstance(p.get("id"), str)}
+        if not advertised:
+            return received
+        for target in keys:
+            share = self.shares.get(target)
+            try:
+                key = self._share_key(target)
+                if key is None or base64.b64encode(key["advertised"]).decode() not in advertised:
+                    continue
+                reports = people.decrypt_locations(packages, key, share.args.relationship_id)
+                position = people.publish_reports(share.args.target, share.args.snapshot, reports,
+                                                  share.args.max_age, self.snapshot_changed)
+            except (OSError, ValueError, KeyError, TypeError):
+                LOGGER.debug("Ignoring invalid People report or share key")
+                continue
+            if position is not None:
+                self.observe(self.people, target, position)
+                if (datetime.now(timezone.utc) - position.timestamp).total_seconds() <= people.FRESH_LOCATION_SECONDS:
+                    received.add(target)
+                    share.needs_refresh = False
+        return received
+
+    def observe(self, plan, target, position):
+        max_age = devices.MAX_AGE if plan is self.devices else people.FRESH_LOCATION_SECONDS
+        if (datetime.now(timezone.utc) - position.timestamp).total_seconds() <= max_age:
+            plan.observe(target, position)
+        if event := self.signals.get(target):
+            event.set()
+
+    def notification(self, topic, packet, generation):
+        if generation != self.generation or generation != account_generation():
+            return "old_session"
+        if topic == PEOPLE_FMIP_TOPIC:
+            payload = packet.get("findmyws")
+            if isinstance(payload, dict):
+                self._publish_people(payload.get("locationPayload"), self.shares)
+            return "people_fmip"
+        context = packet.get("serverContext")
+        if (topic == DEVICE_FMIP_TOPIC and self.token and isinstance(context, dict)
+                and context.get("tapSendContext") == "fmipAppRefresh" and isinstance(context.get("tapSendTS"), str)):
+            stamp = context["tapSendTS"]
+            if stamp not in self.seen_taps:
+                self.seen_taps.append(stamp)
+                self.taps.append(packet)
+                del self.taps[:-128]
+                self.devices.hint(self.devices.targets, BATCH_WINDOW)
+            return "device_refresh_hint"
+        return "fmip_ignored"
+
+    async def _read_people(self, targets, generation):
+        client = people.PeopleClient(None, provider=self.provider)
+        try:
+            batch = []
+            for target in sorted(targets):
+                share = self.shares.get(target)
+                if share is None:
+                    continue
+                share.refresh_requested = False
+                if share.args.relationship_id is None:
+                    # Legacy hand-selected contacts must first match an accepted share.
+                    client.target = share.args.target
+                    await client.friends("initClient")
+                    if generation != account_generation() or self.shares.get(target) is not share:
+                        continue
+                    share.args.relationship_id = client.selected
+                key = self._share_key(target)
+                self.people.targets[target].push_supported = key is not None
+                if key is None:
+                    share.needs_refresh = True
+                    continue
+                advertised = base64.b64encode(key["advertised"]).decode()
+                request = client.fetch_request(share.args.relationship_id, advertised)
+                batch.append((target, request))
+            return await self._fetch_shares(client, batch, generation) if batch else False
+        finally:
+            await client.close()
+
+    async def _fetch_shares(self, client, batch, generation):
+        if generation != account_generation():
+            return False
+        body = {**batch[0][1], "fetch": [request["fetch"][0] for _, request in batch]}
+        try:
+            data, _ = await client.request_fetch(body)
+        except people.AppleRequestError as error:
+            if error.status not in (400, 413, 422):
+                raise
+            if len(batch) == 1:
+                target, _ = batch[0]
+                if state := self.people.targets.get(target):
+                    state.retry_at = monotonic() + 300
+                LOGGER.debug("Apple rejected a single shared location request (status %s)", error.status)
+                return False
+            # Preserve valid shares when Apple rejects a group or imposes a size limit.
+            mid = len(batch) // 2
+            first = await self._fetch_shares(client, batch[:mid], generation)
+            second = await self._fetch_shares(client, batch[mid:], generation)
+            return first or second
+        if generation != account_generation():
+            return False
+        selected = {target for target, _ in batch}
+        fresh = self._publish_people(data.get("locationPayload"), selected)
+        for target in selected - fresh:
+            if (share := self.shares.get(target)) is not None:
+                share.needs_refresh = True
+        return True
+
+    def _restore_devices(self):
+        try:
+            snapshot = json.loads(devices.OUTPUT.read_text())
+            if snapshot.get("dsid") and snapshot["dsid"] == account_dsid(devices.OUTPUT.parent):
+                self.rows = {row["target_id"]: row for row in snapshot["devices"]}
+        except (OSError, KeyError, ValueError, TypeError):
+            pass
+
+    async def _read_devices(self, targets, generation, *, locate=None):
+        started = monotonic()
+        http = VerifiedHttpSession(PROXY, persist_cookies=False)
+        try:
+            taps = []
+            if locate is None:
+                taps, self.taps = self.taps, []
+            token = self.token if monotonic() >= self.device_push_retry else None
+            if locate is not None and locate not in self.session.identifiers:
+                await self.session.read(self.provider, http, generation, token)
+                if locate not in self.session.identifiers:
+                    return False
+            selection = None
+            if token is None and locate is None and len(targets) == 1:
+                candidate = next(iter(targets))
+                if candidate in self.session.identifiers:
+                    selection = candidate
+            partial = self.session.context is not None or locate is not None or selection is not None
+            try:
+                content = await self.session.read(self.provider, http, generation, token, target=locate,
+                                                  selection=selection, taps=taps)
+            except people.AppleRequestError as error:
+                if not token or locate or error.status not in (400, 403, 404, 410, 422):
+                    raise
+                content = await self.session.read(self.provider, http, generation, None)
+                partial = False
+                self.device_push_retry = monotonic() + 1800
+                token = None
+            if token == self.token or self.device_push_retry > monotonic():
+                self.devices.connected = bool(token)
+        finally:
+            await http.close()
+        if generation != account_generation():
+            return False
+        listed = self.session.identifiers
+        initial = CATALOG in targets
+        newly_listed = listed.keys() - self.devices.targets.keys()
+        self.devices.sync(listed or (CATALOG,))
+        now = datetime.now(timezone.utc)
+        previous = self.rows
+        rows = {key: row for key, row in previous.items() if key in listed}
+        changed = 0
+        observed = {}
+        for device in content:
+            if not isinstance(device, dict) or not isinstance(device.get("id"), str) or not device["id"]:
+                continue
+            target = devices.device_target(device["id"])
+            if (not initial and not taps and target not in targets and target in rows):
+                continue
+            old = rows.get(target, {})
+            if partial and "locationEnabled" not in device and old.get("position") and device.get("location"):
+                device = {**device, "locationEnabled": True}
+            row, = devices.device_snapshot([device], [old] if old else [], now)["devices"]
+            if partial:
+                for field, source in (("battery_level", "batteryLevel"), ("discovery_key", "deviceDiscoveryId"),
+                                      ("play_sound", "features")):
+                    if (field in old and source not in device
+                            and not (field == "battery_level" and device.get("batteryStatus") == "Unknown")):
+                        row[field] = old[field]
+            if device.get("locationEnabled") is False:
+                state = self.devices.targets.get(target)
+                if state is not None:
+                    state.approaching.clear()
+                    state.position = None
+            old_position = old.get("position")
+            report = row.get("position")
+            if (old_position and device.get("locationEnabled") is not False
+                    and (not report or report["timestamp"] < old_position["timestamp"])):
+                row["position"] = old_position
+                if "discovery_key" in old:
+                    row["discovery_key"] = old["discovery_key"]
+            if report and row["position"] is report:
+                position = Position.from_snapshot(report, target_id=target, now=now, max_age=devices.MAX_AGE)
+                observed[target] = position
+                changed += old_position is None or old_position["timestamp"] != report["timestamp"]
+            rows[target] = row
+        self.devices.started(self.devices.targets if initial else newly_listed)
+        if self.taps or (self.token != token and monotonic() >= self.device_push_retry):
+            self.devices.hint(self.devices.targets, BATCH_WINDOW)
+        if rows != previous or initial:
+            save_private(devices.OUTPUT, {"schema_version": 1, "dsid": account_dsid(devices.OUTPUT.parent),
+                                          "devices": list(rows.values())})
+            self.snapshot_changed(devices.OUTPUT)
+        self.rows = rows
+        for target, position in observed.items():
+            self.observe(self.devices, target, position)
+        log_diagnostic(json.dumps({"stage": "device_poll", "targets": len(targets), "listed": len(content),
+                                   "located": sum("position" in r for r in rows.values()), "report_time_changed": changed,
+                                   "should_locate": locate is not None, "tap_count": len(taps),
+                                   "elapsed_ms": round((monotonic() - started) * 1000)}))
+        return True
+
+    async def read(self, plan, targets, *, locate=None):
+        async with self.locks[plan]:
+            generation = account_generation()
+            if generation != self.generation or monotonic() < plan.retry_at:
+                return False
+            service = "devices" if plan is self.devices else "people"
+            try:
+                if plan is self.devices:
+                    result = await self._read_devices(targets, generation, locate=locate)
+                else:
+                    started = monotonic()
+                    result = await self._read_people(targets, generation)
+                    log_diagnostic(json.dumps({"stage": "people_poll", "targets": len(targets),
+                                               "result": "completed" if result else "waiting_for_share_key",
+                                               "elapsed_ms": round((monotonic() - started) * 1000)}))
+                if generation == account_generation():
+                    mark_reauth(service, generation, required=False)
+                    if plan is self.devices:
+                        self.discovery_outcome(service, False)
+                return result
+            except REQUEST_ERRORS as error:
+                if generation != account_generation():
+                    return False
+                status = getattr(error, "status", None)
+                delay = 2700 if status in (401, 429) else 300
+                plan.retry_at = monotonic() + delay
+                if status == 401:
+                    recovered = False
+                    if plan is self.people and monotonic() >= self.next_token_refresh:
+                        self.next_token_refresh = monotonic() + 2700
+                        try:
+                            recovered = await people.refresh_session_tokens(self.provider) == 0
+                        except (OSError, RuntimeError):
+                            LOGGER.debug("Apple Find could not refresh the People session")
+                        if recovered:
+                            delay = 0
+                            plan.retry_at = 0
+                            plan.hint(targets)
+                    mark_reauth(service, generation, required=not recovered)
+                if plan is self.devices:
+                    self.discovery_outcome(service, True)
+                LOGGER.warning("Apple Find %s refresh failed (%s, status %s), retry in %ss",
+                               service, type(error).__name__, status, delay)
+                return False
+
+    async def run(self, plan):
+        if plan is self.devices:
+            self._restore_devices()
+            plan.sync((CATALOG,))
+        else:
+            plan.sync(self.shares)
+        try:
+            while True:
+                batch = await plan.next_batch()
+                if account_generation() != self.generation:
+                    self.account_changed()
+                    continue
+                await self.read(plan, batch)
+        finally:
+            pending = [task for key, task in self.manual.items()
+                       if key.startswith("device:") == (plan is self.devices)]
+            for task in pending:
+                task.cancel()
+            await asyncio.gather(*pending, return_exceptions=True)
+            plan.sync(())
+            plan.retry_at = 0
+            if plan is self.devices:
+                self.rows.clear()
+                self.session = devices.DeviceSession()
+                self.taps.clear()
+                self.seen_taps.clear()
+
+    async def refresh(self, target):
+        plan = self.devices if target.startswith("device:") else self.people
+        if target not in plan.targets or monotonic() < max(plan.retry_at, plan.targets[target].retry_at):
+            raise RefreshError("refresh_unavailable")
+        if target not in self.manual:
+            task = self.manual[target] = asyncio.create_task(self._manual(plan, target))
+            task.add_done_callback(lambda done: done.exception() if not done.cancelled() else None)
+        return await asyncio.shield(self.manual[target])
+
+    async def _manual(self, plan, target):
+        generation = account_generation()
+        started = monotonic()
+        requested = datetime.now(timezone.utc)
+        prior = plan.targets[target].position if target in plan.targets else None
+        event = self.signals[target] = asyncio.Event()
+
+        def fresh():
+            if target not in plan.targets or generation != account_generation():
+                raise RefreshError("refresh_unavailable")
+            fix = plan.targets[target].position
+            return fix and fix.timestamp >= requested and (prior is None or fix.timestamp > prior.timestamp)
+
+        try:
+            # The first device request can locate just the selected device. All
+            # readbacks use passive device reads or a bounded People shallow fetch.
+            async with asyncio.timeout(75):
+                if target not in plan.targets:
+                    raise RefreshError("refresh_unavailable")
+                plan.started((target,))
+                if not await self.read(plan, {target}, locate=target if plan is self.devices else None) and not fresh():
+                    raise RefreshError("refresh_unavailable")
+                for index, offset in enumerate(READBACK_SECONDS):
+                    while not fresh() and (remaining := started + offset - monotonic()) > 0:
+                        event.clear()
+                        try:
+                            await asyncio.wait_for(event.wait(), remaining)
+                        except TimeoutError:
+                            break
+                    if fresh():
+                        return
+                    if index + 1 < len(READBACK_SECONDS) and monotonic() >= started + READBACK_SECONDS[index + 1]:
+                        continue
+                    if not await self.read(plan, {target}) and not fresh():
+                        raise RefreshError("refresh_unavailable")
+                if fresh():
+                    return
+        except TimeoutError:
+            pass
+        finally:
+            self.manual.pop(target, None)
+            self.signals.pop(target, None)
+        raise RefreshError("refresh_no_new_location")

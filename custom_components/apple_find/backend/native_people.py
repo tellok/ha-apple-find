@@ -16,7 +16,6 @@ import os
 from pathlib import Path
 import plistlib
 import re
-import sys
 import time
 from urllib.parse import urlsplit
 
@@ -29,8 +28,8 @@ from .ids_receiver import CourierDisconnected, Receiver, TOPICS_BY_HASH
 from .ids_register import message_identity
 from .location_pipeline import decrypt_selected_message, selected_key
 from cryptography.exceptions import InvalidSignature, InvalidTag
-from ..protocol import device_discovery_key, fetch_body, decrypt_report, decode_share_key, position_from_report
-from findmy.util.http import HttpResponse
+from ..protocol import Position, device_discovery_key, fetch_body, decrypt_report, decode_share_key, position_from_report
+from findmy.util.http import HttpResponse as HttpResponse
 
 NATIVE = PRIVATE
 FRESH_LOCATION_SECONDS = 300
@@ -255,89 +254,113 @@ class PeopleClient:
         if self.owns_provider:
             await self.provider.close()
 
-    async def fetch(self, key=None):
-        service = self.settings["config"]["com.apple.Dataclass.SearchParty"]
-        base = apple_url(service["findmyservice_gateway_url"])
-        advertised = base64.b64encode(key["advertised"]).decode() if key else None
-        body = fetch_body(self.selected, base64.b64decode(self.push["token"]).hex().upper(), self.push["device_id"].upper(), advertised)
+    def fetch_request(self, relationship, advertised=None):
+        return fetch_body(relationship, base64.b64decode(self.push["token"]).hex().upper(),
+                          self.push["device_id"].upper(), advertised)
+
+    async def request_fetch(self, body):
+        base = apple_url(self.settings["config"]["com.apple.Dataclass.SearchParty"]["findmyservice_gateway_url"])
         headers = await self.headers()
         headers["Accept-Version"] = "1"
         started = time.monotonic()
         response = await self.http.post(base.rstrip("/") + "/fetch", auth=(self.dsid, self.tokens["searchPartyToken"]),
                                         headers=headers, json=body)
         elapsed_ms = round((time.monotonic() - started) * 1000)
-        diagnostic = {"stage": "fetch_location" if key else "distribute_keys", "http_status": response.status_code,
+        diagnostic = {"stage": "fetch_location" if body["fetch"][0]["ids"] else "distribute_keys", "http_status": response.status_code,
                       "response_bytes": len(response._content)}
         data = response.json() if response.ok and response._content else {}
         diagnostic["response_fields"] = sorted(data)
         diagnostic["status_code"] = data.get("statusCode")
         save_private(NATIVE / "fetch-status.json", diagnostic)
         status = str(data.get("statusCode", "200"))
+        status_code = diagnostic["status_code"]
+        if isinstance(status_code, str) and len(status_code) <= 3 and status_code.isascii() and status_code.isdecimal():
+            status_code = int(status_code)
+        request = body["fetch"][0]
         log_diagnostic(json.dumps({
             "stage": diagnostic["stage"], "http_status": response.status_code,
-            "status_code": diagnostic["status_code"] if type(diagnostic["status_code"]) is int else None,
+            "status_code": status_code if type(status_code) is int else None,
+            "shares": len(body["fetch"]), "mode": request["mode"], "intent": request["intent"],
             "accepted": response.ok and status == "200", "elapsed_ms": elapsed_ms,
         }), flush=True)
         if not response.ok or status != "200":
             effective_status = int(status) if response.ok and status.isdecimal() else response.status_code
             raise AppleRequestError("SearchParty request rejected", effective_status)
-        reports = []
-        if key:
-            private_key = decode_share_key(key["private_key"])
-            for package in data.get("locationPayload", []):
-                if package.get("id") != advertised:
-                    continue
-                for report in package.get("locationInfo", []):
-                    try:
-                        plain = decrypt_report(base64.b64decode(report["location"], validate=True), private_key)
-                    except (InvalidTag, ValueError, KeyError, TypeError):
-                        continue
-                    if isinstance(plain, dict) and plain.get("findMyId", self.selected) != self.selected:
-                        continue
-                    reports.append({"locationTs": report.get("locationTs"), "plaintext": plain})
-            diagnostic.update(decrypted_count=len(reports),
-                              plaintext_fields=[sorted(p["plaintext"]) for p in reports
-                                                if isinstance(p["plaintext"], dict)])
-            save_private(NATIVE / "fetch-status.json", diagnostic)
-            log_diagnostic(json.dumps({"stage": "decrypt_locations", "report_count": len(reports)}), flush=True)
+        return data, diagnostic
+
+    async def fetch(self, key=None):
+        advertised = base64.b64encode(key["advertised"]).decode() if key else None
+        data, diagnostic = await self.request_fetch(self.fetch_request(self.selected, advertised))
+        if not key:
+            return []
+        reports = decrypt_locations(data.get("locationPayload", []), key, self.selected)
+        diagnostic.update(decrypted_count=len(reports), plaintext_fields=[sorted(p["plaintext"]) for p in reports])
+        save_private(NATIVE / "fetch-status.json", diagnostic)
+        log_diagnostic(json.dumps({"stage": "decrypt_locations", "report_count": len(reports)}), flush=True)
         return reports
 
     async def position(self, key, output, *, max_age=FRESH_LOCATION_SECONDS, on_snapshot_changed=None):
-        target_id = f"friend:{self.target}"
-        positions = []
         reports = await self.fetch(key)
-        now = datetime.now(timezone.utc)
-        for report in reports:
+        best = publish_reports(self.target, output, reports, max_age, on_snapshot_changed)
+        return best is not None and (datetime.now(timezone.utc) - best.timestamp).total_seconds() <= FRESH_LOCATION_SECONDS
+
+
+def decrypt_locations(packages, key, relationship):
+    """The same authenticated location envelopes arrive through HTTPS and FMIP."""
+    advertised = base64.b64encode(key["advertised"]).decode()
+    private_key = decode_share_key(key["private_key"])
+    reports = []
+    for package in packages:
+        if not isinstance(package, dict) or package.get("id") != advertised:
+            continue
+        records = package.get("locationInfo")
+        if not isinstance(records, list):
+            continue
+        for report in records:
             try:
-                positions.append(position_from_report(report, target_id=target_id, now=now, max_age=max_age))
-            except (ValueError, TypeError, KeyError):
+                plain = decrypt_report(base64.b64decode(report["location"], validate=True), private_key)
+            except (InvalidTag, ValueError, KeyError, TypeError, plistlib.InvalidFileException):
                 continue
-        if not positions:
-            log_diagnostic(json.dumps({"stage": "snapshot", "result": "no_fresh_supported_report",
-                                       "report_count": len(reports)}), flush=True)
-            return False
-        best = max(positions, key=lambda position: position.timestamp)
-        age_seconds = (now - best.timestamp).total_seconds()
-        fresh = age_seconds <= FRESH_LOCATION_SECONDS
-        diagnostic = {"stage": "snapshot", "report_age_seconds": round(age_seconds, 1), "fresh": fresh}
-        previous = None
-        if output.is_file():
-            previous = json.loads(output.read_text())["positions"][0]
-        if previous:
-            if previous["target_id"] != target_id:
-                raise ValueError("Snapshot output belongs to another target")
-            if best.timestamp <= datetime.fromisoformat(previous["timestamp"]):
-                log_diagnostic(json.dumps({**diagnostic, "result": "already_current"}))
-                return fresh
-        save_private(output, {"schema_version": 1, "positions": [{
-            "target_id": target_id, "latitude": best.latitude, "longitude": best.longitude,
-            "accuracy": best.accuracy, "timestamp": best.timestamp.isoformat(), "floor": best.floor,
-            **best.altitude_attributes,
-        }]})
-        if on_snapshot_changed is not None:
-            on_snapshot_changed(output)
-        log_diagnostic(json.dumps({**diagnostic, "result": "updated"}), flush=True)
-        return fresh
+            if isinstance(plain, dict) and plain.get("findMyId", relationship) == relationship:
+                reports.append({"locationTs": report.get("locationTs"), "plaintext": plain})
+    return reports
+
+
+def publish_reports(handle, output, reports, max_age, on_snapshot_changed):
+    target_id = f"friend:{handle}"
+    positions = []
+    now = datetime.now(timezone.utc)
+    for report in reports:
+        try:
+            positions.append(position_from_report(report, target_id=target_id, now=now, max_age=max_age))
+        except (ValueError, TypeError, KeyError):
+            continue
+    if not positions:
+        log_diagnostic(json.dumps({"stage": "snapshot", "result": "no_fresh_supported_report",
+                                   "report_count": len(reports)}), flush=True)
+        return None
+    best = max(positions, key=lambda position: position.timestamp)
+    age_seconds = (now - best.timestamp).total_seconds()
+    fresh = age_seconds <= FRESH_LOCATION_SECONDS
+    diagnostic = {"stage": "snapshot", "report_age_seconds": round(age_seconds, 1), "fresh": fresh}
+    previous = None
+    if output.is_file():
+        previous = json.loads(output.read_text())["positions"][0]
+    if previous:
+        if previous["target_id"] != target_id:
+            raise ValueError("Snapshot output belongs to another target")
+        if best.timestamp <= datetime.fromisoformat(previous["timestamp"]):
+            log_diagnostic(json.dumps({**diagnostic, "result": "already_current"}))
+            return Position.from_snapshot(previous, target_id=target_id, now=now, max_age=max_age)
+    save_private(output, {"schema_version": 1, "positions": [{
+        "target_id": target_id, "latitude": best.latitude, "longitude": best.longitude,
+        "accuracy": best.accuracy, "timestamp": best.timestamp.isoformat(), "floor": best.floor,
+        **best.altitude_attributes,
+    }]})
+    if on_snapshot_changed is not None:
+        on_snapshot_changed(output)
+    log_diagnostic(json.dumps({**diagnostic, "result": "updated"}), flush=True)
+    return best
 
 
 async def discover_contacts(provider):
@@ -446,7 +469,8 @@ async def collect_once(args, *, refresh_key=False):
                     continue
                 save_share_key(client.target, candidate)
                 key = candidate
-                log_diagnostic(json.dumps({"stage": "key_delivery", "signature_verified": True, "selected_share_matched": True}), flush=True)
+                log_diagnostic(json.dumps({"stage": "key_delivery", "topic": topic,
+                                           "signature_verified": True, "selected_share_matched": True}), flush=True)
                 try:
                     await receiver.acknowledge_verified(packet, directory, topic)
                 except (OSError, ValueError, KeyError, TypeError) as error:
@@ -531,6 +555,23 @@ async def poll_target(target, interval, *, shared_keys=False):
     return 0
 
 
+async def refresh_session_tokens(provider):
+    async with AsyncExitStack() as locks:
+        if provider is not None:
+            await locks.enter_async_context(provider._lock)
+        process = await asyncio.create_subprocess_exec(
+            *module_command("account_settings"), env=environment.subprocess_env(),
+            stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL,
+        )
+        try:
+            returned = await process.wait()
+        finally:
+            if process.returncode is None:
+                process.kill()
+                await process.wait()
+    return returned
+
+
 async def run(args, *, targets=None, shared_keys=False, wake=None):
     if targets is None:
         targets = poll_targets(args)
@@ -572,20 +613,7 @@ async def run(args, *, targets=None, shared_keys=False, wake=None):
             mark_reauth("people", generation, required=True)
         elif result == -1:
             next_token_refresh = time.monotonic() + 2700
-            async with AsyncExitStack() as locks:
-                provider = getattr(target.args, "provider", None)
-                if provider is not None:
-                    await locks.enter_async_context(provider._lock)
-                process = await asyncio.create_subprocess_exec(
-                    *module_command("account_settings"), env=environment.subprocess_env(),
-                    stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL,
-                )
-                try:
-                    returned = await process.wait()
-                finally:
-                    if process.returncode is None:
-                        process.kill()
-                        await process.wait()
+            returned = await refresh_session_tokens(getattr(target.args, "provider", None))
             if returned == 0:
                 log_diagnostic(json.dumps({"stage": "people_token_refresh", "status": "settings_reloaded"}), flush=True)
             else:

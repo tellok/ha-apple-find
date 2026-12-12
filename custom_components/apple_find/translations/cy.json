@@ -61,7 +61,8 @@
           "friend_locations_completed": "Cofrestru i weld lleoliadau ffrindiau (Wedi’i gwblhau)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Parthau gwaith"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Parthau gwaith",
+        "data": {
+          "work_zones": "Parthau gwaith"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Chwarae sain"
+      },
+      "refresh_data": {
+        "name": "Adnewyddu data"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Fi"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Cyfnod rhwng ymholiadau"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Methu â chadarnhau a gafodd Apple y cais i chwarae sain."
+    },
+    "refresh_unavailable": {
+      "message": "Ni ellir adnewyddu ar hyn o bryd. Rhowch gynnig arall arni yn nes ymlaen."
+    },
+    "refresh_no_new_location": {
+      "message": "Nid yw Apple wedi anfon lleoliad mwy diweddar eto."
     }
   }
 }

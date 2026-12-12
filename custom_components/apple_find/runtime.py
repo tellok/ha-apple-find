@@ -5,7 +5,6 @@ import asyncio
 from contextlib import suppress
 from dataclasses import replace
 import logging
-from pathlib import Path
 from time import monotonic
 
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP
@@ -13,11 +12,10 @@ from homeassistant.exceptions import HomeAssistantError
 
 from . import DOMAIN, async_prepare_workspace, contact_snapshot_path, workspace_path
 from .backend import environment as backend_environment
+from .polling import CONF_INTERVALS
 from .snapshots import notify_snapshot_changed
 
 LOGGER = logging.getLogger(__name__)
-PEOPLE_POLL_SECONDS = 15
-DEVICE_POLL_SECONDS = 15
 CONTACT_DISCOVERY_SECONDS = 300
 
 
@@ -35,6 +33,7 @@ class NativeRuntime:
         self.ready = hass.loop.create_future()
         self.entries = {}
         self.contacts = ()
+        self.zones = ()
         self.own_device = None
         self.contact_position_ttl = 300
         self.contact_generation = None
@@ -70,6 +69,7 @@ class NativeRuntime:
         backend_environment.environment = backend_environment.Environment.for_core(self.workspace)
         from .backend import native_devices, native_people, people_keys
         from .backend.emulated_anisette import EmulatedMacAnisette
+        from .backend.location_updates import LocationUpdates
         from .backend.native_authorization import AuthorizationBridge
 
         self.native_people = native_people
@@ -84,6 +84,7 @@ class NativeRuntime:
         self.provider = EmulatedMacAnisette.from_json() if (
             backend_environment.environment.adi / "identity.json"
         ).is_file() else None
+        self.updates = LocationUpdates(self.provider, self._snapshot_changed, self._discovery_outcome)
         self.provision_lock = asyncio.Lock()
         self.authorization = AuthorizationBridge(workspace=backend_environment.environment, provider=self.provider)
         self.item_authorization = None
@@ -130,7 +131,10 @@ class NativeRuntime:
             if data is None:
                 self.entries.pop(entry_id, None)
             else:
-                self.entries[entry_id] = {**data, CONF_CONTACT_NAMES: names}
+                self.entries[entry_id] = {**data, CONF_CONTACT_NAMES: names,
+                                          CONF_INTERVALS: dict((options or {}).get(CONF_INTERVALS, {}))}
+            self.updates.account_changed()
+            self._configure_polling()
 
             changed_entry = data if data is not None else previous
             if changed_entry is not None and (
@@ -147,24 +151,57 @@ class NativeRuntime:
             await self._set_collector("items", devices and (self.state / "item-keys.json").is_file(), self._collect_items)
             await self._set_collector(
                 "devices", devices,
-                lambda: self.native_devices.run(
-                    DEVICE_POLL_SECONDS, provider=self.provider, on_snapshot_changed=self._snapshot_changed,
-                    on_outcome=lambda failed: self._discovery_outcome("devices", failed),
-                ),
+                lambda: self.updates.run(self.updates.devices),
             )
 
     async def _sync_friend_collectors(self, devices):
-        from .backend.native_authorization import people_registered
+        from .backend.native_authorization import people_http_ready, people_registered, saved_push
 
         friends = people_registered(self.state)
-        await self._set_collector("contacts", devices and friends, self._discover_contacts)
-        if not (devices and friends):
+        http_ready = friends or people_http_ready(self.state)
+        discover = bool(self.entries and http_ready)
+        await self._set_collector("contacts", discover, self._discover_contacts)
+        if not discover:
+            self.contact_generation = None
             self.contacts = ()
             self.own_device = None
-        if friends:
-            await self._sync_people()
+        if http_ready and self.entries:
+            self._sync_people()
         else:
-            await self._set_collector("people", None, None)
+            self.updates.set_shares({})
+        await self._set_collector("people", bool(self.updates.shares), lambda: self.updates.run(self.updates.people))
+        push_mode = None
+        if friends and self.entries:
+            push_mode = "household"
+        elif devices and (identity := saved_push(self.state)) and identity.get("token"):
+            push_mode = "devices"
+        await self._set_collector(
+            "push", push_mode,
+            lambda: self.people_keys.watch_keys(self.updates.shares.values(), asyncio.Event(),
+                                                updates=self.updates, devices_only=push_mode == "devices"),
+        )
+
+    def _configure_polling(self):
+        intervals = {}
+        for entry in self.entries.values():
+            if "target_id" in entry and "poll_seconds" in entry:
+                intervals[entry["target_id"]] = entry["poll_seconds"]
+            intervals.update(entry.get(CONF_INTERVALS, {}))
+        self.updates.configure(intervals, self.zones)
+
+    async def async_zones_changed(self, zones):
+        await self._call(self._zones_changed, zones)
+
+    async def _zones_changed(self, zones):
+        self.zones = zones
+        self._configure_polling()
+
+    async def async_refresh_target(self, target):
+        from .backend.location_updates import RefreshError
+        try:
+            await self._call(self.updates.refresh, target)
+        except RefreshError as error:
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key=str(error)) from None
 
     async def async_item_authorization(self, action, fields):
         return await self._call(self._authorize_items, action, fields)
@@ -227,26 +264,40 @@ class NativeRuntime:
             if status == "registered":
                 async with self.entry_lock:
                     # Existing collectors may still hold the previous receiver in memory.
-                    await self._set_collector("people", None, None)
+                    await self._set_collector("push", None, None)
                     devices = any(entry.get("kind") == "devices" for entry in self.entries.values())
                     await self._sync_friend_collectors(devices)
             return status
 
-    async def _sync_people(self):
-        people = [
-            (entry["target_id"].removeprefix("friend:"),
-             str(contact_snapshot_path(self.hass, entry["snapshot_path"])),
-             entry["poll_seconds"], None, 300)
-            for entry in self.entries.values() if entry.get("kind") != "devices"
-        ]
-        manual = {handle for handle, *_ in people}
-        people.extend(
-            (contact.handles[0], str(self.state / "contacts" / contact.snapshot_name),
-             PEOPLE_POLL_SECONDS, contact.relationship_id, self.contact_position_ttl)
-            for contact in self.contacts if manual.isdisjoint(contact.handles)
-        )
-        settings = tuple(sorted(people, key=lambda item: item[:2]))
-        await self._set_collector("people", settings, lambda: self._collect_people(settings))
+    def _sync_people(self):
+        from .backend.apple_probe import account_generation
+        have_roster = self.contact_generation is not None and self.contact_generation == account_generation()
+        contacts = self.contacts if have_roster else ()
+        shares = {}
+        manual = {}
+        for entry in self.entries.values():
+            if entry.get("kind") != "devices":
+                target = entry["target_id"]
+                handle = target.removeprefix("friend:")
+                manual[handle] = (target, contact_snapshot_path(self.hass, entry["snapshot_path"]), entry.get("max_age", 300))
+        discovered = {alias: contact for contact in contacts for alias in contact.handles}
+        selected = [(target, handle, path, discovered[handle].relationship_id if handle in discovered else None, age)
+                    for handle, (target, path, age) in manual.items() if not have_roster or handle in discovered]
+        if any(entry.get("kind") == "devices" for entry in self.entries.values()):
+            selected.extend((contact.target, contact.handles[0], self.state / "contacts" / contact.snapshot_name,
+                             contact.relationship_id, self.contact_position_ttl)
+                            for contact in contacts if manual.keys().isdisjoint(contact.handles))
+        for target, handle, path, relationship, age in selected:
+            previous = self.updates.shares.get(target)
+            if (previous and previous.args.snapshot == path and previous.args.target == handle
+                    and relationship in (None, previous.args.relationship_id)):
+                previous.args.max_age = age
+                shares[target] = previous
+            else:
+                shares[target] = self.native_people.PollTarget(argparse.Namespace(
+                    target=handle, snapshot=path, relationship_id=relationship, max_age=age, provider=self.provider,
+                ))
+        self.updates.set_shares(shares)
 
     def _snapshot_changed(self, path=None):
         notify_snapshot_changed(self.hass, path)
@@ -344,6 +395,7 @@ class NativeRuntime:
                 )
                 async with self.entry_lock:
                     if generation == account_generation():
+                        self.updates.account_changed()
                         changed = (contacts, own_device, position_ttl, generation) != (
                             self.contacts, self.own_device, self.contact_position_ttl, self.contact_generation,
                         )
@@ -354,7 +406,9 @@ class NativeRuntime:
                         self.contact_dsid = dsid
                         if changed:
                             self._snapshot_changed()
-                        await self._sync_people()
+                        self._sync_people()
+                        await self._set_collector("people", bool(self.updates.shares),
+                                                  lambda: self.updates.run(self.updates.people))
                     else:
                         LOGGER.debug("Discarded contact discovery result after Apple session changed")
                 mark_reauth("contacts", generation, required=False)
@@ -394,20 +448,6 @@ class NativeRuntime:
                 LOGGER.warning("Find My %s client stopped unexpectedly (%s), retry in 60s",
                                name, backend_environment.failure_origin(error))
             await asyncio.sleep(60)
-
-    async def _collect_people(self, entries):
-        settings = argparse.Namespace(poll_interval=PEOPLE_POLL_SECONDS)
-        targets = [
-            self.native_people.PollTarget(argparse.Namespace(
-                target=handle, snapshot=Path(path), self_uri=None, keys=True,
-                provider=self.provider, on_snapshot_changed=self._snapshot_changed,
-                poll_interval=interval, relationship_id=relationship_id, max_age=max_age,
-            ))
-            for handle, path, interval, relationship_id, max_age in entries
-        ]
-        LOGGER.info("Find My People monitoring %d shares (poll intervals %s seconds)", len(targets),
-                    sorted({target.args.poll_interval for target in targets}))
-        await self.people_keys.run_household(settings, targets)
 
     async def async_play_sound(self, target):
         error = await self._call(self._play_sound, target)
@@ -466,12 +506,18 @@ class NativeRuntime:
                             LOGGER.debug("Provisioning Apple Find identity")
                             self.provider = await EmulatedMacAnisette.provision()
                             self.authorization.provider = self.provider
+                            self.updates.provider = self.provider
                             LOGGER.debug("Apple Find identity provisioned")
             result = await self.authorization.handle(request)
             if action in ("login", "verify", "resend"):
                 status = result["status"]
                 LOGGER.debug("Apple Find %s completed with %s in %.2fs", action, status, monotonic() - started)
                 if status == "authorized":
+                    async with self.entry_lock:
+                        self.updates.account_changed()
+                        self.contacts = ()
+                        self.own_device = None
+                        await self._sync_friend_collectors(any(e.get("kind") == "devices" for e in self.entries.values()))
                     self._snapshot_changed()
                     LOGGER.info("Apple Find authorization completed")
                 elif status not in ("verification_required", "invalid_code"):

@@ -2,7 +2,7 @@
 
 <img src="custom_components/apple_find/brand/icon.png" alt="macOS Find My app icon" width="96">
 
-Apple Find is a custom integration for Home Assistant Core. Its People and Devices clients share one Apple session and provisioned CoreADI state on the HA host. The People client receives contact share keys via Apple push. A SearchParty notification prompts it to check for new location reports from existing shares. The Devices client polls Apple's native device service and discovers trackers for personal and Family Sharing devices.
+Apple Find is a custom integration for Home Assistant Core. Its People and Devices clients share one Apple session and provisioned CoreADI state on the HA host. The integration discovers personal and Family Sharing devices, receives authenticated shared contact positions over Apple Push Notification service (APNs), and responds to device refresh notifications. Scheduled device reads use cached cloud data with active locating turned off.
 
 [![Open Apple Find in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=tellok&repository=ha-apple-find&category=integration)
 
@@ -17,7 +17,7 @@ Apple Find is a custom integration for Home Assistant Core. Its People and Devic
 - **Check where you left a device.** See the last reported location of your iPhone, iPad, or Mac on the Home Assistant map.
 - **See where family and friends are.** View the latest locations of people who already share their location with you through Apple Find My.
 - **Keep a record of daily outings and trips.** Let Home Assistant record your daily routes and those of family members who share their location with you. Use [Location History Card](https://github.com/tellok/ha-location-history-card) to replay those routes on a map. When you travel, retrace your route and stops to put together a travel route guide.
-- **Replay driving routes with more detail.** Apple Find checks for new locations every 15 seconds under normal conditions, substantially more often than routine polling in Home Assistant’s [built-in Apple iCloud integration](https://www.home-assistant.io/integrations/icloud/). When Apple provides fresh reports, Home Assistant can record points closer together in time, so [Location History Card](https://github.com/tellok/ha-location-history-card) can show a driving route that follows road bends more closely. Scrub the timeline to compare tracks or select a time range to replay on the map.
+- **Replay driving routes.** Home Assistant records positions as Apple supplies newer samples. Use [Location History Card](https://github.com/tellok/ha-location-history-card) to compare tracks or replay a time range.
 
   [View an example driving route](docs/images/apple-find-driving-route.png). Place and tracker labels were changed for privacy.
 
@@ -58,12 +58,42 @@ The current macOS Find My daemon was observed issuing `SubscribeAndFetch` with t
 - `scripts/emulated_anisette.py` obtains a new OTP as needed from the bundled CoreADI emulator. Home Assistant creates a new ADI identity during first sign-in and stores it with the Apple session.
 - `scripts/people_bootstrap.py`, `scripts/ids_enroll.py`, `scripts/ids_register.py` and `scripts/ids_receiver.py` implement the IDS delegate, certificate, registration and receipt stages.
 - `custom_components/apple_find/backend` implements native People, Devices, and Apple authorization. HA Core owns the collectors. Both use one CoreADI provider and discover contacts and devices for the authorized account.
-- `custom_components/apple_find/device_tracker.py` validates normalized location snapshots. When a collector writes new location data, it immediately notifies Home Assistant to refresh the affected trackers. Under normal conditions, the integration queries Apple for device locations and automatically discovered contacts’ locations every 15 seconds. Apple’s shared contact list is refreshed every five minutes. An account-wide SearchParty notification immediately queues a check of existing shares. Notifications received during a check queue one follow-up as soon as the collector is available. A notification can concern other Find My activity, and Apple may return the previous report. Requests back off on service errors.
+- `custom_components/apple_find/device_tracker.py` validates normalized location snapshots. When a collector writes new location data, it immediately notifies Home Assistant to refresh the affected trackers. The shared contact list is refreshed every five minutes. A SearchParty hint queues a check of existing shares. Location requests back off on errors.
 - The command-line probes in `scripts` can still be used independently for development.
 
 The emulation and native protocol probes reference the [Zerotistic protocol analysis](https://zerotistic.blog/posts/find-my-people-linux/), [pypush](https://github.com/JJTech0130/pypush), [rustpush](https://github.com/stek29/rustpush) and [os-findmy-e](https://github.com/sacca97/os-findmy-e). See [bundled assets and sources](custom_components/apple_find/assets/README.md).
 
 Apple Find's original code and documentation are available under the [MIT License](LICENSE). Bundled third-party code, binaries, certificates, and artwork remain subject to their respective terms. See the [bundled asset notes](custom_components/apple_find/assets/README.md) for source and license information.
+
+## Location updates and battery use
+
+Each device and shared contact has a **Polling interval** number and a **Refresh data** button. The fallback interval defaults to 600 seconds and accepts 20 to 86,400 seconds. Existing manual contact intervals are retained within these limits. The **Me** tracker and its controls follow the device selected by Apple for location sharing. Its interval and refresh button operate on that device. AirTags and other Find My accessories use their existing report scan.
+
+- With a working APNs connection, HA checks every four minutes and handles push notifications between checks. Contact FMIP notifications carry encrypted locations. Device notifications prompt a single passive `refreshClient` read for a burst of hints. Apple controls the timing and availability of new samples.
+- During a push outage, each target follows its saved interval. A target moving toward the outside edge of Home or a configured work zone switches to at most 60 seconds within one kilometre of the boundary. It returns to its own interval on arrival, retreat, leaving the approach band, or after ten minutes without a fresh approach sample. Choose work zones under **Configure → Work zones**. HA can detect an approach after it receives two usable samples. Friend reads require a previously established Apple identity and a verified share key.
+- Checks due within three seconds of each other share a request to the same service. Apple can return multiple devices in one account response. A device that is due gets its own update even when a different device uses a much longer interval.
+- **Refresh data** immediately requests the selected device's location or the contact's shared position. If Apple initially returns a cached fix, HA waits for a push or checks again around 12, 30 and 60 seconds after the press. Simultaneous presses on the same target share that operation. HA accepts a fix sampled since the press and reports when the wait expires. A device's reported battery percentage can update before its location. Apple's observed People reports supply location only.
+- Trackers expose Apple's sample time in `last_seen`. During a long polling interval a previous fix can remain visible with `position_stale: true` until the next expected check plus a one-minute grace period, or longer if Apple's freshness window allows it.
+
+```mermaid
+flowchart TD
+    A{APNs connected?} -->|Yes| B[4-minute maintenance check]
+    A -->|No| C{Approaching Home or work?}
+    C -->|Yes| D[Shorter of 60 seconds and configured interval]
+    C -->|No| E[Configured interval]
+    B --> F[Group due targets by service]
+    D --> F
+    E --> F
+    F --> G[Read Apple reports]
+    H[Contact FMIP] --> I[Decrypt and verify share]
+    J[Device FMIP hints] --> K[Coalesce hints and refresh devices]
+    K --> G
+    L[Refresh data button] --> M[Request target and wait for a fresh fix]
+    M --> G
+    I --> N[Publish newer position to HA]
+    G --> N
+    G --> O[Update reported device battery]
+```
 
 ## Test
 
@@ -102,12 +132,14 @@ The following DEBUG messages trace a contact update from the push receiver to th
 
 | Event | What to check |
 | --- | --- |
-| `searchparty_hint` | An account-level push arrived. `newly_requested` counts contact checks added and `already_pending` counts those already queued. |
-| `push_refresh` or `scheduled_refresh` | A check started. Match its temporary `share_slot` with the `completed`, `waiting_for_share_key`, or `request_error` for the same check. Slots are reassigned when the collector restarts. |
-| `fetch_location` and `snapshot` | Check the request duration and status, then the snapshot result. `updated` means a newer report was written, `already_current` means the stored timestamp was at least as recent, and `no_fresh_supported_report` means no returned report passed validation. `report_age_seconds` gives the age of the selected report. |
+| `apns_filter` | `topics` lists the topics sent to the courier. `ids_service_topics` lists the subservices configured for IDS registration. `sent` reports that the client wrote the filter to the connection. |
+| `apns_notification` | Compare `topic_hash` with the topic filter. `topic` also identifies known native Find My topics when their hashes arrive outside the configured filter. The entry includes UTC receipt time, filter membership, payload size and format, and the IDS command when available. `ids_reply` matched a pending request. `searchparty` has a corresponding `searchparty_hint` at the same receive time. `key_delivery_queued` awaits verification, which logs the verified delivery topic. |
+| `searchparty_hint` | A SearchParty push arrived at `received_at` (UTC). `payload_bytes` gives the notification size. `newly_requested` counts contact checks added and `already_pending` counts those already queued. |
+| `people_poll` | A batched check finished. The entry records the target count, elapsed time and whether the collector is waiting for a share key. |
+| `fetch_location`, `distribute_keys`, and `snapshot` | Check the request mode, intent, duration, and HTTP and gateway status codes. In the snapshot result, `updated` means a newer report was written, `already_current` means the stored timestamp was at least as recent, and `no_fresh_supported_report` means no returned report passed validation. `report_age_seconds` gives the age of the selected report. |
 | `Apple Find contact trackers refreshed` | HA read the snapshots. The counts show how many positions changed and how many snapshots were missing or rejected. |
 
-For device updates, inspect `device_poll` for the fetch duration, number of usable positions, and number of changed report timestamps. The subsequent HA device snapshot log shows how many positions passed validation.
+For device updates, `device_poll` records the number of targets, Apple response rows, newer timestamps, whether active location was requested, and how many push hints triggered the read. The subsequent HA device snapshot log shows how many positions passed validation.
 
 To keep a particular level across restarts, use Home Assistant's [Logger integration](https://www.home-assistant.io/integrations/logger/) in `configuration.yaml`. Merge this into your existing `logger:` section if you have one:
 

@@ -1,0 +1,296 @@
+"""Exercise the HA collector against delayed, missing, duplicate and encrypted reports."""
+
+import asyncio
+import base64
+from datetime import datetime, timedelta, timezone
+import json
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
+
+import pytest
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.x963kdf import X963KDF
+
+from custom_components.apple_find import polling
+from custom_components.apple_find.backend import location_updates as updates, native_devices, native_people
+from custom_components.apple_find.backend.ids_receiver import DEVICE_FMIP_TOPIC, PEOPLE_FMIP_TOPIC
+from custom_components.apple_find.protocol import Position, public_bytes
+
+
+def fix(when, latitude=0, accuracy=10):
+    return Position("selected", latitude, 0, accuracy, when)
+
+
+def test_approach_uses_source_time_and_falls_back_on_arrival_or_retreat():
+    plan = polling.PollSchedule()
+    plan.sync(["phone", "quick"])
+    plan.configure({"quick": 5}, ((0, 0, 100),))
+    stamp = datetime.now(timezone.utc)
+    for key in plan.targets:
+        plan.observe(key, fix(stamp, 0.02))
+        plan.observe(key, fix(stamp + timedelta(seconds=1), 0.006))
+    assert [plan.interval(key) for key in plan.targets] == [60, 20]
+    plan.observe("phone", fix(stamp, 0))
+    assert plan.interval("phone") == 60
+    plan.connected = True
+    assert [plan.interval(key) for key in plan.targets] == [240, 240]
+    plan.connected = False
+    plan.observe("phone", fix(stamp + timedelta(seconds=2), 0.0061))
+    assert plan.interval("phone") == 60
+    plan.observe("phone", fix(stamp + timedelta(seconds=3), 0.008))
+    assert plan.interval("phone") == 600
+    plan.observe("phone", fix(stamp + timedelta(seconds=4), 0.005))
+    plan.observe("phone", fix(stamp + timedelta(seconds=5), 0.0001))
+    assert plan.interval("phone") == 600
+
+
+def test_debounce_follows_actual_deadlines_and_never_shortens_backoff():
+    plan = polling.PollSchedule()
+    plan.sync(["a", "b", "c"])
+    plan.configure({"a": 20, "b": 22, "c": 80}, ())
+    for target in plan.targets.values():
+        target.last_poll = 100
+    assert plan.deadlines(119) == ({"a", "b"}, 3)
+    assert plan.deadlines(122) == ({"a", "b"}, 0)
+    plan.targets["a"].last_poll = plan.targets["b"].last_poll = 122
+    assert plan.deadlines(122) == ({"a", "b"}, 22)
+    plan.retry_at = 300
+    plan.targets["c"].hint_due = 1
+    assert plan.deadlines(122) == ({"a", "b", "c"}, 178)
+
+
+@pytest.fixture
+def collector(tmp_path, monkeypatch):
+    monkeypatch.setattr(updates, "account_generation", lambda: 9)
+    monkeypatch.setattr(native_devices, "account_generation", lambda: 9)
+    monkeypatch.setattr(native_people, "NATIVE", tmp_path)
+    monkeypatch.setattr(native_devices, "OUTPUT", tmp_path / "devices.json")
+    monkeypatch.setattr(updates, "mark_reauth", Mock())
+    monkeypatch.setattr(updates, "VerifiedHttpSession", lambda *a, **kw: AsyncMock())
+    (tmp_path / "account.json").write_text(json.dumps({"ids": {"devid": "same"}, "login": {"data": {"dsid": "1"}}}))
+    return updates.LocationUpdates(None, Mock(), Mock())
+
+
+def test_device_notifications_batch_full_taps_and_keep_server_context(collector, monkeypatch):
+    requests = []
+    device = {"id": "unit", "name": "Phone", "batteryLevel": 0.5, "locationEnabled": True}
+    target = native_devices.device_target(device["id"])
+    seed = {"deviceUDID": "SAME", "selectedDevice": "all", "push": False, "shouldLocate": True}
+    monkeypatch.setattr(native_devices, "_device_credentials", AsyncMock(return_value=("url", (), {}, seed)))
+
+    async def post(http, credentials, route, body):
+        requests.append((route, body))
+        return {"content": [device], "serverContext": {"sequence": len(requests)}}
+
+    monkeypatch.setattr(native_devices, "_request", post)
+
+    async def run():
+        collector.devices.sync((updates.CATALOG,))
+        collector.connection({"token": "YQ==", "device_id": "same"}, 9)
+        assert collector.devices.connected and collector.people.connected
+        await collector.read(collector.devices, {updates.CATALOG})
+        taps = [{"serverContext": {"tapSendContext": "fmipAppRefresh", "tapSendTS": str(i)}} for i in (1, 2)]
+        for tap in (taps[0], taps[0], taps[1]):
+            assert collector.notification(DEVICE_FMIP_TOPIC, tap, 9) == "device_refresh_hint"
+        assert len(requests) == 1
+        await collector.read(collector.devices, {target})
+        assert requests[1] == ("refreshClient", {"clientContext": {"deviceUDID": "SAME", "push": True,
+                                  "shouldLocate": False, "apsToken": "61"}, "serverContext": {"sequence": 1},
+                                  "tapContext": taps})
+        collector.connection(None, 9)
+        assert not collector.devices.connected and not collector.people.connected
+        await collector.read(collector.devices, {target})
+        assert requests[-1][1]["clientContext"] == {**seed, "selectedDevice": "unit", "shouldLocate": False}
+        assert collector.rows[target]["battery_level"] == 50
+
+    asyncio.run(run())
+
+
+def test_people_fmip_authenticates_relationship_and_never_overwrites_newer_http(collector, tmp_path):
+    key = ec.generate_private_key(ec.SECP224R1())
+    sender = ec.generate_private_key(ec.SECP224R1())
+    point = public_bytes(sender.public_key())
+    material = X963KDF(algorithm=hashes.SHA256(), length=32, sharedinfo=point).derive(sender.exchange(ec.ECDH(), key.public_key()))
+    target = "contact:one"
+    handle = "test@example.invalid"
+    native_people.save_share_key(handle, {"fm_id": "one", "advertised": b"id",
+                                 "private_key": public_bytes(key.public_key()) + key.private_numbers().private_value.to_bytes(28, "big")})
+    output = tmp_path / "share.json"
+    share = native_people.PollTarget(SimpleNamespace(relationship_id="one", target=handle, snapshot=output, max_age=300))
+    collector.set_shares({target: share})
+    stamp = int(datetime.now(timezone.utc).timestamp() * 1000)
+
+    def packages(relationship, ms, advertised=b"id", corrupt=False):
+        plain = {"latitude": 1, "longitude": 2, "accuracy": 8, "findMyId": relationship}
+        blob = point + AESGCM(material[:16]).encrypt(material[16:], json.dumps(plain).encode(), None)
+        return [{"id": base64.b64encode(advertised).decode(), "locationInfo": [
+            {"locationTs": ms, "location": base64.b64encode(blob[:-1] if corrupt else blob).decode()}]}]
+
+    def push(package, generation=9):
+        collector.notification(PEOPLE_FMIP_TOPIC, {"findmyws": {"locationPayload": package}}, generation)
+
+    for package in (packages("other", stamp), packages("one", stamp, b"other"), packages("one", stamp, corrupt=True)):
+        push(package)
+    push(packages("one", stamp), 8)
+    assert not output.exists()
+    push(packages("one", stamp))
+    assert collector.people.targets[target].position.latitude == 1
+    collector._publish_people(packages("one", stamp + 1000), {target})
+    push(packages("one", stamp))
+    push(packages("one", stamp + 1000))
+    assert collector.snapshot_changed.call_count == 2
+    saved, = json.loads(output.read_text())["positions"]
+    assert datetime.fromisoformat(saved["timestamp"]).timestamp() == (stamp + 1000) / 1000
+
+
+@pytest.mark.parametrize("source", ["readback", "push", "timeout"])
+def test_button_coalesces_presses_returns_on_new_source_time_and_stops(collector, monkeypatch, source):
+    target = "device:unit"
+    collector.devices.sync((target,))
+    prior = fix(datetime.now(timezone.utc) - timedelta(seconds=60))
+    collector.observe(collector.devices, target, prior)
+    monkeypatch.setattr(updates, "READBACK_SECONDS", (0.01, 0.02))
+    calls = []
+
+    async def read(plan, keys, *, locate=None):
+        assert keys == {target}
+        calls.append(locate)
+        collector.observe(plan, target, prior)
+        if source == "push" and len(calls) == 1:
+            loop = asyncio.get_running_loop()
+            loop.call_soon(lambda: collector.observe(plan, target, fix(datetime.now(timezone.utc))))
+        if source == "readback" and len(calls) == 2:
+            collector.observe(plan, target, fix(datetime.now(timezone.utc)))
+        return True
+
+    collector.read = read
+
+    async def run():
+        result = await asyncio.gather(collector.refresh(target), collector.refresh(target), return_exceptions=True)
+        if source == "timeout":
+            assert all(isinstance(err, updates.RefreshError) and str(err) == "refresh_no_new_location" for err in result)
+        else:
+            assert result == [None, None]
+        assert calls == [target] + [None] * {"push": 0, "readback": 1, "timeout": 2}[source]
+        assert not collector.manual and not collector.signals
+
+    asyncio.run(run())
+
+
+def test_device_service_rejecting_push_keeps_passive_fallback(collector, monkeypatch):
+    collector.devices.sync((updates.CATALOG,))
+    collector.connection({"token": "YQ==", "device_id": "SAME"}, 9)
+    collector.session.read = AsyncMock(side_effect=[native_people.AppleRequestError("rejected", 403), []])
+    assert asyncio.run(collector.read(collector.devices, {updates.CATALOG}))
+    assert [call.args[3] for call in collector.session.read.await_args_list] == ["61", None]
+    assert collector.people.connected and not collector.devices.connected
+    assert collector.devices.interval(updates.CATALOG) == 600
+
+
+def test_devices_only_registration_uses_its_own_topic_and_leaves_people_on_fallback(collector, monkeypatch, tmp_path):
+    from custom_components.apple_find.backend import ids_receiver, native_authorization
+
+    identity = {"device_id": "same", "token": "YQ=="}
+    (tmp_path / "apns-identity.json").write_text(json.dumps(identity))
+    (tmp_path / "findmy-settings.json").write_text(json.dumps({"dsid": 1, "config": {"settings": True}}))
+    assert native_authorization.people_http_ready(tmp_path)
+    monkeypatch.setattr(ids_receiver, "PRIVATE", tmp_path)
+    receiver = ids_receiver.Receiver(None, None, "mailto:me@example.invalid", devices_only=True)
+    assert list(receiver.topics_by_hash.values()) == [DEVICE_FMIP_TOPIC]
+    collector.connection(receiver.push, 9, people_ready=False)
+    assert collector.devices.connected and not collector.people.connected
+    (tmp_path / "apns-identity.json").unlink()
+    assert not native_authorization.people_http_ready(tmp_path)
+
+
+def test_shallow_batch_only_includes_selected_verified_shares(collector, monkeypatch, tmp_path):
+    bodies = []
+    targets = {}
+    for n in range(3):
+        handle = f"{n}@example.invalid"
+        native_people.save_share_key(handle, {"fm_id": str(n) if n < 2 else "other", "advertised": bytes([n]),
+                                               "private_key": bytes(85)})
+        targets[str(n)] = native_people.PollTarget(SimpleNamespace(target=handle, relationship_id=str(n), max_age=300))
+    collector.set_shares(targets)
+    assert not collector.people.targets["2"].push_supported
+    build = native_people.PeopleClient.fetch_request
+
+    class Client:
+        def __init__(self, handle, provider):
+            self.push = {"token": "YQ==", "device_id": "client"}
+        fetch_request = build
+        close = AsyncMock()
+
+        async def request_fetch(self, body):
+            bodies.append(body)
+            return {"locationPayload": []}, {}
+
+    monkeypatch.setattr(native_people, "PeopleClient", Client)
+    assert asyncio.run(collector.read(collector.people, set(targets)))
+    assert len(bodies) == 1
+    assert [(r["fmId"], r["mode"], r["intent"]) for r in bodies[0]["fetch"]] == [
+        ("0", "shallow", "startLocationUpdates"), ("1", "shallow", "startLocationUpdates"),
+    ]
+
+
+def test_stale_device_reply_cannot_reverse_position_but_can_update_battery(collector):
+    stamp = datetime.now(timezone.utc)
+    target = native_devices.device_target("unit")
+    row = {"id": "unit", "name": "Phone", "locationEnabled": True, "batteryLevel": .6,
+           "location": {"timeStamp": stamp.timestamp() * 1000, "latitude": 1, "longitude": 2, "horizontalAccuracy": 5}}
+    older = row | {"batteryLevel": .65, "location": row["location"] | {"timeStamp": (stamp.timestamp() - 30) * 1000}}
+    collector.session.identifiers = {target: "unit"}
+    collector.session.read = AsyncMock(side_effect=([row], [older]))
+    collector.devices.sync({updates.CATALOG})
+    async def run():
+        await collector.read(collector.devices, {updates.CATALOG})
+        original = collector.rows[target]["position"]
+        await collector.read(collector.devices, {target})
+        assert collector.rows[target]["position"] == original
+        assert collector.rows[target]["battery_level"] == 65
+    asyncio.run(run())
+
+
+def test_rejected_batch_preserves_other_shares_and_defers_only_invalid_one(collector):
+    collector.people.sync(("one", "two"))
+    seen = []
+    async def fetch(body):
+        shares = [row["fmId"] for row in body["fetch"]]
+        seen.append(shares)
+        if "two" in shares:
+            raise native_people.AppleRequestError("invalid", 400)
+        return {"locationPayload": []}, {}
+
+    batch = [(key, {"clientContext": {}, "fetch": [{"fmId": key}]}) for key in ("one", "two")]
+    client = SimpleNamespace(request_fetch=fetch)
+    assert asyncio.run(collector._fetch_shares(client, batch, 9))
+    assert seen == [["one", "two"], ["one"], ["two"]]
+    assert collector.people.retry_at == collector.people.targets["one"].retry_at == 0
+    assert collector.people.targets["two"].retry_at > 0
+
+
+def test_hint_during_initial_device_query_survives_catalog_discovery(collector):
+    target = native_devices.device_target("unit")
+    collector.devices.sync((updates.CATALOG,))
+    collector.connection({"device_id": "same", "token": "YQ=="}, 9)
+    tap = {"serverContext": {"tapSendContext": "fmipAppRefresh", "tapSendTS": "t"}}
+
+    async def read(*args, **kwargs):
+        collector.notification(DEVICE_FMIP_TOPIC, tap, 9)
+        collector.session.identifiers[target] = "unit"
+        return [{"id": "unit", "name": "Phone"}]
+
+    collector.session.read = read
+    assert asyncio.run(collector.read(collector.devices, {updates.CATALOG}))
+    assert collector.devices.targets[target].hint_due is not None
+    assert collector.taps == [tap]
+
+
+def test_me_can_resolve_its_refresh_control_before_the_first_position():
+    own = {"id": "phone", "name": "Phone", "fmlyShare": False, "deviceDiscoveryId": "discovered"}
+    family = own | {"id": "family", "fmlyShare": True}
+    first, second = native_devices.device_snapshot([own, family], [], datetime.now(timezone.utc))["devices"]
+    assert first["discovery_key"] == native_devices.device_discovery_key("discovered")
+    assert "position" not in first and "discovery_key" not in second

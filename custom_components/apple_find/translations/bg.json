@@ -61,7 +61,8 @@
           "friend_locations_completed": "Регистрация за преглед на местоположенията на приятели (Завършено)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Работни зони"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Работни зони",
+        "data": {
+          "work_zones": "Работни зони"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Възпроизвеждане на звук"
+      },
+      "refresh_data": {
+        "name": "Обновяване на данните"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Аз"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Интервал на заявките"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Не може да се потвърди дали Apple е получила заявката за възпроизвеждане на звук."
+    },
+    "refresh_unavailable": {
+      "message": "Обновяването не е достъпно. Опитайте отново по-късно."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple все още не е върнала по-ново местоположение."
     }
   }
 }

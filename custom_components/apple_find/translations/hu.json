@@ -61,7 +61,8 @@
           "friend_locations_completed": "Regisztráció az ismerősök helyzetének megtekintéséhez (Kész)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Munkahelyi zónák"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Munkahelyi zónák",
+        "data": {
+          "work_zones": "Munkahelyi zónák"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Játssz le egy hangot"
+      },
+      "refresh_data": {
+        "name": "Adatok frissítése"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Én"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Lekérdezési időköz"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Nem sikerült megerősíteni, hogy az Apple megkapta-e a hang lejátszására vonatkozó kérést."
+    },
+    "refresh_unavailable": {
+      "message": "A frissítés nem érhető el. Próbálja újra később."
+    },
+    "refresh_no_new_location": {
+      "message": "Az Apple még nem küldött újabb helyadatot."
     }
   }
 }

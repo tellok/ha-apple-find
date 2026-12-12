@@ -44,7 +44,7 @@ def test_locale_covers_english_keys_and_placeholders(path):
 def test_options_menu_links_to_separate_contacts_and_location_forms():
     steps = json.loads((COMPONENT / "strings.json").read_text())["options"]["step"]
     assert set(steps["init"]["menu_options"]) == {
-        "icloud_contacts", "friend_locations", "friend_locations_completed", "items", "items_configured", "location_history",
+        "icloud_contacts", "friend_locations", "friend_locations_completed", "items", "items_configured", "location_history", "work_zones",
     }
     assert set(steps["icloud_contacts"]["data"]) == {"contacts_password"}
     assert set(steps["location_history"]["data"]) == {"history_enabled", "history_keep_days"}

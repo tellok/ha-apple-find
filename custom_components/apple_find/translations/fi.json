@@ -61,7 +61,8 @@
           "friend_locations_completed": "Rekisteröidy katsomaan ystävien sijainteja (Valmis)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Työpaikan alueet"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Työpaikan alueet",
+        "data": {
+          "work_zones": "Työpaikan alueet"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Toista ääni"
+      },
+      "refresh_data": {
+        "name": "Päivitä tiedot"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Minä"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Kyselyväli"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Ei voitu vahvistaa, saiko Apple pyynnön toistaa ääntä."
+    },
+    "refresh_unavailable": {
+      "message": "Päivitys ei ole saatavilla. Yritä myöhemmin uudelleen."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple ei ole vielä palauttanut uudempaa sijaintia."
     }
   }
 }

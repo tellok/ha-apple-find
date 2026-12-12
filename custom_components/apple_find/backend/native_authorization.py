@@ -53,6 +53,17 @@ def saved_push(directory):
     return None
 
 
+def people_http_ready(directory):
+    """A saved Friends client can still read shares during a courier outage."""
+    try:
+        settings = json.loads((directory / "findmy-settings.json").read_text())
+        push = json.loads((directory / "apns-identity.json").read_text())
+        return (account_dsid(directory) == str(settings["dsid"]) and bool(settings["config"])
+                and bool(push["token"]) and bool(push["device_id"]))
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
+
+
 def people_registered(directory):
     """Check the files used by collectors, including pre-upgrade registrations."""
     try:

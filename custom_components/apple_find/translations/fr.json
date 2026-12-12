@@ -61,7 +61,8 @@
           "friend_locations_completed": "S’inscrire pour voir la position des amis (Terminé)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Archive indépendante des positions"
+          "location_history": "Archive indépendante des positions",
+          "work_zones": "Zones de travail"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Activer l’archive SQLite locale",
           "history_keep_days": "Jours de conservation"
         }
+      },
+      "work_zones": {
+        "title": "Zones de travail",
+        "data": {
+          "work_zones": "Zones de travail"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Jouer un son"
+      },
+      "refresh_data": {
+        "name": "Actualiser les données"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Moi"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Intervalle d’interrogation"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Impossible de confirmer si Apple a reçu la demande de lecture d'un son."
+    },
+    "refresh_unavailable": {
+      "message": "Actualisation indisponible. Réessayez plus tard."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple n’a pas encore renvoyé de position plus récente."
     }
   }
 }

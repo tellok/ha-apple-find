@@ -61,7 +61,8 @@
           "friend_locations_completed": "註冊以查看好友位置（已完成）",
           "items": "新增 AirTag 和「尋找」相容配件",
           "items_configured": "AirTag 和「尋找」相容配件（已設定）",
-          "location_history": "獨立定位封存"
+          "location_history": "獨立定位封存",
+          "work_zones": "工作區域"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "啟用獨立 SQLite 封存",
           "history_keep_days": "保留天數"
         }
+      },
+      "work_zones": {
+        "title": "工作區域",
+        "data": {
+          "work_zones": "工作區域"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "播放聲音"
+      },
+      "refresh_data": {
+        "name": "重新整理資料"
       }
     },
     "device_tracker": {
       "me": {
         "name": "我"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "輪詢間隔"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "無法確認 Apple 是否收到播放聲音的請求。"
+    },
+    "refresh_unavailable": {
+      "message": "暫時無法重新整理，請檢查連線後再試一次。"
+    },
+    "refresh_no_new_location": {
+      "message": "Apple 尚未傳回更新的位置。"
     }
   }
 }

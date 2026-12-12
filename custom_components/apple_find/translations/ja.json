@@ -61,7 +61,8 @@
           "friend_locations_completed": "友達の位置情報を表示するための登録（完了）",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "位置情報の独立アーカイブ"
+          "location_history": "位置情報の独立アーカイブ",
+          "work_zones": "勤務先のゾーン"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "ローカル SQLite アーカイブを有効にする",
           "history_keep_days": "保存日数"
         }
+      },
+      "work_zones": {
+        "title": "勤務先のゾーン",
+        "data": {
+          "work_zones": "勤務先のゾーン"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "サウンドを再生"
+      },
+      "refresh_data": {
+        "name": "データを更新"
       }
     },
     "device_tracker": {
       "me": {
         "name": "私"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "ポーリング間隔"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Apple がサウンドの再生リクエストを受け取ったかどうかは確認できませんでした。"
+    },
+    "refresh_unavailable": {
+      "message": "現在更新できません。しばらくしてからもう一度お試しください。"
+    },
+    "refresh_no_new_location": {
+      "message": "Apple から新しい位置情報がまだ届いていません。"
     }
   }
 }

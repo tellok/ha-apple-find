@@ -61,7 +61,8 @@
           "friend_locations_completed": "Registriĝi por vidi la lokojn de amikoj (Finita)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Laborzonoj"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Laborzonoj",
+        "data": {
+          "work_zones": "Laborzonoj"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Ludu sonon"
+      },
+      "refresh_data": {
+        "name": "Aktualigi datumojn"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Mi"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Intervalo inter petoj"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Ne povis konfirmi ĉu Apple ricevis la peton ludi sonon."
+    },
+    "refresh_unavailable": {
+      "message": "Ne eblas aktualigi. Reprovu poste."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple ankoraŭ ne liveris pli freŝan lokon."
     }
   }
 }

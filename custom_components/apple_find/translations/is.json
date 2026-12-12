@@ -61,7 +61,8 @@
           "friend_locations_completed": "Skráning til að sjá staðsetningu vina (Lokið)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Vinnusvæði"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Vinnusvæði",
+        "data": {
+          "work_zones": "Vinnusvæði"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Spilaðu hljóð"
+      },
+      "refresh_data": {
+        "name": "Uppfæra gögn"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Ég"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Bil milli fyrirspurna"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Gat ekki staðfest hvort Apple hafi fengið beiðnina um að spila hljóð."
+    },
+    "refresh_unavailable": {
+      "message": "Uppfærsla er ekki tiltæk. Reyndu aftur síðar."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple hefur ekki enn skilað nýrri staðsetningu."
     }
   }
 }

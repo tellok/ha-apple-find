@@ -61,7 +61,8 @@
           "friend_locations_completed": "دوستوں کے مقامات دیکھنے کے لیے رجسٹر کریں (مکمل)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "کام کی جگہ کے زون"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "کام کی جگہ کے زون",
+        "data": {
+          "work_zones": "کام کی جگہ کے زون"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "آواز چلائیں۔"
+      },
+      "refresh_data": {
+        "name": "ڈیٹا تازہ کریں"
       }
     },
     "device_tracker": {
       "me": {
         "name": "میں"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "درخواستوں کے درمیان وقفہ"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "اس بات کی تصدیق نہیں ہو سکی کہ آیا ایپل کو آواز چلانے کی درخواست موصول ہوئی ہے۔"
+    },
+    "refresh_unavailable": {
+      "message": "اس وقت ڈیٹا تازہ نہیں کیا جا سکتا۔ بعد میں دوبارہ کوشش کریں۔"
+    },
+    "refresh_no_new_location": {
+      "message": "Apple نے ابھی تک نیا مقام نہیں بھیجا۔"
     }
   }
 }

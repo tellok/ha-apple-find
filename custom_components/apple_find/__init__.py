@@ -79,8 +79,8 @@ def _platforms(entry):
     from homeassistant.const import Platform
 
     if entry.data.get("kind") == "devices":
-        return [Platform.DEVICE_TRACKER, Platform.BUTTON, Platform.SENSOR]
-    return [Platform.DEVICE_TRACKER]
+        return [Platform.DEVICE_TRACKER, Platform.BUTTON, Platform.SENSOR, Platform.NUMBER]
+    return [Platform.DEVICE_TRACKER, Platform.BUTTON, Platform.NUMBER]
 
 
 async def _async_remove_legacy_contacts_password(hass, entry):
@@ -149,16 +149,21 @@ async def async_setup_entry(hass, entry):
         hass.config_entries.async_update_entry(entry, data=data)
 
     if entry.data.get("kind") == "devices":
+        from .device_tracker import async_prepare_contacts
         from .devices import DevicesCoordinator
         from .groups import async_setup_groups
 
         await async_setup_groups(hass, entry)
         entry.runtime_data = DevicesCoordinator(hass, entry)
         await entry.runtime_data.async_refresh()
+        entry.runtime_data.contacts = await async_prepare_contacts(hass, entry)
+    from .controls import async_watch_zones
+    if entry is history_config_entry(hass):
+        await async_watch_zones(hass, entry, runtime)
     await hass.config_entries.async_forward_entry_setups(entry, _platforms(entry))
     await runtime.async_entry_changed(entry.entry_id, dict(entry.data), entry.options)
+    entry.async_on_unload(entry.add_update_listener(_async_update_settings))
     if entry.data.get("kind") == "devices":
-        entry.async_on_unload(entry.add_update_listener(_async_update_settings))
         entry.async_create_background_task(
             hass, enroll_optional_people(hass, runtime),
             "Apple Find Friends registration",
@@ -175,6 +180,10 @@ async def _async_update_settings(hass, entry):
 
     runtime = await async_get_runtime(hass)
     await runtime.async_entry_changed(entry.entry_id, dict(entry.data), entry.options)
+    if entry.runtime_data:
+        entry.runtime_data.async_snapshot_changed()
+        if entry.data.get("kind") == "devices":
+            entry.runtime_data.contacts.async_snapshot_changed()
 
 
 async def async_unload_entry(hass, entry):

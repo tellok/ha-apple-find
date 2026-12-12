@@ -61,7 +61,8 @@
           "friend_locations_completed": "Arkadaşların konumlarını görmek için kaydol (Tamamlandı)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "İş yeri bölgeleri"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "İş yeri bölgeleri",
+        "data": {
+          "work_zones": "İş yeri bölgeleri"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Bir ses çal"
+      },
+      "refresh_data": {
+        "name": "Verileri yenile"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Ben"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Sorgulama aralığı"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Apple'ın ses çalma isteğini alıp almadığı doğrulanamadı."
+    },
+    "refresh_unavailable": {
+      "message": "Yenileme kullanılamıyor. Daha sonra tekrar deneyin."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple henüz daha güncel bir konum döndürmedi."
     }
   }
 }

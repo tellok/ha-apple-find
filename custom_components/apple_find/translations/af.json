@@ -61,7 +61,8 @@
           "friend_locations_completed": "Registreer om vriende se liggings te sien (Voltooi)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Werksones"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Werksones",
+        "data": {
+          "work_zones": "Werksones"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Speel 'n klank"
+      },
+      "refresh_data": {
+        "name": "Verfris data"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Ek"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Navraaginterval"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Kon nie bevestig of Apple die versoek ontvang het om 'n klank te speel nie."
+    },
+    "refresh_unavailable": {
+      "message": "Kan nie nou verfris nie. Probeer later weer."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple het nog nie ’n nuwer ligging gestuur nie."
     }
   }
 }

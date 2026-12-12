@@ -61,7 +61,8 @@
           "friend_locations_completed": "Register to see friends’ locations (Completed)",
           "items": "Add AirTag and Find My accessories",
           "items_configured": "AirTag and Find My accessories (Configured)",
-          "location_history": "Independent location archive"
+          "location_history": "Independent location archive",
+          "work_zones": "Work zones"
         }
       },
       "icloud_contacts": {
@@ -132,6 +133,12 @@
           "history_enabled": "Enable local SQLite archive",
           "history_keep_days": "Days to keep"
         }
+      },
+      "work_zones": {
+        "title": "Work zones",
+        "data": {
+          "work_zones": "Work zones"
+        }
       }
     },
     "error": {
@@ -182,11 +189,19 @@
     "button": {
       "play_sound": {
         "name": "Play Sound"
+      },
+      "refresh_data": {
+        "name": "Refresh data"
       }
     },
     "device_tracker": {
       "me": {
         "name": "Me"
+      }
+    },
+    "number": {
+      "poll_interval": {
+        "name": "Polling interval"
       }
     }
   },
@@ -202,6 +217,12 @@
     },
     "sound_request_failed": {
       "message": "Could not confirm whether Apple received the Play Sound request."
+    },
+    "refresh_unavailable": {
+      "message": "Refresh is unavailable. Check the connection and try again."
+    },
+    "refresh_no_new_location": {
+      "message": "Apple has not returned a newer location yet."
     }
   }
 }

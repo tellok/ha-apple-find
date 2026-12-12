@@ -61,6 +61,7 @@ def test_delayed_delivery_routes_to_verified_contact(monkeypatch, tmp_path, capl
     with caplog.at_level(logging.DEBUG, logger="custom_components.apple_find"):
         assert asyncio.run(people_keys.handle_delivery(receiver, bindings, topic, packet, 1))
     assert '"result": "verified"' in caplog.text
+    assert f'"topic": "{topic}"' in caplog.text
     assert all(value not in caplog.text for value in (a.args.target, b.args.target, "share-a", "a-device"))
     receiver.acknowledge_verified.assert_awaited_once_with(packet, a_directory, topic, target_uri="mailto:a@example.invalid")
     assert people.read_share_key(a.args.target) == {"fm_id": "share-a"}
@@ -152,6 +153,8 @@ def test_household_hint_wakes_scheduler_and_publishes_fetched_report(monkeypatch
                                         self_uri="mailto:self@example.invalid", snapshot=snapshot,
                                         on_snapshot_changed=snapshot_changed),
                                due=scheduler_clock.now + 60)
+    received_at = datetime(2026, 12, 6, 3, 4, 5, 678000, tzinfo=timezone.utc)
+    payload_sizes = (13, 8192)
 
     async def exercise():
         received = asyncio.Event()
@@ -183,8 +186,8 @@ def test_household_hint_wakes_scheduler_and_publishes_fetched_report(monkeypatch
         task = asyncio.create_task(people_keys.run_household(Namespace(poll_interval=60), [target]))
         try:
             notify = await asyncio.wait_for(connected, 1)
-            notify()
-            notify()
+            notify(received_at, payload_sizes[0])
+            notify(received_at, payload_sizes[1])
             await asyncio.wait_for(received.wait(), 1)
             ReportClient.fetch.assert_awaited_once_with({"fm_id": "share-a"})
             saved, = json.loads(snapshot.read_text())["positions"]
@@ -194,13 +197,13 @@ def test_household_hint_wakes_scheduler_and_publishes_fetched_report(monkeypatch
             assert saved["timestamp"] == datetime.fromtimestamp(timestamp_ms / 1000, timezone.utc).isoformat()
             assert target.next_poll == scheduler_clock.now + 60
             received.clear()
-            notify()
+            notify(received_at, 0)
             await asyncio.wait_for(received.wait(), 1)
             assert ReportClient.fetch.await_count == 2
             assert json.loads(snapshot.read_text())["positions"] == [saved]
             for expected_count in (3, 4):
                 received.clear()
-                notify()
+                notify(received_at, 0)
                 await asyncio.wait_for(received.wait(), 1)
                 assert ReportClient.fetch.await_count == expected_count
                 latest, = json.loads(snapshot.read_text())["positions"]
@@ -216,8 +219,12 @@ def test_household_hint_wakes_scheduler_and_publishes_fetched_report(monkeypatch
         asyncio.run(exercise())
     events = [json.loads(r.getMessage()) for r in caplog.records if r.levelno == logging.DEBUG
               and r.name.startswith("custom_components.apple_find")]
-    hints = [e["newly_requested"] for e in events if e.get("result") == "searchparty_hint"]
-    assert hints == [1, 0, 1, 1, 1]
+    hints = [e for e in events if e.get("result") == "searchparty_hint"]
+    assert [hint["newly_requested"] for hint in hints] == [1, 0, 1, 1, 1]
+    assert all(hint["received_at"] == "2026-12-06T03:04:05.678+00:00" for hint in hints)
+    assert all(hint["topic"] == "com.apple.icloud.searchparty" for hint in hints)
+    assert [hint["payload_bytes"] for hint in hints] == [*payload_sizes, 0, 0, 0]
+    assert all("payload_base64" not in hint for hint in hints)
     polls = [e for e in events if e.get("result") == "completed"]
     assert len(polls) == 4
     assert all(e["trigger"] == "push" and e["elapsed_ms"] == 0 and e["share_slot"] == 1 for e in polls)
