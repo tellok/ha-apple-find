@@ -145,20 +145,21 @@ def test_people_fmip_authenticates_relationship_and_never_overwrites_newer_http(
     assert datetime.fromisoformat(saved["timestamp"]).timestamp() == (stamp + 1000) / 1000
 
 
-@pytest.mark.parametrize("source", ["readback", "push", "timeout"])
+@pytest.mark.parametrize("source", ["readback", "push", "late_push", "timeout"])
 def test_button_coalesces_presses_returns_on_new_source_time_and_stops(collector, monkeypatch, source):
     target = "device:unit"
     collector.devices.sync((target,))
     prior = fix(datetime.now(timezone.utc) - timedelta(seconds=60))
     collector.observe(collector.devices, target, prior)
-    monkeypatch.setattr(updates, "READBACK_SECONDS", (0.01, 0.02))
+    monkeypatch.setattr(updates, "DEVICE_READBACK_SECONDS", (0.02, 0.04))
+    monkeypatch.setattr(updates, "MANUAL_TIMEOUT_SECONDS", 0.1)
     calls = []
 
     async def read(plan, keys, *, locate=None):
         assert keys == {target}
         calls.append(locate)
         collector.observe(plan, target, prior)
-        if source == "push" and len(calls) == 1:
+        if (source == "push" and len(calls) == 1) or (source == "late_push" and len(calls) == 3):
             loop = asyncio.get_running_loop()
             loop.call_soon(lambda: collector.observe(plan, target, fix(datetime.now(timezone.utc))))
         if source == "readback" and len(calls) == 2:
@@ -173,10 +174,48 @@ def test_button_coalesces_presses_returns_on_new_source_time_and_stops(collector
             assert all(isinstance(err, updates.RefreshError) and str(err) == "refresh_no_new_location" for err in result)
         else:
             assert result == [None, None]
-        assert calls == [target] + [None] * {"push": 0, "readback": 1, "timeout": 2}[source]
+        assert calls == [target] + [None] * {"push": 0, "readback": 1, "late_push": 2, "timeout": 2}[source]
         assert not collector.manual and not collector.signals
 
     asyncio.run(run())
+
+
+@pytest.mark.parametrize(("target", "ready_after", "initial_duration", "expected_reads"), [
+    ("device:unit", 35, 0, [0, 10, 20, 30, 40]),
+    ("device:unit", 65, 0, [0, 10, 20, 30, 40, 50, 60, 70]),
+    ("device:unit", 35, 26, [0, 30, 40]),
+    ("contact:one", 35, 0, [0, 12, 30, 60]),
+])
+def test_manual_refresh_reads_new_fix_on_next_scheduled_check(
+    collector, monkeypatch, target, ready_after, initial_duration, expected_reads
+):
+    plan = collector.devices if target.startswith("device:") else collector.people
+    plan.sync((target,))
+    elapsed = 0
+    read_times = []
+    wait_for = asyncio.wait_for
+
+    async def advance_to_readback(awaitable, timeout):
+        nonlocal elapsed
+        elapsed += timeout
+        return await wait_for(awaitable, timeout=0)
+
+    async def read(selected_plan, keys, *, locate=None):
+        nonlocal elapsed
+        assert selected_plan is plan and keys == {target}
+        assert locate == (target if plan is collector.devices and not read_times else None)
+        read_times.append(elapsed)
+        if len(read_times) == 1:
+            elapsed += initial_duration
+        if elapsed >= ready_after:
+            collector.observe(plan, target, fix(datetime.now(timezone.utc)))
+        return True
+
+    monkeypatch.setattr(updates, "monotonic", lambda: elapsed)
+    monkeypatch.setattr(asyncio, "wait_for", advance_to_readback)
+    monkeypatch.setattr(collector, "read", read)
+    asyncio.run(collector.refresh(target))
+    assert read_times == expected_reads
 
 
 def test_device_service_rejecting_push_keeps_passive_fallback(collector, monkeypatch):

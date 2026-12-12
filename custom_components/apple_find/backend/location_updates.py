@@ -20,9 +20,10 @@ from .native_authorization import account_dsid
 
 LOGGER = logging.getLogger(__name__)
 CATALOG = "device:catalog"
-# Seconds after a manual request. A passive read often sees the previous result
-# until the selected phone has had time to produce and upload a new fix.
-READBACK_SECONDS = (12, 30, 60)
+MANUAL_TIMEOUT_SECONDS = 75
+DEVICE_READBACK_SECONDS = range(10, MANUAL_TIMEOUT_SECONDS, 10)
+# Each People shallow fetch asks Apple to start location updates.
+PEOPLE_READBACK_SECONDS = (12, 30, 60)
 REQUEST_ERRORS = (ClientError, OSError, ValueError, KeyError, TypeError, RuntimeError, TimeoutError)
 
 
@@ -423,14 +424,19 @@ class LocationUpdates:
         try:
             # The first device request can locate just the selected device. All
             # readbacks use passive device reads or a bounded People shallow fetch.
-            async with asyncio.timeout(75):
+            async with asyncio.timeout(MANUAL_TIMEOUT_SECONDS):
                 if target not in plan.targets:
                     raise RefreshError("refresh_unavailable")
                 plan.started((target,))
                 if not await self.read(plan, {target}, locate=target if plan is self.devices else None) and not fresh():
                     raise RefreshError("refresh_unavailable")
-                for index, offset in enumerate(READBACK_SECONDS):
-                    while not fresh() and (remaining := started + offset - monotonic()) > 0:
+                offsets = DEVICE_READBACK_SECONDS if plan is self.devices else PEOPLE_READBACK_SECONDS
+                for offset in offsets:
+                    due = started + offset
+                    if due <= monotonic():
+                        # A previous request ran through this scheduled check.
+                        continue
+                    while not fresh() and (remaining := due - monotonic()) > 0:
                         event.clear()
                         try:
                             await asyncio.wait_for(event.wait(), remaining)
@@ -438,12 +444,12 @@ class LocationUpdates:
                             break
                     if fresh():
                         return
-                    if index + 1 < len(READBACK_SECONDS) and monotonic() >= started + READBACK_SECONDS[index + 1]:
-                        continue
                     if not await self.read(plan, {target}) and not fresh():
                         raise RefreshError("refresh_unavailable")
-                if fresh():
-                    return
+                while not fresh():
+                    event.clear()
+                    await event.wait()
+                return
         except TimeoutError:
             pass
         finally:
