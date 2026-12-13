@@ -22,8 +22,7 @@ from . import DEVICES_ID, DOMAIN, contact_snapshot_path, workspace_path
 from .groups import CONTACTS, DEVICES, group_id
 from .item_bluetooth import ItemBluetooth
 from .location_history import async_record_position
-from .polling import retention_seconds
-from .protocol import Position
+from .protocol import DEVICE_FRESH_SECONDS, Position
 from .runtime import async_get_runtime
 from .snapshots import SnapshotCoordinator
 
@@ -31,7 +30,7 @@ LOGGER = logging.getLogger(__name__)
 OWN_LOCATION = "me"
 
 
-def read_positions(path, targets, max_age):
+def read_positions(path, targets):
     with path.open("rb") as stream:
         content = stream.read(1024 * 1024 + 1)
     if len(content) > 1024 * 1024:
@@ -45,7 +44,7 @@ def read_positions(path, targets, max_age):
         if target not in targets or target in positions:
             raise ValueError("Unexpected or duplicate target")
         positions[target] = Position.from_snapshot(
-            value, target_id=target, now=dt_util.utcnow(), max_age=max_age,
+            value, target_id=target, now=dt_util.utcnow(), max_age=None,
         )
     return positions
 
@@ -54,14 +53,13 @@ async def async_prepare_contacts(hass, entry):
     runtime = await async_get_runtime(hass)
     directory = workspace_path(hass) / "state" / "contacts"
 
-    def read_contacts(contacts, max_age):
+    def read_contacts(contacts):
         data = {}
         missing = rejected = 0
         for contact in contacts:
             target_id = "friend:" + contact.handles[0]
             try:
-                limit = retention_seconds(entry, contact.target, max_age)
-                position = read_positions(directory / contact.snapshot_name, {target_id}, limit).get(target_id)
+                position = read_positions(directory / contact.snapshot_name, {target_id}).get(target_id)
             except FileNotFoundError:
                 missing += 1
                 position = None
@@ -79,7 +77,7 @@ async def async_prepare_contacts(hass, entry):
         }
         contacts, own_device, max_age = await runtime.async_contacts()
         data, missing, rejected = await hass.async_add_executor_job(
-            read_contacts, [contact for contact in contacts if manual.isdisjoint(contact.handles)], max_age,
+            read_contacts, [contact for contact in contacts if manual.isdisjoint(contact.handles)],
         )
         devices = entry.runtime_data
         matches = [
@@ -97,10 +95,11 @@ async def async_prepare_contacts(hass, entry):
             missing, rejected, max_age, own_position is not None,
         )
         coordinator.max_age = max_age
-        coordinator.async_schedule_deadlines(
-            position.timestamp + timedelta(seconds=limit, microseconds=1)
-            for target, position in located.items() for limit in (max_age, retention_seconds(entry, target, max_age))
-        )
+        deadlines = [position.timestamp + timedelta(seconds=max_age, microseconds=1)
+                     for position in located.values()]
+        if own_position is not None:
+            deadlines.append(own_position.timestamp + timedelta(seconds=DEVICE_FRESH_SECONDS, microseconds=1))
+        coordinator.async_schedule_deadlines(deadlines)
         data[OWN_LOCATION] = (None, own_position, own_target)
         return data
 
@@ -169,11 +168,11 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
     async def update():
         try:
-            result = await hass.async_add_executor_job(read_positions, path, targets, retention_seconds(entry, config["target_id"], config["max_age"]))
+            result = await hass.async_add_executor_job(read_positions, path, targets)
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
             # Avoid leaking file content or coordinates in logs.
             LOGGER.debug("Apple Find selected contact snapshot could not be read (%s)", type(error).__name__)
-            raise UpdateFailed("Location snapshot missing, stale, or invalid") from None
+            raise UpdateFailed("Location snapshot missing or invalid") from None
         previous = coordinator.data or {}
         if any(k in previous and p.timestamp < previous[k].timestamp for k, p in result.items()):
             raise UpdateFailed("Location timestamp moved backwards")
@@ -181,9 +180,8 @@ async def async_setup_entry(hass, entry, async_add_entities):
                      len(result), result != previous)
         coordinator.max_age = config["max_age"]
         coordinator.async_schedule_deadlines(
-            position.timestamp + timedelta(seconds=limit, microseconds=1)
-            for target, position in result.items()
-            for limit in (coordinator.max_age, retention_seconds(entry, target, coordinator.max_age))
+            position.timestamp + timedelta(seconds=coordinator.max_age, microseconds=1)
+            for position in result.values()
         )
         return result
 
@@ -259,8 +257,9 @@ class SelectedTracker(CoordinatorEntity, TrackerEntity):
         if position is None:
             return {}
         attributes = {"last_seen": position.timestamp.isoformat(), **position.altitude_attributes}
-        if self.target != OWN_LOCATION and not getattr(self.coordinator, "items", False):
-            attributes["position_stale"] = (dt_util.utcnow() - position.timestamp).total_seconds() > self.coordinator.max_age
+        if not getattr(self.coordinator, "items", False):
+            max_age = DEVICE_FRESH_SECONDS if self.target == OWN_LOCATION else self.coordinator.max_age
+            attributes["position_stale"] = (dt_util.utcnow() - position.timestamp).total_seconds() > max_age
         if position.floor is not None:
             attributes["floor"] = position.floor
         return attributes

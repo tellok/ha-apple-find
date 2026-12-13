@@ -10,8 +10,7 @@ from homeassistant.helpers.update_coordinator import UpdateFailed
 from homeassistant.util import dt as dt_util
 
 from . import DOMAIN, workspace_path
-from .polling import retention_seconds
-from .protocol import Position
+from .protocol import DEVICE_FRESH_SECONDS, Position
 from .snapshots import SnapshotCoordinator
 
 LOGGER = logging.getLogger(__name__)
@@ -35,7 +34,7 @@ class DevicesCoordinator(SnapshotCoordinator):
         self.entry = entry
         self.items = items
         self.path = workspace_path(hass) / "state" / ("native-items.json" if items else "native-devices.json")
-        self.max_age = 7 * 24 * 60 * 60 if items else 900
+        self.max_age = 7 * 24 * 60 * 60 if items else DEVICE_FRESH_SECONDS
         super().__init__(hass, LOGGER, config_entry=entry, name="Apple Find Items" if items else "Apple Find Devices",
                          accepts_snapshot=lambda path: path == self.path)
 
@@ -61,7 +60,7 @@ class DevicesCoordinator(SnapshotCoordinator):
             position = None
             if isinstance(report := row.get("position"), dict):
                 try:
-                    limit = self.max_age if self.items else retention_seconds(self.entry, target, self.max_age)
+                    limit = self.max_age if self.items else None
                     position = Position.from_snapshot(report, target_id=target, now=now, max_age=limit)
                 except (TypeError, ValueError, KeyError):
                     rejected += 1
@@ -80,9 +79,8 @@ class DevicesCoordinator(SnapshotCoordinator):
         try:
             devices = await self.hass.async_add_executor_job(self.read_snapshot)
             self.async_schedule_deadlines(
-                device.position.timestamp + timedelta(seconds=limit, microseconds=1)
-                for key, device in devices.items() if device.position
-                for limit in ((self.max_age,) if self.items else (self.max_age, retention_seconds(self.entry, key, self.max_age)))
+                device.position.timestamp + timedelta(seconds=self.max_age, microseconds=1)
+                for device in devices.values() if device.position
             )
             return devices
         except (OSError, ValueError, KeyError, TypeError) as error:

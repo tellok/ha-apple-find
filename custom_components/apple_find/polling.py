@@ -30,11 +30,6 @@ def configured_interval(entry, target):
     return poll_interval(entry.options.get(CONF_INTERVALS, {}).get(target, default))
 
 
-def retention_seconds(entry, target, fresh_seconds):
-    """Allow one scheduled refresh after the data turns stale."""
-    return max(fresh_seconds, configured_interval(entry, target) + 60, PUSH_INTERVAL + 60)
-
-
 def boundary_distance(position, zone):
     latitude, longitude, radius = zone
     lat, lon = map(math.radians, (position.latitude, position.longitude))
@@ -46,6 +41,8 @@ def boundary_distance(position, zone):
 @dataclass
 class Target:
     last_poll: float | None = None
+    # Monotonic time of the latest fix or active request. Passive reads never reset it.
+    locate_base: float | None = None
     position: Position | None = None
     push_supported: bool = True
     approaching: set[tuple[float, float, float]] = field(default_factory=set)
@@ -104,10 +101,14 @@ class PollSchedule:
             return min(60, configured)
         return configured
 
+    def locate_deadline(self, key):
+        base = self.targets[key].locate_base
+        return None if base is None else base + poll_interval(self.configured.get(key, DEFAULT_INTERVAL))
+
     def hint(self, keys, delay=0):
         due = monotonic() + delay
         for key in keys:
-            if (target := self.targets.get(key)) is not None and target.hint_due is None:
+            if (target := self.targets.get(key)) is not None and (target.hint_due is None or due < target.hint_due):
                 target.hint_due = due
         self.wake.set()
 
@@ -115,6 +116,8 @@ class PollSchedule:
         times = {}
         for key, target in self.targets.items():
             due = now if target.last_poll is None else target.last_poll + self.interval(key)
+            if (locate := self.locate_deadline(key)) is not None:
+                due = min(due, locate)
             if target.hint_due is not None:
                 due = min(due, target.hint_due)
             times[key] = max(due, self.retry_at, target.retry_at)

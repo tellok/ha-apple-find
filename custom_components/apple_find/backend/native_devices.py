@@ -14,10 +14,10 @@ from .environment import log_diagnostic
 from .apple_probe import PRIVATE, PROXY, VerifiedHttpSession, account_generation, mark_reauth, save_private
 from .native_people import AppleRequestError, apple_url
 from .emulated_anisette import EmulatedMacAnisette
-from ..protocol import Position, device_discovery_key
+from ..protocol import DEVICE_FRESH_SECONDS, Position, device_discovery_key
 
 OUTPUT = PRIVATE / "native-devices.json"
-MAX_AGE = 900
+MAX_AGE = DEVICE_FRESH_SECONDS
 
 
 def device_target(identifier):
