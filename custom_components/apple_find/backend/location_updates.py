@@ -40,7 +40,7 @@ class LocationUpdates:
         self.people = PollSchedule()
         self.locks = {self.devices: asyncio.Lock(), self.people: asyncio.Lock()}
         self.shares = {}
-        self.manual = {}
+        self.refreshes = {}
         self.signals = {}
         self.taps = []
         self.seen_taps = deque(maxlen=128)
@@ -243,7 +243,7 @@ class LocationUpdates:
         except (OSError, KeyError, ValueError, TypeError):
             pass
 
-    async def _read_devices(self, targets, generation, *, locate=None):
+    async def _read_devices(self, targets, generation, *, locate=None, readback=False):
         started = monotonic()
         http = VerifiedHttpSession(PROXY, persist_cookies=False)
         try:
@@ -284,14 +284,12 @@ class LocationUpdates:
         now = datetime.now(timezone.utc)
         previous = self.rows
         rows = {key: row for key, row in previous.items() if key in listed}
-        changed = 0
+        changed = other_changed = 0
         observed = {}
         for device in content:
             if not isinstance(device, dict) or not isinstance(device.get("id"), str) or not device["id"]:
                 continue
             target = devices.device_target(device["id"])
-            if (not initial and not taps and target not in targets and target in rows):
-                continue
             old = rows.get(target, {})
             if partial and "locationEnabled" not in device and old.get("position") and device.get("location"):
                 device = {**device, "locationEnabled": True}
@@ -303,6 +301,8 @@ class LocationUpdates:
                             and not (field == "battery_level" and device.get("batteryStatus") == "Unknown")):
                         row[field] = old[field]
             state = self.devices.targets[target]
+            if locate is None:
+                state.last_passive_read = started
             if device.get("locationEnabled") is False:
                 state.locate_base = None
                 state.approaching.clear()
@@ -317,7 +317,10 @@ class LocationUpdates:
             if report and row["position"] is report:
                 position = Position.from_snapshot(report, target_id=target, now=now, max_age=devices.MAX_AGE)
                 observed[target] = position
-                changed += old_position is None or old_position["timestamp"] != report["timestamp"]
+                if old_position is None or old_position["timestamp"] != report["timestamp"]:
+                    changed += 1
+                    if target not in targets and not initial:
+                        other_changed += 1
             # A restored fix can already be overdue. A cached reply must never
             # move the retry deadline backwards after a locate request.
             if row.get("position") and (state.locate_base is None or target in observed):
@@ -342,11 +345,12 @@ class LocationUpdates:
             self.observe(self.devices, target, position)
         log_diagnostic(json.dumps({"stage": "device_poll", "targets": len(targets), "listed": len(content),
                                    "located": sum("position" in r for r in rows.values()), "report_time_changed": changed,
+                                   "other_reports_changed": other_changed, "readback": readback,
                                    "should_locate": locate is not None, "tap_count": len(taps),
                                    "elapsed_ms": round((monotonic() - started) * 1000)}))
         return True
 
-    async def read(self, plan, targets, *, locate=None):
+    async def read(self, plan, targets, *, locate=None, readback_due=None):
         async with self.locks[plan]:
             generation = account_generation()
             if generation != self.generation or monotonic() < plan.retry_at:
@@ -354,9 +358,19 @@ class LocationUpdates:
             service = "devices" if plan is self.devices else "people"
             try:
                 if plan is self.devices:
+                    # A passive response can cover several simultaneous readbacks.
+                    # Check under the session lock, and only count devices actually returned.
+                    if readback_due is not None:
+                        target, = targets
+                        state = plan.targets.get(target)
+                        if state is None:
+                            return False
+                        if state.last_passive_read is not None and state.last_passive_read >= readback_due - BATCH_WINDOW:
+                            return True
                     if locate is not None and locate in plan.targets:
                         plan.targets[locate].locate_base = monotonic()
-                    result = await self._read_devices(targets, generation, locate=locate)
+                    result = await self._read_devices(targets, generation, locate=locate,
+                                                      readback=readback_due is not None)
                 else:
                     started = monotonic()
                     result = await self._read_people(targets, generation)
@@ -401,15 +415,16 @@ class LocationUpdates:
             state = plan.targets.get(target)
             if state is None or (deadline := plan.locate_deadline(target)) is None or deadline > monotonic():
                 continue
-            if target in self.manual:
+            if target in self.refreshes:
                 state.locate_base = monotonic()
                 continue
-            before = state.position
-            if not await self.read(plan, {target}, locate=target):
+            # Serialize only the initial request. The next device may already
+            # have a fresh sample in this reply. Keep push processing live while waiting.
+            sent = asyncio.Event()
+            self._start_refresh(plan, target, sent)
+            await sent.wait()
+            if plan.retry_at > monotonic():
                 break
-            # A locate often returns the old fix. Read back once even without push.
-            if state.position is before:
-                plan.hint((target,), delay=10)
 
     async def run(self, plan):
         if plan is self.devices:
@@ -425,7 +440,7 @@ class LocationUpdates:
                     continue
                 await self._poll(plan, batch)
         finally:
-            pending = [task for key, task in self.manual.items()
+            pending = [task for key, task in self.refreshes.items()
                        if key.startswith("device:") == (plan is self.devices)]
             for task in pending:
                 task.cancel()
@@ -442,12 +457,26 @@ class LocationUpdates:
         plan = self.devices if target.startswith("device:") else self.people
         if target not in plan.targets or monotonic() < max(plan.retry_at, plan.targets[target].retry_at):
             raise RefreshError("refresh_unavailable")
-        if target not in self.manual:
-            task = self.manual[target] = asyncio.create_task(self._manual(plan, target))
-            task.add_done_callback(lambda done: done.exception() if not done.cancelled() else None)
-        return await asyncio.shield(self.manual[target])
+        return await asyncio.shield(self._start_refresh(plan, target))
 
-    async def _manual(self, plan, target):
+    def _start_refresh(self, plan, target, sent=None):
+        if target not in self.refreshes:
+            task = asyncio.create_task(self._refresh(plan, target, sent))
+            self.refreshes[target] = task
+
+            def finished(done):
+                if sent is not None:
+                    sent.set()
+                if not done.cancelled() and (error := done.exception()) is not None:
+                    if isinstance(error, RefreshError):
+                        LOGGER.debug("Apple Find refresh ended (%s)", error)
+                    else:
+                        LOGGER.error("Apple Find refresh failed (%s)", type(error).__name__)
+
+            task.add_done_callback(finished)
+        return self.refreshes[target]
+
+    async def _refresh(self, plan, target, sent):
         generation = account_generation()
         started = monotonic()
         requested = datetime.now(timezone.utc)
@@ -469,6 +498,8 @@ class LocationUpdates:
                 plan.started((target,))
                 if not await self.read(plan, {target}, locate=target if plan is self.devices else None) and not fresh():
                     raise RefreshError("refresh_unavailable")
+                if sent is not None:
+                    sent.set()
                 offsets = DEVICE_READBACK_SECONDS if plan is self.devices else PEOPLE_READBACK_SECONDS
                 for offset in offsets:
                     due = started + offset
@@ -483,7 +514,8 @@ class LocationUpdates:
                             break
                     if fresh():
                         return
-                    if not await self.read(plan, {target}) and not fresh():
+                    readback = due if plan is self.devices else None
+                    if not await self.read(plan, {target}, readback_due=readback) and not fresh():
                         raise RefreshError("refresh_unavailable")
                 while not fresh():
                     event.clear()
@@ -492,6 +524,6 @@ class LocationUpdates:
         except TimeoutError:
             pass
         finally:
-            self.manual.pop(target, None)
+            self.refreshes.pop(target, None)
             self.signals.pop(target, None)
         raise RefreshError("refresh_no_new_location")
