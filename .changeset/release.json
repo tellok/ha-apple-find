@@ -1,12 +1,12 @@
 {
   "unit": "ha-apple-find",
-  "base": "49796fd94c14aba578640479a3deac758e5e0fb4",
-  "old": "0.9.0",
-  "new": "0.9.1",
-  "bump": "patch",
-  "tag": "v0.9.1",
+  "base": "3dc13c275d23bb406a24174f51afd64bbf11ad6c",
+  "old": "0.9.1",
+  "new": "0.10.0",
+  "bump": "minor",
+  "tag": "v0.10.0",
   "asset": "apple_find.zip",
   "changesets": {
-    ".changeset/trusted-device-sign-in.md": "0c42ab4cfe2d694362739e80502696355bb67e86"
+    ".changeset/automatic-item-bluetooth.md": "902c8029918cf6f55ec0ce001a15ecaea231d6a4"
   }
 }
