@@ -1,5 +1,11 @@
 # ha-apple-find
 
+## 0.10.4
+
+### Patch Changes
+
+- 51cda7c: Request fresh Family Sharing device positions in a separate selected-device session. Keep the push connection active and give related updates time to arrive before issuing duplicate location requests.
+
 ## 0.10.3
 
 ### Patch Changes
