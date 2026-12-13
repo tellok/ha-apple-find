@@ -91,12 +91,24 @@ async function dispatchRefreshes(github, context, core) {
   }
 }
 
-async function releasePR(github, context, core) {
+async function releasePR(github, context, core, pushSource) {
   const event = context.payload;
-  const number = String(event.pull_request?.number ?? event.inputs.pr);
-  const source = event.pull_request?.merge_commit_sha ?? event.inputs.source;
-  if (!/^[1-9][0-9]*$/.test(number) || !SHA.test(source)) {
-    throw new Error("Expected the merged version PR number and full merge commit SHA");
+  const manual = context.eventName === "workflow_dispatch";
+  const source = manual ? event.inputs.source : pushSource;
+  let number = manual ? String(event.inputs.pr) : "";
+  if (!SHA.test(source)) throw new Error("Expected the full release merge commit SHA");
+
+  if (!manual) {
+    const prs = await github.paginate(github.rest.repos.listPullRequestsAssociatedWithCommit, {
+      ...context.repo, commit_sha: source, per_page: 100,
+    });
+    const pr = prs.find(pr => pr.merged_at && pr.merge_commit_sha === source
+      && managed(pr, event.repository.full_name, event.repository.default_branch));
+    if (!pr) throw new Error(`No merged managed version PR matches ${source}`);
+    number = String(pr.number);
+  }
+  if (!/^[1-9][0-9]*$/.test(number)) {
+    throw new Error("Expected the merged version PR number");
   }
   const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_number: Number(number) });
   if (!pr.merged || pr.merge_commit_sha !== source

@@ -23,14 +23,18 @@ approval policy. On a managed version PR, `[skip prettier]` in the head
 commit message skips only the formatting check for that commit.
 
 Ordinary integration checks run HACS, hassfest and the Python test suite
-using `research/Dockerfile`. Merging the managed PR into `main` runs the same
-checks on the release commit before publishing
-`v<version>` with `apple_find.zip`. To recover the same release,
-run **Release integration** from `main` with the original version PR number
-and merge SHA. If a published ZIP has different bytes, the workflow stops and
-preserves it.
+using `research/Dockerfile`. **Release integration** scans each normal push
+to `main` for a change to `.changeset/release.json` on the first-parent
+history. If the record is unchanged, release checks and publishing are
+skipped. Otherwise, the workflow verifies the managed version PR and runs
+the same checks on its exact merge commit before publishing
+`v<version>` with `apple_find.zip`.
+
+To recover the same release, run **Release integration** from `main` with
+the original version PR number and full merge SHA. If a published ZIP has
+different bytes, the workflow stops and preserves it.
 
 The GitHub release and version PR actions are pinned to
 `tellok/actions` main at `9df224593aad286a012adc6760fa7de7cb175e22`,
-verified on 2026-11-26 against the
-[release skill](https://github.com/tellok/dotai/blob/afd0abfd701b0bf4b9af49b083f4ca3185e04c54/skills/design-pr-versionization/SKILL.md).
+verified on 2026-12-13 against the
+[release skill](https://github.com/tellok/dotfiles/blob/fab2cbfd22ceeca541af6946c5ead460fdedcd2a/HOME/.agents/skills/design-pr-versionization/SKILL.md).

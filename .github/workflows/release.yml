@@ -1,8 +1,7 @@
 name: Release integration
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [main]
   workflow_dispatch:
     inputs:
@@ -24,9 +23,8 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' && !github.event.repository.fork &&
       (github.event_name == 'workflow_dispatch' ||
-      (github.event.pull_request.merged &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.head.ref == 'release/version-update'))
+      (github.event_name == 'push' && !github.event.created &&
+      !github.event.deleted && !github.event.forced))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -39,14 +37,26 @@ jobs:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Find the version record change in this push
+        id: candidate
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          source=$(git log --first-parent -1 --format=%H "$BEFORE..$GITHUB_SHA" -- .changeset/release.json)
+          printf 'source=%s\n' "$source" >> "$GITHUB_OUTPUT"
       - name: Check the merged version PR
         id: pr
+        if: github.event_name == 'workflow_dispatch' || steps.candidate.outputs.source != ''
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        env:
+          PUSH_RELEASE_SOURCE: ${{ steps.candidate.outputs.source }}
         with:
           script: |
-            await require('./.github/scripts/pr.cjs').releasePR(github, context, core);
+            await require('./.github/scripts/pr.cjs').releasePR(github, context, core, process.env.PUSH_RELEASE_SOURCE);
       - name: Verify exact release source and Changeset consumption
         id: source
+        if: steps.pr.outputs.source != ''
         env:
           SOURCE: ${{ steps.pr.outputs.source }}
           PR_HEAD: ${{ steps.pr.outputs.head }}
@@ -63,6 +73,7 @@ jobs:
 
   quality:
     needs: qualify
+    if: needs.qualify.outputs.source != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
