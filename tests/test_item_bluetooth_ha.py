@@ -90,7 +90,8 @@ def test_passive_items(tmp_path, monkeypatch):
         assert state().attributes["bluetooth_rssi"] == -72
         assert state().attributes["source_type"] == "bluetooth_le"
         assert state().attributes["cloud_last_seen"] == position.timestamp.isoformat()
-        assert state().attributes["last_seen"] == position.timestamp.isoformat()
+        seen_at = clock.isoformat()
+        assert state().attributes["last_seen"] == seen_at
         assert "latitude" not in state().attributes
         assert tracker._position is None
         assert tracker._archived_position is None
@@ -109,14 +110,29 @@ def test_passive_items(tmp_path, monkeypatch):
         await observer.refresh(clock)
         assert state().state == "home"
         assert state().attributes["bluetooth_last_seen"] == (clock - timedelta(minutes=1)).isoformat()
-        clock += item_bluetooth.GRACE
+        # A final packet inside the write throttle must still be published
+        # when the tag goes silent, with its reception time, not the tick time.
+        manager.scanner_adv_received(packet())
         await observer.refresh(clock)
-        assert state().state == "unknown"  # silence cannot cause a departure
+        clock += timedelta(seconds=10)
+        manager.scanner_adv_received(packet())
+        seen_at = clock.isoformat()
+        await observer.refresh(clock)
+        clock += timedelta(minutes=1)
+        await observer.refresh(clock)
+        assert state().attributes["last_seen"] == seen_at
+        clock += timedelta(hours=2)
+        await observer.refresh(clock)
+        assert state().state == "home"
+        assert state().attributes["last_seen"] == seen_at
+        assert state().attributes["cloud_last_seen"] == delayed.timestamp.isoformat()
+        assert state().attributes["location_source"] == "bluetooth"
         items.data["item:one"] = replace(device, position=replace(position, timestamp=clock))
         tracker._handle_coordinator_update()
         assert state().state == "not_home"
         assert state().attributes["location_source"] == "cloud"
         assert state().attributes["latitude"] == 20
+        assert state().attributes["last_seen"] == clock.isoformat()
 
         scanners.clear()
         await observer.refresh(clock)
@@ -153,10 +169,12 @@ def test_passive_items(tmp_path, monkeypatch):
         await observer.refresh(clock)
         assert state().attributes["location_source"] == "bluetooth"
         assert observer.watched
-        clock += item_bluetooth.GRACE + timedelta(seconds=1)
+        seen_at = clock.isoformat()
+        clock += timedelta(minutes=21)
         await observer.refresh(clock)
         assert state().state == "home"  # the last cloud position also says home
-        assert state().attributes["location_source"] == "cloud"
+        assert state().attributes["location_source"] == "bluetooth"
+        assert state().attributes["last_seen"] == seen_at
         items.data = {}
         await observer.refresh(clock)
         assert not observer.candidates and not observer.watched and not observer.seen
@@ -173,13 +191,13 @@ def test_item_without_cloud_report_never_archives_an_inferred_home(monkeypatch):
     items = SimpleNamespace(data={"tag": device}, last_update_success=True, items=True)
     observer = SimpleNamespace(observation=lambda target: (item_bluetooth.Sighting(now, -61), True))
     tracker = device_tracker.ItemTracker(items, "tag", device, observer)
-    tracker._select_source(now)
+    tracker._select_source(now + timedelta(hours=3))
     assert tracker.available
     assert tracker.in_zones == ["zone.home"]
     assert tracker.latitude is tracker.longitude is None
     assert tracker.extra_state_attributes == {
         "supports_play_sound": False, "bluetooth_last_seen": now.isoformat(),
-        "bluetooth_rssi": -61, "location_source": "bluetooth",
+        "bluetooth_rssi": -61, "location_source": "bluetooth", "last_seen": now.isoformat(),
     }
     archived = Mock()
     monkeypatch.setattr(device_tracker, "async_record_position", archived)

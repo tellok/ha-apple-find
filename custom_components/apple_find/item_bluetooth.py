@@ -14,8 +14,6 @@ from homeassistant.util import dt as dt_util
 from .backend.item_bluetooth import DULT_SERVICE, build_candidates, match_item
 
 LOGGER = logging.getLogger(__name__)
-# A nearby accessory can be silent between two 15-minute address rotations.
-GRACE = timedelta(minutes=20)
 CORRELATION = timedelta(minutes=2)
 REFRESH_KEYS = timedelta(hours=1)
 
