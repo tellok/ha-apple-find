@@ -1,12 +1,12 @@
 {
   "unit": "ha-apple-find",
-  "base": "ab926d13386b56752e388f41ae5fc2e74b021af4",
-  "old": "0.10.2",
-  "new": "0.10.3",
+  "base": "b287835f3a12358d57f3aec3cf9e9af57878e3ae",
+  "old": "0.10.3",
+  "new": "0.10.4",
   "bump": "patch",
-  "tag": "v0.10.3",
+  "tag": "v0.10.4",
   "asset": "apple_find.zip",
   "changesets": {
-    ".changeset/shared-device-refresh.md": "13da1974974ce4f8443331f30f02a6bdf9013c55"
+    ".changeset/family-device-locate.md": "e003791983c234d863a4929f7ba0020be03c0079"
   }
 }

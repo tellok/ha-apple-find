@@ -18,5 +18,5 @@
     "phonenumbers==9.0.43",
     "vobject>=0.9.9"
   ],
-  "version": "0.10.3"
+  "version": "0.10.4"
 }
