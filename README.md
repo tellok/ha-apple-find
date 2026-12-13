@@ -2,7 +2,7 @@
 
 <img src="custom_components/apple_find/brand/icon.png" alt="macOS Find My app icon" width="96">
 
-Apple Find is a custom integration for Home Assistant Core. Its People and Devices clients share one Apple session and provisioned CoreADI state on the HA host. The integration discovers personal and Family Sharing devices, receives authenticated shared contact positions over Apple Push Notification service (APNs), and responds to device refresh notifications. Scheduled device reads use cached cloud data with active locating turned off.
+Apple Find is a custom integration for Home Assistant Core. Its People and Devices clients share one Apple session and provisioned CoreADI state on the HA host. The integration discovers personal and Family Sharing devices, receives authenticated shared contact positions over Apple Push Notification service (APNs), and responds to device refresh notifications. Scheduled checks read cached cloud data first and request a fresh fix for each overdue device.
 
 [![Open Apple Find in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=tellok&repository=ha-apple-find&category=integration)
 
