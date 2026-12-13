@@ -1,5 +1,11 @@
 # ha-apple-find
 
+## 0.10.0
+
+### Minor Changes
+
+- e0e8321: Use existing Home Assistant Bluetooth adapters and home-confirmed proxies to detect nearby Find My items automatically. Show Bluetooth and cloud observation times separately, and keep Bluetooth-only sightings out of GPS history.
+
 ## 0.9.1
 
 ### Patch Changes
