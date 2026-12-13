@@ -296,7 +296,7 @@ class ResearchAccount(AsyncAppleAccount):
         code = re.sub(r"[\s-]", "", code)
         if re.fullmatch(r"[0-9]{6}", code) is None:
             raise ValueError("Verification code must contain exactly six digits")
-        self._pending_code = code
+        self.validation_status = {}
         headers = await self.twofactor_headers()
         headers["security-code"] = code
         response = await self._http.get(self._ENDPOINT_2FA_TD_SUBMIT, headers=headers)
@@ -311,6 +311,7 @@ class ResearchAccount(AsyncAppleAccount):
                       "response_bytes": len(response._content),
                       "response_fields": sorted(data),
                       **getattr(self._http, "last_response_metadata", {})}
+        self.validation_status = {"validation_http": response.status_code, "validation_ec": diagnostic["ec"]}
         save_private(PRIVATE / "twofactor-validation.json", diagnostic)
         print(json.dumps(diagnostic), flush=True)
         if error == -21669:
@@ -319,10 +320,18 @@ class ResearchAccount(AsyncAppleAccount):
             raise RuntimeError("Two-factor validation endpoint rejected the request")
         if error is not None and error != 0:
             raise RuntimeError("Two-factor code not accepted")
+        # Only the current validation response may supply a fallback PET.
+        self.header_tokens = {}
         self.harvest_header_tokens()
+        validation_pet = self.header_tokens.get("com.apple.gs.idms.pet")
+        challenge_adsid = self._login_state_data.get("adsid")
         if not self._password:
             raise RuntimeError("Two-factor accepted; SRP replay requires the in-memory password")
         state = await self._gsa_authenticate()
+        # GrandSlam clears the header cache and may not reissue the PET.
+        if (state == LoginState.AUTHENTICATED and not self._login_state_data.get("idms_pet")
+                and validation_pet and challenge_adsid and challenge_adsid == self._login_state_data.get("adsid")):
+            self._login_state_data["idms_pet"] = validation_pet
         if state != LoginState.AUTHENTICATED or not self._login_state_data.get("idms_pet"):
             raise RuntimeError("Two-factor verification did not complete authentication")
         return await self._login_mobileme()

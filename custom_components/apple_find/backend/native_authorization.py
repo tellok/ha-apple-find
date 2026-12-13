@@ -12,7 +12,7 @@ import shutil
 import sys
 import tempfile
 
-from .environment import Environment, environment, module_command
+from .environment import Environment, environment, failure_origin, module_command
 from .prepare_people import APNS_FAILURES, STEP_EXIT_CODES
 
 STATE = environment.state
@@ -83,16 +83,39 @@ def people_registered(directory):
         return False
 
 
+def sign_in_failure(account, error):
+    """Keep only shareable diagnostics before the staged session is removed."""
+    details = {"origin": failure_origin(error)}
+    stage = getattr(account, "last_stage", None)
+    if stage in ("request_trusted_device_2fa", "submit_trusted_device_2fa",
+                 "grandslam_init", "grandslam_complete", "mobileme_delegate"):
+        details["stage"] = stage
+    state = getattr(account, "login_state", None)
+    if state is not None:
+        details["state"] = state.name
+    status = getattr(account._http, "last_response_status", None)
+    if type(status) is int:
+        details["http_status"] = status
+    details.update(getattr(account, "validation_status", {}))
+    steps = getattr(account, "diagnostics", [])
+    if steps and steps[-1].get("stage") == stage:
+        for key in ("ec", "outer_status", "delegate_status"):
+            value = steps[-1].get(key)
+            if type(value) is int:
+                details[key] = value
+    return details
+
+
 async def worker():
     """One staged login, with the password kept in this process through 2FA."""
     from findmy import LoginState
     from .apple_probe import (PRIVATE, PROXY, ResearchAccount, ResearchAnisetteProvider,
                              VerificationCodeRejected, VerifiedHttpSession, save_private)
 
-    def reply(status, *, error_type=None):
+    def reply(status, *, failure=None):
         response = {"status": status}
-        if error_type:
-            response["error_type"] = error_type
+        if failure:
+            response["failure"] = failure
         print(json.dumps(response), file=responses, flush=True)
 
     responses = os.fdopen(os.dup(sys.stdout.fileno()), "w")
@@ -137,7 +160,7 @@ async def worker():
         reply("authenticated")
     except Exception as error:
         reply("invalid_auth" if getattr(account._http, "last_response_status", None) in (401, 403)
-              else "authorization_failed", error_type=type(error).__name__)
+              else "authorization_failed", failure=sign_in_failure(account, error))
     finally:
         await account.close()
         responses.close()
@@ -206,8 +229,8 @@ class AuthorizationBridge:
         await self.process.stdin.drain()
         raw = await asyncio.wait_for(self.process.stdout.readline(), 180)
         response = json.loads(raw)
-        if error_type := response.get("error_type"):
-            LOGGER.debug("Apple sign-in worker failed (%s)", error_type)
+        if failure := response.get("failure"):
+            LOGGER.debug("Apple sign-in worker failed (%s)", failure)
         return response["status"]
 
     async def commit(self):

@@ -251,3 +251,30 @@ def test_login_finishes_while_device_service_is_unavailable(monkeypatch, tmp_pat
     assert json.loads((tmp_path / "account.json").read_text())["account"]["password"] is None
     assert not (tmp_path / "native-devices.json").exists()
     discover.assert_not_awaited()
+
+
+def test_sign_in_failure_logs_only_safe_diagnostics(caplog):
+    import logging
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock, Mock
+    from findmy import LoginState
+    from custom_components.apple_find.backend import native_authorization as auth
+
+    account = SimpleNamespace(
+        last_stage="mobileme_delegate", login_state=LoginState.AUTHENTICATED,
+        _http=SimpleNamespace(last_response_status=200, last_token_headers={"private": "secret"}),
+        validation_status={"validation_http": 200, "validation_ec": 0},
+        diagnostics=[{"stage": "mobileme_delegate", "delegate_status": -1,
+                      "outer_status": "secret", "message": "secret"}],
+    )
+    failure = auth.sign_in_failure(account, RuntimeError("secret"))
+    assert failure == {"origin": "RuntimeError", "stage": "mobileme_delegate", "state": "AUTHENTICATED",
+                       "http_status": 200, "validation_http": 200, "validation_ec": 0, "delegate_status": -1}
+    bridge = auth.AuthorizationBridge()
+    response = json.dumps({"status": "authorization_failed", "failure": failure}).encode()
+    bridge.process = SimpleNamespace(stdin=Mock(drain=AsyncMock()), stdout=AsyncMock())
+    bridge.process.stdout.readline.return_value = response
+    with caplog.at_level(logging.DEBUG, logger=auth.__name__):
+        assert asyncio.run(bridge.exchange({"code": "123456"})) == "authorization_failed"
+    assert "mobileme_delegate" in caplog.text and "validation_ec" in caplog.text
+    assert "secret" not in caplog.text and "123456" not in caplog.text

@@ -165,3 +165,44 @@ def test_rejected_code_on_http_error_can_be_retried(monkeypatch, tmp_path):
     finally:
         account._http = original_http
         asyncio.run(account.close())
+
+
+@pytest.mark.parametrize(("validation_pet", "replay_pet", "adsid", "pending", "expected"), [
+    ("validation", "", "same", False, "validation"),
+    ("validation", "new", "same", False, "new"),
+    ("validation", "", "different", False, None),
+    ("validation", "", "same", True, None),
+    ("", "", "same", False, None),
+])
+def test_validation_pet_only_for_completed_same_account_replay(
+    monkeypatch, tmp_path, validation_pet, replay_pet, adsid, pending, expected,
+):
+    from unittest.mock import AsyncMock
+
+    async def replay(self, username=None, password=None):
+        if pending:
+            return LoginState.REQUIRE_2FA
+        return self._set_login_state(LoginState.AUTHENTICATED, {"adsid": adsid, "idms_pet": replay_pet})
+
+    monkeypatch.setattr(probe, "PRIVATE", tmp_path)
+    monkeypatch.setattr(AsyncAppleAccount, "_gsa_authenticate", replay)
+    account = probe.ResearchAccount(LocalAnisetteProvider())
+    account._password = "synthetic"
+    account._set_login_state(LoginState.REQUIRE_2FA, {"adsid": "same"})
+    account.header_tokens = {"com.apple.gs.idms.pet": "stale"}
+    response = SimpleNamespace(ok=True, status_code=200, _content=b"", plist=lambda: {"ec": 0})
+    monkeypatch.setattr(account._http, "get", AsyncMock(return_value=response))
+    token = base64.b64encode(f"identifier:{validation_pet}".encode()).decode()
+    account._http.last_token_headers = {"X-Apple-PE-Token": [token]} if validation_pet else {}
+    monkeypatch.setattr(account, "twofactor_headers", AsyncMock(return_value={}))
+    monkeypatch.setattr(account, "_login_mobileme", AsyncMock(return_value=LoginState.LOGGED_IN))
+    try:
+        if expected:
+            assert asyncio.run(account.td_2fa_submit("123456")) == LoginState.LOGGED_IN
+            assert account._login_state_data["idms_pet"] == expected
+        else:
+            with pytest.raises(RuntimeError, match="did not complete"):
+                asyncio.run(account.td_2fa_submit("123456"))
+            account._login_mobileme.assert_not_awaited()
+    finally:
+        asyncio.run(account.close())
