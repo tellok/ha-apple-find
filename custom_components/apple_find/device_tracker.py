@@ -7,7 +7,9 @@ from datetime import timedelta
 import json
 import logging
 
+from homeassistant.components import zone
 from homeassistant.components.device_tracker import TrackerEntity, SourceType
+from homeassistant.const import STATE_HOME, STATE_NOT_HOME
 from homeassistant.core import callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
@@ -18,6 +20,7 @@ from homeassistant.util import dt as dt_util, slugify
 
 from . import DEVICES_ID, DOMAIN, contact_snapshot_path, workspace_path
 from .groups import CONTACTS, DEVICES, group_id
+from .item_bluetooth import GRACE, ItemBluetooth
 from .location_history import async_record_position
 from .polling import retention_seconds
 from .protocol import Position
@@ -150,8 +153,9 @@ async def async_setup_entry(hass, entry, async_add_entities):
         )
         items = DevicesCoordinator(hass, entry, items=True)
         await items.async_refresh()
+        bluetooth = ItemBluetooth(hass, entry, items)
         items.async_discover(
-            entry, async_add_entities, lambda target, item: NativeDeviceTracker(items, target, item),
+            entry, async_add_entities, lambda target, item: ItemTracker(items, target, item, bluetooth),
             subentry_id=group_id(entry, ITEMS),
         )
         async_setup_contacts(hass, entry, async_add_entities)
@@ -208,12 +212,19 @@ class SelectedTracker(CoordinatorEntity, TrackerEntity):
     @callback
     def _async_write_ha_state(self):
         super()._async_write_ha_state()
-        position = self._position
+        position = self._archive_position
         if (
             position is not None and self.available and position != self._archived_position
-            and async_record_position(self.hass, self.unique_id, position, self.state)
+            and async_record_position(self.hass, self.unique_id, position, self._fix_state(position))
         ):
             self._archived_position = position
+
+    @property
+    def _archive_position(self):
+        return self._position
+
+    def _fix_state(self, position):
+        return self.state
 
     @property
     def available(self):
@@ -316,3 +327,85 @@ class NativeDeviceTracker(SelectedTracker):
         if device is None or not self.coordinator.items:
             return attrs
         return {**device.attributes, **attrs, "supports_play_sound": device.play_sound}
+
+
+class ItemTracker(NativeDeviceTracker):
+    """Report Bluetooth zone presence without synthesizing GPS or archive fixes."""
+
+    def __init__(self, coordinator, target, device, bluetooth):
+        super().__init__(coordinator, target, device)
+        self._bluetooth = bluetooth
+        self._sighting = None
+        self._source = "cloud"
+
+    async def async_added_to_hass(self):
+        await super().async_added_to_hass()
+        self.async_on_remove(self._bluetooth.listen(self.target, self._bluetooth_changed))
+        self._select_source(dt_util.utcnow())
+
+    @callback
+    def _select_source(self, now, *, throttle=False):
+        sighting, home = self._bluetooth.observation(self.target)
+        cloud = super()._position
+        source = "cloud"
+        if home and (cloud is None or sighting.timestamp > cloud.timestamp):
+            # Silence is not evidence of departure. Never replay an older away
+            # fix as a new departure once the home observation expires.
+            if now - sighting.timestamp <= GRACE:
+                source = "bluetooth"
+            elif cloud is None or not self._bluetooth.cloud_at_home(cloud):
+                source = None
+        if (throttle and source == self._source and self._sighting and sighting
+                and abs(sighting.timestamp - self._sighting.timestamp) < timedelta(minutes=1)):
+            return False  # Limit writes for continuously advertising items.
+        changed = (self._source, self._sighting) != (source, sighting)
+        self._source, self._sighting = source, sighting
+        return changed
+
+    @callback
+    def _bluetooth_changed(self, now):
+        if self._select_source(now, throttle=True):
+            self.async_write_ha_state()
+
+    @callback
+    def _handle_coordinator_update(self):
+        self._select_source(dt_util.utcnow())
+        super()._handle_coordinator_update()
+
+    @property
+    def _position(self):
+        return super()._position if self._source == "cloud" else None
+
+    @property
+    def _archive_position(self):
+        # A delayed network fix is still a genuine historical sample even
+        # when Bluetooth is newer. Never label that point with the BLE state.
+        return super()._position
+
+    def _fix_state(self, position):
+        if self._source == "cloud":
+            return self.state
+        active = zone.async_active_zone(self.hass, position.latitude, position.longitude, position.accuracy)
+        if active is None:
+            return STATE_NOT_HOME
+        return STATE_HOME if active.entity_id == zone.ENTITY_ID_HOME else active.name
+
+    @property
+    def in_zones(self):
+        return ["zone.home"] if self._source == "bluetooth" else None
+
+    @property
+    def source_type(self):
+        return SourceType.BLUETOOTH_LE if self._source == "bluetooth" else SourceType.GPS
+
+    @property
+    def extra_state_attributes(self):
+        attrs = super().extra_state_attributes
+        if cloud := super()._position:
+            attrs["last_seen"] = attrs["cloud_last_seen"] = cloud.timestamp.isoformat()
+        if self._sighting:
+            attrs["bluetooth_last_seen"] = self._sighting.timestamp.isoformat()
+            attrs["bluetooth_rssi"] = self._sighting.rssi
+        if self._source == "bluetooth" or (self._source == "cloud" and cloud is not None):
+            attrs["location_source"] = self._source
+        return attrs

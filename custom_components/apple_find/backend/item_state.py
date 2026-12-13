@@ -1,6 +1,11 @@
 """Read account-scoped Find My item configuration."""
 
 import json
+from hashlib import sha256
+
+
+def item_target(dsid, identifier):
+    return "item:" + sha256(f"{dsid}:{identifier}".encode()).hexdigest()
 
 
 def read_items(state):
