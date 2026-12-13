@@ -1,15 +1,14 @@
 {
   "unit": "ha-apple-find",
-  "base": "369cfcd5f216e5047229ff754b7e47beb37aec53",
-  "old": "0.7.6",
-  "new": "0.8.0",
+  "base": "45e9d14aa6f1bacf0cb974db366bafccf448c96c",
+  "old": "0.8.0",
+  "new": "0.9.0",
   "bump": "minor",
-  "tag": "v0.8.0",
+  "tag": "v0.9.0",
   "asset": "apple_find.zip",
   "changesets": {
-    ".changeset/bright-places-wait.md": "1330f4a8a9bdd4adbcdca2fd5770e8334e74ccc3",
-    ".changeset/fiery-ants-greet.md": "087a38d412d815028c80f59d6e02c3e897035bb7",
-    ".changeset/find-my-items.md": "fce21b0092ca18fb9da386749acf549b30fe9852",
-    ".changeset/restore-friend-registration.md": "65ed6ed5a661206f4dca80a3af06ab3309b20336"
+    ".changeset/neat-swans-shine.md": "900359ad379452af063626202d03cfc36993a781",
+    ".changeset/per-target-location-updates.md": "88d54eea4e7adfa73f0a26781888fe7a838a41fb",
+    ".changeset/wild-gifts-happen.md": "92b20b24cd4144d9373240e102f9e41c05dfc9f8"
   }
 }

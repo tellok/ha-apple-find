@@ -1,6 +1,6 @@
 {
   "name": "ha-apple-find",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "devDependencies": {
     "@changesets/cli": "3.0.3",

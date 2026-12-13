@@ -1,5 +1,16 @@
 # ha-apple-find
 
+## 0.9.0
+
+### Minor Changes
+
+- 2126742: Add a battery percentage sensor for devices that report a charge level. Expose altitude and vertical accuracy in meters on trackers when the location report includes a valid altitude.
+- 9d8aeae: Reduce background device locating with per-target polling intervals, arrival-aware checks and APNs location updates. Add a Refresh data button to each device and shared contact that waits for a new location sample and retrieves available device battery data.
+
+### Patch Changes
+
+- 53c428c: Check for a new device location every 10 seconds after pressing Refresh data. The button requests active locating once and uses read-only checks until a new sample arrives or the wait expires.
+
 ## 0.8.0
 
 ### Minor Changes
