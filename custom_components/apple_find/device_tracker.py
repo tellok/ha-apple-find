@@ -20,7 +20,7 @@ from homeassistant.util import dt as dt_util, slugify
 
 from . import DEVICES_ID, DOMAIN, contact_snapshot_path, workspace_path
 from .groups import CONTACTS, DEVICES, group_id
-from .item_bluetooth import GRACE, ItemBluetooth
+from .item_bluetooth import ItemBluetooth
 from .location_history import async_record_position
 from .polling import retention_seconds
 from .protocol import Position
@@ -347,17 +347,12 @@ class ItemTracker(NativeDeviceTracker):
     def _select_source(self, now, *, throttle=False):
         sighting, home = self._bluetooth.observation(self.target)
         cloud = super()._position
-        source = "cloud"
-        if home and (cloud is None or sighting.timestamp > cloud.timestamp):
-            # Silence is not evidence of departure. Never replay an older away
-            # fix as a new departure once the home observation expires.
-            if now - sighting.timestamp <= GRACE:
-                source = "bluetooth"
-            elif cloud is None or not self._bluetooth.cloud_at_home(cloud):
-                source = None
+        # Silence supplies no new location. Keep the most recent observation.
+        use_bluetooth = home and (cloud is None or sighting.timestamp > cloud.timestamp)
+        source = "bluetooth" if use_bluetooth else "cloud"
         if (throttle and source == self._source and self._sighting and sighting
-                and abs(sighting.timestamp - self._sighting.timestamp) < timedelta(minutes=1)):
-            return False  # Limit writes for continuously advertising items.
+                and now - self._sighting.timestamp < timedelta(minutes=1)):
+            return False  # Publish the final packet on the next tick after the throttle ends.
         changed = (self._source, self._sighting) != (source, sighting)
         self._source, self._sighting = source, sighting
         return changed
@@ -402,10 +397,12 @@ class ItemTracker(NativeDeviceTracker):
     def extra_state_attributes(self):
         attrs = super().extra_state_attributes
         if cloud := super()._position:
-            attrs["last_seen"] = attrs["cloud_last_seen"] = cloud.timestamp.isoformat()
+            attrs["cloud_last_seen"] = cloud.timestamp.isoformat()
         if self._sighting:
             attrs["bluetooth_last_seen"] = self._sighting.timestamp.isoformat()
             attrs["bluetooth_rssi"] = self._sighting.rssi
-        if self._source == "bluetooth" or (self._source == "cloud" and cloud is not None):
+        if self._source == "bluetooth":
+            attrs["last_seen"] = attrs["bluetooth_last_seen"]
+        if self._source == "bluetooth" or cloud is not None:
             attrs["location_source"] = self._source
         return attrs
