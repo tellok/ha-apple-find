@@ -255,6 +255,7 @@ class LocationUpdates:
                 await self.session.read(self.provider, http, generation, token)
                 if locate not in self.session.identifiers:
                     return False
+            family_locate = locate is not None and locate in self.session.family_targets
             selection = None
             if token is None and locate is None and len(targets) == 1:
                 candidate = next(iter(targets))
@@ -284,7 +285,7 @@ class LocationUpdates:
         now = datetime.now(timezone.utc)
         previous = self.rows
         rows = {key: row for key, row in previous.items() if key in listed}
-        changed = other_changed = 0
+        changed = other_changed = family_changed = 0
         observed = {}
         for device in content:
             if not isinstance(device, dict) or not isinstance(device.get("id"), str) or not device["id"]:
@@ -305,6 +306,7 @@ class LocationUpdates:
                 state.last_passive_read = started
             if device.get("locationEnabled") is False:
                 state.locate_base = None
+                state.locate_not_before = None
                 state.approaching.clear()
                 state.position = None
             old_position = old.get("position")
@@ -319,6 +321,8 @@ class LocationUpdates:
                 observed[target] = position
                 if old_position is None or old_position["timestamp"] != report["timestamp"]:
                     changed += 1
+                    if target in self.session.family_targets:
+                        family_changed += 1
                     if target not in targets and not initial:
                         other_changed += 1
             # A restored fix can already be overdue. A cached reply must never
@@ -343,8 +347,13 @@ class LocationUpdates:
         self.rows = rows
         for target, position in observed.items():
             self.observe(self.devices, target, position)
+        if family_locate:
+            self.devices.defer_family_locates(
+                self.session.family_targets - {locate}, started + DEVICE_READBACK_SECONDS[0],
+            )
         log_diagnostic(json.dumps({"stage": "device_poll", "targets": len(targets), "listed": len(content),
                                    "located": sum("position" in r for r in rows.values()), "report_time_changed": changed,
+                                   "family_locate": family_locate, "family_reports_changed": family_changed,
                                    "other_reports_changed": other_changed, "readback": readback,
                                    "should_locate": locate is not None, "tap_count": len(taps),
                                    "elapsed_ms": round((monotonic() - started) * 1000)}))
@@ -369,6 +378,7 @@ class LocationUpdates:
                             return True
                     if locate is not None and locate in plan.targets:
                         plan.targets[locate].locate_base = monotonic()
+                        plan.targets[locate].locate_not_before = None
                     result = await self._read_devices(targets, generation, locate=locate,
                                                       readback=readback_due is not None)
                 else:

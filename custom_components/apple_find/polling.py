@@ -44,6 +44,7 @@ class Target:
     last_passive_read: float | None = None
     # Monotonic time of the latest fix or active request. Passive reads never reset it.
     locate_base: float | None = None
+    locate_not_before: float | None = None
     position: Position | None = None
     push_supported: bool = True
     approaching: set[tuple[float, float, float]] = field(default_factory=set)
@@ -103,8 +104,21 @@ class PollSchedule:
         return configured
 
     def locate_deadline(self, key):
-        base = self.targets[key].locate_base
-        return None if base is None else base + poll_interval(self.configured.get(key, DEFAULT_INTERVAL))
+        state = self.targets[key]
+        if state.locate_base is None:
+            return None
+        due = state.locate_base + poll_interval(self.configured.get(key, DEFAULT_INTERVAL))
+        return max(due, state.locate_not_before) if state.locate_not_before is not None else due
+
+    def defer_family_locates(self, keys, until):
+        """Give one family request time to return other fixes, at most once per deadline."""
+        for key in keys:
+            if key not in self.targets or (due := self.locate_deadline(key)) is None or due >= until:
+                continue
+            state = self.targets[key]
+            if state.locate_not_before is None or state.locate_not_before < due:
+                state.locate_not_before = until
+        self.wake.set()
 
     def hint(self, keys, delay=0):
         due = monotonic() + delay

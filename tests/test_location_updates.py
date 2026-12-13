@@ -514,3 +514,159 @@ def test_automatic_timeout_retains_fix_and_does_not_block_other_polls(collector,
         assert not collector.refreshes and not collector.signals
 
     asyncio.run(run())
+
+
+@pytest.mark.parametrize("token", ["61", None])
+def test_family_locate_uses_fresh_selected_session_and_preserves_readback_context(collector, monkeypatch, token):
+    """A repeated refreshClient can keep returning a cached Family Sharing fix."""
+    requests = []
+    own = native_devices.device_target("own")
+    family = native_devices.device_target("family")
+    old = datetime.now(timezone.utc) - timedelta(seconds=650)
+    rows = [device_report("own", old), device_report("family", old)]
+    seed = {"deviceUDID": "SAME", "fmly": True, "selectedDevice": "all", "push": False, "shouldLocate": True}
+    monkeypatch.setattr(native_devices, "_device_credentials", AsyncMock(return_value=("url", (), {}, seed)))
+
+    async def post(http, credentials, route, body):
+        requests.append((route, body))
+        if len(requests) == 2:
+            return {"content": [{"id": "family", "batteryLevel": .6}], "serverContext": {"sequence": 2}}
+        if len(requests) == 3:
+            return {"content": rows, "serverContext": {"isolated": True}}
+        return {"content": rows, "serverContext": {"sequence": len(requests)}}
+
+    monkeypatch.setattr(native_devices, "_request", post)
+
+    async def run():
+        session = collector.session
+        await session.read(None, None, 9, token)
+        # A partial update may omit the Family Sharing marker.
+        await session.read(None, None, 9, token, selection=family)
+        await session.read(None, None, 9, token, target=family)
+        assert requests[2] == ("initClient", {"clientContext": seed | {"selectedDevice": "family"},
+                                               "serverContext": {}})
+        assert set(session.identifiers) == {own, family}
+        await session.read(None, None, 9, token, taps=[{"tap": 1}])
+        route, body = requests[3]
+        assert route == "refreshClient"
+        assert body["serverContext"] == {"sequence": 2}
+        assert body["tapContext"] == [{"tap": 1}]
+        assert body["clientContext"]["shouldLocate"] is False
+        assert body["clientContext"].get("apsToken") == token
+        await session.read(None, None, 9, token, target=own)
+        assert requests[4][0] == "refreshClient"
+        assert requests[4][1]["clientContext"]["selectedDevice"] == "own"
+        assert requests[4][1]["clientContext"]["shouldLocate"] is True
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("push", [True, False])
+def test_family_poll_reads_delayed_group_fixes_without_duplicate_locates(collector, monkeypatch, push):
+    """Exercise the scheduler, native request route, repeated fix and readback together."""
+    plan = collector.devices
+    if push:
+        collector.connection({"device_id": "same", "token": "YQ=="}, 9)
+    seed = {"fmly": True, "selectedDevice": "all", "push": False, "shouldLocate": True}
+    monkeypatch.setattr(native_devices, "_device_credentials", AsyncMock(return_value=("url", (), {}, seed)))
+    keys = sorted(native_devices.device_target(k) for k in ("one", "two"))
+    old = datetime.now(timezone.utc) - timedelta(seconds=650)
+    messages = []
+    monkeypatch.setattr(updates, "log_diagnostic", lambda msg: messages.append(json.loads(msg)))
+    requested = []
+    now = 1000
+    wait = asyncio.wait_for
+    first_check = asyncio.Event()
+
+    async def advance(awaitable, timeout):
+        nonlocal now
+        # Keep time fixed while the scheduler considers the rest of this batch.
+        await first_check.wait()
+        now += timeout
+        return await wait(awaitable, timeout=0)
+
+    async def post(http, credentials, route, body):
+        context = body["clientContext"]
+        if context["shouldLocate"]:
+            assert route == "initClient" and body["serverContext"] == {}
+            assert context["push"] is False and "apsToken" not in context
+            requested.append(native_devices.device_target(context["selectedDevice"]))
+        elif requested:
+            assert route == "refreshClient" and body["serverContext"] == {"active": True}
+        stamp = datetime.now(timezone.utc) if requested and now >= 1010 else old
+        return {"content": [device_report(k, stamp) for k in ("one", "two")],
+                "serverContext": {"active": not context["shouldLocate"]}}
+
+    monkeypatch.setattr(updates, "monotonic", lambda: now)
+    monkeypatch.setattr(polling, "monotonic", lambda: now)
+    monkeypatch.setattr(asyncio, "wait_for", advance)
+    monkeypatch.setattr(native_devices, "_request", post)
+
+    async def run():
+        await collector._poll(plan, {updates.CATALOG})
+        await collector._poll(plan, set(keys))
+        assert requested == [keys[0]]
+        assert plan.locate_deadline(keys[1]) == 1010
+        first_check.set()
+        await collector.refreshes[keys[0]]
+        assert now == 1010
+        assert all(plan.locate_deadline(k) > 1600 for k in keys)
+        assert all(plan.targets[k].position.timestamp > old for k in keys)
+        assert sum(m["family_locate"] for m in messages) == 1
+        assert messages[-1]["readback"] and messages[-1]["family_reports_changed"] == 2
+        assert messages[-1]["other_reports_changed"] == 1
+        assert not collector.refreshes
+
+    asyncio.run(run())
+
+
+def test_family_deferral_cannot_starve_an_unanswered_target_or_delay_hints(monkeypatch):
+    plan = polling.PollSchedule()
+    plan.sync(["late", "slow", "unlocated"])
+    plan.configure({"slow": 3600}, ())
+    for state in plan.targets.values():
+        state.last_poll = 1000
+    plan.targets["late"].locate_base = 400
+    plan.targets["slow"].locate_base = 400
+    plan.defer_family_locates(plan.targets, 1010)
+    plan.defer_family_locates(plan.targets, 1019)
+    assert plan.locate_deadline("late") == 1010
+    assert plan.locate_deadline("slow") == 4000
+    assert plan.locate_deadline("unlocated") is None
+    monkeypatch.setattr(polling, "monotonic", lambda: 1001)
+    plan.hint(["late"])
+    assert plan.deadlines(1001) == ({"late"}, 0)
+    plan.started(["late"])
+    assert plan.deadlines(1010) == ({"late"}, 0)
+    plan.retry_at = 1100
+    assert plan.deadlines(1010) == ({"late"}, 90)
+
+
+def test_family_locate_error_does_not_replace_push_session_or_leak_across_accounts(collector, monkeypatch):
+    old = datetime.now(timezone.utc)
+    key = native_devices.device_target("family")
+    monkeypatch.setattr(native_devices, "_device_credentials", AsyncMock(return_value=("url", (), {}, {})))
+    reply = {"content": [device_report("family", old)], "serverContext": {"cursor": 1}}
+    post = AsyncMock(side_effect=[
+        reply, native_people.AppleRequestError("busy", 429),
+        {"content": [{"id": "family", "fmlyShare": False}]}, reply,
+    ])
+    monkeypatch.setattr(native_devices, "_request", post)
+
+    async def run():
+        session = collector.session
+        await session.read(None, None, 9, "61")
+        with pytest.raises(native_people.AppleRequestError):
+            await session.read(None, None, 9, "61", target=key)
+        assert session.context == {"cursor": 1}
+        await session.read(None, None, 9, "61")
+        assert key not in session.family_targets
+        await session.read(None, None, 9, "61")
+        assert key in session.family_targets
+        monkeypatch.setattr(native_devices, "account_generation", lambda: 10)
+        with pytest.raises(ValueError, match="no longer listed"):
+            await session.read(None, None, 10, "61", target=key)
+        assert not session.family_targets and not session.identifiers
+        assert post.await_count == 4
+
+    asyncio.run(run())

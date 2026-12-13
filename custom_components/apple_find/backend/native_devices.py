@@ -169,6 +169,7 @@ class DeviceSession:
         self.identity = None
         self.context = None
         self.identifiers = {}
+        self.family_targets = set()
 
     async def read(self, provider, http, generation, token, *, target=None, selection=None, taps=()):
         credentials = await _device_credentials(provider, http)
@@ -178,10 +179,16 @@ class DeviceSession:
         if identity != self.identity:
             if not self.identity or generation != self.identity[0]:
                 self.identifiers.clear()
+                self.family_targets.clear()
             self.context = None
             self.identity = identity
-        context = dict(credentials[3], shouldLocate=target is not None, push=bool(token))
-        if token:
+        # A long-lived refreshClient session can keep serving cached family
+        # locations. Start a selected, non-push request without disturbing the
+        # APNs session that receives the resulting updates.
+        family_locate = target is not None and target in self.family_targets
+        server_context = None if family_locate else self.context
+        context = dict(credentials[3], shouldLocate=target is not None, push=bool(token) and not family_locate)
+        if token and not family_locate:
             context["apsToken"] = token
             context.pop("selectedDevice", None)
         selected = target or selection
@@ -189,28 +196,35 @@ class DeviceSession:
             if selected not in self.identifiers:
                 raise ValueError("Device no longer listed")
             context["selectedDevice"] = self.identifiers[selected]
-        route = "refreshClient" if self.context is not None else "initClient"
-        body = {"clientContext": context, "serverContext": self.context or {}}
+        route = "refreshClient" if server_context is not None else "initClient"
+        body = {"clientContext": context, "serverContext": server_context or {}}
         if taps and route == "refreshClient":
             body["tapContext"] = list(taps)
         try:
             payload = await _request(http, credentials, route, body)
         except AppleRequestError:
-            self.context = None
+            if not family_locate:
+                self.context = None
             raise
         if generation != account_generation():
             raise RuntimeError("Apple account changed")
         devices = payload.get("content", [] if route == "refreshClient" else None)
         if not isinstance(devices, list):
             raise ValueError("Invalid native Devices response")
-        if isinstance(payload.get("serverContext"), dict):
+        if not family_locate and isinstance(payload.get("serverContext"), dict):
             self.context = payload["serverContext"]
-        ids = {device_target(d["id"]): d["id"] for d in devices if isinstance(d, dict)
-               and isinstance(d.get("id"), str) and d["id"]}
         if route == "initClient" and selected is None:
-            self.identifiers = ids
-        else:
-            self.identifiers.update(ids)
+            self.identifiers.clear()
+            self.family_targets.clear()
+        for device in devices:
+            if not isinstance(device, dict) or not isinstance(device.get("id"), str) or not device["id"]:
+                continue
+            key = device_target(device["id"])
+            self.identifiers[key] = device["id"]
+            if device.get("fmlyShare") is True:
+                self.family_targets.add(key)
+            elif device.get("fmlyShare") is False:
+                self.family_targets.discard(key)
         return devices
 
 
