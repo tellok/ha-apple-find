@@ -1,5 +1,11 @@
 # ha-apple-find
 
+## 0.9.1
+
+### Patch Changes
+
+- 98540e3: Fix sign-in when Apple returns the session token only during trusted-device verification. Include the failed step and numeric response codes in debug logs without recording credentials or raw exception messages.
+
 ## 0.9.0
 
 ### Minor Changes
