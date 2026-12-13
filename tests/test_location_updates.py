@@ -155,7 +155,7 @@ def test_button_coalesces_presses_returns_on_new_source_time_and_stops(collector
     monkeypatch.setattr(updates, "MANUAL_TIMEOUT_SECONDS", 0.1)
     calls = []
 
-    async def read(plan, keys, *, locate=None):
+    async def read(plan, keys, *, locate=None, readback_due=None):
         assert keys == {target}
         calls.append(locate)
         collector.observe(plan, target, prior)
@@ -175,7 +175,7 @@ def test_button_coalesces_presses_returns_on_new_source_time_and_stops(collector
         else:
             assert result == [None, None]
         assert calls == [target] + [None] * {"push": 0, "readback": 1, "late_push": 2, "timeout": 2}[source]
-        assert not collector.manual and not collector.signals
+        assert not collector.refreshes and not collector.signals
 
     asyncio.run(run())
 
@@ -200,7 +200,7 @@ def test_manual_refresh_reads_new_fix_on_next_scheduled_check(
         elapsed += timeout
         return await wait_for(awaitable, timeout=0)
 
-    async def read(selected_plan, keys, *, locate=None):
+    async def read(selected_plan, keys, *, locate=None, readback_due=None):
         nonlocal elapsed
         assert selected_plan is plan and keys == {target}
         assert locate == (target if plan is collector.devices and not read_times else None)
@@ -355,7 +355,7 @@ def test_device_locate_uses_fix_age_and_saved_interval_even_with_hints(collector
         plan.started([phone, tablet])
         await collector._poll(plan, {phone, tablet})
         assert [call.kwargs["target"] for call in collector.session.read.call_args_list] == [None, None, phone]
-        assert plan.targets[phone].hint_due is not None
+        assert phone in collector.refreshes
         plan.started([phone])
         await collector._poll(plan, {phone})
         assert collector.session.read.call_count == 4
@@ -392,5 +392,125 @@ def test_restored_device_fix_survives_silence_but_not_disabled_location(collecto
         await collector._poll(collector.devices, {target})
         assert "position" not in collector.rows[target]
         assert collector.devices.locate_deadline(target) is None
+
+    asyncio.run(run())
+
+
+def device_report(key, stamp):
+    return {"id": key, "name": key, "locationEnabled": True, "fmlyShare": key != "own",
+            "location": {"timeStamp": stamp.timestamp() * 1000, "latitude": 1, "longitude": 2,
+                         "horizontalAccuracy": 5}}
+
+
+@pytest.mark.parametrize("push", [True, False])
+def test_scheduled_refresh_consumes_delayed_family_report_and_shares_button(collector, monkeypatch, push):
+    plan = collector.devices
+    own, family = [native_devices.device_target(key) for key in ("own", "family")]
+    collector.session.identifiers = {own: "own", family: "family"}
+    if push:
+        collector.connection({"device_id": "same", "token": "YQ=="}, 9)
+    old = datetime.now(timezone.utc) - timedelta(seconds=650)
+    calls = []
+    elapsed = 0
+    wait = asyncio.wait_for
+
+    async def advance(awaitable, timeout):
+        nonlocal elapsed
+        elapsed += timeout
+        return await wait(awaitable, timeout=0)
+
+    async def reply(*args, target=None, **kwargs):
+        calls.append((elapsed, target))
+        when = datetime.now(timezone.utc) if elapsed >= 65 else old
+        return [device_report("own", old), device_report("family", when)]
+
+    monkeypatch.setattr(updates, "monotonic", lambda: elapsed)
+    monkeypatch.setattr(asyncio, "wait_for", advance)
+    collector.session.read = reply
+
+    async def run():
+        await collector._poll(plan, {updates.CATALOG})
+        await collector._poll(plan, {family})
+        assert family in collector.refreshes
+        await collector.refresh(family)
+        assert calls == [(0, None), (0, None), (0, family)] + [(n, None) for n in range(10, 71, 10)]
+        assert plan.targets[family].position.timestamp > old
+        assert collector.rows[family]["position"]["timestamp"] == plan.targets[family].position.timestamp.isoformat()
+        assert not collector.refreshes and not collector.signals
+
+    asyncio.run(run())
+
+
+def test_other_device_fix_cancels_second_locate_and_survives_older_replies(collector):
+    plan = collector.devices
+    keys = sorted(native_devices.device_target(k) for k in ("first", "second"))
+    collector.session.identifiers = {native_devices.device_target(k): k for k in ("first", "second")}
+    first, second = keys
+    old = datetime.now(timezone.utc) - timedelta(seconds=650)
+    calls = []
+
+    async def reply(*args, target=None, **kwargs):
+        calls.append(target)
+        stamp = datetime.now(timezone.utc) if target == first else old
+        return [device_report(k, stamp) for k in ("first", "second")]
+
+    collector.session.read = reply
+
+    async def run():
+        await collector._poll(plan, {updates.CATALOG})
+        await collector._poll(plan, set(keys))
+        assert calls == [None, None, first]
+        assert plan.targets[second].position.timestamp > old
+        saved = collector.rows[second]["position"]
+        assert saved in [r["position"] for r in json.loads(native_devices.OUTPUT.read_text())["devices"]]
+        await collector.read(plan, {first})
+        assert collector.rows[second]["position"] == saved
+        assert plan.locate_deadline(second) > updates.monotonic() + 590
+
+    asyncio.run(run())
+
+
+def test_passive_readback_only_coalesces_returned_devices(collector):
+    plan = collector.devices
+    own, family = [native_devices.device_target(k) for k in ("own", "family")]
+    collector.session.identifiers = {own: "own", family: "family"}
+    plan.sync(collector.session.identifiers)
+    old = datetime.now(timezone.utc) - timedelta(seconds=80)
+    own_row, family_row = device_report("own", old), device_report("family", old)
+    collector.session.read = AsyncMock(side_effect=[[own_row], [own_row, family_row]])
+
+    async def run():
+        due = updates.monotonic()
+        await collector.read(plan, {own}, readback_due=due)
+        await collector.read(plan, {family}, readback_due=due)
+        await collector.read(plan, {own}, readback_due=due)
+        assert collector.session.read.await_count == 2
+        assert set(collector.rows) == {own, family}
+
+    asyncio.run(run())
+
+
+def test_automatic_timeout_retains_fix_and_does_not_block_other_polls(collector, monkeypatch):
+    plan = collector.devices
+    target = native_devices.device_target("family")
+    collector.session.identifiers = {target: "family"}
+    old = datetime.now(timezone.utc) - timedelta(seconds=650)
+    collector.session.read = AsyncMock(return_value=[device_report("family", old)])
+    monkeypatch.setattr(updates, "DEVICE_READBACK_SECONDS", (.01, .02))
+    monkeypatch.setattr(updates, "BATCH_WINDOW", 0)
+    monkeypatch.setattr(updates, "MANUAL_TIMEOUT_SECONDS", .08)
+
+    async def run():
+        await collector._poll(plan, {updates.CATALOG})
+        await collector._poll(plan, {target})
+        task = collector.refreshes[target]
+        await collector._poll(plan, {target})
+        assert not task.done()
+        with pytest.raises(updates.RefreshError, match="refresh_no_new_location"):
+            await task
+        calls = [c.kwargs["target"] for c in collector.session.read.call_args_list]
+        assert calls == [None, None, target, None, None, None]
+        assert plan.targets[target].position.timestamp == old
+        assert not collector.refreshes and not collector.signals
 
     asyncio.run(run())

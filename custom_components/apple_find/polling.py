@@ -41,6 +41,7 @@ def boundary_distance(position, zone):
 @dataclass
 class Target:
     last_poll: float | None = None
+    last_passive_read: float | None = None
     # Monotonic time of the latest fix or active request. Passive reads never reset it.
     locate_base: float | None = None
     position: Position | None = None
