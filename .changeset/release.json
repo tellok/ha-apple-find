@@ -1,12 +1,12 @@
 {
   "unit": "ha-apple-find",
-  "base": "46f85c6341ed1a7cb5846b48e7cb5ee6161f63f8",
-  "old": "0.10.1",
-  "new": "0.10.2",
+  "base": "ab926d13386b56752e388f41ae5fc2e74b021af4",
+  "old": "0.10.2",
+  "new": "0.10.3",
   "bump": "patch",
-  "tag": "v0.10.2",
+  "tag": "v0.10.3",
   "asset": "apple_find.zip",
   "changesets": {
-    ".changeset/device-interval-last-position.md": "f369a570e461057dc1ad6258e6cf47db0f2a00c3"
+    ".changeset/shared-device-refresh.md": "13da1974974ce4f8443331f30f02a6bdf9013c55"
   }
 }

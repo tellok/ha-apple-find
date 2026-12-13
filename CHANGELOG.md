@@ -1,5 +1,11 @@
 # ha-apple-find
 
+## 0.10.3
+
+### Patch Changes
+
+- 10041d6: Use the manual refresh sequence for overdue devices. Read back delayed locations every ten seconds through 70 seconds and keep valid updates returned for other devices in the same response.
+
 ## 0.10.2
 
 ### Patch Changes
