@@ -333,3 +333,64 @@ def test_me_can_resolve_its_refresh_control_before_the_first_position():
     first, second = native_devices.device_snapshot([own, family], [], datetime.now(timezone.utc))["devices"]
     assert first["discovery_key"] == native_devices.device_discovery_key("discovered")
     assert "position" not in first and "discovery_key" not in second
+
+
+@pytest.mark.parametrize("connected", [True, False])
+def test_device_locate_uses_fix_age_and_saved_interval_even_with_hints(collector, connected):
+    plan = collector.devices
+    phone, tablet = (native_devices.device_target(key) for key in ("phone", "tablet"))
+    plan.configure({phone: 20, tablet: 600}, ())
+    collector.session.identifiers = {phone: "phone", tablet: "tablet"}
+    if connected:
+        collector.connection({"device_id": "same", "token": "YQ=="}, 9)
+    stamp = datetime.now(timezone.utc).timestamp() - 30
+    location = {"timeStamp": stamp * 1000, "latitude": 1, "longitude": 2, "horizontalAccuracy": 5}
+    rows = [{"id": key, "locationEnabled": True, "location": location} for key in ("phone", "tablet")]
+    collector.session.read = AsyncMock(return_value=rows)
+
+    async def run():
+        await collector._poll(plan, {updates.CATALOG})
+        assert plan.connected == connected
+        assert plan.deadlines(updates.monotonic())[0] == {phone}
+        plan.started([phone, tablet])
+        await collector._poll(plan, {phone, tablet})
+        assert [call.kwargs["target"] for call in collector.session.read.call_args_list] == [None, None, phone]
+        assert plan.targets[phone].hint_due is not None
+        plan.started([phone])
+        await collector._poll(plan, {phone})
+        assert collector.session.read.call_count == 4
+        assert collector.session.read.call_args.kwargs["target"] is None
+        assert 18 < plan.deadlines(updates.monotonic())[1] <= 20
+        # A fresh report arriving at the deadline cancels the active request.
+        plan.targets[phone].locate_base -= 30
+        location["timeStamp"] = datetime.now(timezone.utc).timestamp() * 1000
+        await collector._poll(plan, {phone})
+        assert collector.session.read.call_count == 5
+        assert plan.locate_deadline(phone) > updates.monotonic() + 18
+
+    asyncio.run(run())
+
+
+def test_restored_device_fix_survives_silence_but_not_disabled_location(collector):
+    target = native_devices.device_target("phone")
+    stamp = datetime.now(timezone.utc) - timedelta(days=3)
+    position = {"target_id": target, "timestamp": stamp.isoformat(), "latitude": 1, "longitude": 2, "accuracy": 5}
+    native_devices.OUTPUT.write_text(json.dumps({"schema_version": 1, "dsid": "1", "devices": [
+        {"target_id": target, "name": "Phone", "position": position},
+    ]}))
+    collector._restore_devices()
+    collector.session.identifiers = {target: "phone"}
+    collector.session.read = AsyncMock(return_value=[{"id": "phone", "locationEnabled": True}])
+
+    async def run():
+        await collector._poll(collector.devices, {updates.CATALOG})
+        assert collector.devices.locate_deadline(target) < updates.monotonic()
+        await collector._poll(collector.devices, {target})
+        assert collector.session.read.call_args.kwargs["target"] == target
+        assert collector.rows[target]["position"] == position
+        collector.session.read.return_value = [{"id": "phone", "locationEnabled": False}]
+        await collector._poll(collector.devices, {target})
+        assert "position" not in collector.rows[target]
+        assert collector.devices.locate_deadline(target) is None
+
+    asyncio.run(run())

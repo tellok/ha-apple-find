@@ -231,7 +231,15 @@ class LocationUpdates:
         try:
             snapshot = json.loads(devices.OUTPUT.read_text())
             if snapshot.get("dsid") and snapshot["dsid"] == account_dsid(devices.OUTPUT.parent):
-                self.rows = {row["target_id"]: row for row in snapshot["devices"]}
+                now = datetime.now(timezone.utc)
+                for row in snapshot["devices"]:
+                    target = row["target_id"]
+                    if "position" in row:
+                        try:
+                            Position.from_snapshot(row["position"], target_id=target, now=now, max_age=None)
+                        except (KeyError, TypeError, ValueError, AttributeError):
+                            del row["position"]
+                    self.rows[target] = row
         except (OSError, KeyError, ValueError, TypeError):
             pass
 
@@ -294,11 +302,11 @@ class LocationUpdates:
                     if (field in old and source not in device
                             and not (field == "battery_level" and device.get("batteryStatus") == "Unknown")):
                         row[field] = old[field]
+            state = self.devices.targets[target]
             if device.get("locationEnabled") is False:
-                state = self.devices.targets.get(target)
-                if state is not None:
-                    state.approaching.clear()
-                    state.position = None
+                state.locate_base = None
+                state.approaching.clear()
+                state.position = None
             old_position = old.get("position")
             report = row.get("position")
             if (old_position and device.get("locationEnabled") is not False
@@ -310,6 +318,17 @@ class LocationUpdates:
                 position = Position.from_snapshot(report, target_id=target, now=now, max_age=devices.MAX_AGE)
                 observed[target] = position
                 changed += old_position is None or old_position["timestamp"] != report["timestamp"]
+            # A restored fix can already be overdue. A cached reply must never
+            # move the retry deadline backwards after a locate request.
+            if row.get("position") and (state.locate_base is None or target in observed):
+                position = observed.get(target) or Position.from_snapshot(
+                    row["position"], target_id=target, now=now, max_age=None,
+                )
+                sampled = monotonic() - (now - position.timestamp).total_seconds()
+                if state.locate_base is None or sampled > state.locate_base:
+                    state.locate_base = sampled
+            elif device.get("locationEnabled") is True and state.locate_base is None:
+                state.locate_base = monotonic()
             rows[target] = row
         self.devices.started(self.devices.targets if initial else newly_listed)
         if self.taps or (self.token != token and monotonic() >= self.device_push_retry):
@@ -335,6 +354,8 @@ class LocationUpdates:
             service = "devices" if plan is self.devices else "people"
             try:
                 if plan is self.devices:
+                    if locate is not None and locate in plan.targets:
+                        plan.targets[locate].locate_base = monotonic()
                     result = await self._read_devices(targets, generation, locate=locate)
                 else:
                     started = monotonic()
@@ -372,6 +393,24 @@ class LocationUpdates:
                                service, type(error).__name__, status, delay)
                 return False
 
+    async def _poll(self, plan, batch):
+        # Consume pending push data first. A new sample can cancel a due locate.
+        if not await self.read(plan, batch) or plan is not self.devices:
+            return
+        for target in sorted(batch):
+            state = plan.targets.get(target)
+            if state is None or (deadline := plan.locate_deadline(target)) is None or deadline > monotonic():
+                continue
+            if target in self.manual:
+                state.locate_base = monotonic()
+                continue
+            before = state.position
+            if not await self.read(plan, {target}, locate=target):
+                break
+            # A locate often returns the old fix. Read back once even without push.
+            if state.position is before:
+                plan.hint((target,), delay=10)
+
     async def run(self, plan):
         if plan is self.devices:
             self._restore_devices()
@@ -384,7 +423,7 @@ class LocationUpdates:
                 if account_generation() != self.generation:
                     self.account_changed()
                     continue
-                await self.read(plan, batch)
+                await self._poll(plan, batch)
         finally:
             pending = [task for key, task in self.manual.items()
                        if key.startswith("device:") == (plan is self.devices)]

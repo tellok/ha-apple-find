@@ -20,6 +20,8 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives.kdf.x963kdf import X963KDF
 
+DEVICE_FRESH_SECONDS = 900
+
 
 def device_discovery_key(identifier):
     """Build a local key for the discovery identifier shared by Apple's APIs."""
@@ -116,7 +118,7 @@ class Position:
         return {"altitude": self.altitude, "vertical_accuracy": self.vertical_accuracy}
 
     @classmethod
-    def from_snapshot(cls, value: dict, *, target_id: str, now: datetime, max_age: int):
+    def from_snapshot(cls, value: dict, *, target_id: str, now: datetime, max_age: int | None):
         if value.get("target_id") != target_id:
             raise ValueError("Unselected target")
         # This is our normalized bridge schema, not an assumed Apple payload schema.
@@ -132,7 +134,7 @@ class Position:
             raise ValueError("Timestamp requires timezone")
         timestamp = timestamp.astimezone(timezone.utc)
         age = (now - timestamp).total_seconds()
-        if age < -60 or age > max_age:
+        if age < -60 or (max_age is not None and age > max_age):
             raise ValueError("Future or stale location")
         floor = value.get("floor")
         if floor is not None and type(floor) is not int:
