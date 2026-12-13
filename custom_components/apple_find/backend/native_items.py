@@ -2,7 +2,6 @@
 
 import asyncio
 from datetime import datetime, timezone
-from hashlib import sha256
 import json
 import logging
 from time import time
@@ -11,7 +10,7 @@ from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 from .apple_probe import account_generation, mark_reauth, save_private
 from .environment import failure_origin
 from .item_attributes import item_attributes, read_accessory_catalog, report_attributes
-from .item_state import read_items
+from .item_state import item_target, read_items
 from .item_reports import latest_item_reports
 from .item_findmy import AsyncAppleAccount, BaseAnisetteProvider, DeviceIdentity, FindMyAccessory, LoginState
 from .item_findmy.errors import InvalidCredentialsError, UnauthorizedError
@@ -267,10 +266,6 @@ class ItemAuthorization:
         })
         await self.close()
         return {"status": "configured"}
-
-
-def item_target(dsid, identifier):
-    return "item:" + sha256(f"{dsid}:{identifier}".encode()).hexdigest()
 
 
 async def collect(state, provider, changed, *, on_outcome=None):

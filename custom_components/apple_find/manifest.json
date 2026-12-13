@@ -1,6 +1,7 @@
 {
   "domain": "apple_find",
   "name": "Apple Find",
+  "after_dependencies": ["bluetooth"],
   "categories": ["presence_location"],
   "codeowners": ["@tellok"],
   "config_flow": true,

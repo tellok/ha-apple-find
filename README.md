@@ -122,6 +122,16 @@ Open a tracked device in **Apple Find → Devices** to use its **Play Sound** bu
 
 The device page also shows a **Battery** sensor when Apple reports its charge level. When a location report includes a valid altitude, the `device_tracker` entity exposes `altitude` and `vertical_accuracy` in meters.
 
+### Bluetooth at home for Find My items
+
+Apple Find automatically listens for your authorized items through Home Assistant's existing Bluetooth adapters and proxies. You don't need to enter a MAC address, pair the tag again, or install another integration. Apple Find uses passive observations and keeps checking Apple's network for reports. Without a working receiver, items continue to use cloud locations.
+
+A matching advertisement on a local adapter can put the tracker in `zone.home` before Apple reports the move. Apple Find assumes the HA host is at home. A remote receiver such as an ESPHome Bluetooth Proxy can also establish presence once it sees the same item within two minutes of a local detection or a cloud fix at home. Until then, the proxy provides Bluetooth diagnostics only. Apple Find learns this association in memory and forgets it when the receiver disconnects.
+
+The tracker exposes `location_source` (`bluetooth` or `cloud`), `bluetooth_last_seen`, and `bluetooth_rssi` when available. Both `last_seen` and `cloud_last_seen` keep Apple's sample time. A Bluetooth observation supplies a zone only, so it adds no GPS point to your history. A newer cloud report takes precedence.
+
+Tags can go quiet between broadcasts. After 20 minutes without a new sighting, the tracker can fall back to an older cloud fix at home. If that fix is missing or outside Home, the tracker shows `unknown` until it receives a new observation. For departure automations, check for a fresh cloud report outside Home. Reception depends on the tag, nearby Apple devices, and radio coverage. A receiver at home cannot confirm arrival at another location.
+
 ## Troubleshooting and logs
 
 In **Settings → Devices & services → Apple Find**, open the integration's menu and select **Enable debug logging**. Reproduce the problem, then select **Disable debug logging** to download the log. For missing or stale locations, leave it enabled for at least five minutes so the log can include a contact discovery cycle.
