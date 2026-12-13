@@ -1,12 +1,12 @@
 {
   "unit": "ha-apple-find",
-  "base": "3dc13c275d23bb406a24174f51afd64bbf11ad6c",
-  "old": "0.9.1",
-  "new": "0.10.0",
-  "bump": "minor",
-  "tag": "v0.10.0",
+  "base": "5f46d552099eb35737616fbc6ce39513056efa7a",
+  "old": "0.10.0",
+  "new": "0.10.1",
+  "bump": "patch",
+  "tag": "v0.10.1",
   "asset": "apple_find.zip",
   "changesets": {
-    ".changeset/automatic-item-bluetooth.md": "902c8029918cf6f55ec0ce001a15ecaea231d6a4"
+    ".changeset/retain-item-last-seen.md": "40d4cdaa0721bef17c5c9dbbad8b43a2c4f71bf9"
   }
 }
