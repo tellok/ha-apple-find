@@ -16,6 +16,12 @@ ITEMS_PER_REQUEST = 3
 INDICES_PER_ITEM = 140
 REQUEST_TIMEOUT = 45
 MAX_CONSECUTIVE_FAILURES = 2
+# Items not seen for long (or never) have a worst-case window back to their last sighting,
+# up to years of keys. Each scan searches the newest two weeks, then sweeps one older week
+# upward from the last sighting, where a device that was switched off resumes broadcasting.
+MAX_WINDOW_INDICES = 1344
+SWEEP_INDICES = 672
+_SWEEP = {}  # target id -> next sweep start index, kept across scans
 
 
 @dataclass
@@ -42,13 +48,35 @@ async def latest_item_reports(account, accessories, *, now=None):
     """Interleave key ranges so an old accessory cannot hold up the other targets."""
     now = now or datetime.now(timezone.utc)
     earliest = now - REPORT_WINDOW
-    pending = deque()
+    recent, sweeps = [], []
     for accessory, target in accessories:
         high = accessory.get_max_index(now)
         low = max(0, accessory.get_min_index(earliest))
-        if high >= low:
-            pending.append(ItemSearch(accessory, target, high, low))
+        top = max(low, high - MAX_WINDOW_INDICES + 1)
+        if high >= top:
+            recent.append(ItemSearch(accessory, target, high, top))
+        if low < top:
+            begin = _SWEEP.get(target["target_id"], low)
+            if not low <= begin < top:
+                begin = low
+            end = min(begin + SWEEP_INDICES, top)
+            sweeps.append((ItemSearch(accessory, target, end - 1, begin), end))
 
+    found = set()
+    async for accessory, target, report in _search(account, recent, earliest, now):
+        found.add(target["target_id"])
+        yield accessory, target, report
+    pending = []
+    for search, end in sweeps:
+        if search.target["target_id"] not in found:
+            _SWEEP[search.target["target_id"]] = end
+            pending.append(search)
+    async for result in _search(account, pending, earliest, now):
+        yield result
+
+
+async def _search(account, searches, earliest, now):
+    pending = deque(searches)
     failure = None
     consecutive_failures = 0
     while pending:
