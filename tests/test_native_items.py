@@ -167,6 +167,89 @@ def test_queries_multiple_accessories_per_request_and_continues_after_timeout():
     asyncio.run(run())
 
 
+def _search_fixture(high, low, broadcasting):
+    from datetime import datetime, timezone
+
+    from custom_components.apple_find.backend.item_reports import KeyPairType
+
+    now = datetime(2026, 12, 18, tzinfo=timezone.utc)
+    aligned = []
+    tag = SimpleNamespace(
+        get_max_index=lambda _: high, get_min_index=lambda _: low,
+        keys_at=lambda index: [SimpleNamespace(hashed_adv_key_b64=f"k{index}", key_type=KeyPairType.PRIMARY)],
+        update_alignment=lambda _, index: aligned.append(index),
+    )
+    requested = []
+
+    async def fetch(batches):
+        hashes = [key for primary, secondary in batches for key in primary + secondary]
+        requested.append(len(hashes))
+        return [
+            SimpleNamespace(hashed_adv_key_b64=key, timestamp=now, latitude=10, longitude=20, decrypt=lambda _: None)
+            for key in hashes if key in broadcasting
+        ]
+
+    def scan():
+        from custom_components.apple_find.backend.item_reports import latest_item_reports
+
+        async def run():
+            account = SimpleNamespace(fetch_raw_reports=fetch)
+            return [row["target_id"] async for _, row, _ in latest_item_reports(account, [(tag, {"target_id": "tag"})], now=now)]
+
+        requested.clear()
+        return asyncio.run(run())
+
+    return scan, requested, aligned
+
+
+def test_item_search_window_is_bounded_when_the_last_sighting_is_old(monkeypatch):
+    from custom_components.apple_find.backend import item_reports
+
+    monkeypatch.setattr(item_reports, "_SWEEP", {})
+    # Last seen years ago: the worst-case window reaches back to the sighting.
+    scan, requested, aligned = _search_fixture(high=250_000, low=0, broadcasting={"k249000"})
+
+    assert scan() == ["tag"]
+    assert aligned == [249_000]
+    assert sum(requested) <= item_reports.MAX_WINDOW_INDICES
+
+
+def test_sweep_finds_an_item_whose_key_counter_paused_while_it_was_off(monkeypatch):
+    from custom_components.apple_find.backend import item_reports
+
+    monkeypatch.setattr(item_reports, "_SWEEP", {})
+    # Switched off for years, the counter resumes just above the last sighting.
+    scan, requested, aligned = _search_fixture(high=250_000, low=0, broadcasting={"k3000"})
+
+    for scans in range(1, 20):
+        found = scan()
+        assert sum(requested) <= item_reports.MAX_WINDOW_INDICES + item_reports.SWEEP_INDICES
+        if found:
+            break
+
+    assert found == ["tag"] and aligned == [3000]
+    assert scans == 3000 // item_reports.SWEEP_INDICES + 1
+
+
+def test_sweep_wraps_and_skips_items_found_in_the_recent_window(monkeypatch):
+    from custom_components.apple_find.backend import item_reports
+
+    sweep = {}
+    monkeypatch.setattr(item_reports, "_SWEEP", sweep)
+    top = 5000 - item_reports.MAX_WINDOW_INDICES + 1
+    scan, requested, _ = _search_fixture(high=5000, low=0, broadcasting=set())
+    for _ in range(-(-top // item_reports.SWEEP_INDICES)):
+        scan()
+    assert sweep == {"tag": top}
+    scan()
+    assert sweep == {"tag": item_reports.SWEEP_INDICES}
+
+    scan, requested, _ = _search_fixture(high=5000, low=0, broadcasting={"k4990"})
+    assert scan() == ["tag"]
+    assert sum(requested) <= item_reports.MAX_WINDOW_INDICES
+    assert sweep == {"tag": item_reports.SWEEP_INDICES}
+
+
 def test_item_catalog_keeps_metadata_but_excludes_key_material(monkeypatch):
     from custom_components.apple_find.backend import item_attributes as attrs
 
