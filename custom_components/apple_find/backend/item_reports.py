@@ -21,7 +21,6 @@ MAX_CONSECUTIVE_FAILURES = 2
 # upward from the last sighting, where a device that was switched off resumes broadcasting.
 MAX_WINDOW_INDICES = 1344
 SWEEP_INDICES = 672
-_SWEEP = {}  # target id -> next sweep start index, kept across scans
 
 
 @dataclass
@@ -30,6 +29,7 @@ class ItemSearch:
     target: dict
     next_index: int
     earliest_index: int
+    next_sweep: int | None = None
 
     def next_keys(self):
         keys = {}
@@ -44,7 +44,7 @@ class ItemSearch:
         return (sorted(primary), sorted(secondary)), keys
 
 
-async def latest_item_reports(account, accessories, *, now=None):
+async def latest_item_reports(account, accessories, *, sweep, now=None):
     """Interleave key ranges so an old accessory cannot hold up the other targets."""
     now = now or datetime.now(timezone.utc)
     earliest = now - REPORT_WINDOW
@@ -56,26 +56,25 @@ async def latest_item_reports(account, accessories, *, now=None):
         if high >= top:
             recent.append(ItemSearch(accessory, target, high, top))
         if low < top:
-            begin = _SWEEP.get(target["target_id"], low)
-            if not low <= begin < top:
+            begin = sweep.get(target["target_id"], low)
+            if type(begin) is not int or not low <= begin < top:
                 begin = low
             end = min(begin + SWEEP_INDICES, top)
-            sweeps.append((ItemSearch(accessory, target, end - 1, begin), end))
+            # Wrap now, before the recent window moves forward on the next poll.
+            sweeps.append(ItemSearch(accessory, target, end - 1, begin, low if end == top else end))
+        else:
+            sweep.pop(target["target_id"], None)
 
     found = set()
-    async for accessory, target, report in _search(account, recent, earliest, now):
+    async for accessory, target, report in _search(account, recent, earliest, now, sweep):
         found.add(target["target_id"])
         yield accessory, target, report
-    pending = []
-    for search, end in sweeps:
-        if search.target["target_id"] not in found:
-            _SWEEP[search.target["target_id"]] = end
-            pending.append(search)
-    async for result in _search(account, pending, earliest, now):
+    pending = [search for search in sweeps if search.target["target_id"] not in found]
+    async for result in _search(account, pending, earliest, now, sweep):
         yield result
 
 
-async def _search(account, searches, earliest, now):
+async def _search(account, searches, earliest, now, sweep):
     pending = deque(searches)
     failure = None
     consecutive_failures = 0
@@ -125,8 +124,12 @@ async def _search(account, searches, earliest, now):
                 # A primary match gives an exact index for safely re-aligning.
                 if key_type == KeyPairType.PRIMARY:
                     search.accessory.update_alignment(report.timestamp, index)
+                    sweep.pop(search.target["target_id"], None)
                 yield search.accessory, search.target, report
             elif search.next_index >= search.earliest_index:
                 pending.append(search)
+            elif search.next_sweep is not None:
+                # Only the last successful page commits this target's progress.
+                sweep[search.target["target_id"]] = search.next_sweep
     if failure is not None:
         raise failure

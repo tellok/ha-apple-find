@@ -282,11 +282,15 @@ async def collect(state, provider, changed, *, on_outcome=None):
         previous_items = {row["target_id"]: row for row in previous.get("devices", [])
                           if previous.get("dsid") == dsid}
         metadata = stored.get("metadata", {})
+        saved_sweep = stored.get("sweep", {})
+        sweep = {}
         catalog = []
         accessories = []
         for mapping in stored["items"]:
             accessory = FindMyAccessory.from_json(mapping)
             target = item_target(dsid, accessory.identifier)
+            if isinstance(saved_sweep, dict) and type(saved_sweep.get(target)) is int:
+                sweep[target] = saved_sweep[target]
             last = previous_items.get(target, {})
             attributes = item_attributes(
                 mapping, metadata.get(accessory.identifier, {}), last.get("attributes", {}),
@@ -311,7 +315,7 @@ async def collect(state, provider, changed, *, on_outcome=None):
             if not publish():
                 continue
             try:
-                async for accessory, row, report in latest_item_reports(account, accessories):
+                async for accessory, row, report in latest_item_reports(account, accessories, sweep=sweep):
                     old = row["position"]
                     if not old or report.timestamp >= datetime.fromisoformat(old["timestamp"]):
                         row["position"] = {
@@ -339,8 +343,13 @@ async def collect(state, provider, changed, *, on_outcome=None):
                     on_outcome(False)
             if publish():
                 aligned = [item.to_json() for item, _ in accessories]
-                if aligned != stored["items"] and read_items(state) == stored:
-                    save_private(state / "item-keys.json", {**stored, "items": aligned})
+                updated = {**stored, "items": aligned}
+                if sweep:
+                    updated["sweep"] = sweep
+                else:
+                    updated.pop("sweep", None)
+                if updated != stored and read_items(state) == stored:
+                    save_private(state / "item-keys.json", updated)
         finally:
             await account.close()
         await asyncio.sleep(POLL_SECONDS)
