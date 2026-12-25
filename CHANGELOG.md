@@ -1,5 +1,12 @@
 # ha-apple-find
 
+## 0.10.5
+
+### Patch Changes
+
+- e25fe2c: Keep the sign-in session open for one additional trusted-device prompt when Apple accepts the code but requests verification again.
+- 0808709: Bound the Find My item report search for items that have not been seen for a long time or never. Each poll searches the newest two weeks of keys and sweeps one older week from the last sighting, instead of deriving and requesting every key since pairing on every poll.
+
 ## 0.10.4
 
 ### Patch Changes
