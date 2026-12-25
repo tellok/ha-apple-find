@@ -278,3 +278,73 @@ def test_sign_in_failure_logs_only_safe_diagnostics(caplog):
         assert asyncio.run(bridge.exchange({"code": "123456"})) == "authorization_failed"
     assert "mobileme_delegate" in caplog.text and "validation_ec" in caplog.text
     assert "secret" not in caplog.text and "123456" not in caplog.text
+
+
+@pytest.mark.parametrize("outcome", ["success", "pending", "changed_account", "missing_token", "missing_ec"])
+def test_worker_handles_one_followup_challenge(monkeypatch, tmp_path, outcome):
+    import io
+    import logging
+    import sys
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from findmy import LocalAnisetteProvider, LoginState
+    from custom_components.apple_find.backend import apple_probe as probe, native_authorization as auth
+
+    account = probe.ResearchAccount(LocalAnisetteProvider())
+    provider = SimpleNamespace(get_headers=AsyncMock(return_value={"X-Mme-Device-Id": "device"}),
+                               _mac_provider=SimpleNamespace(identity={"local_user_uuid": "user"}), to_json=dict)
+    prompts, submissions = [], []
+
+    async def login(username, password):
+        account._password = password
+        return account._set_login_state(LoginState.REQUIRE_2FA, {"adsid": "a", "idms_token": "first"})
+
+    async def prompt():
+        prompts.append(account._login_state_data["idms_token"])
+
+    async def validate(url, headers):
+        submissions.append(headers["security-code"])
+        return SimpleNamespace(ok=True, status_code=200, _content=b"",
+                               plist=lambda: {} if outcome == "missing_ec" else {"ec": 0})
+
+    async def replay():
+        account.last_stage = "grandslam_complete"
+        if len(submissions) == 2 and outcome == "success":
+            return account._set_login_state(LoginState.AUTHENTICATED, {"adsid": "a", "idms_pet": "pet"})
+        return account._set_login_state(LoginState.REQUIRE_2FA, {
+            "adsid": "b" if outcome == "changed_account" else "a",
+            "idms_token": "" if outcome == "missing_token" else "second",
+        })
+
+    account.login = login
+    account.td_2fa_request = prompt
+    account.twofactor_headers = AsyncMock(return_value={})
+    account._gsa_authenticate = replay
+    account._login_mobileme = AsyncMock(return_value=LoginState.LOGGED_IN)
+    account.ids_bootstrap = {}
+    account.to_json = lambda: {"account": {"password": "test"}}
+    monkeypatch.setattr(probe, "PRIVATE", tmp_path)
+    monkeypatch.setattr(probe, "ResearchAccount", lambda _: account)
+    monkeypatch.setattr(probe, "ResearchAnisetteProvider", lambda **_: provider)
+    monkeypatch.setattr(probe, "VerifiedHttpSession", lambda _: SimpleNamespace(get=validate, close=AsyncMock()))
+    monkeypatch.setattr(logging, "disable", lambda *_: None)
+    monkeypatch.setattr(sys, "stdin", io.StringIO(
+        '{"username":"user","password":"test"}\n{"action":"verify","code":"123456"}\n'
+        '{"action":"verify","code":"654321"}\n'))
+    response = tmp_path / "response"
+    with response.open("w") as stream, monkeypatch.context() as patch:
+        patch.setattr(sys, "stdout", stream)
+        asyncio.run(auth.worker())
+    replies = [json.loads(line) for line in response.read_text().splitlines()]
+    followup = outcome in ("success", "pending")
+    assert prompts == (["first", "second"] if followup else ["first"])
+    assert submissions == (["123456", "654321"] if followup else ["123456"])
+    assert [r["status"] for r in replies[:-1]] == ["verification_required"] * len(prompts)
+    if outcome == "success":
+        assert replies[-1]["status"] == "authenticated"
+        account._login_mobileme.assert_awaited_once()
+    else:
+        assert replies[-1]["status"] == "authorization_failed"
+        assert replies[-1]["failure"]["followup_allowed"] is (not followup)
+        account._login_mobileme.assert_not_awaited()
+        assert not (tmp_path / "account.json").exists()

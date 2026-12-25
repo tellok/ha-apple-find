@@ -136,6 +136,7 @@ async def worker():
         if result == LoginState.REQUIRE_2FA:
             await account.td_2fa_request()
             reply("verification_required")
+            allow_followup = True
             while result == LoginState.REQUIRE_2FA:
                 line = await asyncio.to_thread(sys.stdin.readline)
                 if not line:
@@ -146,7 +147,11 @@ async def worker():
                     reply("verification_required")
                     continue
                 try:
-                    result = await account.td_2fa_submit(request.pop("code"))
+                    result = await account.td_2fa_submit(request.pop("code"), allow_followup=allow_followup)
+                    if result == LoginState.REQUIRE_2FA:
+                        allow_followup = False
+                        await account.td_2fa_request()
+                        reply("verification_required")
                 except VerificationCodeRejected:
                     reply("invalid_code")
         if result != LoginState.LOGGED_IN:
