@@ -195,6 +195,11 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 
 class SelectedTracker(CoordinatorEntity, TrackerEntity):
+    @property
+    def force_update(self) -> bool:
+        """Ignore identical coordinator writes. New fixes change last_seen even at rest."""
+        return False
+
     def __init__(self, coordinator, target, name):
         super().__init__(coordinator)
         self.target = target

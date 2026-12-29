@@ -43,6 +43,7 @@ class LocationUpdates:
         self.refreshes = {}
         self.signals = {}
         self.taps = []
+        self.last_tap_read = None
         self.seen_taps = deque(maxlen=128)
         self.device_push_retry = 0.0
         self.next_token_refresh = 0.0
@@ -67,6 +68,7 @@ class LocationUpdates:
             self.device_push_retry = 0.0
             self.token = token
             self.taps.clear()
+            self.last_tap_read = None
             self.seen_taps.clear()
             self.session.context = None
             if token:
@@ -166,7 +168,11 @@ class LocationUpdates:
                 self.seen_taps.append(stamp)
                 self.taps.append(packet)
                 del self.taps[:-128]
-                self.devices.hint(self.devices.targets, BATCH_WINDOW)
+                # A device notification carries a refresh context, not a fix.
+                # Read the first one immediately and coalesce bursts between reads.
+                delay = (0 if self.last_tap_read is None else
+                         max(0, self.last_tap_read + BATCH_WINDOW - monotonic()))
+                self.devices.hint(self.devices.targets, delay)
             return "device_refresh_hint"
         return "fmip_ignored"
 
@@ -250,6 +256,8 @@ class LocationUpdates:
             taps = []
             if locate is None:
                 taps, self.taps = self.taps, []
+                if taps:
+                    self.last_tap_read = started
             token = self.token if monotonic() >= self.device_push_retry else None
             if locate is not None and locate not in self.session.identifiers:
                 await self.session.read(self.provider, http, generation, token)
@@ -461,6 +469,7 @@ class LocationUpdates:
                 self.rows.clear()
                 self.session = devices.DeviceSession()
                 self.taps.clear()
+                self.last_tap_read = None
                 self.seen_taps.clear()
 
     async def refresh(self, target):

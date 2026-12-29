@@ -670,3 +670,27 @@ def test_family_locate_error_does_not_replace_push_session_or_leak_across_accoun
         assert post.await_count == 4
 
     asyncio.run(run())
+
+
+def test_device_push_reads_first_hint_immediately_and_batches_bursts(collector, monkeypatch):
+    now = 100
+    monkeypatch.setattr(polling, "monotonic", lambda: now)
+    monkeypatch.setattr(updates, "monotonic", lambda: now)
+    collector.token = "token"
+    collector.devices.sync(["phone"])
+    collector.devices.started(["phone"])
+
+    def notify(stamp):
+        packet = {"serverContext": {"tapSendContext": "fmipAppRefresh", "tapSendTS": stamp}}
+        collector.notification(DEVICE_FMIP_TOPIC, packet, 9)
+        return collector.devices.deadlines(now)[1]
+
+    assert notify("first") == 0
+    collector.devices.started(["phone"])
+    collector.last_tap_read = now
+    now += 1
+    assert notify("second") == polling.BATCH_WINDOW - 1
+    assert notify("second") == polling.BATCH_WINDOW - 1
+    assert len(collector.taps) == 2
+    collector.devices.retry_at = now + 60
+    assert notify("third") == 60
