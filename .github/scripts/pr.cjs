@@ -22,7 +22,7 @@ async function resolvePR(github, context, core) {
     base: event.pull_request.base.sha,
     target: event.pull_request.base.ref,
   };
-  if (!/^[1-9][0-9]*$/.test(request.pr) || !SHA.test(request.head) || !SHA.test(request.base)) {
+  if (!/^[1-9][0-9]*$/.test(request.pr) || !request.target || !SHA.test(request.head) || !SHA.test(request.base)) {
     throw new Error("Invalid PR validation identity");
   }
 
@@ -33,16 +33,23 @@ async function resolvePR(github, context, core) {
   }
   for (let attempt = 0; attempt < (fresh ? 12 : 1); attempt++) {
     const { data: pr } = await github.rest.pulls.get({ ...repo, pull_number: Number(request.pr) });
-    const { data: ref } = await github.rest.git.getRef({ ...repo, ref: `heads/${pr.base.ref}` });
-    const sameIdentity = pr.state === "open"
-      && pr.base.repo.full_name === repository
-      && pr.base.ref === request.target
-      && pr.head.sha === request.head
-      && ref.object.sha === request.base;
-    if (!sameIdentity) throw new Error("PR source or target changed before validation could finish");
-    if (fresh && !sameRepository(pr, repository)) {
+    if (pr.base.repo.full_name !== repository || (fresh && !sameRepository(pr, repository))) {
       throw new Error("Fork PRs must run under GitHub's native workflow approval");
     }
+    if (!SHA.test(pr.head.sha) || !["open", "closed"].includes(pr.state)) {
+      throw new Error("Incomplete PR identity");
+    }
+    const stale = reason => {
+      core.notice(`PR #${request.pr} superseded (${reason}). Discarding this run.`);
+      core.setOutput("stale", "true");
+      return null;
+    };
+    if (pr.state === "closed") return stale("closed");
+    if (pr.base.ref !== request.target) return stale("retargeted");
+    if (pr.head.sha !== request.head) return stale("source advanced");
+    const { data: ref } = await github.rest.git.getRef({ ...repo, ref: `heads/${pr.base.ref}` });
+    if (!SHA.test(ref.object.sha)) throw new Error("Invalid target SHA");
+    if (ref.object.sha !== request.base) return stale("target advanced");
     const merge = fresh ? pr.merge_commit_sha : context.sha;
     if (merge && pr.mergeable !== false) {
       const { data: commit } = await github.rest.git.getCommit({ ...repo, commit_sha: merge });
@@ -82,7 +89,7 @@ async function dispatchRefreshes(github, context, core) {
         ...repo, ref: pr.merge_commit_sha, check_name: "Validate integration", per_page: 100,
       });
       if (checks.some(check => check.app?.slug === "github-actions"
-        && !["cancelled", "skipped", "stale"].includes(check.conclusion))) continue;
+        && check.conclusion === "success")) continue;
     }
     await github.rest.actions.createWorkflowDispatch({
       ...repo, workflow_id: "validate.yml", ref: repository.default_branch,
