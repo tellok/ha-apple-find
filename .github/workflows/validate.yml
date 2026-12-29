@@ -30,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
+      stale: ${{ steps.pr.outputs.stale }}
       merge: ${{ steps.pr.outputs.merge }}
       version: ${{ steps.pr.outputs.version }}
       head: ${{ steps.pr.outputs.head }}
@@ -51,8 +52,12 @@ jobs:
   validate:
     name: Validate integration
     needs: resolve
+    if: needs.resolve.outputs.stale != 'true' && ((github.event_name != 'pull_request' && inputs.pr == '') || needs.resolve.outputs.merge != '')
+    outputs:
+      stale: ${{ steps.current.outputs.stale }}
     concurrency:
-      group: validate-${{ github.event.pull_request.number || inputs.pr || github.ref }}
+      # A late refresh must never evict a newer head/base pair or a native run.
+      group: validate-${{ github.event_name }}-${{ github.event.pull_request.number || inputs.pr || github.ref }}-${{ needs.resolve.outputs.merge }}
       cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -72,6 +77,9 @@ jobs:
             echo "::error::Validation workflow changed in the PR merge. Trigger a native pull_request run to use the merged workflow."
             exit 1
           fi
+      - name: Test PR validation controls
+        if: needs.resolve.outputs.version != 'true'
+        run: node --test .github/scripts/pr.test.cjs
       - uses: ./.github/actions/integration-check
         if: needs.resolve.outputs.version != 'true'
       - name: Verify version and Changeset consumption
@@ -106,6 +114,7 @@ jobs:
           fi
 
       - name: Confirm the native PR merge is still current
+        id: current
         if: "!cancelled() && github.event_name == 'pull_request'"
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
@@ -116,6 +125,8 @@ jobs:
     name: Confirm PR validation
     if: "!cancelled() && github.event_name == 'workflow_dispatch' && needs.resolve.outputs.merge != '' && needs.validate.result != 'cancelled'"
     needs: [resolve, validate]
+    outputs:
+      stale: ${{ steps.publish.outputs.stale }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -128,6 +139,7 @@ jobs:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
       - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        id: publish
         env:
           VERIFIED_MERGE: ${{ needs.resolve.outputs.merge }}
           VALIDATION_RESULT: ${{ needs.validate.result }}
@@ -135,6 +147,7 @@ jobs:
         with:
           script: |
             const merge = await require('./.github/scripts/pr.cjs').resolvePR(github, context, core);
+            if (merge === null) return;
             if (merge !== process.env.VERIFIED_MERGE) throw new Error('Merge identity changed during validation');
             const passed = process.env.VALIDATION_RESULT === 'success';
             await github.rest.repos.createCommitStatus({
@@ -144,3 +157,24 @@ jobs:
               target_url: process.env.RUN_URL,
             });
             if (!passed) core.setFailed('PR validation did not pass');
+
+  cancel-stale:
+    name: Cancel superseded validation
+    needs: [resolve, validate, report]
+    if: >-
+      !cancelled() &&
+      (needs.resolve.outputs.stale == 'true' || needs.validate.outputs.stale == 'true' || needs.report.outputs.stale == 'true') &&
+      (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      # Never check out PR code or accept a run ID from the caller.
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            await github.rest.actions.cancelWorkflowRun({ ...context.repo, run_id: context.runId });
+            // Cancellation is asynchronous. Keep this cancellable step alive until acknowledged.
+            await new Promise(resolve => setTimeout(resolve, 60000));
+            core.setFailed('Timed out waiting for cancellation');

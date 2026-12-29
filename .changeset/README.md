@@ -22,6 +22,15 @@ a source update, they need a fresh native PR event so GitHub can apply that
 approval policy. On a managed version PR, `[skip prettier]` in the head
 commit message skips only the formatting check for that commit.
 
+The workflow checks the PR identity before testing and again before reporting.
+If the PR closes or its source or target changes, a separate job cancels
+the superseded run in this repository. It has no checkout and can only
+request cancellation of its own run ID. Fork runs have read-only tokens
+and discard obsolete results without requesting cancellation.
+API errors, conflicts and unverifiable merge parents fail validation.
+A branch push alone does not validate a PR merge.
+
+Run `node --test .github/scripts/pr.test.cjs` to check these rules locally.
 Ordinary integration checks run HACS, hassfest and the Python test suite
 using `research/Dockerfile`. **Release integration** scans each normal push
 to `main` for a change to `.changeset/release.json` on the first-parent
