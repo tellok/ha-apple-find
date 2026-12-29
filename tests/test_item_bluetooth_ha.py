@@ -51,7 +51,7 @@ def test_passive_items(tmp_path, monkeypatch):
             )
 
         tasks, cleanup = [], []
-        entry = SimpleNamespace(async_on_unload=cleanup.append,
+        entry = SimpleNamespace(entry_id="test", async_on_unload=cleanup.append,
                                 async_create_background_task=lambda h, coro, n: tasks.append(coro))
         position = Position("item:one", 20, 20, 5, clock - timedelta(hours=7))
         device = NativeDevice("Bag", position, False)
@@ -137,29 +137,66 @@ def test_passive_items(tmp_path, monkeypatch):
         scanners.clear()
         await observer.refresh(clock)
         assert not observer.unsub and not observer.candidates
-        assert "bluetooth_last_seen" not in state().attributes
+        assert state().attributes["bluetooth_last_seen"] == seen_at
+        assert state().attributes["location_source"] == "cloud"
         scanners.append(remote)
         await observer.refresh(clock)
         clock += timedelta(minutes=5)
         manager.scanner_adv_received(packet("proxy", status=33))
         assert "bluetooth_last_seen" in state().attributes
-        assert state().state == "not_home"  # unknown proxy could be off-site
+        assert state().state == "home"  # first packet, no local adapter or home fix
+        assert state().attributes["location_source"] == "bluetooth"
         scanners.append(local)
         await observer.refresh(clock)
         manager.scanner_adv_received(packet("board", status=33))
         await observer.refresh(clock)
         assert state().state == "home"
+        clock += timedelta(minutes=2)
+        manager.scanner_adv_received(packet("proxy", status=34))
+        await observer.refresh(clock)
+        latest = clock.isoformat()
+        assert state().attributes["bluetooth_last_seen"] == latest
+        remote.scanning = False
+        clock += timedelta(seconds=65)
+        await observer.refresh(clock)
+        assert state().attributes["bluetooth_last_seen"] == latest
+        scanners.remove(remote)
+        await observer.refresh(clock)
+        assert state().attributes["bluetooth_last_seen"] == latest
+        assert observer.observation("item:one")[1]
+        remote = Mock(spec=bluetooth.BaseHaRemoteScanner, source="proxy", scanning=True)
+        scanners.append(remote)
         scanners.remove(local)
         await observer.refresh(clock)
-        assert state().state == "home"  # confirmed home proxy remains
+        assert state().state == "home"
         scanners.clear()
         await observer.refresh(clock)
-        assert state().state == "not_home"
+        assert state().state == "home"
+        assert state().attributes["bluetooth_last_seen"] == latest
         scanners.append(remote)
         await observer.refresh(clock)
         clock += timedelta(minutes=1)
-        manager.scanner_adv_received(packet("proxy", status=34))
-        assert state().state == "not_home"  # reconnect clears the proxy's home association
+        manager.scanner_adv_received(packet("proxy", status=36))
+        await observer.refresh(clock)
+        assert state().state == "home"
+        assert state().attributes["bluetooth_last_seen"] == clock.isoformat()
+        # Restart with only a proxy. Ignore cached sightings until a fresh packet arrives.
+        restarted = item_bluetooth.ItemBluetooth(hass, entry, items)
+        await tasks.pop()
+        assert restarted.observation("item:one") == (None, False)
+        clock += timedelta(seconds=5)
+        restarted._observe(packet("proxy"))
+        assert restarted.observation("item:one")[1]
+        restarted.stop()
+        # A newer away fix applies to the item without disabling its receiver.
+        items.data["item:one"] = replace(device, position=replace(position, timestamp=clock))
+        await observer.refresh(clock)
+        tracker._handle_coordinator_update()
+        assert state().state == "not_home"
+        clock += timedelta(minutes=2)
+        manager.scanner_adv_received(packet("proxy", status=37))
+        await observer.refresh(clock)
+        assert state().state == "home"
         delayed_time = clock - timedelta(seconds=30)
         clock += timedelta(minutes=15)
         manager.scanner_adv_received(packet("proxy", status=35))
