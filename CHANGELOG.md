@@ -1,5 +1,15 @@
 # ha-apple-find
 
+## 0.11.0
+
+### Minor Changes
+
+- 099d552: Use the first matching advertisement from any registered Home Assistant Bluetooth proxy to detect items at home. Keep the latest Bluetooth timestamp across scan pauses and reconnects. Proxies at other properties can now cause items detected there to appear at home.
+
+### Patch Changes
+
+- f44a2a4: Schedule an immediate refresh on the first device push and batch follow-up notifications within three seconds. Avoid forcing duplicate Home Assistant tracker state changes while preserving new timestamps for stationary devices.
+
 ## 0.10.5
 
 ### Patch Changes
