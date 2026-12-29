@@ -102,9 +102,11 @@ flowchart TD
 
 ## Test
 
+The CI image includes Home Assistant Core and its Bluetooth dependencies. The tests simulate advertisements and require no Bluetooth hardware.
+
 ```sh
-docker build -f research/Dockerfile -t findmy-people-research:local .
-docker run --rm -v "$PWD:/workspace:ro" findmy-people-research:local python -m pytest -q -p no:cacheprovider
+docker build -f .github/actions/integration-check/Dockerfile -t apple-find-tests:local .
+docker run --rm -v "$PWD:/workspace:ro" apple-find-tests:local python -m pytest -q -rs -p no:cacheprovider
 ```
 
 See the [Changesets and release workflow](.changeset/README.md) for versioned changes.
