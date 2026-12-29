@@ -32,7 +32,7 @@ A branch push alone does not validate a PR merge.
 
 Run `node --test .github/scripts/pr.test.cjs` to check these rules locally.
 Ordinary integration checks run HACS, hassfest and the Python test suite
-using `research/Dockerfile`. **Release integration** scans each normal push
+using `.github/actions/integration-check/Dockerfile`. **Release integration** scans each normal push
 to `main` for a change to `.changeset/release.json` on the first-parent
 history. If the record is unchanged, release checks and publishing are
 skipped. Otherwise, the workflow verifies the managed version PR and runs
