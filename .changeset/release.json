@@ -1,13 +1,13 @@
 {
   "unit": "ha-apple-find",
-  "base": "acc8be498a281b08387ac11e0155447d5fe10c20",
-  "old": "0.10.4",
-  "new": "0.10.5",
-  "bump": "patch",
-  "tag": "v0.10.5",
+  "base": "56ecf51c1f4a4a6890f6acd8cfd64778e36d1456",
+  "old": "0.10.5",
+  "new": "0.11.0",
+  "bump": "minor",
+  "tag": "v0.11.0",
   "asset": "apple_find.zip",
   "changesets": {
-    ".changeset/followup-apple-verification.md": "95926118df4211b6867b8998f3cd3fd646988961",
-    ".changeset/item-search-window.md": "5b7c810bafa6eae4fe35ed6f7b28cb4dc8a715a3"
+    ".changeset/home-bluetooth-proxies.md": "a6fad5745187e1d9279f33b3e4af32a9f8436a2c",
+    ".changeset/immediate-device-refresh.md": "ad7d700502482bd9844051025b6d9465f6048342"
   }
 }
