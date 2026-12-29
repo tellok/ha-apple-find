@@ -1,5 +1,6 @@
 """Check HA tracker state from saved fixes after the freshness window."""
 
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 import json
 from types import SimpleNamespace
@@ -33,10 +34,17 @@ def test_saved_device_me_and_contact_keep_original_sample(tmp_path):
         device_tracker.OwnLocationTracker(people, "me", None),
         device_tracker.SharedContactTracker(people, "contact:one", "One"),
     ):
+        assert tracker.force_update is False
         assert tracker.available
         assert (tracker.latitude, tracker.longitude) == (1, 2)
         assert tracker.extra_state_attributes["last_seen"] == when.isoformat()
         assert tracker.extra_state_attributes["position_stale"] is True
+
+    me = device_tracker.OwnLocationTracker(people, "me", None)
+    original = me.extra_state_attributes
+    later = when + timedelta(seconds=5)
+    people.data["me"] = (None, replace(phone.position, timestamp=later), "device:one")
+    assert me.extra_state_attributes == {**original, "last_seen": later.isoformat()}
 
     with pytest.raises(ValueError):
         device_tracker.read_positions(path, {"friend:other"})
