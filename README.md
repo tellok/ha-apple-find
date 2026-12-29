@@ -131,7 +131,7 @@ The device page also shows a **Battery** sensor when Apple reports its charge le
 
 Apple Find automatically listens for your authorized items through Home Assistant's existing Bluetooth adapters and proxies. You don't need to enter a MAC address, pair the tag again, or install another integration. Apple Find uses passive observations and keeps checking Apple's network for reports. Without a working receiver, items continue to use cloud locations.
 
-A matching advertisement on a local adapter can put the tracker in `zone.home` before Apple reports the move. Apple Find assumes the HA host is at home. A remote receiver such as an ESPHome Bluetooth Proxy can also establish presence once it sees the same item within two minutes of a local detection or a cloud fix at home. Until then, the proxy provides Bluetooth diagnostics only. Apple Find learns this association in memory and forgets it when the receiver disconnects.
+Apple Find assumes that all Bluetooth adapters and proxies registered with Home Assistant are at home. The first matching advertisement from any receiver can place an item in `zone.home` before Apple reports the move. If a proxy is installed at another property, items detected there may appear at home.
 
 For items, `last_seen` is the observation time of the displayed state. Check `location_source` to see whether it came from `bluetooth` or `cloud`. The individual timestamps remain available as `bluetooth_last_seen` and `cloud_last_seen`. A Bluetooth sighting also supplies `bluetooth_rssi` and a zone, without adding a GPS point to your history.
 
