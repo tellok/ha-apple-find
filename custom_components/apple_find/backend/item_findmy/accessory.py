@@ -9,6 +9,7 @@ from __future__ import annotations
 import bisect
 import logging
 from abc import ABC, abstractmethod
+from collections import OrderedDict
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import TYPE_CHECKING, Literal, TypedDict, overload
@@ -25,6 +26,8 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 logger = logging.getLogger(__name__)
+
+PRIMARY_INDICES_PER_SECONDARY = 96
 
 
 def _extract_serial_from_stable_id(stable: list[str] | None) -> str | None:
@@ -462,7 +465,7 @@ class FindMyAccessory(RollingKeyPairSource, util.abc.Serializable[FindMyAccessor
     def _secondary_keys_at(self, ind: int) -> tuple[KeyPair, KeyPair]:
         """Get possible secondary keys at a certain primary index."""
         # when the accessory has been rebooted, it will use the following secondary key
-        key_1 = self._secondary_gen[ind // 96 + 1]
+        key_1 = self._secondary_gen[ind // PRIMARY_INDICES_PER_SECONDARY + 1]
 
         # in some cases, the secondary index may not be at primary_ind // 96 + 1, but at +2 instead.
         # example: if we paired at 3:00 am, the first secondary key will be used until 4:00 am,
@@ -471,7 +474,7 @@ class FindMyAccessory(RollingKeyPairSource, util.abc.Serializable[FindMyAccessor
         # however, since we don't know the exact index rollover pattern, we just take a guess here
         # and return both keys. for alignment, it's better to underestimate progression of the index
         # than to overestimate it.
-        key_2 = self._secondary_gen[ind // 96 + 2]
+        key_2 = self._secondary_gen[ind // PRIMARY_INDICES_PER_SECONDARY + 2]
 
         return key_1, key_2
 
@@ -482,6 +485,49 @@ class FindMyAccessory(RollingKeyPairSource, util.abc.Serializable[FindMyAccessor
             return set()
 
         return {self._primary_key_at(ind), *self._secondary_keys_at(ind)}
+
+    def prepare_recent_window(self, high: int) -> None:
+        """Position both fine caches for the entire recent search."""
+        self._primary_gen.prepare_recent_window(high)
+        self._secondary_gen.prepare_recent_window(high // PRIMARY_INDICES_PER_SECONDARY + 2)
+
+    def lookup_hashes_in_range(
+        self,
+        start: int,
+        end: int,
+        *,
+        is_sweep: bool = False,
+        span_targets: set[int] | None = None,
+        span_anchors: dict[int, bytes] | None = None,
+    ) -> tuple[dict[int, str], dict[int, str]]:
+        """Return each generator's request hashes for a closed primary range."""
+        return (
+            self._primary_gen.hashed_keys_in_range(
+                start, end, is_sweep=is_sweep, span_targets=span_targets, span_anchors=span_anchors,
+            ),
+            self._secondary_gen.hashed_keys_in_range(
+                start // PRIMARY_INDICES_PER_SECONDARY + 1,
+                end // PRIMARY_INDICES_PER_SECONDARY + 2,
+                is_sweep=is_sweep,
+            ),
+        )
+
+    def keypair_for(
+        self,
+        key_type: KeyPairType,
+        key_index: int,
+        *,
+        is_sweep: bool = False,
+        span_anchors: dict[int, bytes] | None = None,
+    ) -> KeyPair:
+        """Resolve a match using its owning generator and search phase."""
+        if key_type == KeyPairType.PRIMARY:
+            return self._primary_gen.keypair_at(
+                key_index, is_sweep=is_sweep, span_anchors=span_anchors,
+            )
+        if key_type == KeyPairType.SECONDARY:
+            return self._secondary_gen.keypair_at(key_index, is_sweep=is_sweep)
+        raise ValueError("Expected a primary or secondary key")
 
     @classmethod
     def from_plist(
@@ -622,25 +668,17 @@ class _CacheTier:
     """Configuration for a cache tier."""
 
     interval: int  # Cache every n'th key
-    max_size: int | None  # Maximum number of keys to cache in this tier (None = unlimited)
+    max_size: int  # Maximum number of keys to cache in this tier
 
 
 class _AccessoryKeyGenerator(KeyGenerator[KeyPair]):
     """KeyPair generator. Uses the same algorithm internally as FindMy accessories do."""
 
-    # Define cache tiers: (interval, max_size)
-    # Tier 1: Cache every 4th key (1 hour), keep up to 672 keys (2 weeks at 15min intervals)
-    # Tier 2: Cache every 672nd key (1 week), unlimited
-    _CACHE_TIERS = (
-        _CacheTier(interval=4, max_size=672),
-        _CacheTier(interval=672, max_size=None),
-    )
-
     def __init__(
         self,
         master_key: bytes,
         initial_sk: bytes,
-        key_type: KeyPairType = KeyPairType.UNKNOWN,
+        key_type: KeyPairType,
     ) -> None:
         """
         Initialize the key generator.
@@ -660,9 +698,16 @@ class _AccessoryKeyGenerator(KeyGenerator[KeyPair]):
         self._initial_sk = initial_sk
         self._key_type = key_type
 
-        # Multi-tier cache: dict + sorted indices per tier
-        self._sk_caches: list[dict[int, bytes]] = [{} for _ in self._CACHE_TIERS]
-        self._cache_indices: list[list[int]] = [[] for _ in self._CACHE_TIERS]
+        secondary = key_type == KeyPairType.SECONDARY
+        self._tier0 = _CacheTier(interval=4, max_size=64 if secondary else 384)
+        self._tier1 = _CacheTier(interval=64 if secondary else 672, max_size=64 if secondary else 260)
+        self._tier1_interval = self._tier1.interval
+        self._hash_capacity = 64 if secondary else 1536
+        self._hash_cache: OrderedDict[int, str] = OrderedDict()
+        self._hash_evictions = 0
+        self._sk_caches: tuple[dict[int, bytes], dict[int, bytes]] = ({}, {})
+        self._cache_indices: tuple[list[int], list[int]] = ([], [])
+        self._recent_window_end: int | None = None
 
         self._iter_ind = 0
 
@@ -681,75 +726,182 @@ class _AccessoryKeyGenerator(KeyGenerator[KeyPair]):
         """The type of key this generator produces."""
         return self._key_type
 
-    def _find_best_cached_sk(self, ind: int) -> tuple[int, bytes]:
-        """Find the largest cached index smaller than ind across all tiers."""
+    def prepare_recent_window(self, window_end: int) -> None:
+        """Discard stale high entries when the recent window moves backward."""
+        fine = self._sk_caches[0]
+        indices = self._cache_indices[0]
+        cutoff = bisect.bisect_right(indices, window_end)
+        for ind in indices[cutoff:]:
+            del fine[ind]
+        del indices[cutoff:]
+
+        previous_end = self._recent_window_end
+        if previous_end is None or window_end < previous_end:
+            for ind in [ind for ind in self._hash_cache if ind > window_end]:
+                del self._hash_cache[ind]
+        self._recent_window_end = window_end
+
+    def _find_best_cached_sk(
+        self, ind: int, span_anchors: dict[int, bytes] | None = None,
+    ) -> tuple[int, bytes]:
+        """Find the nearest legal anchor, including an exact match."""
         best_ind = 0
         best_sk = self._initial_sk
 
+        if span_anchors is not None:
+            for cached_ind, cached_sk in span_anchors.items():
+                if best_ind < cached_ind <= ind:
+                    best_ind, best_sk = cached_ind, cached_sk
+
         for indices, cache in zip(self._cache_indices, self._sk_caches, strict=True):
-            if not indices:
-                continue
-
-            # Use bisect to find the largest index < ind in O(log n)
+            exact = cache.get(ind)
+            if exact is not None:
+                return ind, exact
             pos = bisect.bisect_left(indices, ind)
-            if pos == 0:  # No cached index less than ind
-                continue
-
-            cached_ind = indices[pos - 1]
-            if cached_ind > best_ind:
-                best_ind = cached_ind
-                best_sk = cache[cached_ind]
+            if pos and indices[pos - 1] > best_ind:
+                best_ind = indices[pos - 1]
+                best_sk = cache[best_ind]
 
         return best_ind, best_sk
 
-    def _update_caches(self, ind: int, sk: bytes) -> None:
-        """Update all applicable cache tiers with the computed key."""
-        for tier_idx, tier in enumerate(self._CACHE_TIERS):
-            if ind % tier.interval != 0:
-                continue
+    def _store_tier0(self, ind: int, sk: bytes) -> None:
+        cache, indices = self._sk_caches[0], self._cache_indices[0]
+        if ind in cache:
+            return
+        if len(cache) == self._tier0.max_size:
+            if ind < indices[0]:
+                return
+            del cache[indices.pop(0)]
+        cache[ind] = sk
+        bisect.insort(indices, ind)
 
-            cache = self._sk_caches[tier_idx]
-            indices = self._cache_indices[tier_idx]
+    def _dilute_tier1(self) -> None:
+        cache, indices = self._sk_caches[1], self._cache_indices[1]
+        self._tier1_interval *= 2
+        removed = [ind for ind in indices if ind % self._tier1_interval]
+        for ind in removed:
+            del cache[ind]
+        indices[:] = [ind for ind in indices if ind in cache]
 
-            # Add to cache if not already present
-            if ind in cache:
-                continue
+    def _store_tier1(self, ind: int, sk: bytes) -> None:
+        cache, indices = self._sk_caches[1], self._cache_indices[1]
+        if ind in cache:
+            return
+        if len(cache) == self._tier1.max_size:
+            self._dilute_tier1()
+        if ind % self._tier1_interval == 0:
             cache[ind] = sk
             bisect.insort(indices, ind)
 
-            # Evict if cache exceeds size limit
-            if tier.max_size is not None and len(cache) > tier.max_size:
-                # If adding a historical key, evict smallest index
-                # If adding a future key, evict largest
-                evict_ind = indices.pop(0 if indices and ind > indices[0] else -1)
+    def _advance_sk(
+        self,
+        cur_ind: int,
+        cur_sk: bytes,
+        target_ind: int,
+        *,
+        is_sweep: bool,
+        window_end: int,
+        span_anchors: dict[int, bytes] | None = None,
+        span_targets: set[int] | None = None,
+    ) -> bytes:
+        fine_interval = self._tier0.interval
+        fine_start = window_end - self._tier0.max_size * fine_interval
+        for ind in range(cur_ind + 1, target_ind + 1):
+            cur_sk = crypto.x963_kdf(cur_sk, b"update", 32)
+            if ind % self._tier1_interval == 0:
+                self._store_tier1(ind, cur_sk)
+            if not is_sweep and fine_start < ind <= window_end and ind % fine_interval == 0:
+                self._store_tier0(ind, cur_sk)
+            if span_targets is not None and span_anchors is not None and ind in span_targets:
+                span_anchors[ind] = cur_sk
+        return cur_sk
 
-                del cache[evict_ind]
-
-    def _get_sk(self, ind: int) -> bytes:
+    def _get_sk(
+        self,
+        ind: int,
+        *,
+        is_sweep: bool = False,
+        span_anchors: dict[int, bytes] | None = None,
+    ) -> bytes:
         if ind < 0:
             msg = "The key index must be non-negative"
             raise ValueError(msg)
 
-        # Check all caches for exact match
-        for cache in self._sk_caches:
-            cached_sk = cache.get(ind)
-            if cached_sk is not None:
-                return cached_sk
+        start_ind, sk = self._find_best_cached_sk(ind, span_anchors)
+        if start_ind == ind:
+            return sk
+        window_end = self._recent_window_end
+        return self._advance_sk(
+            start_ind, sk, ind, is_sweep=is_sweep, window_end=ind if window_end is None else window_end,
+            span_anchors=span_anchors,
+        )
 
-        # Find best starting point across all tiers
-        start_ind, cur_sk = self._find_best_cached_sk(ind)
+    def _cached_hash(self, ind: int, *, is_sweep: bool) -> str | None:
+        hashed = self._hash_cache.get(ind)
+        if hashed is not None and (not is_sweep or self._key_type == KeyPairType.SECONDARY):
+            self._hash_cache.move_to_end(ind)
+        return hashed
 
-        # Compute from best cached position to target
-        for cur_ind in range(start_ind + 1, ind + 1):
-            cur_sk = crypto.x963_kdf(cur_sk, b"update", 32)
-            self._update_caches(cur_ind, cur_sk)
+    def _store_hash(self, ind: int, hashed: str) -> None:
+        cache = self._hash_cache
+        cache[ind] = hashed
+        if len(cache) > self._hash_capacity:
+            cache.popitem(last=False)
+            self._hash_evictions += 1
+            if self._hash_evictions == self._hash_capacity // 4:
+                # Rebuild in LRU order before deleted slots grow the backing table.
+                entries = dict(cache)
+                cache.clear()
+                cache.update(entries)
+                self._hash_evictions = 0
 
-        return cur_sk
+    def hashed_keys_in_range(
+        self,
+        start: int,
+        end: int,
+        *,
+        is_sweep: bool = False,
+        span_targets: set[int] | None = None,
+        span_anchors: dict[int, bytes] | None = None,
+    ) -> dict[int, str]:
+        """Walk missing hashes in increasing index order."""
+        hashes = {}
+        cur_ind, cur_sk = 0, self._initial_sk
+        window_end = end if self._recent_window_end is None else self._recent_window_end
+        store_hashes = not is_sweep or self._key_type == KeyPairType.SECONDARY
+        for ind in range(start, end + 1):
+            hashed = self._cached_hash(ind, is_sweep=is_sweep)
+            if hashed is None:
+                # If intervening hashes were cached, there may be a closer SK anchor.
+                if ind > cur_ind + 1:
+                    anchor_ind, anchor_sk = self._find_best_cached_sk(ind, span_anchors)
+                    if anchor_ind > cur_ind:
+                        cur_ind, cur_sk = anchor_ind, anchor_sk
+                cur_sk = self._advance_sk(
+                    cur_ind, cur_sk, ind, is_sweep=is_sweep, window_end=window_end,
+                    span_anchors=span_anchors, span_targets=span_targets,
+                )
+                cur_ind = ind
+                hashed = self._keypair_from_sk(cur_sk).hashed_adv_key_b64
+                if store_hashes:
+                    self._store_hash(ind, hashed)
+            hashes[ind] = hashed
+        return hashes
+
+    def _keypair_from_sk(self, sk: bytes) -> KeyPair:
+        return KeyPair(crypto.derive_ps_key(self._master_key, sk), self._key_type)
+
+    def keypair_at(
+        self,
+        ind: int,
+        *,
+        is_sweep: bool = False,
+        span_anchors: dict[int, bytes] | None = None,
+    ) -> KeyPair:
+        return self._keypair_from_sk(self._get_sk(ind, is_sweep=is_sweep, span_anchors=span_anchors))
 
     def _get_keypair(self, ind: int) -> KeyPair:
-        sk = self._get_sk(ind)
-        privkey = crypto.derive_ps_key(self._master_key, sk)
-        return KeyPair(privkey, self._key_type)
+        return self.keypair_at(ind)
 
     def _generate_keys(self, start: int, stop: int | None) -> Generator[KeyPair, None, None]:
         ind = start
