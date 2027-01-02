@@ -21,7 +21,7 @@ Apple Find is a custom integration for Home Assistant Core. Its People and Devic
 
   [View an example driving route](docs/images/apple-find-driving-route.png). Place and tracker labels were changed for privacy.
 
-**What sets Apple Find apart**
+**Highlights Compared to Other iCloud Find My Integrations**
 
 - **People, devices, AirTags, and compatible third-party accessories in one integration.**
   - See friends who share their location with you, even outside Family Sharing. They don't need to install another app or give you their Apple Account password. This requires an existing Find My People registration, as noted above.
