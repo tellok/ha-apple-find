@@ -1,5 +1,12 @@
 # ha-apple-find
 
+## 0.11.1
+
+### Patch Changes
+
+- 56e1d39: Add regression tests for Find My item polling in GitHub Actions. Check that polling results stay consistent and compare CPU time against a baseline on the same runner with a 15% regression threshold.
+- 56e1d39: Reduce CPU usage when polling Find My items by reusing cached keys across polls, batching hash lookups, and resolving keys only for matching reports.
+
 ## 0.11.0
 
 ### Minor Changes
