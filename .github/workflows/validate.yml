@@ -60,7 +60,7 @@ jobs:
       group: validate-${{ github.event_name }}-${{ github.event.pull_request.number || inputs.pr || github.ref }}-${{ needs.resolve.outputs.merge }}
       cancel-in-progress: true
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: ${{ needs.resolve.outputs.version == 'true' && 15 || 25 }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -79,9 +79,35 @@ jobs:
           fi
       - name: Test PR validation controls
         if: needs.resolve.outputs.version != 'true'
-        run: node --test .github/scripts/pr.test.cjs
+        run: node --test .github/scripts/pr.test.cjs .github/scripts/item-polling-workflow.test.cjs
       - uses: ./.github/actions/integration-check
         if: needs.resolve.outputs.version != 'true'
+        with:
+          require-item-polling: 'true'
+      - name: Check item polling against the event baseline
+        id: polling
+        if: needs.resolve.outputs.version != 'true'
+        timeout-minutes: 14
+        env:
+          RESOLVED_BASE: ${{ needs.resolve.outputs.base }}
+          RESOLVED_HEAD: ${{ needs.resolve.outputs.head }}
+          RESOLVED_MERGE: ${{ needs.resolve.outputs.merge }}
+          RESOLVED_VERSION: ${{ needs.resolve.outputs.version }}
+        run: python3 -B .github/scripts/item_polling_ci.py run
+      - name: Collect item polling evidence
+        if: "!cancelled() && (steps.polling.outcome == 'success' || steps.polling.outcome == 'failure')"
+        run: python3 -B .github/scripts/item_polling_ci.py collect
+      - name: Upload item polling evidence
+        if: "!cancelled() && (steps.polling.outcome == 'success' || steps.polling.outcome == 'failure')"
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: item-polling-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/item-polling-upload/result.json
+            ${{ runner.temp }}/item-polling-upload/regression.json
+            ${{ runner.temp }}/item-polling-upload/summary.md
+          if-no-files-found: error
+          retention-days: 7
       - name: Verify version and Changeset consumption
         if: needs.resolve.outputs.version == 'true'
         env:

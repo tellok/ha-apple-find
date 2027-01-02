@@ -11,6 +11,7 @@ from collections import Counter, OrderedDict
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from fractions import Fraction
 import gc
 from hashlib import sha256
 import importlib
@@ -20,6 +21,7 @@ import logging
 import os
 from pathlib import Path
 import platform
+import re
 import resource
 import shutil
 import statistics
@@ -35,6 +37,7 @@ import weakref
 
 
 BASELINE_SHA = "4e7cd8ce97bc81fde4a4e9542b767aafc3df0852"
+PERF_BASE_SHA = "5fe5c80111170170799cf32388f3af9888901d3b"
 T0 = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)
 POLL_SCENARIOS = ("s1", "s2", "s3a", "s3b")
 MEMORY_SCENARIOS = ("s_mix6", "s4a_cap", "s4a_steady", "s4b", "s4c")
@@ -44,6 +47,17 @@ CAPS = {"primary": (384, 260, 1536), "secondary": (64, 64, 64)}
 REVISIT = (500, 2200, 175500, 406700)
 PACKAGE = "custom_components.apple_find.backend"
 SCRIPT = Path(__file__).resolve()
+POLICY = SCRIPT.with_name("item_polling_policy.json")
+ENVIRONMENT_PROBE = Path("/opt/apple-find/environment.py")
+MULTIPLIERS = (1, 2, 4, 8)
+TIMED_SCENARIOS = ("s2", "s3a")
+THRESHOLD = Fraction("1.15")
+MIN_SAMPLE_NS = 5_000_000
+WORKER_SECONDS = 120
+DRIVER_SECONDS = 720
+BLOCK_ORDER = ("ABBA", "BAAB") * 3
+MAX_BLOCKS = 8
+COMPARABLE_COUNTS = ("sk_kdf_calls", "diversify_kdf_calls", "ec_derive_calls", "keypair_resolve_calls")
 COUNT_FIELDS = (
     "from_json_calls", "sk_kdf_calls", "diversify_kdf_calls", "ec_derive_calls",
     "cache_hash_hits", "cache_hash_misses", "cache_sk_exact_hits", "cache_sk_anchor_hits",
@@ -56,6 +70,12 @@ class CheckFailed(Exception):
     """An error code safe to include in an evidence file."""
 
 
+class GateFailure(CheckFailed):
+    def __init__(self, status, reason):
+        super().__init__(reason)
+        self.status = status
+
+
 def check(condition, code):
     if not condition:
         raise CheckFailed(code)
@@ -63,6 +83,10 @@ def check(condition, code):
 
 def digest(value):
     return sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def hex_digest(value, length=64):
+    return isinstance(value, str) and re.fullmatch(f"[0-9a-f]{{{length}}}", value) is not None
 
 
 def read_json(path, *, default=None):
@@ -109,13 +133,13 @@ class Item:
         }
 
 
-def workload(scenario):
+def workload(scenario, multiplier=1):
     ages = (8640, 35040, 70080)
     online = [(age, "online") for age in ages]
     absent = [(35040, "empty"), (35040, "unseen"), (70080, "unseen")]
     configurations = {
         "s1": (1, 300, online + absent),
-        "s2": (11, 300, online),
+        "s2": (1 + 10 * multiplier, 300, online),
         "s3a": (11, 300, absent),
         "s3b": (11, 300, [(70080, "downshift")]),
         "s_mix6": (11, 300, online + absent),
@@ -189,6 +213,7 @@ class ObservedDict(dict):
     def __init__(self, initial, counters, container):
         super().__init__(initial)
         self.counters, self.container = counters, container
+        self.activity = Counter()
 
     def __setitem__(self, key, value):
         self.counters["cache_sk_inserts"] += key not in self
@@ -211,6 +236,7 @@ class ObservedDict(dict):
     def evicted(self, count):
         self.counters["cache_sk_evictions"] += count
         self.counters[f"{self.container}_evict"] += count
+        self.activity["evictions"] += count
 
 
 class ObservedHashes(OrderedDict):
@@ -218,6 +244,7 @@ class ObservedHashes(OrderedDict):
 
     def __init__(self, initial, counters, container):
         self.counters, self.container = counters, container
+        self.activity = Counter()
         super().__init__(initial)
 
     def get(self, key, default=None):
@@ -228,6 +255,7 @@ class ObservedHashes(OrderedDict):
     def popitem(self, last=True):
         item = super().popitem(last=last)
         self.counters[f"{self.container}_evict"] += 1
+        self.activity["evictions"] += 1
         return item
 
 
@@ -249,12 +277,14 @@ class Observer:
     methods: list
     outcomes: list
     weak: dict
-    recovered: set
+    recovered: dict
     slots: int | None = None
+    active: tuple = ()
+    report_counts: list | None = None
 
     @classmethod
     def create(cls):
-        return cls(Counter(), [], [], [], [], [], {}, set())
+        return cls(Counter(), [], [], [], [], [], {}, {})
 
     def reset(self):
         self.counters.clear()
@@ -264,6 +294,9 @@ class Observer:
         self.methods.clear()
         self.outcomes.clear()
         self.recovered.clear()
+        self.active = ()
+        if self.report_counts is not None:
+            self.report_counts.clear()
 
 
 @contextmanager
@@ -334,7 +367,7 @@ def observe_counts(hooks, native, crypto, ec, reports, generator, observer, *, s
         if resolve is not None:
             identity = id(key)
             counts["batch_keypair_reuses"] += identity in observer.recovered
-            observer.recovered.add(identity)
+            observer.recovered[identity] = key
         return decrypt(report, key)
 
     for owner, name, replacement in (
@@ -354,6 +387,7 @@ def observe_counts(hooks, native, crypto, ec, reports, generator, observer, *, s
             dilute(gen)
             check(gen._tier1_interval == old_interval * 2, "incorrect_tier1_dilution")
             counts[f"{gen.key_type.name.lower()}_tier1_dilute"] += 1
+            gen._sk_caches[1].activity["dilutions"] += 1
 
         def store_tier0(gen, index, sk):
             inserted = counts["cache_sk_inserts"]
@@ -380,6 +414,35 @@ def observe_counts(hooks, native, crypto, ec, reports, generator, observer, *, s
 
         hooks.enter_context(patch.object(generator, "_update_caches", update_caches))
     yield
+
+
+def probe_counts(native, accessory_module, report_types, ec, *, legacy):
+    """Exercise the observer on disposable keys before observing either revision."""
+    item = Item(2, "online", 0)
+    rows = precompute(native.FindMyAccessory, [item], 1, 300)
+    _, ciphertext, hashed = next(iter(rows.values()))[0]
+    observer = Observer.create()
+    with ExitStack() as hooks:
+        hooks.enter_context(observe_counts(
+            hooks, native, accessory_module.crypto, ec, report_types,
+            accessory_module._AccessoryKeyGenerator, observer,
+        ))
+        accessory = native.FindMyAccessory.from_json(item.mapping())
+        key = accessory._primary_key_at(item.age)
+        proofs = [*COMPARABLE_COUNTS[:3], "from_json_calls"]
+        if not legacy:
+            primary = accessory._primary_gen._hash_cache
+            check(isinstance(primary, ObservedHashes), "probe_hash_missing")
+            primary.get(item.age)
+            primary[item.age] = key.hashed_adv_key_b64
+            primary.get(item.age)
+            key = accessory.keypair_for(accessory_module.KeyPairType.PRIMARY, item.age)
+            report_types.LocationReport(ciphertext, hashed).decrypt(key)
+            report_types.LocationReport(ciphertext, hashed).decrypt(key)
+            proofs.extend(("cache_hash_hits", "cache_hash_misses", "keypair_resolve_calls",
+                           "batch_keypair_reuses"))
+    check(all(observer.counters[field] > 0 for field in proofs), "counter_probe_not_triggered")
+    return {field: observer.counters[field] for field in proofs}
 
 
 def file_signature(state, name):
@@ -429,6 +492,31 @@ def cache_sizes(accessory):
     return sizes
 
 
+def polling_capacities(accessories):
+    observations = []
+    check(len(accessories) == 3, "s2_missing_capacity_observation")
+    for accessory in accessories:
+        row = {}
+        sizes = cache_sizes(accessory)
+        for name in CAPS:
+            gen = getattr(accessory, f"_{name}_gen")
+            for container, cache, declared in zip(
+                ("tier0", "tier1", "hash"), (*gen._sk_caches, gen._hash_cache),
+                (gen._tier0.max_size, gen._tier1.max_size, gen._hash_capacity), strict=True,
+            ):
+                label = f"{name}_{container}"
+                length, limit = sizes[label]
+                check(length <= declared <= limit, "s2_capacity_exceeded")
+                check(cache.activity["dilutions"] == 0, "s2_unexpected_tier1_dilution")
+                row[label] = {
+                    "len": length, "cap": limit, "declared_cap": declared, "evictions": cache.activity["evictions"],
+                    "dilutions": cache.activity["dilutions"],
+                }
+                cache.activity.clear()
+        observations.append(row)
+    return observations
+
+
 def choose_candidate(root):
     sys.path.insert(0, str(root))
     native = module("native_items", root)
@@ -462,13 +550,14 @@ def invalidate(state, case, now, items, save):
     save(path, stored)
 
 
-async def run_workload(root, scenario, mode, state, case, candidate):
+async def run_workload(root, scenario, mode, state, case, candidate, *,
+                       gate_profile=None, multiplier=1, instrument=None, heat=None):
     from cryptography.hazmat.primitives.asymmetric import ec
 
     native, reports, probe, accessory_module, report_types = choose_candidate(root)
     check(probe.PRIVATE.resolve() == state, "incorrect_private_state")
     check(native.POLL_SECONDS == 300 and reports.REQUEST_TIMEOUT == 45, "poll_or_timeout_changed")
-    rounds, step, items = workload(scenario)
+    rounds, step, items = workload(scenario, multiplier)
     clock = FrozenClock(step)
     observer = Observer.create()
     series = []
@@ -487,9 +576,21 @@ async def run_workload(root, scenario, mode, state, case, candidate):
         key: [(timestamp.isoformat(), sha256(ciphertext).hexdigest()) for timestamp, ciphertext, _ in rows]
         for key, rows in report_index.items()
     })
+    if gate_profile:
+        fixture_sha = digest({
+            "input": fixture_sha, "profile": gate_profile, "scenario": scenario,
+            "epoch": T0.isoformat(), "rounds": rounds, "step": step, "multiplier": multiplier,
+            "items": [(item.age, item.behavior, item.identifier) for item in items],
+            "schedule": [[(index, timestamp.isoformat(), variant)
+                          for index, timestamp, variant in report_schedule(item, rounds, step)]
+                         for item in items],
+        })
     bounded = scenario == "s4a_cap" and mode == "cap"
     observe = mode in ("verify", "cap")
     measure = mode == "timing"
+    capacity_observed = gate_profile == "same-generation" and scenario == "s2" and observe
+    if gate_profile and observe:
+        observer.report_counts = []
     watch_weak = mode in ("verify", "cap") or (mode == "heap" and scenario == "s4c")
     sleep = asyncio.sleep
     latest_reports = reports.latest_item_reports
@@ -514,17 +615,22 @@ async def run_workload(root, scenario, mode, state, case, candidate):
             available = dict.fromkeys(
                 key for groups in requested for group in groups for key in group if key in report_index
             )
-            return [
+            rows = [
                 report_types.LocationReport(ciphertext, hashed)
                 for key in available
                 for timestamp, ciphertext, hashed in report_index[key]
                 if clock.now - reports.REPORT_WINDOW <= timestamp <= clock.now
             ]
+            if observer.report_counts is not None:
+                observer.report_counts.append(len(rows))
+            return rows
 
         async def close(self):
             pass
 
     async def frozen_latest(account, accessories, *, sweep):
+        if capacity_observed:
+            observer.active = tuple(tag for tag, _ in accessories)
         if observe:
             observer.windows[:] = [
                 [tag.get_min_index(clock.now - reports.REPORT_WINDOW), tag.get_max_index(clock.now)]
@@ -558,11 +664,21 @@ async def run_workload(root, scenario, mode, state, case, candidate):
             return await sleep(delay, result)
 
         elapsed = None
+        added = None
         if measure:
+            if heat and clock.round:
+                added = heat()
             elapsed = [time.process_time_ns() - start[0], time.perf_counter_ns() - start[1]]
         entry = round_snapshot(state, observer, clock, native, mode)
         if elapsed is not None:
             entry["process_time_ns"], entry["perf_counter_ns"] = elapsed
+        if added is not None:
+            entry["added_cpu_ns"] = added
+        if observer.report_counts is not None:
+            entry["reported"] = list(observer.report_counts)
+            entry["counts"] = {field: observer.counters[field] for field in COUNT_FIELDS}
+        if capacity_observed:
+            entry["capacities"] = polling_capacities(observer.active)
 
         if scenario == "s4b" and mode == "verify":
             gc.collect()
@@ -636,7 +752,15 @@ async def run_workload(root, scenario, mode, state, case, candidate):
             observer.outcomes.append(failed)
         check(not failed, "production_query_failed")
 
+    # Exercise the probes independently of the production loop and discard the sample.
+    counter_probe = None
+    if gate_profile and observe:
+        counter_probe = probe_counts(native, accessory_module, report_types, ec,
+                                     legacy=not hasattr(native.FindMyAccessory, "keypair_for"))
+
     with ExitStack() as hooks:
+        if instrument:
+            hooks.enter_context(instrument(native, reports, accessory_module))
         hooks.enter_context(patch.object(native, "ItemAccount", OfflineAccount))
         hooks.enter_context(patch.object(native, "latest_item_reports", frozen_latest))
         # Replace only the native_items module binding: asyncio.timeout remains real.
@@ -671,6 +795,8 @@ async def run_workload(root, scenario, mode, state, case, candidate):
 
     check(len(series) == rounds, "round_count")
     result = {"rounds": series, "fixture_sha256": fixture_sha}
+    if counter_probe is not None:
+        result["counter_probe"] = counter_probe
     if old_refs:
         gc.collect()
         result["weak_refs"] = {"observed": len(old_refs), "alive": sum(ref() is not None for ref in old_refs)}
@@ -686,13 +812,13 @@ async def run_workload(root, scenario, mode, state, case, candidate):
     return result
 
 
-def worker(root, scenario, mode, case, candidate):
+def worker(root, scenario, mode, case, candidate, **options):
     with tempfile.TemporaryDirectory(prefix="item-poll-") as temporary:
         state = Path(temporary).resolve()
         os.environ["FINDMY_WORKSPACE"] = str(state)
         os.environ["FINDMY_STATE_DIR"] = str(state)
         logging.disable(logging.CRITICAL)
-        result = asyncio.run(run_workload(root, scenario, mode, state, case, candidate))
+        result = asyncio.run(run_workload(root, scenario, mode, state, case, candidate, **options))
         result["environment"] = {
             "python_version": platform.python_version(),
             "cryptography_version": importlib.metadata.version("cryptography"),
@@ -807,6 +933,173 @@ def compare(scenario, baseline, candidate):
         "counts": counts,
         "runs": {"A": baseline, "B": candidate},
     }
+
+
+def gate_rounds(scenario, multiplier, run):
+    count, step, _ = workload(scenario, multiplier)
+    rounds = run.get("rounds")
+    check(isinstance(rounds, list) and len(rounds) == count, "gate_round_count")
+    clock = FrozenClock(step)
+    for index, row in enumerate(rounds):
+        clock.round = index
+        check(isinstance(row, dict) and row.get("now_r") == clock.now.isoformat(),
+              "gate_round_timeline")
+    check(hex_digest(run.get("fixture_sha256")), "gate_fixture_digest")
+    return rounds
+
+
+def verification_evidence(scenario, multiplier, run, *, legacy, capacity_required=False):
+    rounds = gate_rounds(scenario, multiplier, run)
+    required_proofs = {"from_json_calls", *COMPARABLE_COUNTS[:3]}
+    if not legacy:
+        required_proofs.update(("cache_hash_hits", "cache_hash_misses", "keypair_resolve_calls",
+                                "batch_keypair_reuses"))
+    proofs = run.get("counter_probe")
+    check(isinstance(proofs, dict) and proofs.keys() == required_proofs
+          and all(type(value) is int and value > 0 for value in proofs.values()), "gate_counter_probe")
+    expected_load(scenario, run)
+    evidence = {"fixture_sha256": run["fixture_sha256"], "counter_probe": proofs, "rounds": []}
+    for index, row in enumerate(rounds):
+        counts = row.get("counts")
+        check(isinstance(counts, dict) and counts.keys() == set(COUNT_FIELDS)
+              and all(type(value) is int and value >= 0 for value in counts.values()),
+              "gate_round_counts")
+        check(row["outcomes"] == [False], "gate_query_outcome")
+        reported = row.get("reported")
+        check(isinstance(reported, list) and len(reported) == len(row["requests"])
+              and all(type(value) is int and value >= 0 for value in reported), "gate_report_load")
+        summary = {
+            "now_r": row["now_r"], "counts": counts, "reports": reported,
+            "load_sha256": digest([row[field] for field in EQUIVALENCE_FIELDS]),
+            "requests": len(row["requests"]), "pages": len(row["pages"]),
+        }
+        if scenario == "s2" and capacity_required:
+            summary["capacities"] = verify_s2_round(row, index)
+        evidence["rounds"].append(summary)
+    return evidence
+
+
+def verify_s2_round(row, index):
+    _, _, items = workload("s2")
+    highs = [item.age + index // 3 for item in items]
+    lows = [item.age - 672 + (index + 2) // 3 for item in items]
+    check(row["windows"] == [list(window) for window in zip(lows, highs, strict=True)]
+          and row["pages"] == [["recent", high - 139, high] for high in highs], "s2_window_or_page")
+    # Each elapsed bucket supplies three reports for item 0 and one each for
+    # the other items. The early report is still ahead of the preceding poll.
+    check(row["reported"] == [5 * (1 + index // 3)], "s2_report_schedule")
+    capacities = row.get("capacities")
+    check(isinstance(capacities, list) and len(capacities) == len(items), "s2_capacity_missing")
+    limits = {f"{name}_{kind}": limit for name, sizes in CAPS.items()
+              for kind, limit in zip(("tier0", "tier1", "hash"), sizes, strict=True)}
+    for accessory in capacities:
+        check(isinstance(accessory, dict) and accessory.keys() == limits.keys(), "s2_capacity_missing")
+        for label, limit in limits.items():
+            value = accessory[label]
+            check(isinstance(value, dict)
+                  and value.keys() == {"len", "cap", "declared_cap", "evictions", "dilutions"}
+                  and all(type(number) is int and number >= 0 for number in value.values())
+                  and value["cap"] == limit and 0 < value["declared_cap"] <= limit
+                  and value["len"] <= value["declared_cap"] and value["dilutions"] == 0,
+                  "s2_capacity_bounds")
+    return capacities
+
+
+def same_generation_counts(scenario, baseline, candidate):
+    start = int(scenario != "s1")
+    totals = [count_sum(run, start) for run in (baseline, candidate)]
+    invariants = []
+    for run, total in zip((baseline, candidate), totals, strict=True):
+        gates = {}
+        if start:
+            gates["from_json_calls"] = total["from_json_calls"] == 0
+        if scenario == "s2":
+            gates["batch_keypair_reuses"] = total["batch_keypair_reuses"] > 0
+        if scenario == "s3b":
+            late = count_sum(run, 5, 11)
+            hits, misses = late["cache_hash_hits"], late["cache_hash_misses"]
+            gates["hash_hit_rate"] = hits + misses > 0 and 20 * hits >= 19 * (hits + misses)
+        invariants.append(gates)
+    a, b = totals
+    return {
+        "baseline": a, "candidate": b,
+        "baseline_invariant_regressed": [key for key, passed in invariants[0].items() if not passed],
+        "candidate_invariants": invariants[1],
+        "count_gates": {key: b[key] <= a[key] for key in COMPARABLE_COUNTS},
+    }
+
+
+def exact(value):
+    return {"numerator": value.numerator, "denominator": value.denominator}
+
+
+def inclusive_quantile(ordered, fraction):
+    index = (len(ordered) - 1) * fraction
+    left = index.numerator // index.denominator
+    right = min(left + 1, len(ordered) - 1)
+    return ordered[left] + (index - left) * (ordered[right] - ordered[left])
+
+
+def gate_timing_sample(scenario, multiplier, run, role, fixture_sha, *, injected=False):
+    rounds = gate_rounds(scenario, multiplier, run)
+    check(fixture_sha == run["fixture_sha256"], "timing_fixture_mismatch")
+    samples = []
+    for index, row in enumerate(rounds):
+        cpu, wall = row.get("process_time_ns"), row.get("perf_counter_ns")
+        if type(cpu) is not int or cpu <= 0:
+            raise GateFailure("INVALID_BASELINE" if role == "A" else "INVALID_CANDIDATE",
+                              "nonpositive_or_invalid_cpu")
+        check(type(wall) is int and wall > 0, "invalid_wall_time")
+        sample = {"now_r": row["now_r"], "process_time_ns": cpu, "perf_counter_ns": wall}
+        if injected and index:
+            added = row.get("added_cpu_ns")
+            check(type(added) is int and 0 < added < cpu, "invalid_injected_cpu")
+            sample["added_cpu_ns"] = added
+        else:
+            check("added_cpu_ns" not in row, "unexpected_injected_cpu")
+        samples.append(sample)
+    hot_ns = sum(row["process_time_ns"] for row in samples[1:])
+    return {
+        "role": role, "hot_cpu_ns": hot_ns, "rounds": samples,
+        "fast_candidate": role == "B" and hot_ns < MIN_SAMPLE_NS,
+    }
+
+
+def complete_gate_block(block, *, enforce_sample_floor=True):
+    by_role = {role: [sample["hot_cpu_ns"] for sample in block["samples"] if sample["role"] == role]
+               for role in ("A", "B")}
+    check(block["order"] in {"ABBA", "BAAB"}
+          and "".join(row["role"] for row in block["samples"]) == block["order"], "incomplete_block")
+    if enforce_sample_floor and min(by_role["A"]) < MIN_SAMPLE_NS:
+        raise GateFailure("INCONCLUSIVE", "short_baseline")
+    drifts = {role: Fraction(abs(left - right), max(left, right)) for role, (left, right) in by_role.items()}
+    ratio = Fraction(sum(by_role["B"]), sum(by_role["A"]))
+    block.update(
+        drift={role: exact(value) for role, value in drifts.items()},
+        valid=all(value <= Fraction("0.15") for value in drifts.values()),
+        ratio=exact(ratio),
+        change_percent=exact((ratio - 1) * 100),
+    )
+
+
+def gate_timing_summary(blocks):
+    counts = Counter(block["order"] for block in blocks if block.get("valid"))
+    if counts != Counter(BLOCK_ORDER):
+        return {"status": "INCONCLUSIVE", "reason": "insufficient_balanced_blocks", "valid_blocks": counts}
+    ratios = sorted(Fraction(**block["ratio"]) for block in blocks if block["valid"])
+    q1, median, q3 = (inclusive_quantile(ratios, quartile) for quartile in
+                      (Fraction(1, 4), Fraction(1, 2), Fraction(3, 4)))
+    noise = (q3 - q1) / median
+    if noise > Fraction("0.10"):
+        status, reason = "INCONCLUSIVE", "high_relative_iqr"
+    elif q3 <= THRESHOLD:
+        status, reason = "PASS", "upper_quartile_within_threshold"
+    elif q1 > THRESHOLD:
+        status, reason = "REGRESSION", "lower_quartile_above_threshold"
+    else:
+        status, reason = "INCONCLUSIVE", "quartiles_cross_threshold"
+    return {"status": status, "reason": reason, "valid_blocks": counts,
+            "q1": exact(q1), "median": exact(median), "q3": exact(q3), "relative_iqr": exact(noise)}
 
 
 def partition(scenario):
@@ -959,10 +1252,7 @@ def spawn(args, role, mode, case=None):
         sys.executable, "-B", str(SCRIPT), "_worker", str(root), args.scenario, mode,
         case or "-", role,
     ]
-    proc = subprocess.run(
-        command, cwd="/", env={"PATH": os.defpath, "TZ": "UTC", "PYTHONHASHSEED": "0"},
-        capture_output=True, text=True, check=False,
-    )
+    proc = run_worker_process(command)
     try:
         output = json.loads(proc.stdout)
     except json.JSONDecodeError:
@@ -972,12 +1262,396 @@ def spawn(args, role, mode, case=None):
     return output
 
 
+def run_worker_process(command, *, timeout=None):
+    inherited = ("HOME", "TMPDIR", "APPLE_FIND_IMAGE_ID", "APPLE_FIND_INSTALL_MODE",
+                 "APPLE_FIND_BASE_IMAGE_DIGEST", "APPLE_FIND_TARGET_PLATFORM")
+    env = {key: os.environ[key] for key in inherited if key in os.environ}
+    env.update(PATH=os.defpath, TZ="UTC", PYTHONHASHSEED="0")
+    return subprocess.run(command, cwd="/", env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                          encoding="utf-8", timeout=timeout, check=False)
+
+
 def save_evidence(path, data):
-    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as stream:
-        json.dump(data, stream, indent=2, sort_keys=True, allow_nan=False)
-        stream.write("\n")
-        temporary = Path(stream.name)
-    temporary.replace(path)
+    stream = tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False)
+    temporary = Path(stream.name)
+    try:
+        with stream:
+            json.dump(data, stream, indent=2, sort_keys=True, allow_nan=False)
+            stream.write("\n")
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def checked_snapshot(root, manifest_path, sha, role):
+    try:
+        manifest = read_json(manifest_path)
+        check(hex_digest(sha, 40) and sha != "0" * 40 and manifest.get("sha") == sha,
+              "snapshot_sha_mismatch")
+        check(root.is_dir() and not (root / ".git").exists() and isinstance(manifest.get("files"), dict),
+              "invalid_snapshot_tree")
+        actual = {}
+        for path in root.rglob("*"):
+            check(not path.is_symlink(), "snapshot_symlink")
+            if path.is_dir():
+                continue
+            check(path.is_file(), "snapshot_special_file")
+            actual[path.relative_to(root).as_posix()] = sha256(path.read_bytes()).hexdigest()
+        check(actual == manifest["files"]
+              and "custom_components/apple_find/backend/native_items.py" in actual, "snapshot_file_mismatch")
+    except (OSError, ValueError, AttributeError, CheckFailed):
+        raise GateFailure("INVALID_CANDIDATE" if role == "B" else "INVALID_BASELINE",
+                          "snapshot_identity_mismatch") from None
+    return {"sha": sha, "manifest_sha256": digest(manifest)}
+
+
+def load_policy(path=POLICY):
+    try:
+        policy = read_json(path)
+        check(policy["schema_version"] == 1 and policy["policy_version"] == "v3"
+              and policy["threshold"] == "1.15" and policy["status"] in {"uncalibrated", "calibrated"},
+              "invalid_policy")
+        if policy["status"] == "calibrated":
+            check_frozen_policy(policy)
+        return policy
+    except (OSError, ValueError, KeyError, TypeError, CheckFailed):
+        raise GateFailure("POLICY_UNCALIBRATED", "invalid_policy") from None
+
+
+def check_frozen_policy(policy):
+    check(type(policy["s2_multiplier"]) is int and policy["s2_multiplier"] in MULTIPLIERS
+          and isinstance(policy["environment"], dict)
+          and policy["driver_sha256"] == sha256(SCRIPT.read_bytes()).hexdigest()
+          and isinstance(policy["fixtures"], dict) and policy["fixtures"].keys() == set(POLL_SCENARIOS)
+          and all(hex_digest(value) for value in policy["fixtures"].values()),
+          "invalid_frozen_policy")
+
+
+def output_directory(args):
+    roots = (args.baseline_dir, args.candidate_dir, args.transition_dir, SCRIPT.parent.parent)
+    check(not any(args.out.is_relative_to(root) for root in roots if root is not None),
+          "output_must_be_outside_source_trees")
+    check(not args.out.is_symlink(), "invalid_output_location")
+    directory = args.out.parent.stat()
+    check(os.getuid() != 0 and directory.st_uid == os.getuid()
+          and directory.st_mode & 0o777 == 0o700, "report_directory_requires_nonroot_owner_and_0700")
+
+
+def runtime_probe():
+    spec = importlib.util.spec_from_file_location("apple_find_locked_environment", ENVIRONMENT_PROBE)
+    environment = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(environment)
+    return environment
+
+
+def check_job_environment(args, policy, recipe_root, *, use_policy):
+    try:
+        probe = runtime_probe()
+        check(all((recipe_root / filename).is_file() for filename in probe.RECIPE_FILES.values()),
+              "missing_environment_recipe")
+        expected = read_json(args.environment)
+        actual = probe.collect_environment(repo_root=recipe_root,
+                                           writable_dirs=(args.out.parent, tempfile.gettempdir()),
+                                           probe_atomic_dirs=(args.out.parent,), require_non_root=True)
+        image_id = args.image_id
+        check(isinstance(image_id, str) and image_id.startswith("sha256:") and hex_digest(image_id[7:])
+              and expected.get("local_image_id") == image_id and actual["local_image_id"] == image_id
+              and actual["runtime_evidence"]["install_mode"] == "locked", "same_job_image")
+        result = probe.verify_environment(expected, actual, expected_image_id=image_id, require_non_root=True)
+        check(result["status"] == "PASS", "build_environment_mismatch")
+        stable = actual["stable_fingerprint"]
+        if use_policy:
+            check(policy["environment"] == stable, "policy_environment_mismatch")
+        return {
+            "stable_fingerprint": stable, "fingerprint_sha256": result["fingerprint_sha256"],
+            "local_image_id": image_id, "runtime": runner_evidence(actual["runtime_evidence"]),
+        }
+    except (OSError, ValueError, ImportError, TypeError, KeyError, AttributeError, CheckFailed):
+        raise GateFailure("ENV_UNRECOGNIZED", "locked_environment_mismatch") from None
+
+
+def runner_evidence(runtime):
+    """Allowlist machine details for archive; exclude env values and local paths."""
+    result = {key: runtime[key] for key in ("machine", "platform", "cpu_count")}
+    for source, key in ((Path("/sys/fs/cgroup/cpu.max"), "cpu_max"),
+                        (Path("/sys/fs/cgroup/memory.max"), "memory_max"),
+                        (Path("/proc/cpuinfo"), "cpu_model")):
+        if not source.is_file():
+            continue
+        value = source.read_text()
+        if key == "cpu_model":
+            match = re.search(r"^model name\s*:\s*([^\n]+)", value, re.MULTILINE)
+            value = match[1] if match else ""
+        value = value.strip()
+        if re.fullmatch(r"[A-Za-z0-9 .@()/+_:\-]{1,160}", value):
+            result[key] = value
+    return result
+
+
+def gate_worker(arguments, *, instrument=None, heat=None):
+    root, scenario, mode, role, profile, multiplier = arguments
+    try:
+        probe = runtime_probe()
+        actual = probe.collect_environment(require_non_root=True)
+        verified = probe.verify_environment(actual, actual, require_non_root=True)
+        check(verified["status"] == "PASS", "worker_environment")
+        check(actual["runtime_evidence"]["install_mode"] == "locked", "worker_environment")
+        identity = {key: actual[key] for key in ("fingerprint_sha256", "local_image_id")}
+    except (OSError, ValueError, ImportError, TypeError, KeyError, AttributeError, CheckFailed):
+        print(json.dumps({"status": "ENV_UNRECOGNIZED"}))
+        return 1
+    try:
+        result = worker(Path(root), scenario, mode, None, role == "B", gate_profile=profile,
+                        multiplier=int(multiplier), instrument=instrument, heat=heat)
+    except CheckFailed as error:
+        # Producer-controlled text is never included in published evidence.
+        known = {
+            "production_query_failed", "poll_or_timeout_changed", "system_clock_used",
+            "s2_capacity_exceeded", "s2_unexpected_tier1_dilution", "s2_missing_capacity_observation",
+            "counter_probe_not_triggered", "probe_hash_missing",
+        }
+        print(json.dumps({"status": "WORKER_ERROR", "reason": str(error) if str(error) in known
+                          else "worker_check_failed"}))
+        return 1
+    except Exception:
+        print(json.dumps({"status": "WORKER_ERROR", "reason": "worker_exception"}))
+        return 1
+    print(json.dumps({"status": "PASS", "identity": identity, "result": result}, allow_nan=False))
+    return 0
+
+
+class GateSession:
+    def __init__(self, args, evidence, *, worker_script=SCRIPT):
+        self.args = args
+        self.evidence = evidence
+        self.worker_script = worker_script
+        self.deadline = time.monotonic() + DRIVER_SECONDS
+
+    def save(self):
+        save_evidence(self.args.out, self.evidence)
+
+    def prepare(self, policy, *, calibration=False, recipe_root=None):
+        args = self.args
+        self.evidence["stage"] = "identity"
+        self.save()
+        roots = [args.baseline_dir, args.candidate_dir]
+        if args.transition_dir is not None:
+            roots.append(args.transition_dir)
+        if (any(left.is_relative_to(right) for left in roots for right in roots if left != right)
+                or len(set(roots)) != len(roots)
+                or (not calibration and args.baseline_sha == args.candidate_sha)):
+            raise GateFailure("INVALID_BASELINE", "requires_distinct_snapshots")
+        self.evidence["snapshots"] = {
+            "A": checked_snapshot(args.baseline_dir, args.baseline_manifest, args.baseline_sha, "A"),
+            "B": checked_snapshot(args.candidate_dir, args.candidate_manifest, args.candidate_sha, "B"),
+        }
+        if bool(args.transition_dir) != bool(args.transition_manifest) or (
+            args.baseline_sha == BASELINE_SHA and not args.transition_dir
+        ):
+            raise GateFailure("INVALID_BASELINE", "invalid_transition")
+        if args.transition_dir is not None:
+            if not calibration and args.candidate_sha == PERF_BASE_SHA:
+                raise GateFailure("INVALID_BASELINE", "transition_requires_distinct_performance_revisions")
+            self.evidence["snapshots"]["P"] = checked_snapshot(
+                args.transition_dir, args.transition_manifest, PERF_BASE_SHA, "P",
+            )
+        perf_base = PERF_BASE_SHA if args.transition_dir else args.baseline_sha
+        perf_root = args.transition_dir or args.baseline_dir
+        self.evidence["source_differences_sha256"] = {
+            "event": digest(fingerprints(args.baseline_dir, args.candidate_dir)),
+            "performance": digest(fingerprints(perf_root, args.candidate_dir)),
+        }
+        self.evidence.update(event_base=args.baseline_sha, perf_base=perf_base, candidate_sha=args.candidate_sha)
+        self.evidence["stage"] = "environment"
+        self.save()
+        if not calibration and policy["status"] != "calibrated":
+            raise GateFailure("POLICY_UNCALIBRATED", "calibration_required")
+        self.evidence["environment"] = check_job_environment(
+            args, policy, recipe_root or args.candidate_dir, use_policy=policy["environment"] is not None,
+        )
+        self.save()
+
+    def sample(self, root, scenario, mode, role, profile, multiplier, *, worker_options=()):
+        seconds = min(WORKER_SECONDS, self.deadline - time.monotonic())
+        if seconds <= 0:
+            raise GateFailure("TIMEOUT", "driver_budget")
+        command = [
+            sys.executable, "-B", str(self.worker_script), "_gate_worker", str(root),
+            scenario, mode, role, profile, str(multiplier), *worker_options,
+        ]
+        started = time.monotonic_ns()
+        try:
+            proc = run_worker_process(command, timeout=seconds)
+        except subprocess.TimeoutExpired:
+            raise GateFailure("TIMEOUT", "worker_budget" if seconds == WORKER_SECONDS
+                              else "driver_budget") from None
+        except (OSError, UnicodeError):
+            raise GateFailure("WORKER_ERROR", "worker_process") from None
+        try:
+            data = json.loads(proc.stdout)
+            check(isinstance(data, dict), "worker_output")
+        except (ValueError, CheckFailed):
+            raise GateFailure("WORKER_ERROR", "worker_output") from None
+        if data.get("status") == "ENV_UNRECOGNIZED":
+            raise GateFailure("ENV_UNRECOGNIZED", "worker_environment_mismatch")
+        if proc.returncode or data.get("status") != "PASS":
+            raise GateFailure("WORKER_ERROR", "worker_execution_failed")
+        expected = self.evidence["environment"]
+        if data.get("identity") != {key: expected[key] for key in ("fingerprint_sha256", "local_image_id")}:
+            raise GateFailure("ENV_UNRECOGNIZED", "worker_environment_mismatch")
+        return data["result"], time.monotonic_ns() - started
+
+    def verify_pair(self, roots, scenario, multiplier, profile, evidence, *, worker_options=()):
+        entry = evidence[scenario] = {"samples": {}}
+        self.evidence.update(stage="verify", scenario=scenario, generation_profile=profile)
+        results = []
+        legacy_profile = profile == "old-transition"
+        for role, root in zip("AB", roots, strict=True):
+            entry["pending_role"] = role
+            self.save()
+            run, elapsed = self.sample(root, scenario, "verify", role, profile, multiplier,
+                                       worker_options=worker_options)
+            try:
+                sample = verification_evidence(
+                    scenario, multiplier, run, legacy=legacy_profile and role == "A",
+                    capacity_required=not legacy_profile,
+                )
+            except CheckFailed as error:
+                raise GateFailure("VERIFICATION_FAILED", str(error)) from None
+            sample["worker_elapsed_ns"] = elapsed
+            entry["samples"][role] = sample
+            entry.pop("pending_role")
+            results.append(run)
+            self.save()
+        baseline, candidate = results
+        entry["differences"] = differences(baseline, candidate)
+        entry["differences"].extend(
+            {"round": index, "field": "reported"}
+            for index, (left, right) in enumerate(zip(baseline["rounds"], candidate["rounds"], strict=True))
+            if left["reported"] != right["reported"]
+        )
+        if entry["differences"]:
+            raise GateFailure("VERIFICATION_FAILED", "equivalence_mismatch")
+        if legacy_profile:
+            counts = count_checks(scenario, baseline, candidate)
+            passed = all(counts["gates"].values())
+        else:
+            counts = same_generation_counts(scenario, baseline, candidate)
+            passed = all(counts["candidate_invariants"].values()) and all(counts["count_gates"].values())
+        entry.update(counts=counts, status="PASS" if passed else "VERIFICATION_FAILED")
+        self.save()
+        if not passed:
+            raise GateFailure("VERIFICATION_FAILED", "counter_regression")
+        return baseline["fixture_sha256"]
+
+    def time_block(self, roots, scenario, multiplier, fixture_sha, block, *,
+                   enforce_sample_floor=True, worker_options=(), injected=False):
+        self.evidence.update(stage="timing", scenario=scenario)
+        for role in block["order"]:
+            block["pending_role"] = role
+            self.save()
+            root = roots[0 if role == "A" else 1]
+            run, elapsed = self.sample(root, scenario, "timing", role, "same-generation", multiplier,
+                                       worker_options=worker_options)
+            sample = gate_timing_sample(scenario, multiplier, run, role, fixture_sha,
+                                        injected=injected and role == "B")
+            sample.update(worker_elapsed_ns=elapsed, fixture_sha256=fixture_sha)
+            block["samples"].append(sample)
+            block.pop("pending_role")
+            self.save()
+        complete_gate_block(block, enforce_sample_floor=enforce_sample_floor)
+        self.save()
+
+    def time_scenario(self, roots, scenario, multiplier, fixture_sha, *, worker_options=(), injected=False):
+        entry = self.evidence["timing"][scenario] = {"blocks": []}
+        blocks = entry["blocks"]
+        pending = [(order, None) for order in BLOCK_ORDER]
+        while pending and len(blocks) < MAX_BLOCKS:
+            order, replaces = pending.pop(0)
+            block = {"index": len(blocks) + 1, "order": order, "replaces": replaces, "samples": []}
+            blocks.append(block)
+            self.time_block(roots, scenario, multiplier, fixture_sha, block, worker_options=worker_options,
+                            injected=injected)
+            if not block["valid"]:
+                pending.append((order, block["index"]))
+        entry["summary"] = gate_timing_summary(blocks)
+        self.save()
+        return entry["summary"]["status"]
+
+    def run(self, multiplier, *, worker_options=(), injection_options=None, expected_fixtures=None):
+        args = self.args
+        verification = self.evidence["verification"]
+        roots = (args.baseline_dir, args.candidate_dir)
+        if args.transition_dir:
+            old = verification["old-transition"] = {}
+            for scenario in POLL_SCENARIOS:
+                self.verify_pair(roots, scenario, 1, "old-transition", old)
+            roots = (args.transition_dir, args.candidate_dir)
+        same = verification["same-generation"] = {}
+        fixtures = {}
+        for scenario in POLL_SCENARIOS:
+            fixtures[scenario] = self.verify_pair(roots, scenario, multiplier if scenario == "s2" else 1,
+                                                  "same-generation", same, worker_options=worker_options)
+        if expected_fixtures is not None and fixtures != expected_fixtures:
+            raise GateFailure("VERIFICATION_FAILED", "policy_fixture_mismatch")
+        statuses = {}
+        for scenario in TIMED_SCENARIOS:
+            options = injection_options(scenario, roots, fixtures[scenario]) if injection_options else ()
+            statuses[scenario] = self.time_scenario(
+                roots, scenario, multiplier if scenario == "s2" else 1, fixtures[scenario],
+                worker_options=options, injected=bool(options),
+            )
+        for status in ("REGRESSION", "INCONCLUSIVE"):
+            if status in statuses.values():
+                raise GateFailure(status, "timing_gate")
+
+
+def execute_gate(args, profile, action, *, worker_script=SCRIPT):
+    output_directory(args)
+    started = time.monotonic_ns()
+    evidence = {
+        "schema_version": 2, "policy_version": "v3", "profile": profile,
+        "status": "RUNNING", "stage": "initialization", "verification": {}, "timing": {},
+        "driver_sha256": sha256(SCRIPT.read_bytes()).hexdigest(),
+    }
+    for variable, key in (("GITHUB_RUN_ID", "run_id"), ("GITHUB_RUN_ATTEMPT", "run_attempt"),
+                          ("GITHUB_JOB", "job")):
+        value = os.environ.get(variable, "")
+        if re.fullmatch("[0-9]+" if key != "job" else "[A-Za-z0-9_-]+", value):
+            evidence[key] = value
+    for variable, key in (("ImageOS", "runner_image_os"), ("ImageVersion", "runner_image_version"),
+                          ("RUNNER_OS", "runner_os"), ("RUNNER_ARCH", "runner_arch")):
+        value = os.environ.get(variable, "")
+        if re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", value):
+            evidence[key] = value
+    session = GateSession(args, evidence, worker_script=worker_script)
+    try:
+        action(session)
+        if time.monotonic() > session.deadline:
+            raise GateFailure("TIMEOUT", "driver_budget")
+        evidence.update(status="PASS", stage="complete")
+    except GateFailure as error:
+        evidence.update(status=error.status, reason=str(error))
+    except CheckFailed:
+        evidence.update(status="INVALID_EVIDENCE", reason="verification_or_sample_check_failed")
+    except Exception:
+        evidence.update(status="ERROR", reason="driver_exception")
+    evidence["elapsed_ns"] = time.monotonic_ns() - started
+    session.save()
+    print(evidence["status"])
+    return int(evidence["status"] != "PASS")
+
+
+def run_regression(args):
+    def regression(session):
+        policy = load_policy()
+        session.evidence["policy_sha256"] = digest(policy)
+        session.prepare(policy)
+        multiplier = policy["s2_multiplier"]
+        session.evidence["s2_multiplier"] = multiplier
+        session.run(multiplier, expected_fixtures=policy["fixtures"])
+
+    return execute_gate(args, "regression", regression)
 
 
 def measure_timing(args, evidence):
@@ -1112,7 +1786,46 @@ def check_decisions():
     checks["capacity_pass"] = all(capacity_gates(capacities).values())
     capacities["secondary_tier0"]["evict_count"] = 0
     checks["capacity_missing_eviction"] = not all(capacity_gates(capacities).values())
+    checks.update(check_regression_decisions())
     return checks
+
+
+def check_regression_decisions():
+    def summary(candidate_ns):
+        blocks = []
+        for order in BLOCK_ORDER:
+            block = {"order": order, "samples": [
+                {"role": role, "hot_cpu_ns": 20_000_000 if role == "A" else candidate_ns}
+                for role in order
+            ]}
+            complete_gate_block(block)
+            blocks.append(block)
+        return gate_timing_summary(blocks)["status"]
+
+    rounds = [{"counts": {}} for _ in range(11)]
+    rounds[4]["counts"] = {"cache_hash_misses": 100}
+    rounds[5]["counts"] = {"cache_hash_hits": 19}
+    rounds[10]["counts"] = {"cache_hash_misses": 1}
+    sample = {"rounds": rounds}
+    late_counts = same_generation_counts("s3b", sample, sample)
+    return {
+        "gate_threshold_inclusive": summary(23_000_000) == "PASS",
+        "gate_threshold_above": summary(23_000_001) == "REGRESSION",
+        "gate_fast_candidate": summary(1_000_000) == "PASS",
+        "gate_s3b_includes_rounds_5_and_10": late_counts["candidate_invariants"]["hash_hit_rate"],
+    }
+
+
+def add_gate_arguments(command):
+    for role in ("baseline", "candidate", "transition"):
+        required = role != "transition"
+        command.add_argument(f"--{role}-dir", type=lambda value: Path(value).resolve(), required=required)
+        command.add_argument(f"--{role}-manifest", type=Path, required=required)
+        if required:
+            command.add_argument(f"--{role}-sha", required=True)
+    command.add_argument("--environment", type=Path, required=True, help="Same Job environment JSON")
+    command.add_argument("--image-id", required=True, help="Same Job immutable Docker image ID")
+    command.add_argument("--out", type=lambda value: Path(value).absolute(), required=True)
 
 
 def parse_args():
@@ -1135,6 +1848,7 @@ def parse_args():
             command.add_argument("--blocks", type=int, choices=[5], default=5)
             command.add_argument("--verified", type=Path, help="Reusable verify evidence with matching inputs")
     modes.add_parser("self-check", help="Run offline decision-rule fixtures without loading production modules")
+    add_gate_arguments(modes.add_parser("regression", help="Run the v3 same-job regression gate"))
     return parser.parse_args()
 
 
@@ -1181,6 +1895,8 @@ def driver(args):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "_gate_worker":
+        return gate_worker(sys.argv[2:])
     if len(sys.argv) > 1 and sys.argv[1] == "_worker":
         _, _, root, scenario, mode, case, role = sys.argv
         try:
@@ -1200,7 +1916,12 @@ def main():
         print(json.dumps(checks, indent=2, sort_keys=True))
         return int(not all(checks.values()))
     try:
+        if args.mode == "regression":
+            return run_regression(args)
         return driver(args)
+    except OSError:
+        print("FAIL evidence_io", file=sys.stderr)
+        return 1
     except CheckFailed as error:
         print(f"FAIL {error}", file=sys.stderr)
         return 1

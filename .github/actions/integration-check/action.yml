@@ -1,5 +1,9 @@
 name: Integration checks
 description: Run HACS, hassfest and pytest against the checked-out integration.
+inputs:
+  require-item-polling:
+    description: Build the locked test image and require the item polling tests.
+    default: 'false'
 runs:
   using: composite
   steps:
@@ -19,9 +23,15 @@ runs:
     - name: Run the Python test suite
       if: "!cancelled()"
       shell: bash
+      env:
+        REQUIRE_ITEM_POLLING: ${{ inputs.require-item-polling }}
       run: |
         mkdir -p "$RUNNER_TEMP/apple-find-tests"
-        docker build -f .github/actions/integration-check/Dockerfile -t apple-find-tests .
+        case "$REQUIRE_ITEM_POLLING" in
+          true) bash .github/actions/integration-check/build-locked.sh ;;
+          false) docker build -f .github/actions/integration-check/Dockerfile -t apple-find-tests . ;;
+          *) echo 'require-item-polling must be true or false' >&2; exit 1 ;;
+        esac
         docker run --rm \
           -v "$PWD:/workspace:ro" \
           -v "$RUNNER_TEMP/apple-find-tests:/reports" \
@@ -29,29 +39,12 @@ runs:
     - name: Summarize Python test results
       if: "!cancelled()"
       shell: bash
+      env:
+        REQUIRE_ITEM_POLLING: ${{ inputs.require-item-polling }}
       run: |
-        python3 - "$RUNNER_TEMP/apple-find-tests/pytest.xml" <<'PY' >> "$GITHUB_STEP_SUMMARY"
-        import sys
-        import xml.etree.ElementTree as ET
-
-        suites = ET.parse(sys.argv[1]).getroot().findall("testsuite")
-        counts = {
-            key: sum(int(suite.get(key, 0)) for suite in suites)
-            for key in ("tests", "failures", "errors", "skipped")
-        }
-        print("Python tests — " + ", ".join(f"{key}: {count}" for key, count in counts.items()))
-        required = {
-            "test_passive_items",
-            "test_item_without_cloud_report_never_archives_an_inferred_home",
-            "test_saved_device_me_and_contact_keep_original_sample",
-        }
-        passed = {
-            case.get("name") for suite in suites for case in suite.findall("testcase")
-            if not any(case.find(tag) is not None for tag in ("failure", "error", "skipped"))
-        }
-        if missing := required - passed:
-            sys.exit("Missing or unsuccessful HA tests: " + ", ".join(sorted(missing)))
-        print(f"Required Home Assistant tests passed: {len(required)}")
-        if counts["tests"] <= counts["skipped"] or counts["failures"] or counts["errors"]:
-            sys.exit("Python test suite did not pass")
-        PY
+        args=()
+        if [[ "$REQUIRE_ITEM_POLLING" == true ]]; then
+          args+=(--require-item-polling)
+        fi
+        python3 .github/scripts/check_junit.py "$RUNNER_TEMP/apple-find-tests/pytest.xml" \
+          "${args[@]}" >> "$GITHUB_STEP_SUMMARY"
