@@ -2,6 +2,7 @@
 
 import asyncio
 from datetime import datetime, timezone
+from enum import Enum, auto
 import json
 import logging
 from time import time
@@ -27,6 +28,13 @@ UPSTREAM_LOGGER.propagate = False
 
 POLL_SECONDS = 300
 FLOW_SECONDS = 240
+MAX_CACHED_ACCESSORIES = 64
+
+
+class _PollAction(Enum):
+    EXIT = auto()
+    IMMEDIATE_RETRY = auto()
+    SLEEP = auto()
 
 
 class ItemAnisette(BaseAnisetteProvider):
@@ -270,11 +278,41 @@ class ItemAuthorization:
 
 async def collect(state, provider, changed, *, on_outcome=None):
     """Publish the catalog first, then add the latest reports when available."""
+    slots, scope = [], None
+    try:
+        while True:
+            action, slots, scope = await _poll_once(state, provider, changed, on_outcome, slots, scope)
+            if action is _PollAction.EXIT:
+                return
+            if action is _PollAction.SLEEP:
+                await asyncio.sleep(POLL_SECONDS)
+    finally:
+        slots.clear()
+
+
+async def _poll_once(state, provider, changed, on_outcome, slots, cached_scope):
+    """Return only the accessory instances eligible for the next poll."""
+    stored = read_items(state)
+    if stored is None:
+        return _PollAction.EXIT, [], None
+
+    generation = account_generation()
+    account_data = json.loads((state / "account.json").read_text())
+    dsid = stored["dsid"]
+    try:
+        account_dsid = str(account_data["login"]["data"]["dsid"])
+    except (KeyError, TypeError):
+        account_dsid = None
+    if account_dsid is not None and account_dsid != str(dsid):
+        return _PollAction.IMMEDIATE_RETRY, [], None
+
+    scope = (generation, account_dsid) if generation is not None and account_dsid is not None else None
+    if scope is None or scope != cached_scope:
+        slots.clear()
+
     path = state / "native-items.json"
-    while (stored := read_items(state)) is not None:
-        generation = account_generation()
-        account = ItemAccount(provider, json.loads((state / "account.json").read_text()))
-        dsid = stored["dsid"]
+    account = ItemAccount(provider, account_data)
+    try:
         try:
             previous = json.loads(path.read_text())
         except (OSError, ValueError):
@@ -286,8 +324,11 @@ async def collect(state, provider, changed, *, on_outcome=None):
         sweep = {}
         catalog = []
         accessories = []
-        for mapping in stored["items"]:
-            accessory = FindMyAccessory.from_json(mapping)
+        for index, mapping in enumerate(stored["items"]):
+            if index < len(slots) and mapping == slots[index][0]:
+                accessory = slots[index][1]
+            else:
+                accessory = FindMyAccessory.from_json(mapping)
             target = item_target(dsid, accessory.identifier)
             if isinstance(saved_sweep, dict) and type(saved_sweep.get(target)) is int:
                 sweep[target] = saved_sweep[target]
@@ -300,9 +341,13 @@ async def collect(state, provider, changed, *, on_outcome=None):
             catalog.append(row)
             accessories.append((accessory, row))
 
+        publish_failed = False
+
         def publish():
-            nonlocal previous
-            if generation != account_generation() or read_items(state) is None:
+            nonlocal previous, publish_failed
+            current = read_items(state) if generation == account_generation() else None
+            if current is None or str(current["dsid"]) != str(dsid):
+                publish_failed = True
                 return False
             snapshot = {"schema_version": 1, "dsid": dsid, "devices": [dict(row) for row in catalog]}
             if snapshot != previous:
@@ -311,45 +356,56 @@ async def collect(state, provider, changed, *, on_outcome=None):
                 changed(path)
             return True
 
+        if not publish():
+            return _PollAction.IMMEDIATE_RETRY, [], None
         try:
-            if not publish():
-                continue
-            try:
-                async for accessory, row, report in latest_item_reports(account, accessories, sweep=sweep):
-                    old = row["position"]
-                    if not old or report.timestamp >= datetime.fromisoformat(old["timestamp"]):
-                        row["position"] = {
-                            "target_id": row["target_id"], "latitude": report.latitude,
-                            "longitude": report.longitude, "accuracy": report.horizontal_accuracy,
-                            "timestamp": report.timestamp.astimezone(timezone.utc).isoformat(),
-                        }
-                        row["attributes"] = item_attributes(
-                            accessory.to_json(),
-                            metadata.get(accessory.identifier, {}), report_attributes(report),
-                        )
-                        if not publish():
-                            break
-            except UnauthorizedError:
-                mark_reauth("items", generation, required=True)
-                if on_outcome is not None and generation == account_generation():
-                    on_outcome(True)
-            except Exception as error:
-                LOGGER.debug("Apple Find item location query failed (%s)", failure_origin(error))
-                if on_outcome is not None and generation == account_generation():
-                    on_outcome(True)
-            else:
-                mark_reauth("items", generation, required=False)
-                if on_outcome is not None and generation == account_generation():
-                    on_outcome(False)
-            if publish():
-                aligned = [item.to_json() for item, _ in accessories]
-                updated = {**stored, "items": aligned}
-                if sweep:
-                    updated["sweep"] = sweep
-                else:
-                    updated.pop("sweep", None)
-                if updated != stored and read_items(state) == stored:
-                    save_private(state / "item-keys.json", updated)
-        finally:
-            await account.close()
-        await asyncio.sleep(POLL_SECONDS)
+            async for accessory, row, report in latest_item_reports(account, accessories, sweep=sweep):
+                old = row["position"]
+                if not old or report.timestamp >= datetime.fromisoformat(old["timestamp"]):
+                    row["position"] = {
+                        "target_id": row["target_id"], "latitude": report.latitude,
+                        "longitude": report.longitude, "accuracy": report.horizontal_accuracy,
+                        "timestamp": report.timestamp.astimezone(timezone.utc).isoformat(),
+                    }
+                    row["attributes"] = item_attributes(
+                        accessory.to_json(),
+                        metadata.get(accessory.identifier, {}), report_attributes(report),
+                    )
+                    if not publish():
+                        break
+        except UnauthorizedError:
+            mark_reauth("items", generation, required=True)
+            if on_outcome is not None and generation == account_generation():
+                on_outcome(True)
+        except Exception as error:
+            LOGGER.debug("Apple Find item location query failed (%s)", failure_origin(error))
+            if on_outcome is not None and generation == account_generation():
+                on_outcome(True)
+        else:
+            mark_reauth("items", generation, required=False)
+            if on_outcome is not None and generation == account_generation():
+                on_outcome(False)
+
+        if not publish():
+            return _PollAction.SLEEP, [], None
+        aligned = [item.to_json() for item, _ in accessories]
+        updated = {**stored, "items": aligned}
+        if sweep:
+            updated["sweep"] = sweep
+        else:
+            updated.pop("sweep", None)
+        if updated != stored:
+            if read_items(state) != stored:
+                return _PollAction.SLEEP, [], None
+            save_private(state / "item-keys.json", updated)
+
+        if scope is None or publish_failed:
+            return _PollAction.SLEEP, [], None
+        return _PollAction.SLEEP, [
+            (mapping, accessory)
+            for mapping, (accessory, _) in zip(
+                aligned[:MAX_CACHED_ACCESSORIES], accessories[:MAX_CACHED_ACCESSORIES], strict=True,
+            )
+        ], scope
+    finally:
+        await account.close()

@@ -109,6 +109,74 @@ docker build -f .github/actions/integration-check/Dockerfile -t apple-find-tests
 docker run --rm -v "$PWD:/workspace:ro" apple-find-tests:local python -m pytest -q -rs -p no:cacheprovider
 ```
 
+### Item polling test gate and regression check
+
+- **Triggers and exceptions**:
+  - Version PRs run version and formatting checks only (no integration check action).
+  - Shallow `release` checks run the default `integration-check` action (`require-item-polling: 'false'`) with the unlocked `docker build` and `pytest` path, without dual-SHA snapshots or performance timing.
+  - Regular `Validate integration` runs (`push` ignoring `release/version-update`, `pull_request`, and non-version `workflow_dispatch`) run `node --test .github/scripts/pr.test.cjs .github/scripts/item-polling-workflow.test.cjs`, enable `require-item-polling: 'true'` (locked `linux/amd64` image and required item polling JUnit groups), and run paired CPU timing, evidence collection, and artifact upload in separate workflow steps.
+- **Commands**:
+  ```sh
+  # Offline driver self-check (no Docker required)
+  python3 -B scripts/benchmark_item_polling.py self-check
+
+  # Verify JUnit includes required item polling groups (point at an existing pytest.xml)
+  python3 -B .github/scripts/check_junit.py path/to/pytest.xml --require-item-polling
+
+  # CI entrypoints (run inside the Validate job with the locked image and snapshots)
+  python3 -B .github/scripts/item_polling_ci.py run
+  python3 -B .github/scripts/item_polling_ci.py collect
+  ```
+  `collect` validates and copies allowlisted evidence to `${RUNNER_TEMP}/item-polling-upload/{result.json,regression.json,summary.md}` (`result.json` and `summary.md` are written even on controlled failures; `regression.json` exists only when the driver report passes outer checks). If `collect` fails on missing or corrupt reports, the upload step still runs when `polling` has started and `!cancelled()`, using `if-no-files-found: error`. Low-level `benchmark_item_polling.py regression` runs require `--image-id`, manifest files, and an environment probe JSON supplied by the CI runner.
+- **Scenarios and invariants**:
+
+  | Scenario | Verification and counter rules | Timing |
+  | --- | --- | --- |
+  | `s1` | Cold-round equivalence and four counters `B <= A` (no `from_json_calls=0` rule) | Not timed |
+  | `s2` (`M=1`) | Equivalence, four counters `B <= A`, hot `from_json_calls=0`, batch keypair reuse `> 0` | `3 ABBA + 3 BAAB` |
+  | `s3a` (`M=1`) | Equivalence, four counters `B <= A`, hot `from_json_calls=0` | `3 ABBA + 3 BAAB` |
+  | `s3b` | Equivalence, four counters `B <= A`, hot `from_json_calls=0`, hit rate `>= 95%` (positive denominator) over 0-based `rounds[5:11]` | Not timed |
+
+  Hot-round invariants strictly block candidate `B`. If only observable baseline `A` violates them, the gate records `baseline_invariant_regressed` and still compares `A` and `B`.
+- **Same-host comparison and baseline selection**: `A` and `B` run serially in one Job on the same locked image (`--user "$(id -u):$(id -g)"`, read-only source mounts). `.github/scripts/pr.cjs` selects:
+  - **Native PR / target refresh**: `A = base`, `B = merge` (actual two-parent `[base, head]` merge commit).
+  - **Manual `workflow_dispatch` (no `pr` input)**: `A = first parent`, `B = selected SHA`.
+  - **`push` (`before -> after`)**: deleted branches are skipped; normal pushes require `before` to be an ancestor of `B` (missing or non-ancestor `before` blocks). Only newly created branches (`created`) or forced pushes (`forced`) with missing or non-ancestor `before` fall back to the unique default-branch `merge-base` distinct from `B`, or to `B`'s first parent when on the default branch or no unique distinct `merge-base` exists.
+  - **Generation transition**: When `A` is legacy `O` (`4e7cd8ce`) or matches its five tracked paths, the gate runs **`A -> B` equivalence/counters first, then `P` (`5fe5c801`) `-> B`**.
+- **Decision rules and noise**: Each block compares paired hot-round total CPU sums (`sum(B) / sum(A)`). Same-version drift `> 15%` triggers a refill block in the same direction (up to `MAX_BLOCKS = 8` total). Over the 6 valid balanced blocks (`3 ABBA + 3 BAAB`), compute **inclusive** quantiles (`Q1`, `median`, `Q3`):
+  1. First check `(Q3 - Q1) / median <= 10%`; otherwise fail with `INCONCLUSIVE` (`high_relative_iqr`).
+  2. Then compare against `T = 1.15` (`scripts/item_polling_policy.json`, `s2_multiplier = 1`): `Q3 <= 1.15` passes, `Q1 > 1.15` fails with `REGRESSION`, and quartiles crossing `1.15` fail with `INCONCLUSIVE` (`quartiles_cross_threshold`). Never relax thresholds automatically.
+- **Initial calibration (GitHub Actions `ubuntu-latest`)**: Run `53240918518` (attempt 1, 13/13 Jobs and ZIP SHA-256 verified; `linux/amd64`, Python `3.14.11`, glibc `2.41`; policy `scripts/item_polling_policy.json`, `M = 1`, `T = 1.15`). Calibration runs `3+1` (3 train + 1 holdout) same-version `P/P` Jobs and `3+1` pure-CPU slowdown Jobs (target `25%–35%` added CPU), checking `U = max over same-version Jobs of max(Q3, 1/Q1) <= 1.10` and `L = min over slowdown Jobs of Q1 > 1.20`:
+
+  | Metric / Job | Result |
+  | --- | --- |
+  | Pre-run `M=1` (Job `164875762769`) | `s2` min `35.336086 ms`, `s3a` min `979.528123 ms` |
+  | `s2` (`3+1` `P/P` and `3+1` slowdown) | `U = 1.012987` (`<= 1.10`), `L = 1.281097` (`> 1.20`); 1 drift refill on `slowdown-train-2` |
+  | `s3a` (`3+1` `P/P` and `3+1` slowdown) | `U = 1.013113` (`<= 1.10`), `L = 1.291870` (`> 1.20`) |
+  | Injected CPU overhead | `28.696%–30.608%` |
+  | Counter negative tests (Job `164876578450`) | `slots`, `hash`, `batch` exited `1` with `VERIFICATION_FAILED` / `counter_regression` |
+  | Legacy `O -> P` timing (`164875763334`) & memory (`164875763047`) | Passed |
+  | Transition Job (`164876578478`) | `O/P` and `P/P` passed (driver `145.53 s`, slowest `O` verify `30.34 s`, benchmark step `223 s`) |
+  | Longest gate benchmark step (`noise-held-out`, `164876578622`) | Same-version holdout benchmark step `241 s` (excludes legacy specialty Jobs) |
+
+- **Status codes and evidence**:
+
+  | Status / reason | Meaning |
+  | --- | --- |
+  | `ENV_UNRECOGNIZED` | Locked environment fingerprint or worker image ID mismatch; exits non-zero before timing |
+  | `TIMEOUT` | Worker (`120 s`) or driver (`12 min`) budget exceeded |
+  | `WORKER_ERROR` | Worker process/IO error, invalid JSON output, or non-zero worker exit / internal exception (including probe runtime failures) |
+  | `VERIFICATION_FAILED` (`counter_regression`) | Counter regression or failed candidate invariant during `verify` |
+  | `VERIFICATION_FAILED` (other) | `equivalence_mismatch` or invalid verification evidence (e.g., capacity bounds or missing hook proof) |
+  | `INVALID_BASELINE` / `INVALID_CANDIDATE` | Non-positive or invalid CPU sample, or invalid baseline/transition snapshots |
+  | `INCONCLUSIVE` | `short_baseline`, `insufficient_balanced_blocks`, `high_relative_iqr`, or `quartiles_cross_threshold` |
+  | `REGRESSION` | Paired CPU ratio `Q1 > 1.15` |
+
+  Evidence JSON files are written atomically (`0600`) under a host `0700` report directory; never loosen permissions with `sudo`/`chmod`. CI artifacts (`item-polling-${{ github.run_id }}-${{ github.run_attempt }}`) are retained for **7 days**.
+- **Re-calibration**: Any change to the 6 `RECIPE_FILES` (`.github/actions/integration-check/Dockerfile`, `.github/actions/integration-check/build-locked.sh`, `.github/actions/integration-check/environment.py`, `requirements.txt`, `.github/actions/integration-check/requirements-ha.txt`, `.github/actions/integration-check/requirements.lock`), the runtime environment (base digest, Python, glibc, architecture, or installed packages), the benchmark driver (`scripts/benchmark_item_polling.py`), `M`, or policy thresholds/strategy (`scripts/item_polling_policy.json`) requires regenerating the lock as needed, re-running the pre-run, `3+1` same-version and `3+1` slowdown calibration, and independent holdout verification in an authorized environment, then updating `scripts/item_polling_policy.json` after review—never edit policy values by hand to pass.
+- **Review boundary and blind spots**: `s1` and `s3b` do not time CPU regressions; later `s2` rounds carry heavier reports so early local regressions can be diluted; fixed CPU-injection results apply only to that total workload. Driver, policy, and tests live in the repository and rely on human PR review (no `CODEOWNERS` or branch-protection change is configured or implied).
+- **Rollback**: Under PR review, revert `.github/workflows/validate.yml` as a single unit: restore the `validate` Job `timeout-minutes: 15`, restore the Node step to `node --test .github/scripts/pr.test.cjs` (drop `.github/scripts/item-polling-workflow.test.cjs`), remove `require-item-polling: 'true'`, and delete the `polling`, `collect`, and `upload` steps. Do not just toggle the switch off. The composite action (`action.yml`) and `check_junit.py` remain default-off (`require-item-polling: 'false'`), original checks (HACS, hassfest, `pr.test.cjs`, unlocked `docker build`, full `pytest`, 3 required HA tests) and prior evidence stay intact, and `release.yml` is unaffected.
+
 See the [Changesets and release workflow](.changeset/README.md) for versioned changes.
 
 ## Home Assistant setup

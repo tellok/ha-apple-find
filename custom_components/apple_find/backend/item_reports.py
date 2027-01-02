@@ -2,13 +2,14 @@
 
 import asyncio
 from collections import defaultdict, deque
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from struct import error as StructError
 
 from cryptography.exceptions import InvalidTag
 
 from .item_findmy import FindMyAccessory, KeyPairType
+from .item_findmy.accessory import PRIMARY_INDICES_PER_SECONDARY
 from .item_findmy.errors import EmptyResponseError
 
 REPORT_WINDOW = timedelta(days=7)
@@ -30,22 +31,58 @@ class ItemSearch:
     next_index: int
     earliest_index: int
     next_sweep: int | None = None
+    _span_targets: set[int] | None = field(init=False, default=None)
+    _span_anchors: dict[int, bytes] | None = field(init=False, default=None)
+
+    @property
+    def is_sweep(self) -> bool:
+        return self.next_sweep is not None
+
+    def __post_init__(self):
+        if self.is_sweep:
+            self._span_targets = {
+                max(self.earliest_index, end - INDICES_PER_ITEM + 1)
+                for end in range(self.next_index - INDICES_PER_ITEM, self.earliest_index - 1, -INDICES_PER_ITEM)
+            }
+            self._span_anchors = {}
 
     def next_keys(self):
+        end = self.next_index
+        stop = max(self.earliest_index - 1, self.next_index - INDICES_PER_ITEM)
+        start = max(0, stop + 1)
+        if start > end:
+            self.next_index = stop
+            return ([], []), {}
+
+        primary_hashes, secondary_hashes = self.accessory.lookup_hashes_in_range(
+            start, end, is_sweep=self.is_sweep, span_targets=self._span_targets,
+            span_anchors=self._span_anchors,
+        )
         keys = {}
         primary, secondary = set(), set()
-        stop = max(self.earliest_index - 1, self.next_index - INDICES_PER_ITEM)
-        for index in range(self.next_index, stop, -1):
-            for key in self.accessory.keys_at(index):
-                hashed = key.hashed_adv_key_b64
-                keys[hashed] = (key, index)
-                (secondary if key.key_type == KeyPairType.SECONDARY else primary).add(hashed)
+        for index in range(end, start - 1, -1):
+            sec_index = index // PRIMARY_INDICES_PER_SECONDARY + 1
+            main = primary_hashes[index]
+            secondary_one = secondary_hashes[sec_index]
+            secondary_two = secondary_hashes[sec_index + 1]
+            # Match keys_at's per-index set, then let lower primary indices
+            # overwrite ownership just as they did in the descending scan.
+            keys[main] = (KeyPairType.PRIMARY, index, index)
+            primary.add(main)
+            if secondary_one != main:
+                keys[secondary_one] = (KeyPairType.SECONDARY, sec_index, index)
+                secondary.add(secondary_one)
+            if secondary_two != main and secondary_two != secondary_one:
+                keys[secondary_two] = (KeyPairType.SECONDARY, sec_index + 1, index)
+                secondary.add(secondary_two)
         self.next_index = stop
         return (sorted(primary), sorted(secondary)), keys
 
 
-async def latest_item_reports(account, accessories, *, sweep, now=None):
-    """Interleave key ranges so an old accessory cannot hold up the other targets."""
+async def latest_item_reports(
+    account, accessories: list[tuple[FindMyAccessory, dict]], *, sweep, now=None,
+):
+    """Interleave FindMyAccessory ranges so an old item cannot hold up other targets."""
     now = now or datetime.now(timezone.utc)
     earliest = now - REPORT_WINDOW
     recent, sweeps = [], []
@@ -54,6 +91,7 @@ async def latest_item_reports(account, accessories, *, sweep, now=None):
         low = max(0, accessory.get_min_index(earliest))
         top = max(low, high - MAX_WINDOW_INDICES + 1)
         if high >= top:
+            accessory.prepare_recent_window(high)
             recent.append(ItemSearch(accessory, target, high, top))
         if low < top:
             begin = sweep.get(target["target_id"], low)
@@ -74,6 +112,34 @@ async def latest_item_reports(account, accessories, *, sweep, now=None):
         yield result
 
 
+def _match_reports(reports, owners, earliest, now):
+    found = {}
+    resolved_keys = {}
+    latest = now + timedelta(minutes=1)
+    for report in reports:
+        for search, key_type, key_index, index in owners.get(report.hashed_adv_key_b64, ()):
+            owner = (id(search.accessory), key_type, key_index)
+            key = resolved_keys.get(owner)
+            if key is None:
+                key = search.accessory.keypair_for(
+                    key_type, key_index, is_sweep=search.is_sweep, span_anchors=search._span_anchors,
+                )
+                resolved_keys[owner] = key
+            try:
+                report.decrypt(key)
+                if not (earliest <= report.timestamp <= latest):
+                    continue
+                if not -90 <= report.latitude <= 90 or not -180 <= report.longitude <= 180:
+                    continue
+            except (InvalidTag, ValueError, OverflowError, StructError):
+                continue
+            target = search.target["target_id"]
+            best = found.get(target)
+            if best is None or report.timestamp > best[0].timestamp:
+                found[target] = (report, index, key_type)
+    return found
+
+
 async def _search(account, searches, earliest, now, sweep):
     pending = deque(searches)
     failure = None
@@ -82,13 +148,13 @@ async def _search(account, searches, earliest, now, sweep):
         batch = [pending.popleft() for _ in range(min(ITEMS_PER_REQUEST, len(pending)))]
         requested = []
         owners = defaultdict(list)
-        found = {}
         for search in batch:
             request, keys = search.next_keys()
             if request[0] or request[1]:
                 requested.append(request)
-            for hashed, (key, index) in keys.items():
-                owners[hashed].append((search, key, index))
+            for hashed, key in keys.items():
+                owners[hashed].append((search, *key))
+        del keys
         if not requested:
             continue
         try:
@@ -102,34 +168,25 @@ async def _search(account, searches, earliest, now, sweep):
             continue
         consecutive_failures = 0
 
-        for report in reports:
-            for search, key, index in owners.get(report.hashed_adv_key_b64, ()):
-                try:
-                    report.decrypt(key)
-                    if not (earliest <= report.timestamp <= now + timedelta(minutes=1)):
-                        continue
-                    if not -90 <= report.latitude <= 90 or not -180 <= report.longitude <= 180:
-                        continue
-                except (InvalidTag, ValueError, OverflowError, StructError):
-                    continue
-                target = search.target["target_id"]
-                best = found.get(target)
-                if best is None or report.timestamp > best[0].timestamp:
-                    found[target] = (report, index, key.key_type)
+        found = _match_reports(reports, owners, earliest, now)
+        del reports, owners
         for search in batch:
-            best = found.get(search.target["target_id"])
+            target_id = search.target["target_id"]
+            best = found.get(target_id)
             if best:
                 report, index, key_type = best
                 # A secondary key's range can start before this batch.
                 # A primary match gives an exact index for safely re-aligning.
                 if key_type == KeyPairType.PRIMARY:
                     search.accessory.update_alignment(report.timestamp, index)
-                    sweep.pop(search.target["target_id"], None)
+                    sweep.pop(target_id, None)
                 yield search.accessory, search.target, report
+                del report
             elif search.next_index >= search.earliest_index:
                 pending.append(search)
             elif search.next_sweep is not None:
                 # Only the last successful page commits this target's progress.
-                sweep[search.target["target_id"]] = search.next_sweep
+                sweep[target_id] = search.next_sweep
+        del found, best
     if failure is not None:
         raise failure
