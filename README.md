@@ -21,6 +21,19 @@ Apple Find is a custom integration for Home Assistant Core. Its People and Devic
 
   [View an example driving route](docs/images/apple-find-driving-route.png). Place and tracker labels were changed for privacy.
 
+**What sets Apple Find apart**
+
+- **People, devices, AirTags, and compatible third-party accessories in one integration.**
+  - See friends who share their location with you, even outside Family Sharing. They don't need to install another app or give you their Apple Account password. This requires an existing Find My People registration, as noted above.
+  - Track your own Apple devices and those visible through Family Sharing.
+  - Authorize your AirTags and compatible third-party Find My accessories in Home Assistant without manually extracting keys, importing files, or pairing them again.
+- **Automatic device and entity discovery.** Once you grant access, Apple Find adds the devices it discovers and creates their supported trackers, sensors, and controls. There's no need to configure each device individually.
+- **No always-on Mac or extra servers.** Apple Find runs directly in Home Assistant Core without a separate anisette server, MQTT bridge, or background script to manage.
+- **Native Apple push notifications.** Apple Find receives shared locations and device update notifications through APNs, so updates can arrive between scheduled checks.
+- **Automatic Bluetooth proxy support.** Apple Find uses your existing Home Assistant Bluetooth adapters and proxies without extra configuration. With good coverage, it can detect an AirTag or compatible accessory arriving home within seconds.
+- **On-demand location refresh.** Request a fresh location with the **Refresh data** button and set a separate polling interval for each device or shared contact.
+- **Years of location history.** With enough storage, the optional SQLite archive can keep years of location data for route playback and analysis without extending retention for the rest of Home Assistant's Recorder database.
+
 ## Screenshots
 
 These screenshots use fictional contacts, devices, and locations around Central Park.
